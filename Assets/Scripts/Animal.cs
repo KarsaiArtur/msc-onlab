@@ -1,25 +1,25 @@
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 
-public class Animal : MonoBehaviour
+public class Animal : ItemObject
 {
-    // Start is called before the first frame update
+    [SerializeField] TextMeshProUGUI textField;
+    [SerializeField] Canvas canvas;
+    Transform cam;
+
     void Start()
     {
-        
+        cam = GameObject.FindGameObjectWithTag("MainCamera").transform;
+        Vector3 direction = cam.transform.position - transform.position;
+        direction.y = 0;
+        transform.rotation = Quaternion.LookRotation(direction);
+        textField.text = ItemName;
     }
 
-    // Update is called once per frame
-    void Update()
+    void LateUpdate()
     {
-        
-    }
-
-    public void Spawn()
-    {
-        Vector3 camPos = Camera.main.transform.position;
-        var camDir = Camera.main.transform.forward;
-        Instantiate(this, camPos + camDir, Quaternion.identity);
+        canvas.transform.LookAt(canvas.transform.position + cam.forward);
     }
 }

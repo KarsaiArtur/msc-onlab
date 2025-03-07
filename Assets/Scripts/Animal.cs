@@ -6,7 +6,7 @@ using UnityEngine;
 public class Animal : ItemObject
 {
     [SerializeField] TextMeshProUGUI textField;
-    [SerializeField] Canvas canvas;
+    [SerializeField] Transform followPlayer;
     Transform cam;
 
     void Start()
@@ -19,7 +19,13 @@ public class Animal : ItemObject
     }
 
     void LateUpdate()
-    {
-        canvas.transform.LookAt(canvas.transform.position + cam.forward);
-    }
+{
+    Vector3 targetPosition = followPlayer.position + cam.forward;
+    
+    // Csak az X és Z koordinátát használjuk, az Y marad változatlan
+    targetPosition.y = followPlayer.position.y;
+
+    // A GameObject forgatása a módosított pozíció felé
+    followPlayer.LookAt(targetPosition);
+}
 }

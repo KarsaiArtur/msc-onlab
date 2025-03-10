@@ -948,6 +948,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: monkeh
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 4df82d31a7ab1a043b36aa8bfc0cb67c,
+        type: 3}
+      propertyPath: m_TagString
+      value: Animal
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -971,7 +976,7 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 4df82d31a7ab1a043b36aa8bfc0cb67c,
         type: 3}
       insertIndex: -1
-      addedObject: {fileID: -7796554777044395472}
+      addedObject: {fileID: -5798402995400675061}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 4df82d31a7ab1a043b36aa8bfc0cb67c,
         type: 3}
       insertIndex: -1
@@ -1041,7 +1046,7 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 2, y: 2, z: 2}
   m_Center: {x: 0.006074421, y: 1.5793624, z: 0.3475356}
---- !u!114 &-7796554777044395472
+--- !u!114 &-5798402995400675061
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1050,7 +1055,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 7850191941358944641}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0ad34abafad169848a38072baa96cdb2, type: 3}
+  m_Script: {fileID: 11500000, guid: 1ff70816d410b5843851ad573a5d95a0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   m_InteractionManager: {fileID: 0}
@@ -1160,7 +1165,7 @@ MonoBehaviour:
   m_SmoothPosition: 0
   m_SmoothPositionAmount: 8
   m_TightenPosition: 0.1
-  m_TrackRotation: 1
+  m_TrackRotation: 0
   m_SmoothRotation: 0
   m_SmoothRotationAmount: 8
   m_TightenRotation: 0.1

@@ -19,13 +19,11 @@ public class Animal : ItemObject
     }
 
     void LateUpdate()
-{
-    Vector3 targetPosition = followPlayer.position + cam.forward;
-    
-    // Csak az X és Z koordinátát használjuk, az Y marad változatlan
-    targetPosition.y = followPlayer.position.y;
+    {
+        Vector3 targetPosition = followPlayer.position + cam.forward;
 
-    // A GameObject forgatása a módosított pozíció felé
-    followPlayer.LookAt(targetPosition);
-}
+        targetPosition.y = followPlayer.position.y;
+
+        followPlayer.LookAt(targetPosition);
+    }
 }

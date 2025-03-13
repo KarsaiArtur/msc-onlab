@@ -2,26 +2,49 @@ using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class InfoButton : MonoBehaviour
 {
     [SerializeField] TextMeshProUGUI textField;
     [SerializeField] Transform rotateObject;
-    [SerializeField] Transform textBackground;
-    [SerializeField] Position position;
+    [SerializeField] Image textBackground;
+    [SerializeField] Image line;
     Transform cam;
+    [SerializeField] Position position;
     [SerializeField] string text;
+    [SerializeField] Color color;
 
     void Start()
     {
         cam = GameObject.FindGameObjectWithTag("MainCamera").transform;
         
         rotateObject.rotation = rotateObject.rotation * Quaternion.Euler(0, 0, position.Rotation());
-        textBackground.rotation = textBackground.rotation * Quaternion.Euler(0, 0, -position.Rotation());
-        
-        textBackground.localPosition += transform.right * position.Offset(textBackground.GetComponent<RectTransform>().sizeDelta.x);
+        textBackground.transform.rotation = textBackground.transform.rotation * Quaternion.Euler(0, 0, -position.Rotation());
+
+        textBackground.transform.localPosition += MoveOnY(position.Offset(textBackground.GetComponent<RectTransform>().sizeDelta.x), textBackground.transform.localRotation.eulerAngles.z);
 
         textField.text = text;
+        var lineColor = calculateColorMix(color, line.color);
+        line.color = new Color(lineColor.r, lineColor.g, lineColor.b, line.color.a);
+        textBackground.color = new Color(color.r, color.g, color.b,line.color.a);
+    }
+
+    Color calculateColorMix(Color color1, Color color2){
+        float r = color1.r * color2.r;
+        float g = color1.g * color2.g;
+        float b = color1.b * color2.b;
+        return new Color(r,g,b);
+    }
+
+    Vector3 MoveOnY(float hypotenuse, float angle)
+    {
+        float angleRad = angle * Mathf.Deg2Rad;
+
+        float x = hypotenuse * Mathf.Cos(angleRad);
+        float y = hypotenuse * Mathf.Sin(angleRad);
+
+        return new Vector3(x, y, 0);
     }
 
     void LateUpdate()

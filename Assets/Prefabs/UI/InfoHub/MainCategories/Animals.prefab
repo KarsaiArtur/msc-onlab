@@ -34,7 +34,6 @@ RectTransform:
   m_Children:
   - {fileID: 5707265504216378148}
   m_Father: {fileID: 0}
-  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
@@ -137,6 +136,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   items:
   - {fileID: 4409361748367912130, guid: 4165091dde90a5d489e3869388318961, type: 3}
+  - {fileID: 4409361748367912130, guid: 211604c872d28c0478e99cd555162a9d, type: 3}
   categoryName: Animals
   textField: {fileID: 5707265504216378171}
 --- !u!1 &5707265504216378149
@@ -170,7 +170,6 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 5707265503982334119}
-  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}

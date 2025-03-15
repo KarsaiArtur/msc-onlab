@@ -11,7 +11,7 @@ public class InfoButton : MonoBehaviour
     [SerializeField] Image textBackground;
     [SerializeField] Image line;
     Transform cam;
-    [SerializeField] Position position;
+    [SerializeField] Direction position;
     [SerializeField] string text;
     [SerializeField] Color color;
 
@@ -58,7 +58,7 @@ public class InfoButton : MonoBehaviour
     }
 }
 
-public enum Position{
+public enum Direction{
     TopLeft,
     BottomLeft,
     TopRight,
@@ -67,23 +67,23 @@ public enum Position{
 
 public static class PositionExtensions
 {
-    public static int Rotation(this Position position)
+    public static int Rotation(this Direction position)
     {
         return position switch
         {
-            Position.TopLeft => 25,
-            Position.BottomLeft => 155,
-            Position.TopRight => -25,
-            Position.BottomRight => -155,
+            Direction.TopLeft => 25,
+            Direction.BottomLeft => 155,
+            Direction.TopRight => -25,
+            Direction.BottomRight => -155,
             _ => 0
         };
     }
 
-    public static float Offset(this Position position, float xOffset)
+    public static float Offset(this Direction position, float xOffset)
     {
         return position switch
         {
-            Position.TopLeft or Position.BottomLeft => -xOffset,
+            Direction.TopLeft or Direction.BottomLeft => -xOffset,
             _ => 0,
         };
     }

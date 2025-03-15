@@ -1,0 +1,26 @@
+{
+    "name": "Squirrel Monkey",
+    "infoButtons":[
+        {
+            "offset": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+            },
+            "direction":"",
+            "color": "ffffff",
+            "textColor": "000000",
+            "text": "TESZT"
+        },
+        {
+            "offset": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+            },
+            "direction":"",
+            "color": "ffffff",
+            "text": "TESZT2"
+        }
+    ]
+}

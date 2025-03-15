@@ -11,6 +11,7 @@ public class Animal : ItemObject
 
     void Start()
     {
+        AnimalData.LoadJson();
         cam = GameObject.FindGameObjectWithTag("MainCamera").transform;
         Vector3 direction = cam.transform.position - transform.position;
         direction.y = 0;

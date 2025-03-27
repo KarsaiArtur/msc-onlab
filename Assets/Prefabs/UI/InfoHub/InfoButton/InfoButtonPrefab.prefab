@@ -295,9 +295,6 @@ MonoBehaviour:
   rotateObject: {fileID: 3314737347140088616}
   textBackground: {fileID: 7707537071308243436}
   line: {fileID: 4782181529916146039}
-  position: 2
-  text: szilva2k
-  color: {r: 1, g: 0, b: 0, a: 0}
 --- !u!1 &6498612878376033022
 GameObject:
   m_ObjectHideFlags: 0

@@ -134,9 +134,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 32520598c685dbd4588c5d88f92a2969, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  itemName: Artic Fox
+  itemName: Arctic Fox
   textField: {fileID: 714942503470698562}
-  itemPrefab: {fileID: -3301560675157729764, guid: bc8b16f2d3e5d8e4caf28afb71491cd1,
+  itemPrefab: {fileID: 8449911313839688281, guid: 7a32d2d56cc79114fab490cc31231cb4,
     type: 3}
 --- !u!1 &7700883282373147433
 GameObject:

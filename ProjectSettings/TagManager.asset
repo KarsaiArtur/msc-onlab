@@ -6,6 +6,8 @@ TagManager:
   tags:
   - Animal
   - Test
+  - LeftController
+  - RightController
   layers:
   - Default
   - TransparentFX

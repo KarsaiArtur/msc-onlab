@@ -5,55 +5,61 @@ using UnityEngine.InputSystem;
 using UnityEngine.XR.Interaction.Toolkit;
 using TMPro;
 using UnityEngine.XR;
+using System;
 
 public class LevitateGrabInteractable : XRGrabInteractable
 {
     float yRotation = 0;
+    public InputActionProperty leftThumbstickAction;
+    public InputActionProperty rightThumbstickAction;
+    Rigidbody rb;
+
+    private void Start()
+    {
+        leftThumbstickAction.action.Enable();
+        rightThumbstickAction.action.Enable();
+        rb = GetComponent<Rigidbody>();
+    }
 
     private void LateUpdate()
     {
         if (isSelected)
         {
-            float angle = 0;
-            var device = InputDevices.GetDeviceAtXRNode(XRNode.LeftHand);
-            if(device.TryGetFeatureValue(UnityEngine.XR.CommonUsages.primary2DAxis, out Vector2 joystickValue))
-            {
-                angle = Mathf.Atan2(joystickValue.y, joystickValue.x) * Mathf.Rad2Deg;
-                GameObject.FindGameObjectWithTag("Test").transform.GetComponent<TextMeshProUGUI>().text = transform.position.ToString();
-
-            }
-            //var a = interactorsSelecting[0].transform.GetComponent<ActionBasedController>();
-            //Vector2 joystick = a.translateAnchorAction.action.ReadValue<Vector2>();
-            //Debug.Log(angle);
-            //GameObject.FindGameObjectWithTag("Test").transform.GetComponent<TextMeshProUGUI>().text = angle.ToString();
-
-            Rigidbody rb = GetComponent<Rigidbody>();
-            //if(!IsRotating(angle))
-            //    rb.constraints = RigidbodyConstraints.FreezeRotation;
-
-            if (interactorsSelecting.Count == 1 && IsRotating(angle, joystickValue))
-            {
-                rb.constraints = RigidbodyConstraints.FreezePosition;
-                transform.rotation = Quaternion.Euler(0, transform.rotation.eulerAngles.y, 0);
-            }
-            else
-            {
-                rb.constraints = RigidbodyConstraints.FreezeRotation;
-                transform.rotation = Quaternion.Euler(0, yRotation, 0);
-            }
+            Rotate();
         }
     }
 
-    private bool IsRotating(float angle, Vector2 joystickValue)
+    private void Rotate()
     {
-        return (Mathf.Round(angle / 90) % 2 == 0 && (joystickValue.x != 0 || joystickValue.y != 0));
+        Vector2 thumbstickValue = new(0, 0);
+
+        if (interactorsSelecting.Count == 1)
+        {
+            if (interactorsSelecting[0].transform.CompareTag("LeftController"))
+            {
+                thumbstickValue = leftThumbstickAction.action.ReadValue<Vector2>();
+            }
+            else if (interactorsSelecting[0].transform.CompareTag("RightController"))
+            {
+                thumbstickValue = rightThumbstickAction.action.ReadValue<Vector2>();
+            }
+
+            if (IsRotating(thumbstickValue))
+                yRotation = transform.rotation.eulerAngles.y - 0.3f * thumbstickValue.x;
+        }
+
+        transform.rotation = Quaternion.Euler(0, yRotation, 0);
+    }
+
+    private bool IsRotating(Vector2 thumbstickValue)
+    {
+        float angle = Mathf.Atan2(thumbstickValue.y, thumbstickValue.x) * Mathf.Rad2Deg;
+        return Math.Round(angle / 90) % 2 == 0 && (thumbstickValue.x != 0 || thumbstickValue.y != 0);
     }
 
     protected override void OnSelectExited(XRBaseInteractor interactor)
     {
         base.OnSelectExited(interactor);
-
-        Rigidbody rb = GetComponent<Rigidbody>();
 
         if (rb != null)
         {
@@ -61,11 +67,7 @@ public class LevitateGrabInteractable : XRGrabInteractable
             rb.velocity = Vector3.zero;
             rb.angularVelocity = Vector3.zero;
             rb.constraints = RigidbodyConstraints.FreezeAll;
-            transform.rotation = Quaternion.Euler(0, transform.rotation.eulerAngles.y, 0);
-            //if (interactorsSelecting.Count > 0)
-            //    transform.rotation = Quaternion.Euler(0, yRotation, 0);
-            //else
-                transform.rotation = Quaternion.Euler(0, transform.rotation.eulerAngles.y, 0);
+            transform.rotation = Quaternion.Euler(0, yRotation, 0);
         }
     }
 
@@ -73,14 +75,11 @@ public class LevitateGrabInteractable : XRGrabInteractable
     {
         base.OnSelectEntered(interactor);
 
-        Rigidbody rb = GetComponent<Rigidbody>();
-
         if (rb != null)
         {
             rb.isKinematic = false;
             rb.constraints = RigidbodyConstraints.FreezeRotation;
-            //if (interactorsSelecting.Count > 1)
-                yRotation = transform.rotation.y;
+            yRotation = transform.rotation.eulerAngles.y;
         }
     }
 }

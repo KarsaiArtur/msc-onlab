@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 4539539490121193645}
   - component: {fileID: 4155174195780302394}
   m_Layer: 0
-  m_Name: artic fox
+  m_Name: oldarcticfox
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -256,6 +256,30 @@ MonoBehaviour:
   m_StartingMultipleGrabTransformers:
   - {fileID: 0}
   m_AddDefaultGrabTransformers: 0
+  leftThumbstickAction:
+    m_UseReference: 0
+    m_Action:
+      m_Name: Left Thumbstick
+      m_Type: 0
+      m_ExpectedControlType: 
+      m_Id: c8d2afea-077c-4bfb-951d-a507bca1404f
+      m_Processors: 
+      m_Interactions: 
+      m_SingletonActionBindings: []
+      m_Flags: 0
+    m_Reference: {fileID: 0}
+  rightThumbstickAction:
+    m_UseReference: 0
+    m_Action:
+      m_Name: Right Thumbstick
+      m_Type: 0
+      m_ExpectedControlType: 
+      m_Id: 2e3fca9c-bab4-4bb7-a653-5d62fd477d40
+      m_Processors: 
+      m_Interactions: 
+      m_SingletonActionBindings: []
+      m_Flags: 0
+    m_Reference: {fileID: 0}
 --- !u!65 &4155174195780302394
 BoxCollider:
   m_ObjectHideFlags: 0

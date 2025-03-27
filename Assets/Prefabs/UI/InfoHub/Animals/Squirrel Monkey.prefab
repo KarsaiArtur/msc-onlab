@@ -136,7 +136,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itemName: monkey
   textField: {fileID: 714942503470698562}
-  itemPrefab: {fileID: -3581515621194986449, guid: dc135886e8cf35f4e9b87458b5e9cb12,
+  itemPrefab: {fileID: 5369240328429454518, guid: a745fef1e7be0c345b0ef3e4406c730c,
     type: 3}
 --- !u!1 &7700883282373147433
 GameObject:

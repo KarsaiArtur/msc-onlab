@@ -1,22 +1,30 @@
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class Animal : ItemObject
 {
     [SerializeField] TextMeshProUGUI textField;
     [SerializeField] Transform followPlayer;
+    [SerializeField] Transform infoButtonsPanel;
+    [SerializeField] InfoButton infoButtonPrefab;
+    [SerializeField] Transform interactiveButtonsPanel;
+    [SerializeField] InteractiveButton interactiveButtonPrefab;
     Transform cam;
 
     void Start()
     {
-        AnimalData.LoadJson();
         cam = GameObject.FindGameObjectWithTag("MainCamera").transform;
         Vector3 direction = cam.transform.position - transform.position;
         direction.y = 0;
         transform.rotation = Quaternion.LookRotation(direction);
-        textField.text = ItemName;
+        
+        var animalData = AnimalData.LoadJson(ItemName);
+        if(animalData != null){
+            LoadData(animalData);
+        }
     }
 
     void LateUpdate()
@@ -26,5 +34,28 @@ public class Animal : ItemObject
         targetPosition.y = followPlayer.position.y;
 
         followPlayer.LookAt(targetPosition);
+    }
+
+    void LoadData(AnimalData animalData){
+        textField.text = animalData.name;
+        foreach(var infoButtonData in animalData.infoButtons){
+            var newInfoButton = Instantiate(infoButtonPrefab);
+            newInfoButton.transform.SetParent(infoButtonsPanel);
+            newInfoButton.SetData(infoButtonData);
+            newInfoButton.transform.localScale = new Vector3(1,1,1);
+            newInfoButton.transform.localRotation = new Quaternion(0,0,0,0);
+            newInfoButton.transform.localPosition = new Vector3(infoButtonData.offset.x, infoButtonData.offset.y, infoButtonData.offset.z);
+        }
+
+        Debug.Log(animalData);
+        Debug.Log(animalData.interactionButtons);
+        foreach(var interactionButtonData in animalData.interactionButtons){
+            var newInteractionButton = Instantiate(interactiveButtonPrefab);
+            newInteractionButton.transform.SetParent(interactiveButtonsPanel);
+            newInteractionButton.SetData(interactionButtonData, this);
+            newInteractionButton.transform.localScale = new Vector3(1,1,1);
+            newInteractionButton.transform.localRotation = new Quaternion(0,0,0,0);
+            newInteractionButton.transform.localPosition = new Vector3(interactionButtonData.offset.x, interactionButtonData.offset.y, interactionButtonData.offset.z);
+        }
     }
 }

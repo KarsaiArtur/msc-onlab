@@ -1,5 +1,9 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Runtime.Serialization;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Converters;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -11,23 +15,10 @@ public class InfoButton : MonoBehaviour
     [SerializeField] Image textBackground;
     [SerializeField] Image line;
     Transform cam;
-    [SerializeField] Direction position;
-    [SerializeField] string text;
-    [SerializeField] Color color;
 
     void Start()
     {
         cam = GameObject.FindGameObjectWithTag("MainCamera").transform;
-        
-        rotateObject.rotation = rotateObject.rotation * Quaternion.Euler(0, 0, position.Rotation());
-        textBackground.transform.rotation = textBackground.transform.rotation * Quaternion.Euler(0, 0, -position.Rotation());
-
-        textBackground.transform.localPosition += MoveOnY(position.Offset(textBackground.GetComponent<RectTransform>().sizeDelta.x), textBackground.transform.localRotation.eulerAngles.z);
-
-        textField.text = text;
-        var lineColor = calculateColorMix(color, line.color);
-        line.color = new Color(lineColor.r, lineColor.g, lineColor.b, line.color.a);
-        textBackground.color = new Color(color.r, color.g, color.b,line.color.a);
     }
 
     Color calculateColorMix(Color color1, Color color2){
@@ -56,12 +47,38 @@ public class InfoButton : MonoBehaviour
 
         transform.LookAt(direction);
     }
+
+    public void SetData(InfoButtonData infoButtonData){
+        Color color = Actions.HexToColor(infoButtonData.color);
+        Color textColor = Actions.HexToColor(infoButtonData.textColor);
+
+        name = infoButtonData.buttonName;
+
+        textField.text = infoButtonData.text;
+        textField.color = textColor;
+        
+        rotateObject.rotation = rotateObject.rotation * Quaternion.Euler(0, 0, infoButtonData.direction.Rotation());
+        textBackground.transform.rotation = textBackground.transform.rotation * Quaternion.Euler(0, 0, -infoButtonData.direction.Rotation());
+
+        textBackground.transform.localPosition += MoveOnY(infoButtonData.direction.Offset(textBackground.GetComponent<RectTransform>().sizeDelta.x), textBackground.transform.localRotation.eulerAngles.z);
+
+        var lineColor = calculateColorMix(color, line.color);
+        line.color = new Color(lineColor.r, lineColor.g, lineColor.b, line.color.a);
+        textBackground.color = new Color(color.r, color.g, color.b,line.color.a);
+
+    }
 }
 
+
+[JsonConverter(typeof(StringEnumConverter))]
 public enum Direction{
+    [EnumMember(Value = "topLeft")]
     TopLeft,
+    [EnumMember(Value = "bottomLeft")]
     BottomLeft,
+    [EnumMember(Value = "topRight")]
     TopRight,
+    [EnumMember(Value = "bottomRight")]
     BottomRight
 }
 

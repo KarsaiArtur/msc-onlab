@@ -34,7 +34,6 @@ RectTransform:
   m_Children:
   - {fileID: 7099013060968328810}
   m_Father: {fileID: 0}
-  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
@@ -135,7 +134,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 32520598c685dbd4588c5d88f92a2969, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  itemName: Squirrel Monkey
+  itemName: monkey
   textField: {fileID: 714942503470698562}
   itemPrefab: {fileID: -3581515621194986449, guid: dc135886e8cf35f4e9b87458b5e9cb12,
     type: 3}
@@ -170,7 +169,6 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 4574621769171034437}
-  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}

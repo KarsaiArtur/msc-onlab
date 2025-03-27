@@ -257,7 +257,7 @@ GameObject:
   - component: {fileID: 3445190364135396420}
   - component: {fileID: 8379196557798922246}
   m_Layer: 0
-  m_Name: Nose
+  m_Name: InfoButtonPrefab
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

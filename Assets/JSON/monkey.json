@@ -2,25 +2,54 @@
     "name": "Squirrel Monkey",
     "infoButtons":[
         {
+            "buttonName": "nose",
             "offset": {
                 "x": 0,
-                "y": 0,
-                "z": 0
+                "y": 2.744,
+                "z": -2.45
             },
-            "direction":"",
-            "color": "ffffff",
-            "textColor": "000000",
+            "direction":"topLeft",
+            "color": "00FF00",
+            "textColor": "99FFCC",
             "text": "TESZT"
         },
         {
+            "buttonName": "head",
             "offset": {
                 "x": 0,
-                "y": 0,
-                "z": 0
+                "y": 2.562,
+                "z": 6.317
             },
-            "direction":"",
-            "color": "ffffff",
+            "direction":"bottomLeft",
+            "color": "9933FF",
             "text": "TESZT2"
+        }
+    ],
+    "interactionButtons":[
+        {
+            "offset": {
+                "x": -0.55,
+                "y": 1.2,
+                "z": 0.81
+            },
+            "bones":[
+                {
+                    "name":"Bone.005",
+                    "rotationOffset":{
+                        "x":330,
+                        "y":0,
+                        "z":0
+                    }
+                },
+                {
+                    "name":"Bone.006",
+                    "rotationOffset":{
+                        "x":30,
+                        "y":0,
+                        "z":0
+                    }
+                }
+            ]
         }
     ]
 }

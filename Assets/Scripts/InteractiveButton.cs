@@ -11,6 +11,9 @@ public class InteractiveButton : MonoBehaviour
     Transform cam;
     Animal animal;
     InteractionButtonData infoButtonData;
+    bool isDisabled = false;
+    bool isRotated = false;
+    Transform boneObject;
 
     void Start()
     {
@@ -22,32 +25,35 @@ public class InteractiveButton : MonoBehaviour
         Vector3 direction = transform.position + cam.forward;
 
         transform.LookAt(direction);
-        
-        if(boneObject != null && Mathf.Floor(Time.deltaTime) % 5 == 0){
-        //Debug.Log(boneObject.localRotation.eulerAngles);
-        //Debug.Log(boneObject.localRotation.eulerAngles);
-        }
     }
-
-    Transform boneObject;
     
     void OnValueChanged(bool value)
     {
-        foreach(var bone in infoButtonData.bones)
+        if(!isDisabled)
         {
-            boneObject = animal.GetComponentsInChildren<Transform>().Where((e) => e.name.Equals(bone.name)).First();
-            Offset boneRotationOffset = new Offset(bone.rotationOffset);
-
-            if(!value)
+            isRotated = !isRotated;
+            isDisabled = true;
+            foreach(var bone in infoButtonData.bones)
             {
-                boneRotationOffset.x = bone.rotationOffset.x * -1;
-                boneRotationOffset.y = bone.rotationOffset.y * -1;
-                boneRotationOffset.z = bone.rotationOffset.z * -1;
-            }
+                boneObject = animal.GetComponentsInChildren<Transform>().Where((e) => e.name.Equals(bone.name)).First();
+                Offset boneRotationOffset = new Offset(bone.rotationOffset);
 
-            StartCoroutine(RotateBone(boneObject, boneRotationOffset));
+                if(!isRotated)
+                {
+                    boneRotationOffset.x = bone.rotationOffset.x * -1;
+                    boneRotationOffset.y = bone.rotationOffset.y * -1;
+                    boneRotationOffset.z = bone.rotationOffset.z * -1;
+                }
+
+                Debug.Log(boneObject.name);
+                Debug.Log(boneObject.parent.name);
+                Debug.Log(boneObject.parent.localRotation.eulerAngles);
+                Debug.Log(boneObject.parent.rotation.eulerAngles);
+                StartCoroutine(RotateBone(boneObject, boneRotationOffset));
+            }
         }
     }
+
 
     IEnumerator RotateBone(Transform boneObject, Offset boneRotationOffset)
     {
@@ -62,6 +68,7 @@ public class InteractiveButton : MonoBehaviour
 
             yield return new WaitForSeconds(0.0002f);
         }
+        isDisabled = false;
     }
 
     public void SetData(InteractionButtonData infoButtonData, Animal animal){

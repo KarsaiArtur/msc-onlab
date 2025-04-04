@@ -8,6 +8,8 @@ TagManager:
   - Test
   - LeftController
   - RightController
+  - Fox Food
+  - Monkey Food
   layers:
   - Default
   - TransparentFX

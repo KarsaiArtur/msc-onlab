@@ -1208,7 +1208,7 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 4df82d31a7ab1a043b36aa8bfc0cb67c,
         type: 3}
       propertyPath: m_Name
-      value: monkeh
+      value: oldmonkeh
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 4df82d31a7ab1a043b36aa8bfc0cb67c,
         type: 3}
@@ -1538,6 +1538,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   textField: {fileID: 8370557309248310943}
   followPlayer: {fileID: 6745057484623807053}
+  infoButtonsPanel: {fileID: 0}
+  infoButtonPrefab: {fileID: 0}
+  interactiveButtonsPanel: {fileID: 0}
+  interactiveButtonPrefab: {fileID: 0}
 --- !u!1001 &7266752150459481255
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -13,16 +13,22 @@ public class Animal : ItemObject
     [SerializeField] Transform interactiveButtonsPanel;
     [SerializeField] InteractiveButton interactiveButtonPrefab;
     Transform cam;
+    TextMeshProUGUI text;
 
     void Start()
     {
+        text = GameObject.FindGameObjectWithTag("Test").GetComponent<TextMeshProUGUI>();
         cam = GameObject.FindGameObjectWithTag("MainCamera").transform;
         Vector3 direction = cam.transform.position - transform.position;
         direction.y = 0;
         transform.rotation = Quaternion.LookRotation(direction);
-        
+
+
+        text.text = "Lefut";
         var animalData = AnimalData.LoadJson(ItemName);
-        if(animalData != null){
+        text.text = "EZ IS";
+        text.text = (animalData == null).ToString();
+        if (animalData != null){
             LoadData(animalData);
         }
     }
@@ -38,7 +44,7 @@ public class Animal : ItemObject
 
     void LoadData(AnimalData animalData){
         textField.text = animalData.name;
-        foreach(var infoButtonData in animalData.infoButtons){
+        foreach (var infoButtonData in animalData.infoButtons){
             var newInfoButton = Instantiate(infoButtonPrefab);
             newInfoButton.transform.SetParent(infoButtonsPanel);
             newInfoButton.SetData(infoButtonData);

@@ -13,12 +13,14 @@ public class LevitateGrabInteractable : XRGrabInteractable
     public InputActionProperty leftThumbstickAction;
     public InputActionProperty rightThumbstickAction;
     Rigidbody rb;
+    TextMeshProUGUI text;
 
     private void Start()
     {
         leftThumbstickAction.action.Enable();
         rightThumbstickAction.action.Enable();
         rb = GetComponent<Rigidbody>();
+        text = GameObject.FindGameObjectWithTag("Test").GetComponent<TextMeshProUGUI>();
     }
 
     private void LateUpdate()
@@ -45,7 +47,10 @@ public class LevitateGrabInteractable : XRGrabInteractable
             }
 
             if (IsRotating(thumbstickValue))
-                yRotation = transform.rotation.eulerAngles.y - 0.3f * thumbstickValue.x;
+            {
+                text.text = thumbstickValue.x.ToString();
+                yRotation = transform.rotation.eulerAngles.y - 1f * thumbstickValue.x;
+            }
         }
 
         transform.rotation = Quaternion.Euler(0, yRotation, 0);

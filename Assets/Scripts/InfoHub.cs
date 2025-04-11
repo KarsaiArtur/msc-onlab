@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class InfoHub : MonoBehaviour
@@ -40,5 +41,10 @@ public class InfoHub : MonoBehaviour
                 newItem.transform.localPosition = new Vector3(0,0,0);
             }
         });
+    }
+
+    public void SwitchScene()
+    {
+        SceneManager.LoadScene("tutorial2");
     }
 }

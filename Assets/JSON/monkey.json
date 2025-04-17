@@ -1,5 +1,5 @@
 {
-    "name": "Squirrel Monkey",
+    "name": "Squirrel Monkey2",
     "infoButtons":[
         {
             "buttonName": "nose",
@@ -34,27 +34,35 @@
             },
             "bones":[
                 {
+                    "name":"Bone.013",
+                    "rotationOffset":{
+                        "x":30,
+                        "y":30,
+                        "z":30
+                    }
+                },
+                {
                     "name":"Bone.019",
                     "rotationOffset":{
                         "x":30,
-                        "y":0,
-                        "z":0
+                        "y":30,
+                        "z":30
                     }
                 },
                 {
                     "name":"Bone.019_end",
                     "rotationOffset":{
                         "x":30,
-                        "y":0,
-                        "z":0
+                        "y":30,
+                        "z":30
                     }
                 },
                 {
                     "name":"Bone.014",
                     "rotationOffset":{
                         "x":30,
-                        "y":0,
-                        "z":0
+                        "y":30,
+                        "z":30
                     }
                 }
             ]

@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -15,7 +16,7 @@ public class Animal : ItemObject
     Transform cam;
     TextMeshProUGUI text;
 
-    void Start()
+    async void Start()
     {
         text = GameObject.FindGameObjectWithTag("Test").GetComponent<TextMeshProUGUI>();
         cam = GameObject.FindGameObjectWithTag("MainCamera").transform;
@@ -23,10 +24,11 @@ public class Animal : ItemObject
         direction.y = 0;
         transform.rotation = Quaternion.LookRotation(direction);
 
+        ///SZERVER
+        //var animalData = await WebClient.RunAsync();
 
-        text.text = "Lefut";
+        ///LOCAL
         var animalData = AnimalData.LoadJson(ItemName);
-        text.text = "EZ IS";
         text.text = (animalData == null).ToString();
         if (animalData != null){
             LoadData(animalData);

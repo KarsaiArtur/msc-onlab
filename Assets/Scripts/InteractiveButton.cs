@@ -37,6 +37,8 @@ public class InteractiveButton : MonoBehaviour
             {
                 boneObject = animal.GetComponentsInChildren<Transform>().Where((e) => e.name.Equals(bone.name)).First();
                 Offset boneRotationOffset = new Offset(bone.rotationOffset);
+                Debug.Log(bone);
+                Debug.Log(boneRotationOffset);
 
                 if(!isRotated)
                 {
@@ -45,10 +47,6 @@ public class InteractiveButton : MonoBehaviour
                     boneRotationOffset.z = bone.rotationOffset.z * -1;
                 }
 
-                Debug.Log(boneObject.name);
-                Debug.Log(boneObject.parent.name);
-                Debug.Log(boneObject.parent.localRotation.eulerAngles);
-                Debug.Log(boneObject.parent.rotation.eulerAngles);
                 StartCoroutine(RotateBone(boneObject, boneRotationOffset));
             }
         }

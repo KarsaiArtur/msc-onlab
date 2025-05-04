@@ -10,6 +10,8 @@ TagManager:
   - RightController
   - Fox Food
   - Monkey Food
+  - Leaf
+  - Dropping
   layers:
   - Default
   - TransparentFX

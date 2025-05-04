@@ -4,7 +4,6 @@ using UnityEngine;
 
 public class TutorialManager : MonoBehaviour
 {
-
     static public TutorialManager instance;
     public Dictionary<string, Dictionary<string, TutorialLevelStatus>> tutorialProgression;
     void Start()

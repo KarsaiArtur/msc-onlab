@@ -29,7 +29,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0.7071068, w: 0.7071068}
   m_LocalPosition: {x: 0.0877, y: -0.3027, z: 0}
-  m_LocalScale: {x: 0.02, y: 0.2, z: 0.2}
+  m_LocalScale: {x: 0.001, y: 0.2, z: 0.2}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 310545726837909922}
@@ -116,6 +116,7 @@ GameObject:
   - component: {fileID: 310545726837909922}
   - component: {fileID: 8953908733636826942}
   - component: {fileID: 6177952659299164506}
+  - component: {fileID: -6841734486840968091}
   m_Layer: 0
   m_Name: Shovel
   m_TagString: Untagged
@@ -151,7 +152,7 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2117504681904837114}
   serializedVersion: 4
-  m_Mass: 1
+  m_Mass: 2
   m_Drag: 0
   m_AngularDrag: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
@@ -167,7 +168,7 @@ Rigidbody:
   m_ImplicitTensor: 1
   m_UseGravity: 1
   m_IsKinematic: 0
-  m_Interpolate: 0
+  m_Interpolate: 1
   m_Constraints: 0
   m_CollisionDetection: 2
 --- !u!114 &6177952659299164506
@@ -190,8 +191,8 @@ MonoBehaviour:
   m_InteractionLayers:
     m_Bits: 16
   m_DistanceCalculationMode: 1
-  m_SelectMode: 1
-  m_FocusMode: 2
+  m_SelectMode: 0
+  m_FocusMode: 1
   m_CustomReticle: {fileID: 0}
   m_AllowGazeInteraction: 0
   m_AllowGazeSelect: 0
@@ -280,7 +281,7 @@ MonoBehaviour:
   m_SnapToColliderVolume: 1
   m_ReinitializeDynamicAttachEverySingleGrab: 1
   m_AttachEaseInTime: 0.15
-  m_MovementType: 2
+  m_MovementType: 0
   m_VelocityDamping: 1
   m_VelocityScale: 1
   m_AngularVelocityDamping: 1
@@ -322,6 +323,18 @@ MonoBehaviour:
   m_StartingSingleGrabTransformers: []
   m_StartingMultipleGrabTransformers: []
   m_AddDefaultGrabTransformers: 1
+--- !u!114 &-6841734486840968091
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2117504681904837114}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be6ee540d7f54f14cb794a0eaa9b9a6c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &4646719159035371495
 GameObject:
   m_ObjectHideFlags: 0
@@ -455,7 +468,7 @@ Transform:
   m_GameObject: {fileID: 5294833508791824435}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.0053, y: 0.3961, z: 0}
+  m_LocalPosition: {x: -0.0053, y: 0.397, z: 0}
   m_LocalScale: {x: 0.03, y: 0.7, z: 0.03}
   m_ConstrainProportionsScale: 0
   m_Children: []

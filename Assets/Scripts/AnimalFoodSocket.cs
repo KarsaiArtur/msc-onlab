@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit;
 
@@ -7,19 +8,22 @@ public class AnimalFoodSocket : MonoBehaviour
 {
     private XRSocketInteractor socket;
     [SerializeField] string tag;
+    public bool isCorrect = false;
 
-    // Start is called before the first frame update
     void Start()
     {
         socket = GetComponent<XRSocketInteractor>();
     }
 
-    // Update is called once per frame
     void Update()
     {
-        if (socket.selectTarget != null && socket.selectTarget.CompareTag(tag))
+        if (socket.interactablesSelected.Count != 0 && ((XRBaseInteractable)socket.interactablesSelected[0]).CompareTag(tag))
         {
-            Debug.Log("Jσσσσσσσσσσσσσσ");
+            isCorrect = true;
+        }
+        else if (isCorrect)
+        {
+            isCorrect = false;
         }
     }
 }

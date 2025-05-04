@@ -6,9 +6,9 @@ using UnityEngine.XR.Interaction.Toolkit;
 public class SocketRespawner : MonoBehaviour
 {
     public GameObject objectPrefab;
-    public string childObjectName;
-    private GameObject childObject;
-    private XRSocketInteractor socket;
+    protected GameObject spawnedObject;
+    protected XRSocketInteractor socket;
+    public float time = 0f;
 
     private void Start()
     {
@@ -18,24 +18,27 @@ public class SocketRespawner : MonoBehaviour
 
     private void Update()
     {
-        if (socket.selectTarget == null)
+        if (socket.interactablesSelected.Count == 0 && spawnedObject != null)
         {
-            RespawnObject();
+            time += Time.deltaTime;
+            if (Vector3.Distance(transform.position, spawnedObject.transform.position) > 1f || time >= 5)
+            {
+                time = 0;
+                RespawnObject();
+            }
         }
     }
 
-    private void RespawnObject()
+    protected virtual void RespawnObject()
     {
         if (objectPrefab != null)
         {
-            GameObject newObject = Instantiate(objectPrefab, transform.position, transform.rotation);
-            var grabbable = newObject.GetComponent<XRGrabInteractable>();
+            spawnedObject = Instantiate(objectPrefab, transform.position, transform.rotation);
+            var grabbable = spawnedObject.GetComponent<XRGrabInteractable>();
 
             if (grabbable != null)
             {
-                socket.StartManualInteraction(grabbable);
-                childObject = grabbable.transform.Find(childObjectName)?.gameObject;
-                childObject.SetActive(false);
+                socket.StartManualInteraction((IXRSelectInteractable)grabbable);
             }
         }
     }

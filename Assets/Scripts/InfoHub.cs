@@ -1,14 +1,51 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
+using DG.Tweening;
+using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using UnityEngine.XR.Interaction.Toolkit;
 
 public class InfoHub : MonoBehaviour
 {
     [SerializeField] MainCategory[] mainCategories;
     [SerializeField] Transform mainCategoriesPanel;
     [SerializeField] Transform itemsPanel;
+    [SerializeField] Color defaultCategoryColor;
+    [SerializeField] Color activeCategoryColor;
+    [SerializeField] Color defaultCategoryTitleColor;
+    [SerializeField] Color activeCategoryTitleColor;
+    [SerializeField] List<Button> tabs;
+    [SerializeField] GameObject tabBackground;
+    [SerializeField] GameObject windowsPanel;
+    [SerializeField] Tutorials tutorialWindow;
+    GameObject currentWindow;
+    private XRGrabInteractable grabInteractable;
+
+    private void Awake()
+    {
+        grabInteractable = GetComponentInParent<XRGrabInteractable>();
+        grabInteractable.selectEntered.AddListener(OnGrab);
+    }
+
+    private void OnDestroy()
+    {
+        grabInteractable.selectEntered.RemoveListener(OnGrab);
+    }
+
+    private void OnGrab(SelectEnterEventArgs args)
+    {
+        if (args.interactorObject is XRSocketInteractor)
+        {
+            gameObject.SetActive(false);
+        }
+        else
+        {
+            CreateOrUpdateTutorials("Animals");
+        }
+    }
 
     void Start()
     {
@@ -20,11 +57,19 @@ public class InfoHub : MonoBehaviour
             newMainCategory.transform.localRotation = new Quaternion(0,0,0,0);
             newMainCategory.transform.localPosition = new Vector3(0,0,0);
         }
+
+        foreach(var tab in tabs){
+            tab.onClick.AddListener(() => SelectTab(tab));
+        }
     }
 
-    void Update()
-    {
-        
+    public void SelectTab(Button tab){
+        var pos = tab.transform.localPosition.x;
+        tabBackground.transform.DOLocalMoveX(pos,0.2f);
+        currentWindow ??= windowsPanel.transform.GetChild(0).gameObject;
+        currentWindow.SetActive(false);
+        currentWindow = windowsPanel.transform.GetChild(tabs.IndexOf(tab)).gameObject;
+        currentWindow.SetActive(true);
     }
 
     void AddOnClickEvent(MainCategory mainCategory){
@@ -33,8 +78,23 @@ public class InfoHub : MonoBehaviour
                 Destroy(item.gameObject);
             }
 
+            foreach(var mainCategoryObject in mainCategoriesPanel.GetComponentsInChildren<MainCategory>()){
+                mainCategoryObject.GetComponent<Image>().color = defaultCategoryColor;
+                mainCategoryObject.GetComponentInChildren<TextMeshProUGUI>().color = defaultCategoryTitleColor;
+            }
+            mainCategory.GetComponent<Image>().color = activeCategoryColor;
+            mainCategory.GetComponentInChildren<TextMeshProUGUI>().color = activeCategoryTitleColor;
+
             foreach(var item in mainCategory.GetItems()){
                 var newItem = Instantiate(item);
+                newItem.GetComponent<Button>().onClick.AddListener(() => {
+                    foreach(var itemObject in itemsPanel.GetComponentsInChildren<Item>()){
+                        itemObject.GetComponent<Image>().color = defaultCategoryColor;
+                        itemObject.GetComponentInChildren<TextMeshProUGUI>().color = defaultCategoryTitleColor;
+                    }
+                    newItem.GetComponent<Image>().color = activeCategoryColor;
+                    newItem.GetComponentInChildren<TextMeshProUGUI>().color = activeCategoryTitleColor;
+                });
                 newItem.transform.SetParent(itemsPanel);
                 newItem.transform.localScale = new Vector3(1,1,1);
                 newItem.transform.localRotation = new Quaternion(0,0,0,0);
@@ -43,8 +103,9 @@ public class InfoHub : MonoBehaviour
         });
     }
 
-    public void SwitchScene()
-    {
-        SceneManager.LoadScene("tutorial2");
+    public void CreateOrUpdateTutorials(string tutorialItemCategory){
+        var items = mainCategories.Where((e) => e.GetName().Equals(tutorialItemCategory)).First().GetItems().ToList();
+
+        tutorialWindow.initializeOrUpdateTutorials(items);
     }
 }

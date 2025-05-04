@@ -8,6 +8,8 @@ public class Item : MonoBehaviour
     [SerializeField] string itemName;
     [SerializeField] TextMeshProUGUI textField;
     [SerializeField] ItemObject itemPrefab;
+    [SerializeField] GameObject animalPrefab;
+    [SerializeField] GameObject foodPrefab;
 
     void Start()
     {
@@ -22,5 +24,9 @@ public class Item : MonoBehaviour
         var pos = camPos + camDir;
         var itemObject = Instantiate(itemPrefab, new Vector3(pos.x, camPos.y - 0.5f, pos.z), Quaternion.identity);
         itemObject.ItemName = itemName;
+    }
+
+    public string GetName(){
+        return itemName;
     }
 }

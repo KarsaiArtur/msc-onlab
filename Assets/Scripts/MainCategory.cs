@@ -18,4 +18,7 @@ public class MainCategory : MonoBehaviour
     public Item[] GetItems(){
         return items;
     }
+    public string GetName(){
+        return categoryName;
+    }
 }

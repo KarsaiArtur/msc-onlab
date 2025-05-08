@@ -12,6 +12,7 @@ TagManager:
   - Monkey Food
   - Leaf
   - Dropping
+  - Terrain
   layers:
   - Default
   - TransparentFX

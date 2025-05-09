@@ -1322,6 +1322,7 @@ GameObject:
   - component: {fileID: 9143490438398613698}
   - component: {fileID: 8594180577364277160}
   - component: {fileID: 6791559404985207881}
+  - component: {fileID: 4543449170664341084}
   m_Layer: 0
   m_Name: Info Hub
   m_TagString: Untagged
@@ -1439,35 +1440,23 @@ MonoBehaviour:
       m_Calls: []
   m_FirstSelectEntered:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 6270632228315007038}
-        m_TargetAssemblyTypeName: InfoHub, Assembly-CSharp
-        m_MethodName: OnGrabFirst
-        m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
   m_LastSelectExited:
     m_PersistentCalls:
       m_Calls: []
   m_SelectEntered:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 6270632228315007038}
-        m_TargetAssemblyTypeName: InfoHub, Assembly-CSharp
-        m_MethodName: OnGrab
-        m_Mode: 0
+      - m_Target: {fileID: 8639723919168940565}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: Animals
+          m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
   m_SelectExited:
@@ -1583,6 +1572,19 @@ MonoBehaviour:
   m_StartingSingleGrabTransformers: []
   m_StartingMultipleGrabTransformers: []
   m_AddDefaultGrabTransformers: 1
+--- !u!114 &4543449170664341084
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8016972773828644733}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7abab7cdda5457f43b9c8dfca99d8401, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  UI: {fileID: 8639723919168940565}
 --- !u!1 &8639723919168940565
 GameObject:
   m_ObjectHideFlags: 0

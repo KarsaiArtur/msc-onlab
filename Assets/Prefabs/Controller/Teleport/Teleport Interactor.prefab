@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 6239904922764907717}
   - component: {fileID: 2216261364362853739}
   m_Layer: 0
-  m_Name: RightHand Teleport Interactor
+  m_Name: Teleport Interactor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

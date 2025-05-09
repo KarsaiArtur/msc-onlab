@@ -22,29 +22,6 @@ public class InfoHub : MonoBehaviour
     [SerializeField] GameObject windowsPanel;
     [SerializeField] Tutorials tutorialWindow;
     GameObject currentWindow;
-    private XRGrabInteractable grabInteractable;
-
-    private void Awake()
-    {
-        grabInteractable = GetComponentInParent<XRGrabInteractable>();
-    }
-
-    public void OnGrabFirst(SelectEnterEventArgs args)
-    {
-        Debug.Log("LEFUT");
-        if (!(args.interactorObject is XRSocketInteractor))
-        {
-            CreateOrUpdateTutorials("Animals");
-        }
-    }
-
-    public void OnGrab(SelectEnterEventArgs args)
-    {
-        if (!(args.interactorObject is XRSocketInteractor))
-        {
-            gameObject.SetActive(true);
-        }
-    }
 
     void Start()
     {

@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using DG.Tweening;
+using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -20,11 +21,13 @@ public class TerrainTool : MonoBehaviour
     XRGrabInteractable xRGrabInteractable;
     int currentTerrainTypeIndex;
     public InputActionProperty rightPrimaryButtonAction;
+    public InputActionProperty leftPrimaryButtonAction;
     void Awake()
     {
         leftThumbstickAction.action.Enable();
         rightThumbstickAction.action.Enable();
         rightPrimaryButtonAction.action.Enable();
+        leftPrimaryButtonAction.action.Enable();
         coordManager = GameObject.FindGameObjectWithTag("Terrain").GetComponent<CoordManager>();
         lineRenderer = GetComponent<LineRenderer>();
         xRGrabInteractable = GetComponent<XRGrabInteractable>();
@@ -68,7 +71,7 @@ public class TerrainTool : MonoBehaviour
                 thumbstickValue = rightThumbstickAction.action.ReadValue<Vector2>();
             }
 
-            if (thumbstickValue.x == 1 && Time.time - lastChangeTime >= changeInterval)
+            if (thumbstickValue.x >= 0.3f && Time.time - lastChangeTime >= changeInterval)
             {
                 currentTerrainTypeIndex++;
                 currentTerrainTypeIndex %= TerrainTypeCount();
@@ -82,9 +85,19 @@ public class TerrainTool : MonoBehaviour
     private void UseTool()
     {
         if (xRGrabInteractable.interactorsSelecting.Count == 1){
-            var primaryButtonValue = rightPrimaryButtonAction.action.ReadValue<float>();
 
-            if (Mathf.Approximately(primaryButtonValue, 1)) {
+            float primaryButtonValue = 0f;
+            if (xRGrabInteractable.interactorsSelecting[0].transform.CompareTag("LeftController"))
+            {
+                primaryButtonValue = leftPrimaryButtonAction.action.ReadValue<float>();
+            }
+            else if (xRGrabInteractable.interactorsSelecting[0].transform.CompareTag("RightController"))
+            {
+                primaryButtonValue = rightPrimaryButtonAction.action.ReadValue<float>();
+            }
+
+            if (Mathf.Approximately(primaryButtonValue, 1))
+            {
                 coordManager.ChangeTerrainType(GetCurrentTerrainType(null), currentGridCoords);
             }
         }

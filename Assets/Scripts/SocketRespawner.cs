@@ -39,6 +39,7 @@ public class SocketRespawner : MonoBehaviour
             if (grabbable != null)
             {
                 socket.StartManualInteraction((IXRSelectInteractable)grabbable);
+                Debug.Log(grabbable);
             }
         }
     }

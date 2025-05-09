@@ -27,23 +27,22 @@ public class InfoHub : MonoBehaviour
     private void Awake()
     {
         grabInteractable = GetComponentInParent<XRGrabInteractable>();
-        grabInteractable.selectEntered.AddListener(OnGrab);
     }
 
-    private void OnDestroy()
+    public void OnGrabFirst(SelectEnterEventArgs args)
     {
-        grabInteractable.selectEntered.RemoveListener(OnGrab);
-    }
-
-    private void OnGrab(SelectEnterEventArgs args)
-    {
-        if (args.interactorObject is XRSocketInteractor)
-        {
-            gameObject.SetActive(false);
-        }
-        else
+        Debug.Log("LEFUT");
+        if (!(args.interactorObject is XRSocketInteractor))
         {
             CreateOrUpdateTutorials("Animals");
+        }
+    }
+
+    public void OnGrab(SelectEnterEventArgs args)
+    {
+        if (!(args.interactorObject is XRSocketInteractor))
+        {
+            gameObject.SetActive(true);
         }
     }
 

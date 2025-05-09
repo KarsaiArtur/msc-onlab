@@ -575,7 +575,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &201701712
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3840,11 +3840,31 @@ MonoBehaviour:
       m_SingletonActionBindings:
       - m_Name: 
         m_Id: f704d876-bac7-4446-9805-a63e75a580aa
-        m_Path: <XRController>/triggerButton
+        m_Path: <XRController>{RightHand}/triggerButton
         m_Interactions: 
         m_Processors: 
         m_Groups: 
         m_Action: Right Primary Button
+        m_Flags: 0
+      m_Flags: 0
+    m_Reference: {fileID: 0}
+  leftPrimaryButtonAction:
+    m_UseReference: 0
+    m_Action:
+      m_Name: Left Primary Button
+      m_Type: 0
+      m_ExpectedControlType: 
+      m_Id: c9e898fa-5243-4189-9738-0d45653dd652
+      m_Processors: 
+      m_Interactions: 
+      m_SingletonActionBindings:
+      - m_Name: 
+        m_Id: 6d0ebd9b-4838-42a9-814b-4e39641e68ca
+        m_Path: <XRController>{LeftHand}/triggerButton
+        m_Interactions: 
+        m_Processors: 
+        m_Groups: 
+        m_Action: Left Primary Button
         m_Flags: 0
       m_Flags: 0
     m_Reference: {fileID: 0}
@@ -4674,6 +4694,11 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 579472798}
     m_Modifications:
+    - target: {fileID: 1866178729554618493, guid: c8eb89089fe90ba4f8a42426a18f61b3,
+        type: 3}
+      propertyPath: m_StopLineAtSelection
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6392307445359543543, guid: c8eb89089fe90ba4f8a42426a18f61b3,
         type: 3}
       propertyPath: m_LocalPosition.x
@@ -6157,20 +6182,45 @@ PrefabInstance:
       propertyPath: m_InvalidColorGradient.m_NumAlphaKeys
       value: 5
       objectReference: {fileID: 0}
+    - target: {fileID: 4211161333480591885, guid: 757b158b26240d6429fda99472a1702f,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7064338
+      objectReference: {fileID: 0}
+    - target: {fileID: 4211161333480591885, guid: 757b158b26240d6429fda99472a1702f,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.030843573
+      objectReference: {fileID: 0}
+    - target: {fileID: 4211161333480591885, guid: 757b158b26240d6429fda99472a1702f,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.7064338
+      objectReference: {fileID: 0}
+    - target: {fileID: 4211161333480591885, guid: 757b158b26240d6429fda99472a1702f,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.030843573
+      objectReference: {fileID: 0}
+    - target: {fileID: 4211161333480591885, guid: 757b158b26240d6429fda99472a1702f,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 4647031627930042184, guid: 757b158b26240d6429fda99472a1702f,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: 4.77
+      value: 5.574
       objectReference: {fileID: 0}
     - target: {fileID: 4647031627930042184, guid: 757b158b26240d6429fda99472a1702f,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 3.83
+      value: 0.806
       objectReference: {fileID: 0}
     - target: {fileID: 4647031627930042184, guid: 757b158b26240d6429fda99472a1702f,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: 5.71
+      value: 5.003
       objectReference: {fileID: 0}
     - target: {fileID: 4647031627930042184, guid: 757b158b26240d6429fda99472a1702f,
         type: 3}

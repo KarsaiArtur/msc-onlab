@@ -23,7 +23,9 @@ public class TutorialLevel : MonoBehaviour
             if(currentStatus == TutorialLevelStatus.Locked)
                 return;
 
-            setStatus(TutorialLevelStatus.Completed);
+            TutorialManager.instance.LoadScene(scene);
+
+            //setStatus(TutorialLevelStatus.Completed);
         });
     }
 

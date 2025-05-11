@@ -1,17 +1,13 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.XR.Management;
 
 public class TutorialController : MonoBehaviour
 {
     public List<TutorialTask> tasks;
     public int currentTaskIndex = 0;
     public bool tutorialCompleted = false;
-
-    void Start()
-    {
-
-    }
 
     void Update()
     {
@@ -21,7 +17,6 @@ public class TutorialController : MonoBehaviour
             if (currentTaskIndex >= tasks.Count)
             {
                 tutorialCompleted = true;
-                Debug.Log("Tutorial Completed");
             }
         }
     }

@@ -75,7 +75,14 @@ public class TerrainTool : MonoBehaviour
             {
                 currentTerrainTypeIndex++;
                 currentTerrainTypeIndex %= TerrainTypeCount();
-                RearrangeImages();
+                RearrangeImages(true);
+
+                lastChangeTime = Time.time;
+            } else if (thumbstickValue.x <= -0.3f && Time.time - lastChangeTime >= changeInterval)
+            {
+                currentTerrainTypeIndex--;
+                currentTerrainTypeIndex = currentTerrainTypeIndex < 0 ? TerrainTypeCount() - 1 : currentTerrainTypeIndex;
+                RearrangeImages(false);
 
                 lastChangeTime = Time.time;
             }
@@ -141,30 +148,39 @@ public class TerrainTool : MonoBehaviour
     public float smallSize; 
     public float bigSize; 
 
-    public void RearrangeImages()
+    public void RearrangeImages(bool toLeft)
     {
-        var afterMiddleIndex =  (int)Mathf.Ceil(images.Count / 2f);
-        Debug.Log(afterMiddleIndex);
-        for (var i = 1; i < images.Count; i++) {
-            images[i].rectTransform.DOLocalMoveX(xPositions[i - 1] - 50, 0.15f);
-            if(i == afterMiddleIndex){
-                images[i].rectTransform.DOSizeDelta(new Vector2(bigSize, bigSize), 0.15f);
-            } else {
-                images[i].rectTransform.DOSizeDelta(new Vector2(smallSize, smallSize), 0.15f);
-            }
+        int count = images.Count;
+        int afterMiddleIndex = (int)Mathf.Ceil(count / 2f);
+
+        int dir = toLeft ? 1 : -1;
+
+        for (int i = 0; i < count; i++)
+        {
+            int fromIndex = (i - dir + count) % count;
+            images[i].rectTransform.DOLocalMoveX(xPositions[fromIndex] - 50, 0.15f);
+
+            int middleCheckIndex = (toLeft ? i : fromIndex + 1);
+            bool isBig = middleCheckIndex == afterMiddleIndex;
+            float size = isBig ? bigSize : smallSize;
+
+            images[i].rectTransform.DOSizeDelta(new Vector2(size, size), 0.15f);
         }
 
-        Vector3 newPosition = images[0].rectTransform.localPosition;
-        newPosition.x = xPositions[xPositions.Count - 1] - 50;
-        images[0].rectTransform.localPosition = newPosition;
-        images[0].rectTransform.DOSizeDelta(new Vector2(smallSize, smallSize), 0.15f);
-        var newTerrainTypeIndex = currentTerrainTypeIndex + afterMiddleIndex - 1;
-        newTerrainTypeIndex %= TerrainTypeCount();
-        images[0].sprite = GetCurrentTerrainType(newTerrainTypeIndex).GetIcon();
+        int movedIndex = toLeft ? 0 : count - 1;
+        int newPosIndex = toLeft ? count - 1 : 0;
 
+        var img = images[movedIndex];
+        Vector3 pos = img.rectTransform.localPosition;
+        pos.x = xPositions[newPosIndex] - 50;
+        img.rectTransform.localPosition = pos;
+        img.rectTransform.DOSizeDelta(new Vector2(smallSize, smallSize), 0.15f);
 
-        Image firstImage = images[0];
-        images.RemoveAt(0);
-        images.Add(firstImage);
+        int terrainOffset = (toLeft ? afterMiddleIndex - 1 : -afterMiddleIndex + 1 + TerrainTypeCount()) % TerrainTypeCount();
+        img.sprite = GetCurrentTerrainType((currentTerrainTypeIndex + terrainOffset) % TerrainTypeCount()).GetIcon();
+
+        images.RemoveAt(movedIndex);
+        if (toLeft) images.Add(img);
+        else images.Insert(0, img);
     }
 }

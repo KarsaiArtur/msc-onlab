@@ -23,6 +23,22 @@ public class InfoHub : MonoBehaviour
     [SerializeField] Tutorials tutorialWindow;
     GameObject currentWindow;
 
+    public void OnGrabFirst(SelectEnterEventArgs args)
+    {
+        if (!(args.interactorObject is XRSocketInteractor))
+        {
+            CreateOrUpdateTutorials("Animals");
+        }
+    }
+
+    public void OnGrab(SelectEnterEventArgs args)
+    {
+        if (!(args.interactorObject is XRSocketInteractor))
+        {
+            gameObject.SetActive(true);
+        }
+    }
+
     void Start()
     {
         foreach(var mainCategory in mainCategories){

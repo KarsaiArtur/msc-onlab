@@ -1,6 +1,9 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.XR.Hands;
+using UnityEngine.XR.Management;
 
 public class TutorialManager : MonoBehaviour
 {
@@ -8,9 +11,13 @@ public class TutorialManager : MonoBehaviour
     public Dictionary<string, Dictionary<string, TutorialLevelStatus>> tutorialProgression;
     void Start()
     {
-        instance = this;
+        instance ??= this;
 
-        tutorialProgression = new Dictionary<string, Dictionary<string, TutorialLevelStatus>>();
+        tutorialProgression ??= new Dictionary<string, Dictionary<string, TutorialLevelStatus>>();
         DontDestroyOnLoad(gameObject);
+    }
+
+    public void LoadScene(string scene){
+        SceneManager.LoadSceneAsync(scene);
     }
 }

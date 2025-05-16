@@ -4,18 +4,47 @@ using UnityEngine;
 
 public class Boundary : MonoBehaviour
 {
-    [SerializeField] GameObject mainCamera;
+    //[SerializeField] GameObject mainCamera;
     [SerializeField] GameObject cameraOffset;
     [SerializeField] GameObject xRRig;
+    [SerializeField] Vector2 size;
+    [SerializeField] Vector2 middle;
+
+    void Awake()
+    {
+        transform.localPosition = new Vector3(middle.x, transform.localPosition.y, middle.y);
+        transform.localScale = new Vector3(size.x, transform.localScale.y, size.y);
+    }
 
     private void OnTriggerExit(Collider other)
     {
         if (other.gameObject.CompareTag("MainCamera"))
         {
-            Vector3 desiredCameraWorldPos = Vector3.zero;
-            Vector3 camOffset = mainCamera.transform.position - xRRig.transform.position;
-            xRRig.transform.position = desiredCameraWorldPos - camOffset + cameraOffset.transform.localPosition;
+            Vector3 camOffset1 = other.transform.localPosition + xRRig.transform.localPosition;
+            Vector3 desiredCameraWorldPos;
+
+            Vector2 min = middle - size * 0.5f;
+            Vector2 max = middle + size * 0.5f;
+
+            Vector3 clampedPosition = camOffset1;
+            Debug.Log(clampedPosition);
+            clampedPosition.x = Mathf.Clamp(clampedPosition.x, min.x, max.x);
+            clampedPosition.z = Mathf.Clamp(clampedPosition.z, min.y, max.y);
+
+            desiredCameraWorldPos = clampedPosition;
+            Debug.Log(desiredCameraWorldPos);
+
+
+            Vector3 camOffset2 = other.transform.position - xRRig.transform.position;
+            xRRig.transform.position = desiredCameraWorldPos - camOffset2 + cameraOffset.transform.localPosition;
             xRRig.transform.rotation = Quaternion.identity;
         }
+    }
+
+    public Vector2 GetSize(){
+        return size;
+    }
+    public Vector2 GetMiddle(){
+        return middle;
     }
 }

@@ -21,26 +21,32 @@ public class InfoHub : MonoBehaviour
     [SerializeField] GameObject tabBackground;
     [SerializeField] GameObject windowsPanel;
     [SerializeField] Tutorials tutorialWindow;
+    [SerializeField] RectTransform background;
     GameObject currentWindow;
-
-    public void OnGrabFirst(SelectEnterEventArgs args)
-    {
-        if (!(args.interactorObject is XRSocketInteractor))
-        {
-            CreateOrUpdateTutorials("Animals");
-        }
-    }
+    XRGrabInteractable xRGrabInteractable;
 
     public void OnGrab(SelectEnterEventArgs args)
     {
-        if (!(args.interactorObject is XRSocketInteractor))
+        if (xRGrabInteractable.interactorsSelecting.Count == 1)
         {
-            gameObject.SetActive(true);
+            if (xRGrabInteractable.interactorsSelecting[0].transform.CompareTag("LeftController"))
+            {
+                if(background.localPosition.x < 0){
+                    background.localPosition = new Vector3(background.localPosition.x + background.sizeDelta.x, background.localPosition.y, background.localPosition.z);
+                }
+            }
+            else if (xRGrabInteractable.interactorsSelecting[0].transform.CompareTag("RightController"))
+            {
+                if(background.localPosition.x > 0){
+                    background.localPosition = new Vector3(background.localPosition.x - background.sizeDelta.x, background.localPosition.y, background.localPosition.z);
+                }
+            }
         }
     }
 
-    void Start()
+    void Awake()
     {
+        xRGrabInteractable = GetComponentInParent<XRGrabInteractable>();
         foreach(var mainCategory in mainCategories){
             var newMainCategory = Instantiate(mainCategory);
             newMainCategory.transform.SetParent(mainCategoriesPanel);

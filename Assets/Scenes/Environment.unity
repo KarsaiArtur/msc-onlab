@@ -2039,12 +2039,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 641879289}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: -1.1, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 1889294443}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &642177361
 PrefabInstance:
@@ -5383,6 +5383,12 @@ LODGroup:
     renderers:
     - renderer: {fileID: 509182178}
   m_Enabled: 1
+--- !u!4 &1889294443 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 867902854087906394, guid: 5b7698e6170dfe244ab97475db401738,
+    type: 3}
+  m_PrefabInstance: {fileID: 2019094562}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1895532252
 GameObject:
   m_ObjectHideFlags: 0
@@ -5514,18 +5520,6 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 1928062000}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1928062002 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 1932222891859888549, guid: 5bc64def0f6aef141b16faf85effc545,
-    type: 3}
-  m_PrefabInstance: {fileID: 1928062000}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6803edce0201f574f923fd9d10e5b30a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &1944851427
 GameObject:
   m_ObjectHideFlags: 0
@@ -5674,7 +5668,7 @@ PrefabInstance:
         type: 3}
       propertyPath: m_StartingGroupMembers.Array.data[1]
       value: 
-      objectReference: {fileID: 419865481}
+      objectReference: {fileID: 0}
     - target: {fileID: 8317335431592401621, guid: 5b7698e6170dfe244ab97475db401738,
         type: 3}
       propertyPath: m_IsActive
@@ -5683,6 +5677,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 867902854087906394, guid: 5b7698e6170dfe244ab97475db401738,
+        type: 3}
+      insertIndex: 0
+      addedObject: {fileID: 641879291}
     - targetCorrespondingSourceObject: {fileID: 2963160829853078403, guid: 5b7698e6170dfe244ab97475db401738,
         type: 3}
       insertIndex: -1
@@ -6384,7 +6382,6 @@ SceneRoots:
   - {fileID: 746999809}
   - {fileID: 1017980004}
   - {fileID: 1641947388}
-  - {fileID: 641879291}
   - {fileID: 2019094562}
   - {fileID: 1944851429}
   - {fileID: 530603906}

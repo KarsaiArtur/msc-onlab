@@ -25,6 +25,7 @@ public class TutorialLevel : MonoBehaviour
 
             TutorialManager.instance.LoadScene(scene);
 
+
             //setStatus(TutorialLevelStatus.Completed);
         });
     }

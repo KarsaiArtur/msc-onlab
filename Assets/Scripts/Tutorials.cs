@@ -7,7 +7,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-public class Tutorials : MonoBehaviour
+public class TutorialsWindow : Window
 {
     [SerializeField] List<string> tutorialScenes;
     [SerializeField] List<string> lockedScenes;
@@ -21,18 +21,23 @@ public class Tutorials : MonoBehaviour
     [SerializeField] Color defaultCategoryTitleColor;
     [SerializeField] Color activeCategoryTitleColor;
     [SerializeField] TutorialLevel tutorialLevelPrefab;
-    public void initializeOrUpdateTutorials(List<Item> items){
-        if(tutorials == null){
+    public void initializeOrUpdateTutorials(List<Item> items)
+    {
+        if (tutorials == null)
+        {
             initializeTutorials(items);
         }
-        else{
+        else
+        {
             updateTutorials();
         }
     }
 
-    
-    void updateTutorials(){
-        foreach(var tutorialLevel in tutorialLevels){
+
+    void updateTutorials()
+    {
+        foreach (var tutorialLevel in tutorialLevels)
+        {
             Debug.Log(tutorialLevel.currentTutorial);
             if (tutorialLevel.currentTutorial != null)
             {
@@ -41,30 +46,37 @@ public class Tutorials : MonoBehaviour
         }
     }
 
-    void initializeTutorials(List<Item> items){
+    void initializeTutorials(List<Item> items)
+    {
         tutorials ??= new List<Tutorial>();
         tutorialLevels ??= new List<TutorialLevel>();
-        foreach(var scene in tutorialScenes){
+        foreach (var scene in tutorialScenes)
+        {
             var newTutorialLevel = Instantiate(tutorialLevelPrefab);
             newTutorialLevel.transform.SetParent(tutorialsDataPanel.transform);
             ResetTransform(newTutorialLevel.transform, tutorialLevelPrefab.transform);
             newTutorialLevel.initializeTutorialLevel(scene, TutorialLevelStatus.Incompleted);
             tutorialLevels.Add(newTutorialLevel);
 
-            newTutorialLevel.GetComponent<Button>().onClick.AddListener(() => {
+            newTutorialLevel.GetComponent<Button>().onClick.AddListener(() =>
+            {
                 var lockedTutorialLevels = tutorialLevels.Where((e) => e.currentStatus == TutorialLevelStatus.Locked).ToList();
-                if(lockedTutorialLevels.Count != 0){
+                if (lockedTutorialLevels.Count != 0)
+                {
                     var incompletedTutorialLevels = tutorialLevels.Where((e) => e.currentStatus == TutorialLevelStatus.Incompleted).ToList();
 
-                    if(incompletedTutorialLevels.Count == 0){
-                        foreach(var lockedTutorialLevel in lockedTutorialLevels){
+                    if (incompletedTutorialLevels.Count == 0)
+                    {
+                        foreach (var lockedTutorialLevel in lockedTutorialLevels)
+                        {
                             lockedTutorialLevel.setStatus(TutorialLevelStatus.Incompleted);
                         }
                     }
                 }
             });
         }
-        foreach(var scene in lockedScenes){
+        foreach (var scene in lockedScenes)
+        {
             var newTutorialLevel = Instantiate(tutorialLevelPrefab);
             newTutorialLevel.transform.SetParent(tutorialsDataPanel.transform);
             ResetTransform(newTutorialLevel.transform, tutorialLevelPrefab.transform);
@@ -72,7 +84,8 @@ public class Tutorials : MonoBehaviour
             tutorialLevels.Add(newTutorialLevel);
         }
 
-        foreach(var item in items){
+        foreach (var item in items)
+        {
             var newTutorial = Instantiate(tutorialPrefab);
             newTutorial.transform.SetParent(tutorialsPanel.transform);
             ResetTransform(newTutorial.transform, tutorialPrefab.transform);
@@ -82,24 +95,40 @@ public class Tutorials : MonoBehaviour
         }
     }
 
-    void onClick(Tutorial clickedTutorial){
-        foreach(var tutorial in tutorials){
+    void onClick(Tutorial clickedTutorial)
+    {
+        foreach (var tutorial in tutorials)
+        {
             tutorial.GetComponent<Image>().color = defaultCategoryColor;
             tutorial.GetComponentInChildren<TextMeshProUGUI>().color = defaultCategoryTitleColor;
         }
         clickedTutorial.GetComponent<Image>().color = activeCategoryColor;
         clickedTutorial.GetComponentInChildren<TextMeshProUGUI>().color = activeCategoryTitleColor;
 
-        foreach(var tutorialLevel in tutorialLevels){
+        foreach (var tutorialLevel in tutorialLevels)
+        {
             tutorialLevel.gameObject.SetActive(true);
             tutorialLevel.setCurrentTutorialLevelStatuses(clickedTutorial);
         }
     }
-    
-    void ResetTransform(Transform transform, Transform changeTo){
+
+    void ResetTransform(Transform transform, Transform changeTo)
+    {
         transform.transform.localScale = changeTo.localScale;
         transform.transform.localRotation = changeTo.localRotation;
         transform.transform.localPosition = changeTo.localPosition;
+    }
+
+    public void CreateOrUpdateTutorials(string tutorialItemCategory)
+    {
+        var items = InfoHub.mainCategories.Where((e) => e.GetName().Equals(tutorialItemCategory)).First().GetItems().ToList();
+
+        initializeOrUpdateTutorials(items);
+    }
+
+    public override void OnGrab()
+    {
+        CreateOrUpdateTutorials("Animals");
     }
 }
 

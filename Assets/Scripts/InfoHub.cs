@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using DG.Tweening;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -10,20 +11,15 @@ using UnityEngine.XR.Interaction.Toolkit;
 
 public class InfoHub : MonoBehaviour
 {
-    [SerializeField] MainCategory[] mainCategories;
-    [SerializeField] Transform mainCategoriesPanel;
-    [SerializeField] Transform itemsPanel;
-    [SerializeField] Color defaultCategoryColor;
-    [SerializeField] Color activeCategoryColor;
-    [SerializeField] Color defaultCategoryTitleColor;
-    [SerializeField] Color activeCategoryTitleColor;
+    [SerializeField] MainCategory[] _mainCategories;
+    public static List<MainCategory> mainCategories;
     [SerializeField] List<Button> tabs;
     [SerializeField] GameObject tabBackground;
     [SerializeField] GameObject windowsPanel;
-    [SerializeField] Tutorials tutorialWindow;
     [SerializeField] RectTransform background;
     GameObject currentWindow;
     XRGrabInteractable xRGrabInteractable;
+    [SerializeField] Window[] windows;
 
     public void OnGrab(SelectEnterEventArgs args)
     {
@@ -31,13 +27,15 @@ public class InfoHub : MonoBehaviour
         {
             if (xRGrabInteractable.interactorsSelecting[0].transform.CompareTag("LeftController"))
             {
-                if(background.localPosition.x < 0){
+                if (background.localPosition.x < 0)
+                {
                     background.localPosition = new Vector3(background.localPosition.x + background.sizeDelta.x, background.localPosition.y, background.localPosition.z);
                 }
             }
             else if (xRGrabInteractable.interactorsSelecting[0].transform.CompareTag("RightController"))
             {
-                if(background.localPosition.x > 0){
+                if (background.localPosition.x > 0)
+                {
                     background.localPosition = new Vector3(background.localPosition.x - background.sizeDelta.x, background.localPosition.y, background.localPosition.z);
                 }
             }
@@ -46,64 +44,50 @@ public class InfoHub : MonoBehaviour
 
     void Awake()
     {
+        mainCategories = new List<MainCategory>();
+        mainCategories.AddRange(_mainCategories);
         xRGrabInteractable = GetComponentInParent<XRGrabInteractable>();
-        foreach(var mainCategory in mainCategories){
-            var newMainCategory = Instantiate(mainCategory);
-            newMainCategory.transform.SetParent(mainCategoriesPanel);
-            AddOnClickEvent(newMainCategory);
-            newMainCategory.transform.localScale = new Vector3(1,1,1);
-            newMainCategory.transform.localRotation = new Quaternion(0,0,0,0);
-            newMainCategory.transform.localPosition = new Vector3(0,0,0);
+
+        for (int i = 0; i < windows.Length; i++)
+        {
+            var newWindow = Instantiate(windows[i]);
+            newWindow.transform.SetParent(windowsPanel.transform);
+            newWindow.transform.localScale = windows[i].transform.localScale;
+            newWindow.transform.localRotation = windows[i].transform.localRotation;
+            newWindow.transform.localPosition = windows[i].transform.localPosition;
+            windows[i] = newWindow;
+
+            if (i == 0)
+            {
+                newWindow.gameObject.SetActive(true);
+            }
+            else
+            {
+                newWindow.gameObject.SetActive(false);
+            }
         }
 
-        foreach(var tab in tabs){
+        foreach (var tab in tabs)
+        {
             tab.onClick.AddListener(() => SelectTab(tab));
         }
     }
 
-    public void SelectTab(Button tab){
+    public void SelectTab(Button tab)
+    {
         var pos = tab.transform.localPosition.x;
-        tabBackground.transform.DOLocalMoveX(pos,0.2f);
+        tabBackground.transform.DOLocalMoveX(pos, 0.2f);
         currentWindow ??= windowsPanel.transform.GetChild(0).gameObject;
         currentWindow.SetActive(false);
         currentWindow = windowsPanel.transform.GetChild(tabs.IndexOf(tab)).gameObject;
         currentWindow.SetActive(true);
     }
 
-    void AddOnClickEvent(MainCategory mainCategory){
-        mainCategory.GetComponent<Button>().onClick.AddListener(() => {
-            foreach(var item in itemsPanel.GetComponentsInChildren<Item>()){
-                Destroy(item.gameObject);
-            }
-
-            foreach(var mainCategoryObject in mainCategoriesPanel.GetComponentsInChildren<MainCategory>()){
-                mainCategoryObject.GetComponent<Image>().color = defaultCategoryColor;
-                mainCategoryObject.GetComponentInChildren<TextMeshProUGUI>().color = defaultCategoryTitleColor;
-            }
-            mainCategory.GetComponent<Image>().color = activeCategoryColor;
-            mainCategory.GetComponentInChildren<TextMeshProUGUI>().color = activeCategoryTitleColor;
-
-            foreach(var item in mainCategory.GetItems()){
-                var newItem = Instantiate(item);
-                newItem.GetComponent<Button>().onClick.AddListener(() => {
-                    foreach(var itemObject in itemsPanel.GetComponentsInChildren<Item>()){
-                        itemObject.GetComponent<Image>().color = defaultCategoryColor;
-                        itemObject.GetComponentInChildren<TextMeshProUGUI>().color = defaultCategoryTitleColor;
-                    }
-                    newItem.GetComponent<Image>().color = activeCategoryColor;
-                    newItem.GetComponentInChildren<TextMeshProUGUI>().color = activeCategoryTitleColor;
-                });
-                newItem.transform.SetParent(itemsPanel);
-                newItem.transform.localScale = new Vector3(1,1,1);
-                newItem.transform.localRotation = new Quaternion(0,0,0,0);
-                newItem.transform.localPosition = new Vector3(0,0,0);
-            }
-        });
-    }
-
-    public void CreateOrUpdateTutorials(string tutorialItemCategory){
-        var items = mainCategories.Where((e) => e.GetName().Equals(tutorialItemCategory)).First().GetItems().ToList();
-
-        tutorialWindow.initializeOrUpdateTutorials(items);
+    public void OnGrab()
+    {
+        foreach (var window in windows)
+        {
+            window.OnGrab();
+        }
     }
 }

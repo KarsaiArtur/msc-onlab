@@ -2015,6 +2015,7 @@ MonoBehaviour:
   goal: 0
   progression: 0
   completed: 0
+  tutorialController: {fileID: 0}
 --- !u!4 &1714347373
 Transform:
   m_ObjectHideFlags: 0
@@ -2384,7 +2385,7 @@ PrefabInstance:
         type: 3}
       propertyPath: objectPrefab
       value: 
-      objectReference: {fileID: 8016972773828644733, guid: 9305a071ad9c1484e811bf7ef201e7d7,
+      objectReference: {fileID: 8016972773828644733, guid: 27a1de720ed05504f8d909fee25ecbf7,
         type: 3}
     - target: {fileID: 8253709106691393460, guid: 581fa1366dc26514f8b4c4f1b0fb1516,
         type: 3}

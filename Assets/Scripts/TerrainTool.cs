@@ -11,7 +11,7 @@ using UnityEngine.UI;
 using UnityEngine.XR.Interaction.Toolkit;
 using static CoordManager;
 
-public class TerrainTool : MonoBehaviour
+public class TerrainTool : TutorialTask
 {
     public XRRayInteractor rayInteractor;
     CoordManager coordManager;

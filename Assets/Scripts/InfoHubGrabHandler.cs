@@ -29,7 +29,7 @@ public class InfoHubGrabHandler : MonoBehaviour
         }
         else
         {
-            UI.GetComponent<InfoHub>().CreateOrUpdateTutorials("Animals");
+            UI.GetComponent<InfoHub>().OnGrab();
         }
     }
 }

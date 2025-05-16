@@ -1267,7 +1267,6 @@ MonoBehaviour:
   tasks:
   - {fileID: 1714347372}
   currentTaskIndex: 0
-  tutorialCompleted: 0
 --- !u!1001 &1246152493
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1955,7 +1954,7 @@ PrefabInstance:
     - target: {fileID: 6598815579406187037, guid: 18ddb545287c546e19cc77dc9fbb2189,
         type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2381,6 +2380,12 @@ PrefabInstance:
       propertyPath: m_Name
       value: Info Hub Spawner
       objectReference: {fileID: 0}
+    - target: {fileID: 6455455556915747406, guid: 581fa1366dc26514f8b4c4f1b0fb1516,
+        type: 3}
+      propertyPath: objectPrefab
+      value: 
+      objectReference: {fileID: 8016972773828644733, guid: 9305a071ad9c1484e811bf7ef201e7d7,
+        type: 3}
     - target: {fileID: 8253709106691393460, guid: 581fa1366dc26514f8b4c4f1b0fb1516,
         type: 3}
       propertyPath: m_LocalPosition.x

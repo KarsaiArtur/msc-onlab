@@ -7,7 +7,6 @@ public class TutorialController : MonoBehaviour
 {
     public List<TutorialTask> tasks;
     public int currentTaskIndex = 0;
-    public bool tutorialCompleted = false;
 
     void Update()
     {
@@ -16,7 +15,7 @@ public class TutorialController : MonoBehaviour
             currentTaskIndex++;
             if (currentTaskIndex >= tasks.Count)
             {
-                tutorialCompleted = true;
+                TutorialManager.instance.CompleteCurrentTutorial();
             }
         }
     }

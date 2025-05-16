@@ -33,7 +33,11 @@ public class Tutorials : MonoBehaviour
     
     void updateTutorials(){
         foreach(var tutorialLevel in tutorialLevels){
-            tutorialLevel.setCurrentTutorialLevelStatuses(tutorialLevel.currentTutorial);
+            Debug.Log(tutorialLevel.currentTutorial);
+            if (tutorialLevel.currentTutorial != null)
+            {
+                tutorialLevel.setCurrentTutorialLevelStatuses(tutorialLevel.currentTutorial);
+            }
         }
     }
 

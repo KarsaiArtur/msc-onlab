@@ -9,15 +9,22 @@ public class TutorialManager : MonoBehaviour
 {
     static public TutorialManager instance;
     public Dictionary<string, Dictionary<string, TutorialLevelStatus>> tutorialProgression;
+    public (string, string) currentTutorial;
     void Start()
     {
         instance ??= this;
 
         tutorialProgression ??= new Dictionary<string, Dictionary<string, TutorialLevelStatus>>();
-        DontDestroyOnLoad(gameObject);
     }
 
-    public void LoadScene(string scene){
+    public void LoadScene(string scene, Tutorial tutorial)
+    {
+        currentTutorial = (tutorial.item.GetName(), scene);
         SceneManager.LoadSceneAsync(scene);
+    }
+
+    public void CompleteCurrentTutorial()
+    {
+        tutorialProgression[currentTutorial.Item1][currentTutorial.Item2] = TutorialLevelStatus.Completed;
     }
 }

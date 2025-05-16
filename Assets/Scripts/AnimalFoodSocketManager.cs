@@ -34,7 +34,6 @@ public class AnimalFoodSocketManager : TutorialTask
         if (progression == goal)
         {
             completed = true;
-            Debug.Log("Completed");
         }
     }
 }

@@ -7,6 +7,7 @@ public abstract class TutorialTask : MonoBehaviour
     public int goal;
     public int progression;
     public bool completed = false;
+    public TutorialController tutorialController;
 
     void Start()
     {
@@ -16,5 +17,14 @@ public abstract class TutorialTask : MonoBehaviour
     void Update()
     {
         
+    }
+
+    public void TaskCompleted()
+    {
+        completed = true;
+        if (tutorialController != null)
+        {
+            tutorialController.TaskDone();
+        }
     }
 }

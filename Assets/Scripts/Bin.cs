@@ -21,8 +21,7 @@ public class Bin : TutorialTask
             progression++;
             if (progression == goal)
             {
-                completed = true;
-                Debug.Log("Task Completed");
+                TaskCompleted();
             }
         }
     }

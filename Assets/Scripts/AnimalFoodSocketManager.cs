@@ -33,7 +33,7 @@ public class AnimalFoodSocketManager : TutorialTask
 
         if (progression == goal)
         {
-            completed = true;
+            TaskCompleted();
         }
     }
 }

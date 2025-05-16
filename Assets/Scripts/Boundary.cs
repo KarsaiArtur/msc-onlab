@@ -9,11 +9,17 @@ public class Boundary : MonoBehaviour
     [SerializeField] GameObject xRRig;
     [SerializeField] Vector2 size;
     [SerializeField] Vector2 middle;
+    [SerializeField] GameObject Plane;
 
     void Awake()
     {
         transform.localPosition = new Vector3(middle.x, transform.localPosition.y, middle.y);
         transform.localScale = new Vector3(size.x, transform.localScale.y, size.y);
+        if (Plane != null)
+        {
+            Plane.transform.localPosition = new Vector3(middle.x, Plane.transform.localPosition.y, middle.y);
+            Plane.transform.localScale = new Vector3(size.x / 10f, Plane.transform.localScale.y, size.y / 10f);
+        }
     }
 
     private void OnTriggerExit(Collider other)

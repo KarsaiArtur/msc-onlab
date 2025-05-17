@@ -13,6 +13,10 @@ public class MainCategory : MonoBehaviour
     void Start()
     {
         textField.text = categoryName;
+        foreach (var item in items)
+        {
+            item.InitItemProperties();
+        }
     }
 
     public Item[] GetItems(){

@@ -1738,7 +1738,7 @@ PrefabInstance:
         type: 3}
       propertyPath: objectPrefab
       value: 
-      objectReference: {fileID: 8016972773828644733, guid: 9305a071ad9c1484e811bf7ef201e7d7,
+      objectReference: {fileID: 8016972773828644733, guid: 24bb3279a798daa49aae4007d4ea944d,
         type: 3}
     - target: {fileID: 8253709106691393460, guid: 581fa1366dc26514f8b4c4f1b0fb1516,
         type: 3}
@@ -2689,6 +2689,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 45c0db2e244a2cc4a9d21bc42758c0de, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  goal: 0
+  progression: 0
+  completed: 0
+  tutorialController: {fileID: 0}
   coords: []
   coordTypes: 
   verts: []

@@ -10,6 +10,9 @@ public class TutorialManager : MonoBehaviour
     static public TutorialManager instance;
     public Dictionary<string, Dictionary<string, TutorialLevelStatus>> tutorialProgression;
     public (string, string) currentTutorial;
+    public Dictionary<string, object> currentTutorialItemProperties;
+    public InfoHub grabbedInfoHub;
+    
     void Start()
     {
         instance ??= this;
@@ -20,11 +23,13 @@ public class TutorialManager : MonoBehaviour
     public void LoadScene(string scene, Tutorial tutorial)
     {
         currentTutorial = (tutorial.item.GetName(), scene);
+        currentTutorialItemProperties = tutorial.item.GetItemProperties();
         SceneManager.LoadSceneAsync(scene);
     }
 
     public void CompleteCurrentTutorial()
     {
         tutorialProgression[currentTutorial.Item1][currentTutorial.Item2] = TutorialLevelStatus.Completed;
+        grabbedInfoHub.OnGrab();
     }
 }

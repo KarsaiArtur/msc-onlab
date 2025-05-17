@@ -24,6 +24,7 @@ public abstract class TutorialTask : MonoBehaviour
         completed = true;
         if (tutorialController != null)
         {
+            Debug.Log("DONE");
             tutorialController.TaskDone();
         }
     }

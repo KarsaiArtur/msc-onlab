@@ -8,8 +8,6 @@ public class Item : MonoBehaviour
     [SerializeField] string itemName;
     [SerializeField] TextMeshProUGUI textField;
     [SerializeField] ItemObject itemPrefab;
-    [SerializeField] GameObject animalPrefab;
-    [SerializeField] GameObject foodPrefab;
 
     void Start()
     {
@@ -26,7 +24,17 @@ public class Item : MonoBehaviour
         itemObject.ItemName = itemName;
     }
 
-    public string GetName(){
+    public string GetName()
+    {
         return itemName;
+    }
+    public Dictionary<string, object> GetItemProperties()
+    {
+        return itemPrefab.itemProperties;
+    }
+
+    public void InitItemProperties()
+    {
+        itemPrefab.InitProperties();
     }
 }

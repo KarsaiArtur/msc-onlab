@@ -136,9 +136,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itemName: IDK
   textField: {fileID: 714942503470698562}
-  itemPrefab: {fileID: 0}
-  animalPrefab: {fileID: 0}
-  foodPrefab: {fileID: 0}
+  itemPrefab: {fileID: 5369240328429454518, guid: a745fef1e7be0c345b0ef3e4406c730c,
+    type: 3}
 --- !u!1 &7700883282373147433
 GameObject:
   m_ObjectHideFlags: 0

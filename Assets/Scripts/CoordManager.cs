@@ -5,21 +5,18 @@ using Unity.VisualScripting;
 using UnityEngine;
 using static CoordManager;
 
-public class CoordManager : MonoBehaviour
+public class CoordManager : TutorialTask
 {
+    TerrainType preferredTerrainType;
     void Start()
     {
         CreateCoords();
         Initialize();
+        preferredTerrainType = (TerrainType)TutorialManager.instance.currentTutorialItemProperties["preferredTerrainType"];
 
         TerrainTypeMethods.terrainTypeSprites.AddRange(terrainTypeSprites);
     }
 
-
-    void Update()
-    {
-        
-    }
     public Vector3[] coords;
     public TerrainType[] coordTypes;
     int width = 12;
@@ -240,15 +237,34 @@ public class CoordManager : MonoBehaviour
 
     public void ChangeTerrainType(TerrainType terrainType, List<Vector3> inCoords)
     {
-        for(var i = 0; i< coords.Length; i++){
-            for(var j = 0; j < inCoords.Count; j++){
-                if(Vector3sEqual(coords[i], inCoords[j])){
+        for (var i = 0; i < coords.Length; i++)
+        {
+            for (var j = 0; j < inCoords.Count; j++)
+            {
+                if (Vector3sEqual(coords[i], inCoords[j]))
+                {
                     coordTypes[i] = terrainType;
                     break;
                 }
             }
         }
         Initialize();
+        
+        if (IsTutorialDone())
+        {
+            TaskCompleted();;
+        }
+    }
+
+    bool IsTutorialDone()
+    {
+        int coordCount = coordTypes.Length - (width + height) * 2;
+        int progression = 0;
+        foreach (var coordType in coordTypes)
+        {
+            progression = progression + (coordType == preferredTerrainType ? 1 : 0);
+        }
+        return coordCount == progression;
     }
 
     bool Vector3sEqual(Vector3 a, Vector3 b){

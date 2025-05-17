@@ -7,5 +7,11 @@ using UnityEngine;
 
 public class ItemObject : MonoBehaviour
 {
-    public string ItemName {set; get;}
+    public Dictionary<string, object> itemProperties;
+    public string ItemName { set; get; }
+
+    virtual public void InitProperties()
+    {
+        itemProperties = new Dictionary<string, object>();
+    }
 }

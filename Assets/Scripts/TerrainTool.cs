@@ -40,7 +40,6 @@ public class TerrainTool : TutorialTask
         int terrainTypeIndex = currentTerrainTypeIndex;
         for(int i = middleIndex; i < images.Count; i++){
             images[i].sprite = GetCurrentTerrainType(terrainTypeIndex).GetIcon();
-            Debug.Log(GetCurrentTerrainType(terrainTypeIndex));
             terrainTypeIndex++;
             terrainTypeIndex %= TerrainTypeCount();
         }

@@ -905,6 +905,9 @@ MonoBehaviour:
   interactiveButtonsPanel: {fileID: 8677678247960776949}
   interactiveButtonPrefab: {fileID: 2488816177100741511, guid: 960eb29c0cb545f40b2aaa74a0efed65,
     type: 3}
+  foodPrefab: {fileID: 1537093327374215784, guid: 11f2b4ed9c0b7dc4fa16e4e6a08b1e53,
+    type: 3}
+  preferredTerrainType: 7
 --- !u!65 &2047414875540270863
 BoxCollider:
   m_ObjectHideFlags: 0

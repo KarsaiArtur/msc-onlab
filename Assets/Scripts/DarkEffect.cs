@@ -16,7 +16,7 @@ public class DarkEffect : MonoBehaviour
         
         var middle = boundary.GetMiddle();
 
-        transform.localPosition = new Vector3(middle.x, transform.localPosition.y, middle.y);
+        transform.localPosition = new Vector3(0, transform.localPosition.y, 0);
         transform.localScale = new Vector3(size.x, transform.localScale.y, size.y);
     }
     private void OnTriggerEnter(Collider other){

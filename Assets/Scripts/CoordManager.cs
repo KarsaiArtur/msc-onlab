@@ -32,13 +32,7 @@ public class CoordManager : TutorialTask
             for (int x = 0; x <= width; x++, i++)
             {
                 coords[i] = new Vector3(x, 0, z);
-                if(z == 0 || z == height || x == 0 || x == width){
-                    coordTypes[i] = TerrainType.Grass;
-                }
-                else{
-                    int r = Random.Range(0,5);
-                    coordTypes[i] = TerrainType.Ice;
-                }
+                coordTypes[i] = TerrainType.Grass;
             }
         }
     }
@@ -252,7 +246,7 @@ public class CoordManager : TutorialTask
         
         if (IsTutorialDone())
         {
-            TaskCompleted();;
+            TaskCompleted();
         }
     }
 
@@ -264,6 +258,8 @@ public class CoordManager : TutorialTask
         {
             progression = progression + (coordType == preferredTerrainType ? 1 : 0);
         }
+        Debug.Log(progression);
+        Debug.Log(coordCount);
         return coordCount == progression;
     }
 

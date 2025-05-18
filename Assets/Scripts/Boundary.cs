@@ -4,7 +4,6 @@ using UnityEngine;
 
 public class Boundary : MonoBehaviour
 {
-    //[SerializeField] GameObject mainCamera;
     [SerializeField] GameObject cameraOffset;
     [SerializeField] GameObject xRRig;
     [SerializeField] Vector2 size;

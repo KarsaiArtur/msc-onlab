@@ -96,6 +96,7 @@ GameObject:
   - component: {fileID: -6695156009374472617}
   - component: {fileID: -8380228120155964529}
   - component: {fileID: 1901036409127410809}
+  - component: {fileID: 3233883039307852227}
   m_Layer: 0
   m_Name: Monkey Food
   m_TagString: Monkey Food
@@ -319,3 +320,16 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.14961511, y: 0.18953139, z: 0.6300808}
   m_Center: {x: 0, y: 0.09468648, z: -0.004258668}
+--- !u!114 &3233883039307852227
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8867098179603820364}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 855d1c2fe9dc86546b8abe6de6df83b3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  foodIcon: {fileID: 21300000, guid: ce31c20ec18b88145ac6e721fbc43d12, type: 3}

@@ -29,7 +29,11 @@ public class AnimalFoodSocketManager : TutorialTask
             }
         }
 
-        progression = prog;
+        if (progression != prog)
+        {
+            progression = prog;
+            RaiseChange();
+        }
 
         if (progression == goal)
         {

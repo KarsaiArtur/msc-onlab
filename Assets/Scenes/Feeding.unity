@@ -871,7 +871,7 @@ PrefabInstance:
         type: 3}
       propertyPath: objectPrefab
       value: 
-      objectReference: {fileID: 8016972773828644733, guid: 24bb3279a798daa49aae4007d4ea944d,
+      objectReference: {fileID: 8016972773828644733, guid: 27a1de720ed05504f8d909fee25ecbf7,
         type: 3}
     - target: {fileID: 8253709106691393460, guid: 581fa1366dc26514f8b4c4f1b0fb1516,
         type: 3}
@@ -3747,6 +3747,7 @@ MonoBehaviour:
   progression: 0
   completed: 0
   tutorialController: {fileID: 0}
+  description: 
   coords: []
   coordTypes: 
   verts: []
@@ -4327,7 +4328,7 @@ GameObject:
   - component: {fileID: 1225842178}
   m_Layer: 0
   m_Name: Tutorial Controller
-  m_TagString: Untagged
+  m_TagString: TutorialController
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -6274,6 +6275,7 @@ MonoBehaviour:
   progression: 0
   completed: 0
   tutorialController: {fileID: 0}
+  description: Put the right food in front of the animals.
 --- !u!4 &1714347373
 Transform:
   m_ObjectHideFlags: 0

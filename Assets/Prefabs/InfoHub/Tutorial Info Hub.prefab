@@ -1076,6 +1076,7 @@ MonoBehaviour:
   windowsPanel: {fileID: 5447098110561333380}
   background: {fileID: 8892610922392810643}
   windows:
+  - {fileID: 1692691188017491812, guid: 996c1164adcb52a4c82f7ff4cd85ca91, type: 3}
   - {fileID: 6799466438419434826, guid: 8a3cb7d885721de43a30ef19ca372c43, type: 3}
 --- !u!1 &8753488763552663381
 GameObject:

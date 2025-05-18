@@ -22,6 +22,9 @@ public class TerrainTool : TutorialTask
     int currentTerrainTypeIndex;
     public InputActionProperty rightPrimaryButtonAction;
     public InputActionProperty leftPrimaryButtonAction;
+    [SerializeField] GameObject UI;
+    [SerializeField] GameObject Laser;
+
     void Awake()
     {
         leftThumbstickAction.action.Enable();
@@ -31,7 +34,23 @@ public class TerrainTool : TutorialTask
         coordManager = GameObject.FindGameObjectWithTag("Terrain").GetComponent<CoordManager>();
         lineRenderer = GetComponent<LineRenderer>();
         xRGrabInteractable = GetComponent<XRGrabInteractable>();
+        xRGrabInteractable.selectEntered.AddListener(OnGrab);
         currentTerrainTypeIndex = 0;
+        tutorialController = GameObject.FindGameObjectWithTag("Terrain").GetComponent<TutorialController>();
+    }
+
+    private void OnDestroy()
+    {
+        xRGrabInteractable.selectEntered.RemoveListener(OnGrab);
+    }
+
+    private void OnGrab(SelectEnterEventArgs args)
+    {
+        if (args.interactorObject is XRSocketInteractor)
+        {
+            UI.SetActive(false);
+            Laser.SetActive(false);
+        }
     }
 
     public void InitTerrainTypeImages(){

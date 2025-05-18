@@ -1291,6 +1291,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 929eaf9c80d39ad4ca8f7cda79967962, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  goal: 0
+  progression: 0
+  completed: 0
+  tutorialController: {fileID: 0}
+  description: 
   rayInteractor: {fileID: 5772424273354915385}
   leftThumbstickAction:
     m_UseReference: 0
@@ -1372,6 +1377,8 @@ MonoBehaviour:
         m_Flags: 0
       m_Flags: 0
     m_Reference: {fileID: 0}
+  UI: {fileID: 2529853266049602719}
+  Laser: {fileID: 4382085718517695854}
   images:
   - {fileID: 8881910585775669762}
   - {fileID: 4478610804102916024}
@@ -1510,7 +1517,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 4294967295
   m_InteractionLayers:
-    m_Bits: 1
+    m_Bits: 32
   m_DistanceCalculationMode: 1
   m_SelectMode: 0
   m_FocusMode: 1

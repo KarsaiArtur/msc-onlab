@@ -12,7 +12,8 @@ public class TutorialManager : MonoBehaviour
     public (string, string) currentTutorial;
     public Dictionary<string, object> currentTutorialItemProperties;
     public InfoHub grabbedInfoHub;
-    
+    public TutorialController currentTutorialController;
+
     void Start()
     {
         instance ??= this;

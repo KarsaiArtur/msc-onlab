@@ -14,7 +14,7 @@ public class Animal : ItemObject
     [SerializeField] InfoButton infoButtonPrefab;
     [SerializeField] Transform interactiveButtonsPanel;
     [SerializeField] InteractiveButton interactiveButtonPrefab;
-    [SerializeField] GameObject foodPrefab;
+    [SerializeField] AnimalFood foodPrefab;
     [SerializeField] TerrainType preferredTerrainType;
     Transform cam;
     TextMeshProUGUI text;

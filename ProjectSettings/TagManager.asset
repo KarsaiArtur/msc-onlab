@@ -13,6 +13,7 @@ TagManager:
   - Leaf
   - Dropping
   - Terrain
+  - TutorialController
   layers:
   - Default
   - TransparentFX

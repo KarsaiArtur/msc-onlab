@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -8,16 +9,8 @@ public abstract class TutorialTask : MonoBehaviour
     public int progression;
     public bool completed = false;
     public TutorialController tutorialController;
-
-    void Start()
-    {
-        
-    }
-
-    void Update()
-    {
-        
-    }
+    public string description;
+    public event EventHandler ProgressChanged;
 
     public void TaskCompleted()
     {
@@ -26,5 +19,10 @@ public abstract class TutorialTask : MonoBehaviour
         {
             tutorialController.TaskDone();
         }
+    }
+
+    public void RaiseChange()
+    {
+        ProgressChanged?.Invoke(this, EventArgs.Empty);
     }
 }

@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -19,6 +20,8 @@ public class Bin : TutorialTask
         if (other.CompareTag("Dropping"))
         {
             progression++;
+            RaiseChange();
+
             if (progression == goal)
             {
                 TaskCompleted();
@@ -31,6 +34,7 @@ public class Bin : TutorialTask
         if (other.CompareTag("Dropping"))
         {
             progression--;
+            RaiseChange();
         }
     }
 }

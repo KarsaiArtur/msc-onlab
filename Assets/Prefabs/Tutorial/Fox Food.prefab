@@ -140,6 +140,7 @@ GameObject:
   - component: {fileID: 3363790432623864306}
   - component: {fileID: 3700467963180798710}
   - component: {fileID: 7032291179734138222}
+  - component: {fileID: 8965630485206994573}
   m_Layer: 0
   m_Name: Fox Food
   m_TagString: Fox Food
@@ -364,6 +365,19 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 2.4282079, z: 7.925281}
   m_Center: {x: 0, y: 0.041669466, z: -0.99467486}
+--- !u!114 &8965630485206994573
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1537093327374215784}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 855d1c2fe9dc86546b8abe6de6df83b3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  foodIcon: {fileID: 21300000, guid: 656e8cd5a76c98a428a89dd3b4cf88aa, type: 3}
 --- !u!1 &1693672982466613230
 GameObject:
   m_ObjectHideFlags: 0

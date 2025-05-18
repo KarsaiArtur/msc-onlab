@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -17,6 +18,7 @@ public class TutorialController : MonoBehaviour
                 tasks[i].tutorialController = this;
             }
         }
+        TutorialManager.instance.currentTutorialController = this;
     }
 
     public void TaskDone()
@@ -24,11 +26,39 @@ public class TutorialController : MonoBehaviour
         if (tasks != null && currentTaskIndex < tasks.Count && tasks[currentTaskIndex].completed)
         {
             currentTaskIndex++;
+            tasks[currentTaskIndex - 1].RaiseChange();
             if (currentTaskIndex >= tasks.Count)
             {
                 TutorialManager.instance.CompleteCurrentTutorial();
             }
             TaskDone();
         }
+    }
+
+    public string GetDescription()
+    {
+        if (tasks != null && currentTaskIndex < tasks.Count)
+        {
+            return tasks[currentTaskIndex].description;
+        }
+        return "Completed";
+    }
+
+    public string GetTutorialProg()
+    {
+        if (tasks != null && currentTaskIndex < tasks.Count)
+        {
+            return currentTaskIndex + "/" + tasks.Count;
+        }
+        return "Done";
+    }
+
+    public string GetTaskProg()
+    {
+        if (tasks != null && currentTaskIndex < tasks.Count && tasks[currentTaskIndex].progression < tasks[currentTaskIndex].goal)
+        {
+            return tasks[currentTaskIndex].progression + "/" + tasks[currentTaskIndex].goal;
+        }
+        return "Done";
     }
 }

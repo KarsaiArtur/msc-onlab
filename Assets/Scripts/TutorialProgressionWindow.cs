@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using static CoordManager;
 
@@ -13,6 +14,7 @@ public class TutorialProgressionWindow : Window
     [SerializeField] TextMeshProUGUI taskProgText;
     [SerializeField] Image foodImage;
     [SerializeField] Image terrainImage;
+    [SerializeField] Button exitTutorialButton;
 
     private void Start()
     {
@@ -25,6 +27,8 @@ public class TutorialProgressionWindow : Window
                 task.ProgressChanged += UpdateWindow;
             }
         }
+        
+        exitTutorialButton.onClick.AddListener(() => SceneManager.LoadScene("MainHub"));
     }
 
     public void UpdateWindow(object sender, EventArgs e)

@@ -256,3 +256,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7adc04fdb767669418bdfba3525e035b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  goal: 0
+  progression: 0
+  completed: 0
+  tutorialController: {fileID: 0}
+  description: Clean up the fenced area. Using the tools from the small barn put
+    the animal droppings in the bin.

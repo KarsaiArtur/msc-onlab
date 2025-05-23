@@ -1299,7 +1299,8 @@ MonoBehaviour:
   progression: 0
   completed: 0
   tutorialController: {fileID: 0}
-  description: 
+  description: Change the terrain type in the fenced area to the animals preferred
+    one, using the terrain tool from the small barn.
   rayInteractor: {fileID: 5772424273354915385}
   leftThumbstickAction:
     m_UseReference: 0

@@ -258,8 +258,6 @@ public class CoordManager : TutorialTask
         {
             progression = progression + (coordType == preferredTerrainType ? 1 : 0);
         }
-        Debug.Log(progression);
-        Debug.Log(coordCount);
         return coordCount == progression;
     }
 

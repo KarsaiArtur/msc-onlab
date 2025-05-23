@@ -61,8 +61,6 @@ public class Animal : ItemObject
             newInfoButton.transform.localPosition = new Vector3(infoButtonData.offset.x, infoButtonData.offset.y, infoButtonData.offset.z);
         }
 
-        Debug.Log(animalData);
-        Debug.Log(animalData.interactionButtons);
         foreach (var interactionButtonData in animalData.interactionButtons)
         {
             var newInteractionButton = Instantiate(interactiveButtonPrefab);

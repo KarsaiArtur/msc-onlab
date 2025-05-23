@@ -143,7 +143,7 @@ GameObject:
   - component: {fileID: 8965630485206994573}
   m_Layer: 0
   m_Name: Fox Food
-  m_TagString: Fox Food
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -378,6 +378,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   foodIcon: {fileID: 21300000, guid: 656e8cd5a76c98a428a89dd3b4cf88aa, type: 3}
+  foodName: fish
 --- !u!1 &1693672982466613230
 GameObject:
   m_ObjectHideFlags: 0

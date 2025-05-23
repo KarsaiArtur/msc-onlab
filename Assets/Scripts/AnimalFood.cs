@@ -6,4 +6,5 @@ using UnityEngine;
 public class AnimalFood : MonoBehaviour
 {
     public Sprite foodIcon;
+    public string foodName;
 }

@@ -144,7 +144,7 @@ GameObject:
   - component: {fileID: 2109587726079214022}
   - component: {fileID: 6504500350340360013}
   m_Layer: 0
-  m_Name: Cube
+  m_Name: Pistol Spawner Station
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

@@ -6,11 +6,19 @@ using UnityEngine.XR.Interaction.Toolkit;
 
 public class AnimalFoodSocketManager : TutorialTask
 {
-    private List<AnimalFoodSocket> sockets;
+    [SerializeField] List<GameObject> feeadableAnimals;
+    private List<AnimalFoodSocket> sockets = new();
 
     void Start()
     {
-        sockets = GetComponentsInChildren<AnimalFoodSocket>().ToList();
+        foreach (var animal in feeadableAnimals)
+        {
+            var animalFoodSocket = animal.GetComponentInChildren<AnimalFoodSocket>();
+            if (animalFoodSocket != null)
+            {
+                sockets.Add(animalFoodSocket);
+            }
+        }
         goal = sockets.Count;
     }
 

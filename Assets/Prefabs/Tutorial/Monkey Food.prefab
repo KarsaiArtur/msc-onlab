@@ -99,7 +99,7 @@ GameObject:
   - component: {fileID: 3233883039307852227}
   m_Layer: 0
   m_Name: Monkey Food
-  m_TagString: Monkey Food
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -333,3 +333,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   foodIcon: {fileID: 21300000, guid: ce31c20ec18b88145ac6e721fbc43d12, type: 3}
+  foodName: banana

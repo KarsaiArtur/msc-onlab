@@ -32,7 +32,6 @@ public class TutorialProgressionWindow : Window
         var tutorialController = TutorialManager.instance.currentTutorialController;
         descriptionText.text = tutorialController.GetDescription();
         foodImage.sprite = ((AnimalFood)TutorialManager.instance.currentTutorialItemProperties["foodPrefab"]).foodIcon;
-        Debug.Log(TutorialManager.instance.currentTutorialItemProperties["preferredTerrainType"]);
         terrainImage.sprite = ((TerrainType)TutorialManager.instance.currentTutorialItemProperties["preferredTerrainType"]).GetIcon();
         tutorialProgText.text = "Tutorial progression: " + tutorialController.GetTutorialProg();
         taskProgText.text = "Task progression: " + tutorialController.GetTaskProg();

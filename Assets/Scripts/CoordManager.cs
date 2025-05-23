@@ -15,6 +15,7 @@ public class CoordManager : TutorialTask
         preferredTerrainType = (TerrainType)TutorialManager.instance.currentTutorialItemProperties["preferredTerrainType"];
 
         TerrainTypeMethods.terrainTypeSprites.AddRange(terrainTypeSprites);
+        goal = (width - 1) * (height - 1);
     }
 
     public Vector3[] coords;
@@ -253,11 +254,19 @@ public class CoordManager : TutorialTask
     bool IsTutorialDone()
     {
         int coordCount = coordTypes.Length - (width + height) * 2;
-        int progression = 0;
+        int prog = 0;
+
         foreach (var coordType in coordTypes)
         {
-            progression = progression + (coordType == preferredTerrainType ? 1 : 0);
+            prog = prog + (coordType == preferredTerrainType ? 1 : 0);
         }
+
+        if (progression != prog)
+        {
+            progression = prog;
+            RaiseChange();
+        }
+
         return coordCount == progression;
     }
 

@@ -7,7 +7,7 @@ using UnityEngine.XR.Interaction.Toolkit;
 public class AnimalFoodSocket : MonoBehaviour
 {
     private XRSocketInteractor socket;
-    [SerializeField] string tag;
+    [SerializeField] string foodName;
     public bool isCorrect = false;
 
     void Start()
@@ -17,7 +17,7 @@ public class AnimalFoodSocket : MonoBehaviour
 
     void Update()
     {
-        if (socket.interactablesSelected.Count != 0 && ((XRBaseInteractable)socket.interactablesSelected[0]).CompareTag(tag))
+        if (socket.interactablesSelected.Count != 0 && ((XRBaseInteractable)socket.interactablesSelected[0]).gameObject.GetComponent<AnimalFood>().foodName == foodName)
         {
             isCorrect = true;
         }

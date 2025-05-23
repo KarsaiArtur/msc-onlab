@@ -16,6 +16,7 @@ public class Animal : ItemObject
     [SerializeField] InteractiveButton interactiveButtonPrefab;
     [SerializeField] AnimalFood foodPrefab;
     [SerializeField] TerrainType preferredTerrainType;
+    [SerializeField] GameObject feedableAnimalPrefab;
     Transform cam;
     TextMeshProUGUI text;
 
@@ -77,5 +78,6 @@ public class Animal : ItemObject
         base.InitProperties();
         itemProperties["foodPrefab"] = foodPrefab;
         itemProperties["preferredTerrainType"] = preferredTerrainType;
+        itemProperties["feedableAnimalPrefab"] = feedableAnimalPrefab;
     }
 }

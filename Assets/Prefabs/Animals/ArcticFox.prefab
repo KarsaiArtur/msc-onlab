@@ -908,6 +908,8 @@ MonoBehaviour:
   foodPrefab: {fileID: 8965630485206994573, guid: 11f2b4ed9c0b7dc4fa16e4e6a08b1e53,
     type: 3}
   preferredTerrainType: 7
+  feedableAnimalPrefab: {fileID: 3294575323715382704, guid: e4d6a807d7e84764c934f37b1c119117,
+    type: 3}
 --- !u!65 &2047414875540270863
 BoxCollider:
   m_ObjectHideFlags: 0

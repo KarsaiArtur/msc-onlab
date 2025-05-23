@@ -31,6 +31,7 @@ public class TutorialManager : MonoBehaviour
     public void CompleteCurrentTutorial()
     {
         tutorialProgression[currentTutorial.Item1][currentTutorial.Item2] = TutorialLevelStatus.Completed;
-        grabbedInfoHub.OnGrab();
+        if (grabbedInfoHub != null)
+            grabbedInfoHub.OnGrab();
     }
 }

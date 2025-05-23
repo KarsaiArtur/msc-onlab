@@ -285,9 +285,8 @@ MonoBehaviour:
   - Cleaning
   - Feeding
   - Environment
-  - Mixed
   lockedScenes:
-  - tutorial2
+  - Mixed
   tutorialPrefab: {fileID: 2857966150728152203, guid: 88dcbdd34e34aaf4294745eb2414a73f,
     type: 3}
   tutorialsPanel: {fileID: 3783559271618652681}

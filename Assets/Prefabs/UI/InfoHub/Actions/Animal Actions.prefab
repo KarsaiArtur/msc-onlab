@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 6844094890908461485}
   - component: {fileID: 7302534872882726107}
   - component: {fileID: 4363525165277809554}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Delete
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -145,7 +145,7 @@ GameObject:
   - component: {fileID: 7608796245742018642}
   - component: {fileID: 5923277054675933098}
   - component: {fileID: 8723503913379898903}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Animal Actions
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -220,7 +220,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6663694753353968403}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Action Functions
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -256,7 +256,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8789241703116703281}
   - component: {fileID: 8617705889687206720}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Buttons
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -321,7 +321,7 @@ GameObject:
   - component: {fileID: 8993581292050732881}
   - component: {fileID: 4095177325437310231}
   - component: {fileID: 9222967750379224976}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Icon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -396,7 +396,7 @@ GameObject:
   - component: {fileID: 1703621764405611694}
   - component: {fileID: 6241899430010356417}
   - component: {fileID: 6018916314940048252}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Icon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -470,7 +470,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2208083503504993927}
   - component: {fileID: 3575907535273778917}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Action Functions
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -520,7 +520,7 @@ GameObject:
   - component: {fileID: 6063506983304306707}
   - component: {fileID: 1806229398304160214}
   - component: {fileID: 1568563764884400908}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Animations
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -652,7 +652,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4773472966764852435}
   - component: {fileID: 5912743396112387867}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Action Functions
   m_TagString: Untagged
   m_Icon: {fileID: 0}

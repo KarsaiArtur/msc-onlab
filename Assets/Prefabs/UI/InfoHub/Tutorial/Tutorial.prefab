@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 1879002175718782726}
   - component: {fileID: 7624406295378982252}
   - component: {fileID: 2857966150728152203}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Tutorial
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -134,7 +134,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7d8a3e4b5cf8b6d48beed55e3bcb66b2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  item: {fileID: 0}
   tutorialName: {fileID: 714942503470698562}
+  tutorialDataPanel: {fileID: 0}
 --- !u!1 &7700883282373147433
 GameObject:
   m_ObjectHideFlags: 0
@@ -146,7 +148,7 @@ GameObject:
   - component: {fileID: 7099013060968328810}
   - component: {fileID: 6370883653995435514}
   - component: {fileID: 714942503470698562}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
   m_Icon: {fileID: 0}

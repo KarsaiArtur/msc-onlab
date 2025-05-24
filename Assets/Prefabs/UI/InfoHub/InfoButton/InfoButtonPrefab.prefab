@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 7271104511583548427}
   - component: {fileID: 4532393347030626710}
   - component: {fileID: 4782181529916146039}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Line
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -85,7 +85,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3314737347140088616}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: GameObject
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -123,7 +123,7 @@ GameObject:
   - component: {fileID: 2466945898407114060}
   - component: {fileID: 5897508001956578341}
   - component: {fileID: 7186325897794469730}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Text
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -256,7 +256,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3445190364135396420}
   - component: {fileID: 8379196557798922246}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: InfoButtonPrefab
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -306,7 +306,7 @@ GameObject:
   - component: {fileID: 2295622878228275706}
   - component: {fileID: 6564921434057690668}
   - component: {fileID: 7707537071308243436}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: TextBackground
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -383,7 +383,7 @@ GameObject:
   - component: {fileID: 2643411044064555489}
   - component: {fileID: 1882457207044749411}
   - component: {fileID: 600584959969641265}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Info button
   m_TagString: Untagged
   m_Icon: {fileID: 0}

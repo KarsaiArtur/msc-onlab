@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 1648922369894407644}
   - component: {fileID: 3764977225342968368}
   - component: {fileID: 4599372029535175909}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Description
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -89,7 +89,7 @@ GameObject:
   - component: {fileID: 4373186143888169508}
   - component: {fileID: 4143245520466656473}
   - component: {fileID: 2451323256613381301}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Favorites
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -192,7 +192,7 @@ GameObject:
   - component: {fileID: 8410380922793321211}
   - component: {fileID: 3451902009958752405}
   - component: {fileID: 4504521667937544449}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: TutorialProgText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -326,7 +326,7 @@ GameObject:
   - component: {fileID: 3338207929379340335}
   - component: {fileID: 8706220248609568471}
   - component: {fileID: 3898062287153909251}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: TerrainText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -459,7 +459,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5027211758416550108}
   - component: {fileID: 5691682029697202237}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Food
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -525,7 +525,7 @@ GameObject:
   - component: {fileID: 8195804709832340280}
   - component: {fileID: 3325083412759793074}
   - component: {fileID: 1252170301161140513}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Progression
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -627,7 +627,7 @@ GameObject:
   m_Component:
   - component: {fileID: 9071763175398697977}
   - component: {fileID: 257124129587207774}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: RightSide
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -692,7 +692,7 @@ GameObject:
   - component: {fileID: 6494979736389830329}
   - component: {fileID: 8470002133812121706}
   - component: {fileID: 2300176237017946619}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: FoodImage
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -766,7 +766,7 @@ GameObject:
   m_Component:
   - component: {fileID: 641320899767292475}
   - component: {fileID: 8452825283224501991}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Terrain
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -831,7 +831,7 @@ GameObject:
   - component: {fileID: 522015112568766508}
   - component: {fileID: 3069608632413630398}
   - component: {fileID: 7865554884650923152}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: TaskProgText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -965,7 +965,7 @@ GameObject:
   - component: {fileID: 7154457572464207137}
   - component: {fileID: 4297864635235472907}
   - component: {fileID: 8494223766075982898}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: DescriptionText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1099,7 +1099,7 @@ GameObject:
   - component: {fileID: 3551934850803538497}
   - component: {fileID: 3964556989998000919}
   - component: {fileID: 7130959367752330086}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: FoodText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1234,7 +1234,7 @@ GameObject:
   - component: {fileID: 8839475221607180612}
   - component: {fileID: 2479131419114403672}
   - component: {fileID: 1809237402374463738}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Button
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1354,7 +1354,7 @@ GameObject:
   - component: {fileID: 5818950086959656042}
   - component: {fileID: 8272997447105697469}
   - component: {fileID: 1692691188017491812}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Tutorial Informations window
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1437,7 +1437,7 @@ GameObject:
   - component: {fileID: 2703112991876067339}
   - component: {fileID: 4968827000346133340}
   - component: {fileID: 912589185327257329}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1571,7 +1571,7 @@ GameObject:
   - component: {fileID: 2911026935596634210}
   - component: {fileID: 582517715860143265}
   - component: {fileID: 7084616056608806916}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: TerrainImage
   m_TagString: Untagged
   m_Icon: {fileID: 0}

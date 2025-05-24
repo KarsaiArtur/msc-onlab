@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 7647814591379199286}
   - component: {fileID: 6391552627394333252}
   - component: {fileID: 6242180167356145485}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -133,7 +133,7 @@ GameObject:
   - component: {fileID: 3142827610757428711}
   - component: {fileID: 3227251257457246548}
   - component: {fileID: 3256926498706563159}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Background
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -209,7 +209,7 @@ GameObject:
   - component: {fileID: 5161672963946458829}
   - component: {fileID: 5951356364660004499}
   - component: {fileID: 3974913810912532835}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Tutorials
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -327,7 +327,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4753876048736920367}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Tabs
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -366,7 +366,7 @@ GameObject:
   - component: {fileID: 8203582691112315434}
   - component: {fileID: 8974846847308075725}
   - component: {fileID: 1255400195154096238}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -498,7 +498,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4348104398460741388}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Windows
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -532,7 +532,7 @@ GameObject:
   - component: {fileID: 6981525459403343987}
   - component: {fileID: 6554319602772555474}
   - component: {fileID: 4425794554530584136}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Background
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -636,7 +636,7 @@ GameObject:
   - component: {fileID: 6402135550834985110}
   - component: {fileID: 9107766405130099324}
   - component: {fileID: 4927350708922722495}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Informations
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1031,7 +1031,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1488527565090906340}
   - component: {fileID: 6270632228315007038}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: UI
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1089,7 +1089,7 @@ GameObject:
   - component: {fileID: 8279063716668935400}
   - component: {fileID: 3182761569528782519}
   - component: {fileID: 1125144701454654450}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1224,7 +1224,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2457012489238098354}
   - component: {fileID: 1921007581216299833}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Tabs
   m_TagString: Untagged
   m_Icon: {fileID: 0}

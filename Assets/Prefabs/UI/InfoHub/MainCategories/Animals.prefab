@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 5707265503982334117}
   - component: {fileID: 5707265503982334118}
   - component: {fileID: -2598545615521834112}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Animals
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -150,7 +150,7 @@ GameObject:
   - component: {fileID: 5707265504216378148}
   - component: {fileID: 5707265504216378170}
   - component: {fileID: 5707265504216378171}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
   m_Icon: {fileID: 0}

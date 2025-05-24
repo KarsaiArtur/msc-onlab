@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 1879002175718782726}
   - component: {fileID: 7624406295378982252}
   - component: {fileID: 4409361748367912130}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Squirrel Monkey
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -138,8 +138,6 @@ MonoBehaviour:
   textField: {fileID: 714942503470698562}
   itemPrefab: {fileID: 5369240328429454518, guid: a745fef1e7be0c345b0ef3e4406c730c,
     type: 3}
-  animalPrefab: {fileID: 0}
-  foodPrefab: {fileID: 0}
 --- !u!1 &7700883282373147433
 GameObject:
   m_ObjectHideFlags: 0
@@ -151,7 +149,7 @@ GameObject:
   - component: {fileID: 7099013060968328810}
   - component: {fileID: 6370883653995435514}
   - component: {fileID: 714942503470698562}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
   m_Icon: {fileID: 0}

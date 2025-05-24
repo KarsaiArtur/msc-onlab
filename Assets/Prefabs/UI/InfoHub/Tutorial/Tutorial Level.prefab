@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 1549438279747897003}
   - component: {fileID: -1771044433030885765}
   - component: {fileID: 2484867966407116970}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Tutorial Level
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -124,6 +124,7 @@ MonoBehaviour:
   incompletedSprite: {fileID: 21300000, guid: 3ba71840f256ef5418642395d8901aad, type: 3}
   completedSprite: {fileID: 21300000, guid: ef3fa25bd644e604293bd4f46ac84ac4, type: 3}
   currentStatus: 1
+  currentTutorial: {fileID: 0}
 --- !u!114 &2484867966407116970
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -179,7 +180,7 @@ GameObject:
   - component: {fileID: 6350999054436161519}
   - component: {fileID: 3155113559577314976}
   - component: {fileID: 2822169499113598948}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Image
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -254,7 +255,7 @@ GameObject:
   - component: {fileID: 7584921199068506928}
   - component: {fileID: 7667521696016032683}
   - component: {fileID: 4798237008597074655}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Name
   m_TagString: Untagged
   m_Icon: {fileID: 0}

@@ -1444,6 +1444,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 251567500493447165, guid: fd41e00dca556e84caa80db1516e292a,
         type: 3}
+      propertyPath: mainCamera
+      value: 
+      objectReference: {fileID: 367795400}
+    - target: {fileID: 251567500493447165, guid: fd41e00dca556e84caa80db1516e292a,
+        type: 3}
       propertyPath: cameraOffset
       value: 
       objectReference: {fileID: 1735815536}
@@ -1531,6 +1536,16 @@ PrefabInstance:
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6771717260214038094, guid: fd41e00dca556e84caa80db1516e292a,
+        type: 3}
+      propertyPath: m_Size.y
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6771717260214038094, guid: fd41e00dca556e84caa80db1516e292a,
+        type: 3}
+      propertyPath: m_Center.y
+      value: -0.125
       objectReference: {fileID: 0}
     - target: {fileID: 8728403425717835797, guid: fd41e00dca556e84caa80db1516e292a,
         type: 3}

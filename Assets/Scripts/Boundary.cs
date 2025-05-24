@@ -6,6 +6,7 @@ public class Boundary : MonoBehaviour
 {
     [SerializeField] GameObject cameraOffset;
     [SerializeField] GameObject xRRig;
+    [SerializeField] GameObject mainCamera;
     [SerializeField] Vector2 size;
     [SerializeField] Vector2 middle;
     [SerializeField] GameObject Plane;
@@ -21,28 +22,49 @@ public class Boundary : MonoBehaviour
         }
     }
 
-    private void OnTriggerExit(Collider other)
+    //private void OnTriggerExit(Collider other)
+    //{
+    //    if (other.gameObject.CompareTag("MainCamera"))
+    //    {
+    //        Vector3 camOffset1 = other.transform.localPosition + xRRig.transform.localPosition;
+    //        Vector3 desiredCameraWorldPos;
+
+    //        Vector2 min = middle - size * 0.5f;
+    //        Vector2 max = middle + size * 0.5f;
+
+    //        Vector3 clampedPosition = camOffset1;
+    //        Debug.Log(clampedPosition);
+    //        clampedPosition.x = Mathf.Clamp(clampedPosition.x, min.x, max.x);
+    //        clampedPosition.z = Mathf.Clamp(clampedPosition.z, min.y, max.y);
+
+    //        desiredCameraWorldPos = clampedPosition;
+    //        Debug.Log(desiredCameraWorldPos);
+
+
+    //        Vector3 camOffset2 = other.transform.position - xRRig.transform.position;
+    //        xRRig.transform.position = desiredCameraWorldPos - camOffset2 + cameraOffset.transform.localPosition;
+    //        xRRig.transform.rotation = Quaternion.identity;
+    //    }
+    //}
+
+    void LateUpdate()
     {
-        if (other.gameObject.CompareTag("MainCamera"))
+        Vector3 cameraWorldPos = mainCamera.transform.position;
+
+        Vector2 min = middle - size * 0.5f;
+        Vector2 max = middle + size * 0.5f;
+
+        float clampedX = Mathf.Clamp(cameraWorldPos.x, min.x, max.x);
+        float clampedZ = Mathf.Clamp(cameraWorldPos.z, min.y, max.y);
+
+        if (cameraWorldPos.x != clampedX || cameraWorldPos.z != clampedZ)
         {
-            Vector3 camOffset1 = other.transform.localPosition + xRRig.transform.localPosition;
-            Vector3 desiredCameraWorldPos;
+            Vector3 cameraOffsetFromRig = mainCamera.transform.position - xRRig.transform.position;
 
-            Vector2 min = middle - size * 0.5f;
-            Vector2 max = middle + size * 0.5f;
+            Vector3 desiredCameraPos = new Vector3(clampedX, cameraWorldPos.y, clampedZ);
+            Vector3 newRigPos = desiredCameraPos - cameraOffsetFromRig;
 
-            Vector3 clampedPosition = camOffset1;
-            Debug.Log(clampedPosition);
-            clampedPosition.x = Mathf.Clamp(clampedPosition.x, min.x, max.x);
-            clampedPosition.z = Mathf.Clamp(clampedPosition.z, min.y, max.y);
-
-            desiredCameraWorldPos = clampedPosition;
-            Debug.Log(desiredCameraWorldPos);
-
-
-            Vector3 camOffset2 = other.transform.position - xRRig.transform.position;
-            xRRig.transform.position = desiredCameraWorldPos - camOffset2 + cameraOffset.transform.localPosition;
-            xRRig.transform.rotation = Quaternion.identity;
+            xRRig.transform.position = newRigPos;
         }
     }
 

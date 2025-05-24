@@ -168,7 +168,6 @@ public class TerrainTool : TutorialTask
                 {
                     if (hit.collider.tag.Equals("Terrain"))
                     {
-                        Debug.Log("KKKKKKKKK");
                         lineRenderer.enabled = true;
                         currentGridCoords = coordManager.GetGrid(hit.point);
 

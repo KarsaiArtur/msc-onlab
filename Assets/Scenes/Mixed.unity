@@ -134755,7 +134755,7 @@ PrefabInstance:
     - target: {fileID: 1128894563841975769, guid: bd4ba13c654b6994c95761fb20b7bd7d,
         type: 3}
       propertyPath: goal
-      value: 5
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6594924084461568287, guid: bd4ba13c654b6994c95761fb20b7bd7d,
         type: 3}
@@ -156730,6 +156730,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 251567500493447165, guid: fd41e00dca556e84caa80db1516e292a,
         type: 3}
+      propertyPath: mainCamera
+      value: 
+      objectReference: {fileID: 2019094563}
+    - target: {fileID: 251567500493447165, guid: fd41e00dca556e84caa80db1516e292a,
+        type: 3}
       propertyPath: cameraOffset
       value: 
       objectReference: {fileID: 191447164}
@@ -156817,6 +156822,16 @@ PrefabInstance:
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6771717260214038094, guid: fd41e00dca556e84caa80db1516e292a,
+        type: 3}
+      propertyPath: m_Size.y
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6771717260214038094, guid: fd41e00dca556e84caa80db1516e292a,
+        type: 3}
+      propertyPath: m_Center.y
+      value: -0.125
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -180209,7 +180224,7 @@ PrefabInstance:
     - target: {fileID: 4898178072803410447, guid: 9840e9950f130a349adbfe60cc395a06,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.001
+      value: 0.01
       objectReference: {fileID: 0}
     - target: {fileID: 4898178072803410447, guid: 9840e9950f130a349adbfe60cc395a06,
         type: 3}

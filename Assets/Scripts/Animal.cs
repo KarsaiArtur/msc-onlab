@@ -18,22 +18,19 @@ public class Animal : ItemObject
     [SerializeField] TerrainType preferredTerrainType;
     [SerializeField] GameObject feedableAnimalPrefab;
     Transform cam;
-    TextMeshProUGUI text;
 
-    async void Start()
+    void Start()
     {
-        text = GameObject.FindGameObjectWithTag("Test").GetComponent<TextMeshProUGUI>();
         cam = GameObject.FindGameObjectWithTag("MainCamera").transform;
         Vector3 direction = cam.transform.position - transform.position;
         direction.y = 0;
         transform.rotation = Quaternion.LookRotation(direction);
 
         ///SZERVER
-        //var animalData = await WebClient.RunAsync();
+        //var animalData = WebClient.RunAsync();
 
         ///LOCAL
         var animalData = AnimalData.LoadJson(ItemName);
-        text.text = (animalData == null).ToString();
         if (animalData != null)
         {
             LoadData(animalData);

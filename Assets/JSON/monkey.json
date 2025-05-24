@@ -32,40 +32,14 @@
                 "y": 1.2,
                 "z": 0.81
             },
-            "bones":[
-                {
-                    "name":"Bone.013",
-                    "rotationOffset":{
-                        "x":30,
-                        "y":30,
-                        "z":30
-                    }
-                },
-                {
-                    "name":"Bone.019",
-                    "rotationOffset":{
-                        "x":30,
-                        "y":30,
-                        "z":30
-                    }
-                },
-                {
-                    "name":"Bone.019_end",
-                    "rotationOffset":{
-                        "x":30,
-                        "y":30,
-                        "z":30
-                    }
-                },
-                {
-                    "name":"Bone.014",
-                    "rotationOffset":{
-                        "x":30,
-                        "y":30,
-                        "z":30
-                    }
+            "bone": {
+                "name":"Bone.013",
+                "rotationOffset":{
+                    "x":30,
+                    "y":30,
+                    "z":30
                 }
-            ]
+            }
         }
     ]
 }

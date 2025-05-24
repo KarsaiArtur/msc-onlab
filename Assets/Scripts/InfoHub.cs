@@ -91,4 +91,12 @@ public class InfoHub : MonoBehaviour
             window.OnGrab();
         }
     }
+
+    public void OnTutorialComplete()
+    {
+        foreach (var window in windows)
+        {
+            window.OnTutorialComplete();
+        }
+    }
 }

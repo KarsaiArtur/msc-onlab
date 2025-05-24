@@ -41,13 +41,17 @@ public class InformationsWindow : Window
 
             foreach(var item in mainCategory.GetItems()){
                 var newItem = Instantiate(item);
-                newItem.GetComponent<Button>().onClick.AddListener(() => {
-                    foreach(var itemObject in itemsPanel.GetComponentsInChildren<Item>()){
+                newItem.GetComponent<Button>().onClick.AddListener(() =>
+                {
+                    foreach (var itemObject in itemsPanel.GetComponentsInChildren<Item>())
+                    {
                         itemObject.GetComponent<Image>().color = defaultCategoryColor;
                         itemObject.GetComponentInChildren<TextMeshProUGUI>().color = defaultCategoryTitleColor;
                     }
                     newItem.GetComponent<Image>().color = activeCategoryColor;
                     newItem.GetComponentInChildren<TextMeshProUGUI>().color = activeCategoryTitleColor;
+
+                    newItem.Spawn();
                 });
                 newItem.transform.SetParent(itemsPanel);
                 newItem.transform.localScale = new Vector3(1,1,1);

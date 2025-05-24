@@ -33,17 +33,16 @@ public class TutorialsWindow : Window
         }
     }
 
-
     void updateTutorials()
     {
         foreach (var tutorialLevel in tutorialLevels)
         {
-            Debug.Log(tutorialLevel.currentTutorial);
             if (tutorialLevel.currentTutorial != null)
             {
                 tutorialLevel.setCurrentTutorialLevelStatuses(tutorialLevel.currentTutorial);
             }
         }
+        UnlockTutorials();
     }
 
     void initializeTutorials(List<Item> items)
@@ -76,8 +75,6 @@ public class TutorialsWindow : Window
             tutorials.Add(newTutorial);
             newTutorial.GetComponent<Button>().onClick.AddListener(() => onClick(newTutorial));
         }
-
-        TutorialManager.instance.onTaskDone += UnlockTutorials;
     }
 
     void UnlockTutorials()
@@ -85,15 +82,22 @@ public class TutorialsWindow : Window
         var lockedTutorialLevels = tutorialLevels.Where((e) => e.currentStatus == TutorialLevelStatus.Locked).ToList();
         if (lockedTutorialLevels.Count != 0)
         {
+            foreach (var tutorialLevel in tutorialLevels)
+            {
+                if (tutorialLevel.currentTutorial != null)
+                {
+                    tutorialLevel.setCurrentTutorialLevelStatuses(tutorialLevel.currentTutorial);
+                }
+            }
             var incompletedTutorialLevels = tutorialLevels.Where((e) => e.currentStatus == TutorialLevelStatus.Incompleted).ToList();
 
             if (incompletedTutorialLevels.Count == 0)
-            {
-                foreach (var lockedTutorialLevel in lockedTutorialLevels)
                 {
-                    lockedTutorialLevel.setStatus(TutorialLevelStatus.Incompleted);
+                    foreach (var lockedTutorialLevel in lockedTutorialLevels)
+                    {
+                        lockedTutorialLevel.setStatus(TutorialLevelStatus.Incompleted);
+                    }
                 }
-            }
         }
     }
 
@@ -131,6 +135,15 @@ public class TutorialsWindow : Window
     public override void OnGrab()
     {
         CreateOrUpdateTutorials("Animals");
+        UnlockTutorials();
+    }
+    public override string GetName()
+    {
+        return "TutorialWindow";
+    }
+    public override void OnTutorialComplete()
+    {
+        UnlockTutorials();
     }
 }
 

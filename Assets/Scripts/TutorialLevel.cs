@@ -7,7 +7,7 @@ using UnityEngine.UI;
 
 public class TutorialLevel : MonoBehaviour
 {
-    [SerializeField] TextMeshProUGUI levelName;
+    [SerializeField] public TextMeshProUGUI levelName;
     [SerializeField] Image statusImage;
     [SerializeField] Sprite lockedSprite;
     [SerializeField] Sprite incompletedSprite;
@@ -34,8 +34,9 @@ public class TutorialLevel : MonoBehaviour
     }
 
     public void setStatus(TutorialLevelStatus newStatus){
-        currentStatus = newStatus;
-        switch(newStatus){
+        currentStatus = newStatus;  
+        switch (newStatus)
+        {
             case TutorialLevelStatus.Locked:
                 statusImage.sprite = lockedSprite;
                 break;

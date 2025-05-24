@@ -33,22 +33,19 @@ public class InteractiveButton : MonoBehaviour
         {
             isRotated = !isRotated;
             isDisabled = true;
-            foreach(var bone in infoButtonData.bones)
+            boneObject = animal.GetComponentsInChildren<Transform>().Where((e) => e.name.Equals(infoButtonData.bone.name)).First();
+            Offset boneRotationOffset = new Offset(infoButtonData.bone.rotationOffset);
+            Debug.Log(infoButtonData.bone);
+            Debug.Log(boneRotationOffset);
+
+            if(!isRotated)
             {
-                boneObject = animal.GetComponentsInChildren<Transform>().Where((e) => e.name.Equals(bone.name)).First();
-                Offset boneRotationOffset = new Offset(bone.rotationOffset);
-                Debug.Log(bone);
-                Debug.Log(boneRotationOffset);
-
-                if(!isRotated)
-                {
-                    boneRotationOffset.x = bone.rotationOffset.x * -1;
-                    boneRotationOffset.y = bone.rotationOffset.y * -1;
-                    boneRotationOffset.z = bone.rotationOffset.z * -1;
-                }
-
-                StartCoroutine(RotateBone(boneObject, boneRotationOffset));
+                boneRotationOffset.x = infoButtonData.bone.rotationOffset.x * -1;
+                boneRotationOffset.y = infoButtonData.bone.rotationOffset.y * -1;
+                boneRotationOffset.z = infoButtonData.bone.rotationOffset.z * -1;
             }
+
+            StartCoroutine(RotateBone(boneObject, boneRotationOffset));
         }
     }
 
@@ -72,6 +69,5 @@ public class InteractiveButton : MonoBehaviour
     public void SetData(InteractionButtonData infoButtonData, Animal animal){
         this.animal = animal;
         this.infoButtonData = infoButtonData;
-
     }
 }

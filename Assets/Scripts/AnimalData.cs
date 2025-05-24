@@ -64,7 +64,7 @@ public class InfoButtonData
 public class InteractionButtonData
 {
     public Offset offset;
-    public List<Bone> bones;
+    public Bone bone;
 }
 
 

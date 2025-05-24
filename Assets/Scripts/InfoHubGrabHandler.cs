@@ -16,11 +16,6 @@ public class InfoHubGrabHandler : MonoBehaviour
         grabInteractable.selectEntered.AddListener(infoHub.OnGrab);
     }
 
-    private void OnDestroy()
-    {
-        grabInteractable.selectEntered.RemoveListener(OnGrab);
-    }
-
     private void OnGrab(SelectEnterEventArgs args)
     {
         if (args.interactorObject is XRSocketInteractor)

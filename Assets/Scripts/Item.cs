@@ -12,7 +12,6 @@ public class Item : MonoBehaviour
     void Start()
     {
         textField.text = itemName;
-        GetComponent<Button>().onClick.AddListener(Spawn);
     }
 
     public void Spawn()

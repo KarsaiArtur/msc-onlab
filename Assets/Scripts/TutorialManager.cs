@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -13,6 +14,7 @@ public class TutorialManager : MonoBehaviour
     public Dictionary<string, object> currentTutorialItemProperties;
     public InfoHub grabbedInfoHub;
     public TutorialController currentTutorialController;
+    public Action onTaskDone;
 
     void Start()
     {
@@ -33,5 +35,7 @@ public class TutorialManager : MonoBehaviour
         tutorialProgression[currentTutorial.Item1][currentTutorial.Item2] = TutorialLevelStatus.Completed;
         if (grabbedInfoHub != null)
             grabbedInfoHub.OnGrab();
+
+        onTaskDone.Invoke();
     }
 }

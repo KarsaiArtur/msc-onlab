@@ -57,23 +57,6 @@ public class TutorialsWindow : Window
             ResetTransform(newTutorialLevel.transform, tutorialLevelPrefab.transform);
             newTutorialLevel.initializeTutorialLevel(scene, TutorialLevelStatus.Incompleted);
             tutorialLevels.Add(newTutorialLevel);
-
-            newTutorialLevel.GetComponent<Button>().onClick.AddListener(() =>
-            {
-                var lockedTutorialLevels = tutorialLevels.Where((e) => e.currentStatus == TutorialLevelStatus.Locked).ToList();
-                if (lockedTutorialLevels.Count != 0)
-                {
-                    var incompletedTutorialLevels = tutorialLevels.Where((e) => e.currentStatus == TutorialLevelStatus.Incompleted).ToList();
-
-                    if (incompletedTutorialLevels.Count == 0)
-                    {
-                        foreach (var lockedTutorialLevel in lockedTutorialLevels)
-                        {
-                            lockedTutorialLevel.setStatus(TutorialLevelStatus.Incompleted);
-                        }
-                    }
-                }
-            });
         }
         foreach (var scene in lockedScenes)
         {
@@ -92,6 +75,25 @@ public class TutorialsWindow : Window
             newTutorial.initializeTutorial(item, tutorialScenes, lockedScenes);
             tutorials.Add(newTutorial);
             newTutorial.GetComponent<Button>().onClick.AddListener(() => onClick(newTutorial));
+        }
+
+        TutorialManager.instance.onTaskDone += UnlockTutorials;
+    }
+
+    void UnlockTutorials()
+    {
+        var lockedTutorialLevels = tutorialLevels.Where((e) => e.currentStatus == TutorialLevelStatus.Locked).ToList();
+        if (lockedTutorialLevels.Count != 0)
+        {
+            var incompletedTutorialLevels = tutorialLevels.Where((e) => e.currentStatus == TutorialLevelStatus.Incompleted).ToList();
+
+            if (incompletedTutorialLevels.Count == 0)
+            {
+                foreach (var lockedTutorialLevel in lockedTutorialLevels)
+                {
+                    lockedTutorialLevel.setStatus(TutorialLevelStatus.Incompleted);
+                }
+            }
         }
     }
 

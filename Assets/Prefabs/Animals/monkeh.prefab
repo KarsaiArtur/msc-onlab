@@ -13,7 +13,8 @@ GameObject:
   - component: {fileID: 2044677414428997874}
   - component: {fileID: 5000016013701540679}
   - component: {fileID: 2465353457006303028}
-  m_Layer: 0
+  - component: {fileID: 7508243438143234726}
+  m_Layer: 5
   m_Name: Item UI
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -123,6 +124,27 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 4294967295
   m_RaycastTriggerInteraction: 1
+--- !u!65 &7508243438143234726
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2227605798355682106}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 6, y: 1, z: 0.01}
+  m_Center: {x: 0, y: -1.12, z: 0.3}
 --- !u!1 &7106402320392681349
 GameObject:
   m_ObjectHideFlags: 0
@@ -134,7 +156,7 @@ GameObject:
   - component: {fileID: 4983855160358848442}
   - component: {fileID: 5129681675365229938}
   - component: {fileID: 2515808653074293588}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -391,7 +413,7 @@ GameObject:
   - component: {fileID: 3571506254425846324}
   - component: {fileID: 7277379283202636538}
   - component: {fileID: 3053726103521748508}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Info Buttons
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1055,6 +1077,11 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 4828422791337843250}
     m_Modifications:
+    - target: {fileID: 14106285542799026, guid: 6327c231f5bfac040a6f7fce323f1a3b,
+        type: 3}
+      propertyPath: m_Layer
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 250965326769957936, guid: 6327c231f5bfac040a6f7fce323f1a3b,
         type: 3}
       propertyPath: m_TargetGraphic
@@ -1075,11 +1102,51 @@ PrefabInstance:
       propertyPath: m_Name
       value: Animal Actions
       objectReference: {fileID: 0}
+    - target: {fileID: 747987424791919084, guid: 6327c231f5bfac040a6f7fce323f1a3b,
+        type: 3}
+      propertyPath: m_Layer
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 856630966757952161, guid: 6327c231f5bfac040a6f7fce323f1a3b,
+        type: 3}
+      propertyPath: m_Layer
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2948175788234682266, guid: 6327c231f5bfac040a6f7fce323f1a3b,
+        type: 3}
+      propertyPath: m_Layer
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3371410295812592839, guid: 6327c231f5bfac040a6f7fce323f1a3b,
+        type: 3}
+      propertyPath: m_Layer
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3765258491426309265, guid: 6327c231f5bfac040a6f7fce323f1a3b,
+        type: 3}
+      propertyPath: m_Layer
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3837323058427338877, guid: 6327c231f5bfac040a6f7fce323f1a3b,
+        type: 3}
+      propertyPath: m_Layer
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 4363525165277809554, guid: 6327c231f5bfac040a6f7fce323f1a3b,
         type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgument
       value: 
       objectReference: {fileID: 8363218401931513732}
+    - target: {fileID: 4971034789695483221, guid: 6327c231f5bfac040a6f7fce323f1a3b,
+        type: 3}
+      propertyPath: m_Layer
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5238794958271557247, guid: 6327c231f5bfac040a6f7fce323f1a3b,
+        type: 3}
+      propertyPath: m_Layer
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 5355517393917732621, guid: 6327c231f5bfac040a6f7fce323f1a3b,
         type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgument

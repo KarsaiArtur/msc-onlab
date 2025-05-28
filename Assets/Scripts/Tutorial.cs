@@ -7,11 +7,9 @@ public class Tutorial : MonoBehaviour
 {
   public Item item;
   [SerializeField] TextMeshProUGUI tutorialName;
-  [SerializeField] TextMeshProUGUI tutorialDataPanel;
 
   public void initializeTutorial(Item item, List<string> scenes, List<string> lockedScenes)
   {
-    //tutorialProgression ??= new Dictionary<string, TutorialLevelStatus>();
     this.item = item;
 
     tutorialName.text = item.GetName();

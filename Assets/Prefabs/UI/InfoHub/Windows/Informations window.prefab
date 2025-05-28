@@ -179,12 +179,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4bf25e5209e42ab4cbc8948012e44bff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  mainCategoriesPanel: {fileID: 1948779004512146313}
-  itemsPanel: {fileID: 6374851873309804894}
   defaultCategoryColor: {r: 0, g: 0, b: 0, a: 0}
   activeCategoryColor: {r: 0.16470589, g: 0.42745098, b: 0.7137255, a: 0.78431374}
   defaultCategoryTitleColor: {r: 0.76862746, g: 0.76862746, b: 0.77254903, a: 0.78431374}
   activeCategoryTitleColor: {r: 0.29803923, g: 0.7882353, b: 0.972549, a: 0.78431374}
+  mainCategoriesPanel: {fileID: 1948779004512146313}
+  itemsPanel: {fileID: 6374851873309804894}
 --- !u!1 &5565591939591874548
 GameObject:
   m_ObjectHideFlags: 0

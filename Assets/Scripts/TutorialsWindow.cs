@@ -16,10 +16,6 @@ public class TutorialsWindow : Window
     [SerializeField] GameObject tutorialsDataPanel;
     List<Tutorial> tutorials;
     List<TutorialLevel> tutorialLevels;
-    [SerializeField] Color defaultCategoryColor;
-    [SerializeField] Color activeCategoryColor;
-    [SerializeField] Color defaultCategoryTitleColor;
-    [SerializeField] Color activeCategoryTitleColor;
     [SerializeField] TutorialLevel tutorialLevelPrefab;
     public void initializeOrUpdateTutorials(List<Item> items)
     {

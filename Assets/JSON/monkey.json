@@ -4,11 +4,11 @@
         {
             "buttonName": "nose",
             "offset": {
-                "x": 0,
-                "y": 2.744,
-                "z": -2.45
+                "x": 0.078,
+                "y": 2.7,
+                "z": 2.441
             },
-            "direction":"topLeft",
+            "direction":"bottomLeft",
             "color": "00FF00",
             "textColor": "99FFCC",
             "text": "TESZT"
@@ -17,10 +17,10 @@
             "buttonName": "head",
             "offset": {
                 "x": 0,
-                "y": 2.562,
-                "z": 6.317
+                "y": 3.359,
+                "z": 3
             },
-            "direction":"bottomLeft",
+            "direction":"topRight",
             "color": "9933FF",
             "text": "TESZT2"
         }
@@ -28,18 +28,36 @@
     "interactionButtons":[
         {
             "offset": {
-                "x": -0.55,
+                "x": 0.55,
                 "y": 1.2,
                 "z": 0.81
             },
-            "bone": {
-                "name":"Bone.013",
-                "rotationOffset":{
-                    "x":30,
-                    "y":30,
-                    "z":30
+            "bones":[
+                {
+                    "name":"Bone.013",
+                    "rotationOffset":{
+                        "x":40,
+                        "y":11,
+                        "z":8
+                    }
+                },
+                {
+                    "name":"Bone.019",
+                    "rotationOffset":{
+                        "x":25,
+                        "y":-11,
+                        "z":9
+                    }
+                },
+                {
+                    "name":"Bone.014",
+                    "rotationOffset":{
+                        "x":28,
+                        "y":-105,
+                        "z":-102
+                    }
                 }
-            }
+            ]
         }
     ]
 }

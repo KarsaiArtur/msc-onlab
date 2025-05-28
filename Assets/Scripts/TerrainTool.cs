@@ -12,7 +12,7 @@ using UnityEngine.UI;
 using UnityEngine.XR.Interaction.Toolkit;
 using static CoordManager;
 
-public class TerrainTool : TutorialTask
+public class TerrainTool : MonoBehaviour
 {
     public XRRayInteractor rayInteractor;
     CoordManager coordManager;
@@ -39,7 +39,6 @@ public class TerrainTool : TutorialTask
         xRGrabInteractable = GetComponent<XRGrabInteractable>();
         AddEvents();
         currentTerrainTypeIndex = 0;
-        tutorialController = GameObject.FindGameObjectWithTag("Terrain").GetComponent<TutorialController>();
     }
 
     private void AddEvents()

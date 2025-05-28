@@ -38,9 +38,7 @@ class WebClient
     static async Task<AnimalData> GetMonkey()
     {
         AnimalData animal = null;
-        Debug.Log("::::::");
         HttpResponseMessage response = await client.GetAsync(baseUrl + "/api/File/monkey.json");
-        Debug.Log("?????");
         if (response.IsSuccessStatusCode)
         {
             string jsonString = await response.Content.ReadAsStringAsync();

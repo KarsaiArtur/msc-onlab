@@ -8,24 +8,12 @@ using static CoordManager;
 
 public class Animal : ItemObject
 {
-    [SerializeField] TextMeshProUGUI textField;
-    [SerializeField] Transform followPlayer;
-    [SerializeField] Transform infoButtonsPanel;
-    [SerializeField] InfoButton infoButtonPrefab;
-    [SerializeField] Transform interactiveButtonsPanel;
-    [SerializeField] InteractiveButton interactiveButtonPrefab;
     [SerializeField] AnimalFood foodPrefab;
     [SerializeField] TerrainType preferredTerrainType;
     [SerializeField] GameObject feedableAnimalPrefab;
-    Transform cam;
 
     void Start()
     {
-        cam = GameObject.FindGameObjectWithTag("MainCamera").transform;
-        Vector3 direction = cam.transform.position - transform.position;
-        direction.y = 0;
-        transform.rotation = Quaternion.LookRotation(direction);
-
         ///SZERVER
         //var animalData = WebClient.RunAsync();
 
@@ -35,15 +23,6 @@ public class Animal : ItemObject
         {
             LoadData(animalData);
         }
-    }
-
-    void LateUpdate()
-    {
-        Vector3 targetPosition = followPlayer.position + cam.forward;
-
-        targetPosition.y = followPlayer.position.y;
-
-        followPlayer.LookAt(targetPosition);
     }
 
     void LoadData(AnimalData animalData)

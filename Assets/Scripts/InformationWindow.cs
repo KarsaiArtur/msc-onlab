@@ -8,10 +8,6 @@ public class InformationsWindow : Window
 {
     [SerializeField] Transform mainCategoriesPanel;
     [SerializeField] Transform itemsPanel;
-    [SerializeField] Color defaultCategoryColor;
-    [SerializeField] Color activeCategoryColor;
-    [SerializeField] Color defaultCategoryTitleColor;
-    [SerializeField] Color activeCategoryTitleColor;
 
     void Start()
     {

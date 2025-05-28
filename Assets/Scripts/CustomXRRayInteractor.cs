@@ -5,9 +5,11 @@ using UnityEngine.XR.Interaction.Toolkit;
 
 public class CustomXRRayInteractor : XRRayInteractor
 {
+    [SerializeField] List<string> notForceGrabTags = new();
+
     protected override void OnSelectEntered(XRBaseInteractable interactable)
     {
-        if (!interactable.CompareTag("Animal"))
+        if (!notForceGrabTags.Contains(interactable.tag))
         {
             attachTransform.position = transform.position;
         }

@@ -164,6 +164,9 @@ MonoBehaviour:
   m_OccludeARHitsWith3DObjects: 0
   m_OccludeARHitsWith2DObjects: 0
   m_ScaleMode: 0
+  notForceGrabTags:
+  - InteractiveObject
+  - Animal
 --- !u!120 &1307137163713842841
 LineRenderer:
   serializedVersion: 2

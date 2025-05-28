@@ -12,6 +12,7 @@ TagManager:
   - Dropping
   - Terrain
   - TutorialController
+  - InteractiveObject
   layers:
   - Default
   - TransparentFX

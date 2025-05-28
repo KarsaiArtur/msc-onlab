@@ -7,16 +7,6 @@ public class Tool : MonoBehaviour
 {
     private XRGrabInteractable grabInteractable;
 
-    void Start()
-    {
-        
-    }
-
-    void Update()
-    {
-        
-    }
-
     private void Awake()
     {
         grabInteractable = GetComponent<XRGrabInteractable>();

@@ -10,11 +10,16 @@ public class Boundary : MonoBehaviour
     [SerializeField] Vector2 size;
     [SerializeField] Vector2 middle;
     [SerializeField] GameObject Plane;
+    Vector2 min;
+    Vector2 max;
 
     void Awake()
     {
         transform.localPosition = new Vector3(middle.x, transform.localPosition.y, middle.y);
         transform.localScale = new Vector3(size.x, transform.localScale.y, size.y);
+        min = middle - size * 0.5f;
+        max = middle + size * 0.5f;
+
         if (Plane != null)
         {
             Plane.transform.localPosition = new Vector3(middle.x, Plane.transform.localPosition.y, middle.y);
@@ -50,9 +55,6 @@ public class Boundary : MonoBehaviour
     void LateUpdate()
     {
         Vector3 cameraWorldPos = mainCamera.transform.position;
-
-        Vector2 min = middle - size * 0.5f;
-        Vector2 max = middle + size * 0.5f;
 
         float clampedX = Mathf.Clamp(cameraWorldPos.x, min.x, max.x);
         float clampedZ = Mathf.Clamp(cameraWorldPos.z, min.y, max.y);

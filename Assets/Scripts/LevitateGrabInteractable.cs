@@ -13,6 +13,7 @@ public class LevitateGrabInteractable : XRGrabInteractable
     public InputActionProperty leftThumbstickAction;
     public InputActionProperty rightThumbstickAction;
     Rigidbody rb;
+    [SerializeField] float rotationSpeed = 1f;
 
     private void Start()
     {
@@ -46,7 +47,7 @@ public class LevitateGrabInteractable : XRGrabInteractable
 
             if (IsRotating(thumbstickValue))
             {
-                yRotation = transform.rotation.eulerAngles.y - 1f * thumbstickValue.x;
+                yRotation = transform.rotation.eulerAngles.y - rotationSpeed * thumbstickValue.x;
             }
         }
 

@@ -8,7 +8,9 @@ public class SocketRespawner : MonoBehaviour
     public GameObject objectPrefab;
     protected GameObject spawnedObject;
     protected XRSocketInteractor socket;
-    public float time = 0f;
+    private float time = 0f;
+    [SerializeField] float timeBetweenSpawns = 1f;
+    [SerializeField] float distanceForSpawn = 5f;
 
     private void Start()
     {
@@ -21,7 +23,7 @@ public class SocketRespawner : MonoBehaviour
         if (socket.interactablesSelected.Count == 0 && spawnedObject != null)
         {
             time += Time.deltaTime;
-            if (Vector3.Distance(transform.position, spawnedObject.transform.position) > 1f || time >= 5)
+            if (Vector3.Distance(transform.position, spawnedObject.transform.position) > distanceForSpawn || time >= timeBetweenSpawns)
             {
                 time = 0;
                 RespawnObject();

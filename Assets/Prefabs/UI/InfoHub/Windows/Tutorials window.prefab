@@ -281,6 +281,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2ba9c247fa8c3ec4d832871cc120ac40, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  defaultCategoryColor: {r: 0, g: 0, b: 0, a: 0}
+  activeCategoryColor: {r: 0.16470589, g: 0.42745098, b: 0.7137255, a: 0.78431374}
+  defaultCategoryTitleColor: {r: 0.76862746, g: 0.76862746, b: 0.77254903, a: 0.78431374}
+  activeCategoryTitleColor: {r: 0.29803923, g: 0.7882353, b: 0.972549, a: 0.78431374}
   tutorialScenes:
   - Cleaning
   - Feeding
@@ -291,9 +295,5 @@ MonoBehaviour:
     type: 3}
   tutorialsPanel: {fileID: 3783559271618652681}
   tutorialsDataPanel: {fileID: 1894221546110598308}
-  defaultCategoryColor: {r: 0, g: 0, b: 0, a: 0}
-  activeCategoryColor: {r: 0.16470589, g: 0.42745098, b: 0.7137255, a: 0.78431374}
-  defaultCategoryTitleColor: {r: 0.76862746, g: 0.76862746, b: 0.77254903, a: 0.78431374}
-  activeCategoryTitleColor: {r: 0.29803923, g: 0.7882353, b: 0.972549, a: 0.78431374}
   tutorialLevelPrefab: {fileID: -1771044433030885765, guid: 5be32dbf1e7141d45a33addf913a6d8d,
     type: 3}

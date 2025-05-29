@@ -12,8 +12,9 @@ public class Animal : ItemObject
     [SerializeField] TerrainType preferredTerrainType;
     [SerializeField] GameObject feedableAnimalPrefab;
 
-    void Start()
+    override public void Start()
     {
+        base.Start();
         ///SZERVER
         //var animalData = WebClient.RunAsync();
 

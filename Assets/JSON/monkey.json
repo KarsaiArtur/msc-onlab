@@ -1,5 +1,5 @@
 {
-    "name": "Squirrel Monkey2",
+    "name": "Squirrel Monkey",
     "infoButtons":[
         {
             "buttonName": "nose",
@@ -10,8 +10,8 @@
             },
             "direction":"bottomLeft",
             "color": "00FF00",
-            "textColor": "99FFCC",
-            "text": "TESZT"
+            "textColor": "003049",
+            "text": "A mókusmajom szaglása viszonylag gyenge, inkább a látására és hallására támaszkodik a táplálékszerzés során."
         },
         {
             "buttonName": "head",
@@ -22,7 +22,7 @@
             },
             "direction":"topRight",
             "color": "9933FF",
-            "text": "TESZT2"
+            "text": "A mókusmajom feje kicsi, de agya testméretéhez képest rendkívül nagy, ami fejlett intelligenciát jelez."
         }
     ],
     "interactionButtons":[

@@ -16,7 +16,7 @@ public class ItemObject : MonoBehaviour
     public Dictionary<string, object> itemProperties;
     public string ItemName { set; get; }
     Transform cam;
-    void Start()
+    virtual public void Start()
     {
         cam = GameObject.FindGameObjectWithTag("MainCamera").transform;
         Vector3 direction = cam.transform.position - transform.position;

@@ -1,0 +1,38 @@
+{
+  "Title": "Kezdő Tutorial",
+  "completed": false,
+  "tasks": [
+    {
+      "Title": "Mozgás alapjai",
+      "completed": false,
+      "steps": [
+        {
+          "description": "Használd a WASD gombokat a mozgáshoz.",
+          "completed": false
+        },
+        {
+          "description": "Nézz körbe az egérrel.",
+          "completed": false
+        },
+        {
+          "description": "Ugorj a SPACE gombbal.",
+          "completed": false
+        }
+      ]
+    },
+    {
+      "Title": "Interakció",
+      "completed": false,
+      "steps": [
+        {
+          "description": "Közelíts egy objektumhoz.",
+          "completed": false
+        },
+        {
+          "description": "Nyomd meg az E gombot az interakcióhoz.",
+          "completed": false
+        }
+      ]
+    }
+  ]
+}

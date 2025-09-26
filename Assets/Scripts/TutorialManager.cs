@@ -12,7 +12,7 @@ public class TutorialManager : MonoBehaviour
     public Dictionary<string, Dictionary<string, TutorialLevelStatus>> tutorialProgression;
     public (string, string) currentTutorial;
     public Dictionary<string, object> currentTutorialItemProperties;
-    public InfoHub grabbedInfoHub;
+    public InfoHub_old grabbedInfoHub;
     public TutorialController currentTutorialController;
 
     void Start()

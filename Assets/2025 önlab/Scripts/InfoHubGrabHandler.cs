@@ -24,7 +24,7 @@ public class InfoHubGrabHandler : MonoBehaviour
         }
         else
         {
-            UI.GetComponent<InfoHub>().OnGrab();
+            UI.GetComponent<InfoHub>().OnGrab(args);
         }
     }
 }

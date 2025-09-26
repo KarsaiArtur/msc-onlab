@@ -1,0 +1,56 @@
+{
+  "Title": "Építés Tutorial",
+  "completed": false,
+  "tasks": [
+    {
+      "Title": "Objektum elhelyezése",
+      "completed": false,
+      "steps": [
+        {
+          "description": "Nyisd meg az építőmenüt.",
+          "completed": false
+        },
+        {
+          "description": "Válassz ki egy objektumot.",
+          "completed": false
+        },
+        {
+          "description": "Helyezd el a kijelölt területen.",
+          "completed": false
+        }
+      ]
+    },
+    {
+      "Title": "Objektum eladása",
+      "completed": false,
+      "steps": [
+        {
+          "description": "Válassz ki egy meglévő objektumot.",
+          "completed": false
+        },
+        {
+          "description": "Nyomd meg a törlés/eladás gombot.",
+          "completed": false
+        }
+      ]
+    },
+    {
+      "Title": "Terület formázása",
+      "completed": false,
+      "steps": [
+        {
+          "description": "Nyisd meg a terepformázó eszközt.",
+          "completed": false
+        },
+        {
+          "description": "Emeld meg a terepet.",
+          "completed": false
+        },
+        {
+          "description": "Simítsd le a terepet.",
+          "completed": false
+        }
+      ]
+    }
+  ]
+}

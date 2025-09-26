@@ -9,7 +9,7 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using UnityEngine.XR.Interaction.Toolkit;
 
-public class InfoHub : MonoBehaviour
+public class InfoHub_old : MonoBehaviour
 {
     [SerializeField] MainCategory[] _mainCategories;
     public static List<MainCategory> mainCategories;

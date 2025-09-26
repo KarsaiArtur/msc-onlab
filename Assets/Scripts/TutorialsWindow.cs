@@ -49,7 +49,7 @@ public class TutorialsWindow : Window
         {
             var newTutorialLevel = Instantiate(tutorialLevelPrefab);
             newTutorialLevel.transform.SetParent(tutorialsDataPanel.transform);
-            ResetTransform(newTutorialLevel.transform, tutorialLevelPrefab.transform);
+            Utilities.ResetTransform(newTutorialLevel.transform, tutorialLevelPrefab.transform);
             newTutorialLevel.initializeTutorialLevel(scene, TutorialLevelStatus.Incompleted);
             tutorialLevels.Add(newTutorialLevel);
         }
@@ -57,7 +57,7 @@ public class TutorialsWindow : Window
         {
             var newTutorialLevel = Instantiate(tutorialLevelPrefab);
             newTutorialLevel.transform.SetParent(tutorialsDataPanel.transform);
-            ResetTransform(newTutorialLevel.transform, tutorialLevelPrefab.transform);
+            Utilities.ResetTransform(newTutorialLevel.transform, tutorialLevelPrefab.transform);
             newTutorialLevel.initializeTutorialLevel(scene, TutorialLevelStatus.Locked);
             tutorialLevels.Add(newTutorialLevel);
         }
@@ -66,7 +66,7 @@ public class TutorialsWindow : Window
         {
             var newTutorial = Instantiate(tutorialPrefab);
             newTutorial.transform.SetParent(tutorialsPanel.transform);
-            ResetTransform(newTutorial.transform, tutorialPrefab.transform);
+            Utilities.ResetTransform(newTutorial.transform, tutorialPrefab.transform);
             newTutorial.initializeTutorial(item, tutorialScenes, lockedScenes);
             tutorials.Add(newTutorial);
             newTutorial.GetComponent<Button>().onClick.AddListener(() => onClick(newTutorial));
@@ -114,16 +114,9 @@ public class TutorialsWindow : Window
         }
     }
 
-    void ResetTransform(Transform transform, Transform changeTo)
-    {
-        transform.transform.localScale = changeTo.localScale;
-        transform.transform.localRotation = changeTo.localRotation;
-        transform.transform.localPosition = changeTo.localPosition;
-    }
-
     public void CreateOrUpdateTutorials(string tutorialItemCategory)
     {
-        var items = InfoHub.mainCategories.Where((e) => e.GetName().Equals(tutorialItemCategory)).First().GetItems().ToList();
+        var items = InfoHub_old.mainCategories.Where((e) => e.GetName().Equals(tutorialItemCategory)).First().GetItems().ToList();
 
         initializeOrUpdateTutorials(items);
     }

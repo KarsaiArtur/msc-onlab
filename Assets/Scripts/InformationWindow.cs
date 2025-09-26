@@ -11,7 +11,7 @@ public class InformationsWindow : Window
 
     void Start()
     {
-        foreach (var mainCategory in InfoHub.mainCategories)
+        foreach (var mainCategory in InfoHub_old.mainCategories)
         {
             var newMainCategory = Instantiate(mainCategory);
             newMainCategory.transform.SetParent(mainCategoriesPanel);

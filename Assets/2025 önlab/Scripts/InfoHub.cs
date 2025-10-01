@@ -41,7 +41,8 @@ public class InfoHub : MonoBehaviour
 
     public void SetView(InfoHubView view)
     {   
-        var elements =  tutorials.Select((tutorial) => tutorial as IHViewElement).ToList();
-        view.BuildView(background.transform, elements, new IHListViewData());
+        var tutorial = HttpService.Instance.LoadTutorialFromJsonById(1);
+        var elements =  tutorial.tasks[0].steps.Select((step) => step as IHViewElement).ToList();
+        view.BuildView(background.transform, elements);
     }
 }

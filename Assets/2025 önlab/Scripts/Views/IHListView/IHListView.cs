@@ -11,7 +11,7 @@ public class IHListView : InfoHubView
     [SerializeField] IHListViewRow rowPrefab;
     [SerializeField] Transform listPanel;
 
-    public override void BuildView(Transform parent, List<IHViewElement> elementList, InfoHubViewData data)
+    public override void BuildView(Transform parent, List<IHViewElement> elementList)
     {
         elementList ??= new List<IHViewElement>();
         var transformCopy = Utilities.CopyTransform(transform);
@@ -26,14 +26,4 @@ public class IHListView : InfoHubView
             instance.BuildRow(element);
         }
     }
-
-    public override void SetOnSelect(Button button, UnityAction onSelect)
-    {
-        base.SetOnSelect(button, onSelect);
-        selectButton.onClick.AddListener(onSelect);
-    }
-}
-
-public class IHListViewData : InfoHubViewData
-{
 }

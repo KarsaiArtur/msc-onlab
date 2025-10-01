@@ -317,7 +317,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   views:
   - {fileID: 2532557307938836271, guid: 95aff20520d3e4c4da794788ac5d798e, type: 3}
-  - {fileID: 8892861570961004830, guid: 4a819dc0acc287449a97553b0644bd5b, type: 3}
+  - {fileID: 2228505608163915149, guid: 4a819dc0acc287449a97553b0644bd5b, type: 3}
   infoHub: {fileID: 6130593371054000778}
   menuButtonPrefab: {fileID: 1037112030218518749, guid: c7dbf77484cc2c24eb3ec228fac1558f,
     type: 3}

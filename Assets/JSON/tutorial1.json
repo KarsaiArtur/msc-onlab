@@ -8,7 +8,8 @@
       "steps": [
         {
           "description": "Nyisd meg az építőmenüt.",
-          "completed": false
+          "completed": false,
+          "imagePath": "https://www.skyweaver.net/images/media/wallpapers/wallpaper2.jpg"
         },
         {
           "description": "Válassz ki egy objektumot.",

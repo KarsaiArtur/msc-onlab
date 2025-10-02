@@ -60,11 +60,11 @@ public class LevitateGrabInteractable : XRGrabInteractable
         return Math.Round(angle / 90) % 2 == 0 && (thumbstickValue.x != 0 || thumbstickValue.y != 0);
     }
 
-    protected override void OnSelectExited(XRBaseInteractor interactor)
+    protected override void OnSelectExited(SelectExitEventArgs args)
     {
-        base.OnSelectExited(interactor);
+        base.OnSelectExited(args);
 
-        if (rb != null)
+        if (!args.isCanceled && rb != null)
         {
             rb.isKinematic = true;
             rb.velocity = Vector3.zero;
@@ -74,9 +74,9 @@ public class LevitateGrabInteractable : XRGrabInteractable
         }
     }
 
-    protected override void OnSelectEntered(XRBaseInteractor interactor)
+    protected override void OnSelectEntered(SelectEnterEventArgs args)
     {
-        base.OnSelectEntered(interactor);
+        base.OnSelectEntered(args);
 
         if (rb != null)
         {

@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -18,6 +20,12 @@ public class IHTutorialRow : IHListViewRow
         {
             Debug.LogError("IHTutorialRow csak IHTutorial elemekkel használható!");
         }
+    }
+
+    public override List<IHViewElement> GetElements()
+    {
+        var tutorials = HttpService.Instance.LoadTutorialTitlesFromJson("tutorial0");
+        return tutorials.Select((step) => step as IHViewElement).ToList();
     }
 
     private void BuildRow(IHTutorial tutorial)

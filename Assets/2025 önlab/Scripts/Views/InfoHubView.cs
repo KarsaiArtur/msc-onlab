@@ -17,4 +17,6 @@ public abstract class InfoHubView : MonoBehaviour
         selectButton.transform.GetChild(0).GetComponent<Image>().sprite = buttonIcon;
         selectButton.onClick.AddListener(onSelect);
     }
+
+    public abstract List<IHViewElement> GetElements();
 }

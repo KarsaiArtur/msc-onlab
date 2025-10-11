@@ -13,6 +13,8 @@ TagManager:
   - Terrain
   - TutorialController
   - InteractiveObject
+  - InfoPopup
+  - ui
   layers:
   - Default
   - TransparentFX
@@ -20,7 +22,7 @@ TagManager:
   - 
   - Water
   - UI
-  - 
+  - CustomLayer
   - 
   - 
   - 

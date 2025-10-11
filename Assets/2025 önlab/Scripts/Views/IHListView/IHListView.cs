@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
@@ -17,7 +18,7 @@ public class IHListView : InfoHubView
         var transformCopy = Utilities.CopyTransform(transform);
         transform.SetParent(parent);
         Utilities.ResetTransformFromCopy(transform, transformCopy);
-        
+
         foreach (var element in elementList)
         {
             var instance = Instantiate(rowPrefab);
@@ -25,5 +26,10 @@ public class IHListView : InfoHubView
             Utilities.ResetTransform(instance.transform, rowPrefab.transform);
             instance.BuildRow(element);
         }
+    }
+    
+    public override List<IHViewElement> GetElements()
+    {
+        return rowPrefab.GetElements();
     }
 }

@@ -25,4 +25,9 @@ public class IHStepView : InfoHubView
     {
 
     }
+
+    public override List<IHViewElement> GetElements()
+    {
+        throw new System.NotImplementedException();
+    }
 }

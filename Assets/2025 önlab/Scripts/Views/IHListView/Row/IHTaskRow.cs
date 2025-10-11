@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -17,6 +19,12 @@ public class IHTaskRow : IHListViewRow
         {
             Debug.LogError("IHTaskRow csak IHTask elemekkel használható!");
         }
+    }
+
+    public override List<IHViewElement> GetElements()
+    {
+        var tutorial = HttpService.Instance.LoadTutorialFromJsonById(1);
+        return tutorial.tasks.Select((step) => step as IHViewElement).ToList();
     }
 
     private void buildRow(IHTask task)

@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.IO;
 using Newtonsoft.Json;
@@ -34,21 +35,35 @@ public class HttpService
         }
     }
 
-    public IHTutorial LoadTutorialFromJsonById(int id)
+    public IHTutorial LoadTutorialFromJsonById(string id)
     {
-        string path = Path.Combine(Application.dataPath, $"JSON/tutorial{id}.json");
+        string path = Path.Combine(Application.dataPath, $"JSON/tutorial-{id}.json");
 
         if (File.Exists(path))
         {
             using (StreamReader r = new StreamReader(path))
             {
                 string json = r.ReadToEnd();
-                return JsonConvert.DeserializeObject<IHTutorial>(json);
+                var tutorial = JsonConvert.DeserializeObject<IHTutorial>(json);
+                TutorialEditorManager.Instance.LoadTutorial(tutorial);
+                return tutorial;
             }
         }
         else
         {
             throw new FileNotFoundException("A json fájl nem található!", path);
+        }
+    }
+
+    public void SaveTutorial()
+    {
+        var currentTutorial = TutorialEditorManager.Instance.SaveTutorial();
+        string path = Path.Combine(Application.dataPath, $"JSON/tutorial{currentTutorial.id}.json");
+
+        using (StreamWriter r = new StreamWriter(path))
+        {
+            string json = JsonConvert.SerializeObject(currentTutorial);
+            r.Write(json);
         }
     }
 }

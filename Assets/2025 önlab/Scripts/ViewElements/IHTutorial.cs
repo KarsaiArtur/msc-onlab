@@ -7,5 +7,6 @@ public class IHTutorial : IHViewElement
     public List<IHTask>? tasks { get; set; } = new List<IHTask>();
     public string title { get; set; }
     public bool completed { get; set; } = false ;
-    public int id { get; set; }
+    public string id { get; set; }
+    public List<TutorialObjectData> tutorialObjects { get; set; }
 }

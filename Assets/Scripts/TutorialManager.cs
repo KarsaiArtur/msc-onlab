@@ -6,9 +6,9 @@ using UnityEngine.SceneManagement;
 using UnityEngine.XR.Hands;
 using UnityEngine.XR.Management;
 
-public class TutorialManager : MonoBehaviour
+public class TutorialManager_old : MonoBehaviour
 {
-    static public TutorialManager instance;
+    static public TutorialManager_old instance;
     public Dictionary<string, Dictionary<string, TutorialLevelStatus>> tutorialProgression;
     public (string, string) currentTutorial;
     public Dictionary<string, object> currentTutorialItemProperties;

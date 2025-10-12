@@ -23,14 +23,14 @@ public class TutorialLevel : MonoBehaviour
             if(currentStatus == TutorialLevelStatus.Locked)
                 return;
 
-            TutorialManager.instance.LoadScene(scene, currentTutorial);
+            TutorialManager_old.instance.LoadScene(scene, currentTutorial);
         });
     }
 
     
     public void setCurrentTutorialLevelStatuses(Tutorial tutorial){
         currentTutorial = tutorial;
-        setStatus(TutorialManager.instance.tutorialProgression[tutorial.item.GetName()][levelName.text]);
+        setStatus(TutorialManager_old.instance.tutorialProgression[tutorial.item.GetName()][levelName.text]);
     }
 
     public void setStatus(TutorialLevelStatus newStatus){
@@ -51,7 +51,7 @@ public class TutorialLevel : MonoBehaviour
         }
         
         if(currentTutorial != null){
-            TutorialManager.instance.tutorialProgression[currentTutorial.item.GetName()][levelName.text] = newStatus;
+            TutorialManager_old.instance.tutorialProgression[currentTutorial.item.GetName()][levelName.text] = newStatus;
         }
     }
 }

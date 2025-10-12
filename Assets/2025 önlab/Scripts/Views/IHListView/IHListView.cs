@@ -11,20 +11,19 @@ public class IHListView : InfoHubView
     [SerializeField] string title;
     [SerializeField] IHListViewRow rowPrefab;
     [SerializeField] Transform listPanel;
+    List<IHListViewRow> rowInstances;
 
-    public override void BuildView(Transform parent, List<IHViewElement> elementList)
+    public override void BuildView(List<IHViewElement> elementList)
     {
         elementList ??= new List<IHViewElement>();
-        var transformCopy = Utilities.CopyTransform(transform);
-        transform.SetParent(parent);
-        Utilities.ResetTransformFromCopy(transform, transformCopy);
+        rowInstances ??= new List<IHListViewRow>();
 
         foreach (var element in elementList)
         {
-            var instance = Instantiate(rowPrefab);
-            instance.transform.SetParent(listPanel);
+            var instance = Instantiate(rowPrefab, listPanel);
             Utilities.ResetTransform(instance.transform, rowPrefab.transform);
             instance.BuildRow(element);
+            rowInstances.Add(instance);
         }
     }
     

@@ -7,18 +7,16 @@ public class InfoHubMenu : MonoBehaviour
 {
     [SerializeField] List<InfoHubView> views = new List<InfoHubView>();
     [SerializeField] InfoHub infoHub;
-    [SerializeField] Button menuButtonPrefab;
+    [SerializeField] SwitchViewButton menuButtonPrefab;
+    InfoHubView currentView;
 
 
     void Start()
     {
         foreach (var view in views)
         {
-            var tempView = Instantiate(view);
-            var viewButton = Instantiate(menuButtonPrefab);
-            viewButton.gameObject.transform.SetParent(gameObject.transform);
+            var viewButton = Instantiate(menuButtonPrefab, gameObject.transform);
             Utilities.ResetTransform(viewButton.transform, view.transform);
-            tempView.SetOnSelect(viewButton, () => infoHub.SetView(tempView));
         }
     }
 }

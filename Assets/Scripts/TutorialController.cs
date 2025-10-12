@@ -18,7 +18,7 @@ public class TutorialController : MonoBehaviour
                 tasks[i].tutorialController = this;
             }
         }
-        TutorialManager.instance.currentTutorialController = this;
+        TutorialManager_old.instance.currentTutorialController = this;
     }
 
     public void TaskDone()
@@ -29,7 +29,7 @@ public class TutorialController : MonoBehaviour
             tasks[currentTaskIndex - 1].RaiseChange();
             if (currentTaskIndex >= tasks.Count)
             {
-                TutorialManager.instance.CompleteCurrentTutorial();
+                TutorialManager_old.instance.CompleteCurrentTutorial();
             }
             TaskDone();
         }

@@ -15,12 +15,8 @@ public class IHTaskStepView : IHStepView
     int lastStepIndex = 0;
     IHTaskStep currentElement;
 
-    public override void BuildView(Transform parent, List<IHViewElement> elements)
+    public override void BuildView(List<IHViewElement> elements)
     {
-        var transformCopy = Utilities.CopyTransform(transform);
-        transform.SetParent(parent);
-        Utilities.ResetTransformFromCopy(transform, transformCopy);
-
         lastStepIndex = elements.Count - 1;
         
         if (lastStepIndex + 1> 0 && elements.All(e => e is IHTaskStep))

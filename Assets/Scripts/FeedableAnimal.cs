@@ -6,7 +6,7 @@ public class FeedableAnimal : MonoBehaviour
 {
     void Awake()
     {
-        var feedableAnimal = Instantiate((GameObject)TutorialManager.instance.currentTutorialItemProperties["feedableAnimalPrefab"], transform.position, transform.rotation);
+        var feedableAnimal = Instantiate((GameObject)TutorialManager_old.instance.currentTutorialItemProperties["feedableAnimalPrefab"], transform.position, transform.rotation);
         feedableAnimal.transform.SetParent(transform);
     }
 }

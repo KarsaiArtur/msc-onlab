@@ -12,7 +12,7 @@ public class CoordManager : TutorialTask
     {
         CreateCoords();
         Initialize();
-        preferredTerrainType = (TerrainType)TutorialManager.instance.currentTutorialItemProperties["preferredTerrainType"];
+        preferredTerrainType = (TerrainType)TutorialManager_old.instance.currentTutorialItemProperties["preferredTerrainType"];
 
         TerrainTypeMethods.terrainTypeSprites.AddRange(terrainTypeSprites);
         goal = (width - 1) * (height - 1);

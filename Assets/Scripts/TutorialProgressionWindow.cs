@@ -18,11 +18,11 @@ public class TutorialProgressionWindow : Window
 
     private void Start()
     {
-        if (TutorialManager.instance.currentTutorialController != null)
+        if (TutorialManager_old.instance.currentTutorialController != null)
         {
             UpdateWindow(null, null);
 
-            foreach (var task in TutorialManager.instance.currentTutorialController.tasks)
+            foreach (var task in TutorialManager_old.instance.currentTutorialController.tasks)
             {
                 task.ProgressChanged += UpdateWindow;
             }
@@ -33,10 +33,10 @@ public class TutorialProgressionWindow : Window
 
     public void UpdateWindow(object sender, EventArgs e)
     {
-        var tutorialController = TutorialManager.instance.currentTutorialController;
+        var tutorialController = TutorialManager_old.instance.currentTutorialController;
         descriptionText.text = tutorialController.GetDescription();
-        foodImage.sprite = ((AnimalFood)TutorialManager.instance.currentTutorialItemProperties["foodPrefab"]).foodIcon;
-        terrainImage.sprite = ((TerrainType)TutorialManager.instance.currentTutorialItemProperties["preferredTerrainType"]).GetIcon();
+        foodImage.sprite = ((AnimalFood)TutorialManager_old.instance.currentTutorialItemProperties["foodPrefab"]).foodIcon;
+        terrainImage.sprite = ((TerrainType)TutorialManager_old.instance.currentTutorialItemProperties["preferredTerrainType"]).GetIcon();
         tutorialProgText.text = "Tutorial progression: " + tutorialController.GetTutorialProg();
         taskProgText.text = "Task progression: " + tutorialController.GetTaskProg();
     }

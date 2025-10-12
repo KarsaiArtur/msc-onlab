@@ -9,6 +9,7 @@ public class InfoHub : MonoBehaviour
     [SerializeField] InfoHubView viewInstance;
     XRGrabInteractable xRGrabInteractable;
     static List<IHTutorial> tutorials;
+    [SerializeField] InfoHubViewHandler viewHandler;
 
     public void OnGrab(SelectEnterEventArgs args)
     {
@@ -34,14 +35,19 @@ public class InfoHub : MonoBehaviour
     void Awake()
     {
         xRGrabInteractable = GetComponentInParent<XRGrabInteractable>();
-        if (tutorials == null) {
+        if (tutorials == null)
+        {
             tutorials ??= HttpService.Instance.LoadTutorialTitlesFromJson("tutorials");
         }
     }
 
-    public void SetView(InfoHubView view)
+    public void ChangeView(InfoHubView view)
     {
-        var elements =  view.GetElements();
-        view.BuildView(background.transform, elements);
+        viewHandler.SetView(view);
+    }
+    
+    public void SaveTutorial()
+    {
+        HttpService.Instance.SaveTutorial();
     }
 }

@@ -14,16 +14,16 @@ public class Tutorial : MonoBehaviour
 
     tutorialName.text = item.GetName();
 
-    if (!TutorialManager.instance.tutorialProgression.ContainsKey(tutorialName.text))
+    if (!TutorialManager_old.instance.tutorialProgression.ContainsKey(tutorialName.text))
     {
-      TutorialManager.instance.tutorialProgression[tutorialName.text] = new Dictionary<string, TutorialLevelStatus>();
+      TutorialManager_old.instance.tutorialProgression[tutorialName.text] = new Dictionary<string, TutorialLevelStatus>();
       foreach (var scene in scenes)
       {
-        TutorialManager.instance.tutorialProgression[tutorialName.text][scene] = TutorialLevelStatus.Incompleted;
+        TutorialManager_old.instance.tutorialProgression[tutorialName.text][scene] = TutorialLevelStatus.Incompleted;
       }
       foreach (var scene in lockedScenes)
       {
-        TutorialManager.instance.tutorialProgression[tutorialName.text][scene] = TutorialLevelStatus.Locked;
+        TutorialManager_old.instance.tutorialProgression[tutorialName.text][scene] = TutorialLevelStatus.Locked;
       }
     }
   }

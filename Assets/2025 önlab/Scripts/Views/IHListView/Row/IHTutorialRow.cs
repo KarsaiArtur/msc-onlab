@@ -8,7 +8,7 @@ public class IHTutorialRow : IHListViewRow
 {
     [SerializeField] TextMeshProUGUI title;
     [SerializeField] Button downloadButton;
-    int id;
+    string id;
 
     public override void BuildRow(IHViewElement element)
     {

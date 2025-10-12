@@ -34,6 +34,11 @@ public class ObjectManager : MonoBehaviour
         return IHTutorialObjects;
     }
 
+    public List<TutorialObject> GetAllPlacedObjects()
+    {
+        return tutorialObjects;
+    }
+
     public void TurnOfAll(TutorialObject tutorialObject = null)
     {
         foreach (var obj in tutorialObjects)

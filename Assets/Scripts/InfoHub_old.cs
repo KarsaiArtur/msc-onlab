@@ -85,7 +85,7 @@ public class InfoHub_old : MonoBehaviour
 
     public void OnGrab()
     {
-        TutorialManager.instance.grabbedInfoHub = this;
+        TutorialManager_old.instance.grabbedInfoHub = this;
         foreach (var window in windows)
         {
             window.OnGrab();

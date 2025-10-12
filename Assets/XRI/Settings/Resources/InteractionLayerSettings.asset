@@ -21,6 +21,7 @@ MonoBehaviour:
   - TerrainTool
   - InteractiveObject
   - UI
+  - HoldableByPlayer
   - 
   - 
   - 

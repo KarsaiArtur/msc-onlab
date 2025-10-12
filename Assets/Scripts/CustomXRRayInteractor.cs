@@ -6,14 +6,27 @@ using UnityEngine.XR.Interaction.Toolkit;
 public class CustomXRRayInteractor : XRRayInteractor
 {
     [SerializeField] List<string> notForceGrabTags = new();
+    [SerializeField] SelectTransformGizmo selectTransformGizmo;
 
-    protected override void OnSelectEntered(XRBaseInteractable interactable)
+    public Ray GetRay()
     {
-        if (!notForceGrabTags.Contains(interactable.tag))
+        Transform origin = transform;
+        return new Ray(origin.position, origin.forward);
+    }
+
+    protected override void OnSelectEntered(SelectEnterEventArgs args)
+    {
+        var interactable = args.interactableObject as XRBaseInteractable;
+        if (interactable != null && !notForceGrabTags.Contains(interactable.tag))
         {
             attachTransform.position = transform.position;
         }
 
-        base.OnSelectEntered(interactable);
+        if (interactable != null && interactable.CompareTag("InteractiveObject") && selectTransformGizmo != null)
+        {
+            selectTransformGizmo.DisableRuntimeTransformGameObj();
+        }
+
+        base.OnSelectEntered(args);
     }
 }

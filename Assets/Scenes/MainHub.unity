@@ -481,6 +481,132 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!1 &387255070
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 387255072}
+  - component: {fileID: 387255071}
+  m_Layer: 0
+  m_Name: SelectTransformGizmo
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &387255071
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 387255070}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 821ff3961e6f3094886bd61bfb288dab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  useActionLeft:
+    m_UseReference: 0
+    m_Action:
+      m_Name: Use Action Left
+      m_Type: 0
+      m_ExpectedControlType: 
+      m_Id: 3d7bb842-dbd1-48f5-bceb-2826ac967f5f
+      m_Processors: 
+      m_Interactions: 
+      m_SingletonActionBindings:
+      - m_Name: 
+        m_Id: 85779933-6fca-4c34-a8b2-105b497b59c8
+        m_Path: <XRController>{LeftHand}/trigger
+        m_Interactions: 
+        m_Processors: 
+        m_Groups: 
+        m_Action: Use Action Left
+        m_Flags: 0
+      m_Flags: 0
+    m_Reference: {fileID: 0}
+  useActionRight:
+    m_UseReference: 0
+    m_Action:
+      m_Name: Use Action Right
+      m_Type: 0
+      m_ExpectedControlType: 
+      m_Id: 46217ce6-5540-4f0a-8bb0-23021d1c8d87
+      m_Processors: 
+      m_Interactions: 
+      m_SingletonActionBindings:
+      - m_Name: 
+        m_Id: 78b93acd-a850-44b3-9bb7-093ed7561a6a
+        m_Path: <XRController>{RightHand}/trigger
+        m_Interactions: 
+        m_Processors: 
+        m_Groups: 
+        m_Action: Use Action Right
+        m_Flags: 0
+      m_Flags: 0
+    m_Reference: {fileID: 0}
+  thumbstickActionLeft:
+    m_UseReference: 0
+    m_Action:
+      m_Name: Thumbstick Action Left
+      m_Type: 0
+      m_ExpectedControlType: 
+      m_Id: 6b014cf6-66ea-440f-8381-27e4aee6f1c4
+      m_Processors: 
+      m_Interactions: 
+      m_SingletonActionBindings:
+      - m_Name: 
+        m_Id: 92b8808c-3f45-4878-baac-dff8081abd01
+        m_Path: <XRController>{LeftHand}/joystick
+        m_Interactions: 
+        m_Processors: 
+        m_Groups: 
+        m_Action: Thumbstick Action Left
+        m_Flags: 0
+      m_Flags: 0
+    m_Reference: {fileID: 0}
+  thumbstickActionRight:
+    m_UseReference: 0
+    m_Action:
+      m_Name: Thumbstick Action Right
+      m_Type: 0
+      m_ExpectedControlType: 
+      m_Id: 78ab1a2f-2364-4f89-be9e-a509b457dfbd
+      m_Processors: 
+      m_Interactions: 
+      m_SingletonActionBindings:
+      - m_Name: 
+        m_Id: 90c775f3-f7a3-402c-bd11-9ff4c0d2b934
+        m_Path: <XRController>{RightHand}/joystick
+        m_Interactions: 
+        m_Processors: 
+        m_Groups: 
+        m_Action: Thumbstick Action Right
+        m_Flags: 0
+      m_Flags: 0
+    m_Reference: {fileID: 0}
+  xrRayInteractorLeft: {fileID: 798566582}
+  xrRayInteractorRight: {fileID: 738916491}
+--- !u!4 &387255072
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 387255070}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 13.008796, y: 0.5151533, z: 4.18118}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &410087039
 GameObject:
   m_ObjectHideFlags: 0
@@ -599,6 +725,74 @@ MonoBehaviour:
   m_LightCookieSize: {x: 1, y: 1}
   m_LightCookieOffset: {x: 0, y: 0}
   m_SoftShadowQuality: 1
+--- !u!1001 &594731648
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 2670546362281407069, guid: 63e134dee1671e84fb93dc907ed658a4,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.7094837
+      objectReference: {fileID: 0}
+    - target: {fileID: 2670546362281407069, guid: 63e134dee1671e84fb93dc907ed658a4,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.726
+      objectReference: {fileID: 0}
+    - target: {fileID: 2670546362281407069, guid: 63e134dee1671e84fb93dc907ed658a4,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.8533969
+      objectReference: {fileID: 0}
+    - target: {fileID: 2670546362281407069, guid: 63e134dee1671e84fb93dc907ed658a4,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2670546362281407069, guid: 63e134dee1671e84fb93dc907ed658a4,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2670546362281407069, guid: 63e134dee1671e84fb93dc907ed658a4,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2670546362281407069, guid: 63e134dee1671e84fb93dc907ed658a4,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2670546362281407069, guid: 63e134dee1671e84fb93dc907ed658a4,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2670546362281407069, guid: 63e134dee1671e84fb93dc907ed658a4,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2670546362281407069, guid: 63e134dee1671e84fb93dc907ed658a4,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7962733871361365488, guid: 63e134dee1671e84fb93dc907ed658a4,
+        type: 3}
+      propertyPath: m_Name
+      value: Cube
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 63e134dee1671e84fb93dc907ed658a4, type: 3}
 --- !u!1 &649593674
 GameObject:
   m_ObjectHideFlags: 0
@@ -912,6 +1106,21 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: LeftHand Custom Ray Interactor
+      objectReference: {fileID: 0}
+    - target: {fileID: 3695917857242776274, guid: d163f134de43ed74482f4c97235aab1b,
+        type: 3}
+      propertyPath: selectTransformGizmo
+      value: 
+      objectReference: {fileID: 387255071}
+    - target: {fileID: 3695917857242776274, guid: d163f134de43ed74482f4c97235aab1b,
+        type: 3}
+      propertyPath: notForceGrabTags.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 3695917857242776274, guid: d163f134de43ed74482f4c97235aab1b,
+        type: 3}
+      propertyPath: notForceGrabTags.Array.data[2]
+      value: Selectable
       objectReference: {fileID: 0}
     - target: {fileID: 5283168737655188860, guid: d163f134de43ed74482f4c97235aab1b,
         type: 3}
@@ -2128,6 +2337,11 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2572532037624112007, guid: a0df80050f8442e45b2d47e74c66f156,
+        type: 3}
+      propertyPath: selectTransformGizmo
+      value: 
+      objectReference: {fileID: 387255071}
     - target: {fileID: 7233093297128823098, guid: a0df80050f8442e45b2d47e74c66f156,
         type: 3}
       propertyPath: m_Name
@@ -2203,6 +2417,12 @@ PrefabInstance:
       propertyPath: m_Name
       value: Info Hub Spawner
       objectReference: {fileID: 0}
+    - target: {fileID: 6455455556915747406, guid: 581fa1366dc26514f8b4c4f1b0fb1516,
+        type: 3}
+      propertyPath: objectPrefab
+      value: 
+      objectReference: {fileID: 8016972773828644733, guid: b51f2c166bc479743b6d465e501a040f,
+        type: 3}
     - target: {fileID: 8253709106691393460, guid: 581fa1366dc26514f8b4c4f1b0fb1516,
         type: 3}
       propertyPath: m_LocalPosition.x
@@ -2273,3 +2493,5 @@ SceneRoots:
   - {fileID: 1964602102}
   - {fileID: 649593676}
   - {fileID: 1602475431}
+  - {fileID: 387255072}
+  - {fileID: 594731648}

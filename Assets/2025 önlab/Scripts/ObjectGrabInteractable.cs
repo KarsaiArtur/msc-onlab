@@ -53,7 +53,7 @@ public class ObjectGrabInteractable : XRGrabInteractable
             }
         }
 
-        transform.rotation = Quaternion.Euler(0, yRotation, 0);
+        transform.rotation = Quaternion.Euler(transform.rotation.eulerAngles.x, yRotation, transform.rotation.eulerAngles.z);
     }
 
     private bool IsRotating(Vector2 thumbstickValue)
@@ -69,7 +69,7 @@ public class ObjectGrabInteractable : XRGrabInteractable
             rb.velocity = Vector3.zero;
             rb.angularVelocity = Vector3.zero;
             rb.constraints = RigidbodyConstraints.FreezeAll;
-            transform.rotation = Quaternion.Euler(0, yRotation, 0);
+            transform.rotation = Quaternion.Euler(transform.rotation.eulerAngles.x, yRotation, transform.rotation.eulerAngles.z);
         }
         else
         {

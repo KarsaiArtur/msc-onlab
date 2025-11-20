@@ -5,38 +5,12 @@
     {
       "Title": "Állat vásárlása",
       "completed": false,
-      "steps": [
-        {
-          "description": "Nyisd meg az állatmenüt.",
-          "completed": false
-        },
-        {
-          "description": "Válassz ki egy állatot.",
-          "completed": false
-        },
-        {
-          "description": "Helyezd el a kifutóban.",
-          "completed": false
-        }
-      ]
+      "description": "Válassz ki egy állatot."
     },
     {
       "Title": "Állat boldogsága",
       "completed": false,
-      "steps": [
-        {
-          "description": "Ellenőrizd az állat boldogságát.",
-          "completed": false
-        },
-        {
-          "description": "Adj neki megfelelő élelmet.",
-          "completed": false
-        },
-        {
-          "description": "Biztosíts neki játékot vagy társat.",
-          "completed": false
-        }
-      ]
+      "description": "Ellenőrizd az állat boldogságát."
     }
   ]
 }

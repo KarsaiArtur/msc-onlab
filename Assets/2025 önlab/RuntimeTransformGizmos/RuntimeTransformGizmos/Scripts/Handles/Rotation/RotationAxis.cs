@@ -34,9 +34,9 @@ namespace RuntimeHandle
             MeshRenderer mr = o.AddComponent<MeshRenderer>();
             mr.material = _material;
             MeshFilter mf = o.AddComponent<MeshFilter>();
-            mf.mesh = MeshUtils.CreateTorus(2f, .02f, 32, 6);
+            mf.mesh = MeshUtils.CreateTorus(2f, .05f, 32, 6);
             MeshCollider mc = o.AddComponent<MeshCollider>();
-            mc.sharedMesh = MeshUtils.CreateTorus(2f, .1f, 32, 6);
+            mc.sharedMesh = MeshUtils.CreateTorus(2f, .2f, 32, 6);
             o.transform.localRotation = Quaternion.FromToRotation(Vector3.up, _axis);
             return this;
         }
@@ -77,7 +77,7 @@ namespace RuntimeHandle
             }
 
             _arcMesh = MeshUtils.CreateArc(transform.position, hitPoint, _rotatedAxis, 2, angleRadians, Mathf.Abs(Mathf.CeilToInt(angleDegrees)) + 1);
-            DrawArc();
+            //DrawArc();
 
             base.Interact(p_previousPosition);
         }

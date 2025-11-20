@@ -9,43 +9,43 @@ using UnityEngine.UI;
 
 public class IHTaskStepView : IHStepView
 {
-    int currentStepIndex = 0;
-    int stepsDone = 0;
+    int currentTaskIndex = 0;
+    int tasksDone = 0;
     [SerializeField] Image targetImage;
-    int lastStepIndex = 0;
-    IHTaskStep currentElement;
+    int lastTaskIndex = 0;
+    IHTask currentElement;
 
     public override void BuildView(List<IHViewElement> elements)
     {
-        lastStepIndex = elements.Count - 1;
+        lastTaskIndex = elements.Count - 1;
         
-        if (lastStepIndex + 1> 0 && elements.All(e => e is IHTaskStep))
+        if (lastTaskIndex + 1> 0 && elements.All(e => e is IHTask))
         {
             this.elements = elements;
-            doneButton.onClick.AddListener(() => TaskDone());
+            doneButton.onClick.AddListener(() => TutorialDone());
 
             backwardButton.onClick.AddListener(() => Step(-1));
             forwardButton.onClick.AddListener(() => Step(1));
             extraButton.onClick.AddListener(() => LoadImage());
             
             extraButton.transform.GetChild(0).GetComponent<TextMeshProUGUI>().text = "Help";
-            allStepText.text = (lastStepIndex + 1).ToString();
+            allStepText.text = (lastTaskIndex + 1).ToString();
             
             BuildStep();
         }
         else
         {
-            Debug.LogError("IHTaskStepView csak IHTaskStep elemekkel használható!");
+            Debug.LogError("IHTaskStepView csak IHTask elemekkel használható!");
         }
     }
 
     void Step(int stepCount)
     {
-        currentStepIndex += stepCount;
+        currentTaskIndex += stepCount;
         BuildStep();
     }
 
-    void TaskDone()
+    void TutorialDone()
     {
         currentElement.completed = true;
         if (!isLastElement())
@@ -56,11 +56,11 @@ public class IHTaskStepView : IHStepView
 
     void BuildStep()
     {
-        currentElement = elements[currentStepIndex] as IHTaskStep;
+        currentElement = elements[currentTaskIndex] as IHTask;
         descriptionText.text = currentElement.description;
-        currentStepText.text = (currentStepIndex + 1).ToString();
+        currentStepText.text = (currentTaskIndex + 1).ToString();
 
-        backwardButton.gameObject.SetActive(currentStepIndex > 0);
+        backwardButton.gameObject.SetActive(currentTaskIndex > 0);
         forwardButton.gameObject.SetActive(!isLastElement());
         extraButton.interactable = currentElement.imagePath != null;
         doneButton.interactable = !currentElement.completed;
@@ -95,6 +95,6 @@ public class IHTaskStepView : IHStepView
     
     bool isLastElement()
     {
-        return currentStepIndex == lastStepIndex;
+        return currentTaskIndex == lastTaskIndex;
     }
 }

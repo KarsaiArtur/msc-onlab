@@ -24,9 +24,10 @@ using RuntimeHandle;
 using UnityEngine.InputSystem;
 using UnityEngine.XR.Interaction.Toolkit;
 using System;
+using Unity.VisualScripting;
 
 /**
- * Modified for OpenXR + Input System by GitHub Copilot
+ * Modified for OpenXR + Input System with the help of GitHub Copilot
  */
 public class SelectTransformGizmo : MonoBehaviour
 {
@@ -51,8 +52,7 @@ public class SelectTransformGizmo : MonoBehaviour
     private bool isUsingLeft = false;
     private List<HandleType> handleTypes = new() { HandleType.POSITION, HandleType.ROTATION, HandleType.SCALE };
     private float lastChangeTime = 0f;
-    private float changeInterval = 0.3f;
-
+    private float changeInterval = 0.2f;
 
     private void Start()
     {
@@ -68,8 +68,7 @@ public class SelectTransformGizmo : MonoBehaviour
         runtimeTransformHandle.autoScale = true;
         runtimeTransformHandle.autoScaleFactor = 1.0f;
         runtimeTransformGameObj.SetActive(false);
-        //runtimeTransformGameObj.GetComponent<RuntimeTransformHandle>().action += () => Test();
-        //runtimeTransformGameObj.GetComponent<RuntimeTransformHandle>().rayOrigin = xrRayInteractorLeft.transform;
+        runtimeTransformGameObj.GetComponent<RuntimeTransformHandle>().action += () => ActionRight();
     }
 
     void ActionLeft()
@@ -88,70 +87,70 @@ public class SelectTransformGizmo : MonoBehaviour
 
     void Update()
     {
-        Ray rayLeft = xrRayInteractorLeft.GetRay();
-        Ray rayRight = xrRayInteractorRight.GetRay();
-
-        highlightLeft = null;
-        highlightRight = null;
-        if (Physics.Raycast(rayLeft, out raycastHit))
+        //if (runtimeTransformGameObj.activeSelf)
         {
-            highlightLeft = raycastHit.transform;
-            if (!(highlightLeft.CompareTag("InteractiveObject") && highlightLeft != selection))
+            Ray rayLeft = xrRayInteractorLeft.GetRay();
+            Ray rayRight = xrRayInteractorRight.GetRay();
+
+            highlightLeft = null;
+            highlightRight = null;
+            if (Physics.Raycast(rayLeft, out raycastHit))
             {
-                highlightLeft = null;
+                highlightLeft = raycastHit.transform;
+                if (!(highlightLeft.CompareTag("InteractiveObject") && highlightLeft != selection))
+                {
+                    highlightLeft = null;
+                }
             }
-        }
-        if (Physics.Raycast(rayRight, out raycastHit))
-        {
-            highlightRight = raycastHit.transform;
-            if (!(highlightRight.CompareTag("InteractiveObject") && highlightRight != selection))
+            if (Physics.Raycast(rayRight, out raycastHit))
             {
-                highlightRight = null;
+                highlightRight = raycastHit.transform;
+                if (!(highlightRight.CompareTag("InteractiveObject") && highlightRight != selection))
+                {
+                    highlightRight = null;
+                }
             }
-        }
 
-        if (useActionLeft.action.WasPressedThisFrame())
-        {
-            ActionPressed(rayLeft, ref highlightLeft, ActionLeft, xrRayInteractorLeft, true);
-        }
+            if (useActionLeft.action.WasPressedThisFrame())
+            {
+                ActionPressed(rayLeft, ref highlightLeft, ActionLeft, xrRayInteractorLeft, true);
+            }
 
-        if (useActionRight.action.WasPressedThisFrame())
-        {
-            ActionPressed(rayRight, ref highlightRight, ActionRight, xrRayInteractorRight, false);
-        }
+            if (useActionRight.action.WasPressedThisFrame())
+            {
+                ActionPressed(rayRight, ref highlightRight, ActionRight, xrRayInteractorRight, false);
+            }
 
-        ChangeHandleType();
+            ChangeHandleType();
+        }
     }
 
     private void ChangeHandleType()
     {
-        if (runtimeTransformGameObj.activeSelf)
+        Vector2 thumbstickValue;
+        if (isUsingLeft)
         {
-            Vector2 thumbstickValue;
-            if (isUsingLeft)
-            {
-                thumbstickValue = thumbstickActionLeft.action.ReadValue<Vector2>();
-            }
-            else
-            {
-                thumbstickValue = thumbstickActionRight.action.ReadValue<Vector2>();
-            }
+            thumbstickValue = thumbstickActionLeft.action.ReadValue<Vector2>();
+        }
+        else
+        {
+            thumbstickValue = thumbstickActionRight.action.ReadValue<Vector2>();
+        }
 
-            if (thumbstickValue.x > 0.5f && Time.time - lastChangeTime >= changeInterval)
-            {
-                runtimeTransformHandle.type = handleTypes[(handleTypes.IndexOf(runtimeTransformHandle.type) + 1) % handleTypes.Count];
-                lastChangeTime = Time.time;
-            }
-            else if (thumbstickValue.x < -0.5f && Time.time - lastChangeTime >= changeInterval)
-            {
-                runtimeTransformHandle.type = handleTypes[(handleTypes.IndexOf(runtimeTransformHandle.type) - 1 + handleTypes.Count) % handleTypes.Count];
-                lastChangeTime = Time.time;
-            }
-            else if (Math.Abs(thumbstickValue.y) > 0.5f && Time.time - lastChangeTime >= changeInterval)
-            {
-                runtimeTransformHandle.space = runtimeTransformHandle.space == HandleSpace.LOCAL ? HandleSpace.WORLD : HandleSpace.LOCAL;
-                lastChangeTime = Time.time;
-            }
+        if (thumbstickValue.x > 0.5f && Time.time - lastChangeTime >= changeInterval)
+        {
+            runtimeTransformHandle.type = handleTypes[(handleTypes.IndexOf(runtimeTransformHandle.type) + 1) % handleTypes.Count];
+            lastChangeTime = Time.time;
+        }
+        else if (thumbstickValue.x < -0.5f && Time.time - lastChangeTime >= changeInterval)
+        {
+            runtimeTransformHandle.type = handleTypes[(handleTypes.IndexOf(runtimeTransformHandle.type) - 1 + handleTypes.Count) % handleTypes.Count];
+            lastChangeTime = Time.time;
+        }
+        else if (Math.Abs(thumbstickValue.y) > 0.5f && Time.time - lastChangeTime >= changeInterval)
+        {
+            runtimeTransformHandle.space = runtimeTransformHandle.space == HandleSpace.LOCAL ? HandleSpace.WORLD : HandleSpace.LOCAL;
+            lastChangeTime = Time.time;
         }
 
         //if (runtimeTransformGameObj.activeSelf)
@@ -190,45 +189,59 @@ public class SelectTransformGizmo : MonoBehaviour
         ApplyLayerToChildren(runtimeTransformGameObj);
         if (Physics.Raycast(ray, out raycastHit))
         {
-            if (Physics.Raycast(ray, out raycastHitHandle, Mathf.Infinity, runtimeTransformLayerMask))
+            if (runtimeTransformGameObj.activeSelf && runtimeTransformHandle.target == raycastHit.transform)
             {
-                // Handle interaction with gizmo
+                runtimeTransformGameObj.GetComponent<RuntimeTransformHandle>().action += () => action();
+                runtimeTransformGameObj.GetComponent<RuntimeTransformHandle>().rayOrigin = xrRayInteractor.transform;
+                isUsingLeft = isLeft;
             }
-            else if (highlight)
-            {
-                ObjectGrabInteractable objectGrabInteractable = raycastHit.transform.gameObject.GetComponent<ObjectGrabInteractable>();
-                if (objectGrabInteractable != null && !objectGrabInteractable.isSelected)
-                {
-                    runtimeTransformGameObj.GetComponent<RuntimeTransformHandle>().action += () => action();
-                    runtimeTransformGameObj.GetComponent<RuntimeTransformHandle>().rayOrigin = xrRayInteractor.transform;
-                    selection = raycastHit.transform;
-                    runtimeTransformHandle.target = selection;
-                    runtimeTransformGameObj.SetActive(true);
-                    highlight = null;
-                    isUsingLeft = isLeft;
-                }
-            }
-            else
-            {
-                if (selection)
-                {
-                    DisableRuntimeTransformGameObj();
-                }
-            }
+
+            //if (Physics.Raycast(ray, out raycastHitHandle, Mathf.Infinity, runtimeTransformLayerMask))
+            //{
+            //    // Handle interaction with gizmo
+            //}
+            //else if (highlight)
+            //{
+                //ObjectGrabInteractable objectGrabInteractable = raycastHit.transform.gameObject.GetComponent<ObjectGrabInteractable>();
+                //if (objectGrabInteractable != null && !objectGrabInteractable.isSelected)
+                //{
+                //    runtimeTransformGameObj.GetComponent<RuntimeTransformHandle>().action += () => action();
+                //    runtimeTransformGameObj.GetComponent<RuntimeTransformHandle>().rayOrigin = xrRayInteractor.transform;
+                //    isUsingLeft = isLeft;
+                //    //selection = raycastHit.transform;
+                //    //runtimeTransformHandle.target = selection;
+                //    //runtimeTransformGameObj.SetActive(true);
+                //    //highlight = null;
+                //}
+            //}
+            //else
+            //{
+            //    if (selection)
+            //    {
+            //        //DisableRuntimeTransformGameObj();
+            //    }
+            //}
         }
-        else
-        {
-            if (selection)
-            {
-                DisableRuntimeTransformGameObj();
-            }
-        }
+        //else
+        //{
+        //    if (selection)
+        //    {
+        //        //DisableRuntimeTransformGameObj();
+        //    }
+        //}
     }
 
     public void DisableRuntimeTransformGameObj()
     {
         selection = null;
         runtimeTransformGameObj.SetActive(false);
+    }
+
+    public void EnableRuntimeTransformGameObj(GameObject gO)
+    {
+        selection = gO.transform;
+        runtimeTransformHandle.target = selection;
+        runtimeTransformGameObj.SetActive(!runtimeTransformGameObj.activeSelf);
     }
 
     private void ApplyLayerToChildren(GameObject parentGameObj)

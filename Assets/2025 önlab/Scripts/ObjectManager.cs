@@ -7,6 +7,7 @@ public class ObjectManager : MonoBehaviour
 
     List<TutorialObject> tutorialObjects;
     [SerializeField] List<TutorialObject> tutorialObjectPrefabs;
+    [SerializeField] public TargetArea targetAreaPrefab;
     List<IHTutorialObject> IHTutorialObjects;
     static private ObjectManager instance;
     static public ObjectManager Instance

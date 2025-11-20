@@ -14,7 +14,11 @@ public class ObjectGrabInteractable : XRGrabInteractable
     public InputActionProperty rightThumbstickAction;
     Rigidbody rb;
     [SerializeField] float rotationSpeed = 1f;
-    [SerializeField] TutorialObject tutorialObject;
+    [SerializeField] InteractiveObject tutorialObject;
+    public bool isLocked = false;
+    public bool useGravity = false;
+    public bool phaseThrough = true;
+    public bool holdableByPlayer = false;
 
     private void Start()
     {
@@ -26,7 +30,7 @@ public class ObjectGrabInteractable : XRGrabInteractable
 
     private void LateUpdate()
     {
-        if (isSelected && !tutorialObject.isLocked)
+        if (isSelected && !isLocked)
         {
             Rotate();
         }
@@ -64,7 +68,7 @@ public class ObjectGrabInteractable : XRGrabInteractable
 
     private void ResetObject()
     {
-        if (!tutorialObject.useGravity)
+        if (!useGravity)
         {
             rb.velocity = Vector3.zero;
             rb.angularVelocity = Vector3.zero;
@@ -76,11 +80,11 @@ public class ObjectGrabInteractable : XRGrabInteractable
             rb.constraints = RigidbodyConstraints.None;
         }
 
-        movementType = tutorialObject.phaseThrough ? MovementType.Kinematic : MovementType.VelocityTracking;
+        movementType = phaseThrough ? MovementType.Kinematic : MovementType.VelocityTracking;
 
-        rb.useGravity = tutorialObject.useGravity;
-        rb.isKinematic = !tutorialObject.useGravity;
-        interactionLayers = tutorialObject.holdableByPlayer ? InteractionLayerMask.GetMask("InteractiveObject", "HoldableByPlayer") : InteractionLayerMask.GetMask("InteractiveObject");
+        rb.useGravity = useGravity;
+        rb.isKinematic = !useGravity;
+        interactionLayers = holdableByPlayer ? InteractionLayerMask.GetMask("InteractiveObject", "HoldableByPlayer") : InteractionLayerMask.GetMask("InteractiveObject");
     }
     
     protected override void OnSelectExited(SelectExitEventArgs args)
@@ -98,7 +102,7 @@ public class ObjectGrabInteractable : XRGrabInteractable
     {
         base.OnSelectEntered(args);
 
-        if (rb != null && !tutorialObject.isLocked)
+        if (rb != null && !isLocked)
         {
             rb.isKinematic = false;
             rb.constraints = RigidbodyConstraints.FreezeRotation;

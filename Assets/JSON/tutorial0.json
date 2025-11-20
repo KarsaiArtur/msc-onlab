@@ -5,34 +5,12 @@
     {
       "Title": "Mozgás alapjai",
       "completed": false,
-      "steps": [
-        {
-          "description": "Használd a WASD gombokat a mozgáshoz.",
-          "completed": false
-        },
-        {
-          "description": "Nézz körbe az egérrel.",
-          "completed": false
-        },
-        {
-          "description": "Ugorj a SPACE gombbal.",
-          "completed": false
-        }
-      ]
+      "description": "Használd a WASD gombokat a mozgáshoz."
     },
     {
       "Title": "Interakció",
       "completed": false,
-      "steps": [
-        {
-          "description": "Közelíts egy objektumhoz.",
-          "completed": false
-        },
-        {
-          "description": "Nyomd meg az E gombot az interakcióhoz.",
-          "completed": false
-        }
-      ]
+      "description": "Nyomd meg az E gombot az interakcióhoz."
     }
   ]
 }

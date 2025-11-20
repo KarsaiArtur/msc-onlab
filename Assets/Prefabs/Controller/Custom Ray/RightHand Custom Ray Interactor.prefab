@@ -167,6 +167,7 @@ MonoBehaviour:
   notForceGrabTags:
   - InteractiveObject
   - Animal
+  selectTransformGizmo: {fileID: 0}
 --- !u!120 &1307137163713842841
 LineRenderer:
   serializedVersion: 2

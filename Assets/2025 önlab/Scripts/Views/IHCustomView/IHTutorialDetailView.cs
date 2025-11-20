@@ -1,0 +1,138 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using TMPro;
+using UnityEngine;
+using UnityEngine.Events;
+using UnityEngine.UI;
+
+public class IHTutorialDetailView : InfoHubView
+{
+    [SerializeField] TextMeshProUGUI titleText;
+    [SerializeField] TMP_InputField tutorialNameField;
+    [SerializeField] TMP_InputField tutorialDescriptionField;
+    [SerializeField] Button saveButton;
+    [SerializeField] Button createButton;
+    [SerializeField] SwitchViewButton removeButton;
+    [SerializeField] Button startEditorButton;
+    [SerializeField] Button startTutorialButton;
+    [SerializeField] VersionWidget versionWidget;
+    private IHTutorial selectedTutorial;
+    private DateTime? serverLastModifiedAt;
+
+    void Awake()
+    {
+        tutorialNameField.onValueChanged.AddListener((value) =>
+        {
+            DisableButton(createButton, tutorialNameField.text.Length > 0);
+        });
+
+        createButton.onClick.AddListener(Save);
+        versionWidget.SetUploadAction(UploadTutorial);
+        versionWidget.SetUpdateAction(UpdateTutorial);
+        saveButton.onClick.AddListener(Save);
+
+        removeButton.AddListener(Remove);
+    }
+
+    public override void BuildView(List<IHViewElement> elements)
+    {
+        if (elements.All(e => e is IHTutorialList))
+        {
+            if (elements.Count != 0)
+            {
+                selectedTutorial = (elements[0] as IHTutorialList).downloadedTutorial;
+                serverLastModifiedAt = (elements[0] as IHTutorialList)?.lastModifiedAt;
+            }
+        }
+        else
+        {
+            Debug.LogError($"IHTutorialDetailView csak IHTutorial elemekkel használható! ${elements[0].GetType()}");
+        }
+
+        if (selectedTutorial == null)
+        {
+            selectedTutorial = new IHTutorial("", "", false);
+        }
+
+        tutorialNameField.text = selectedTutorial.title;
+        tutorialDescriptionField.text = selectedTutorial.description;
+
+        startEditorButton.gameObject.SetActive(!IsInTutorialEditor() && !IsInPlayMode() && selectedTutorial.id != null);
+        startTutorialButton.gameObject.SetActive(!IsInPlayMode() && selectedTutorial.id != null);
+        saveButton.gameObject.SetActive(!IsInPlayMode() && selectedTutorial.id != null);
+        createButton.gameObject.SetActive(!IsInTutorialEditor() && !IsInPlayMode() && selectedTutorial.id == null);
+        removeButton.gameObject.SetActive(!IsInTutorialEditor() && !IsInPlayMode() && selectedTutorial.id != null);
+
+        if (!IsInPlayMode() && selectedTutorial.id != null)
+        {
+            versionWidget.BuildWidget(serverLastModifiedAt, selectedTutorial.lastModifiedAt);
+        } else
+        {
+            versionWidget.gameObject.SetActive(false);
+        }
+
+        DisableButton(saveButton, tutorialNameField.text.Length > 0);
+        DisableButton(createButton, tutorialNameField.text.Length > 0);
+
+        titleText.text = selectedTutorial.id == null ? "Create tutorial" : "Edit tutorial";
+    }
+
+    private void DisableButton(Button button, bool enabled)
+    {
+        button.enabled = enabled;
+        var colors = button.colors;
+        colors.normalColor = enabled ? Color.white : new Color(0.7f, 0.7f, 0.7f);
+        button.colors = colors;
+    }
+
+    private void Remove()
+    {
+        HttpService.Instance.RemoveTutorialFromLocal(selectedTutorial);
+    }
+
+    private void UploadTutorial()
+    {
+        var savedTutorial = HttpService.Instance.UploadTutorial(selectedTutorial);
+        var updatedTutorial = new IHTutorialList();
+        updatedTutorial.downloadedTutorial = savedTutorial;
+        updatedTutorial.lastModifiedAt = savedTutorial.lastModifiedAt;
+        BuildView(new List<IHViewElement>(){ updatedTutorial });
+    }
+
+    private void UpdateTutorial()
+    {
+        var updatedTutorial = HttpService.Instance.LoadTutorialFromJsonById(selectedTutorial.id);
+        HttpService.Instance.SaveTutorialLocal(updatedTutorial);
+        var updatedTutorialList = new IHTutorialList();
+        updatedTutorialList.downloadedTutorial = updatedTutorial;
+        updatedTutorialList.lastModifiedAt = updatedTutorial.lastModifiedAt;
+        BuildView(new List<IHViewElement>(){ updatedTutorialList });
+    }
+
+    private void Save()
+    {
+        SetTutorialValues();
+        var savedTutorial = HttpService.Instance.SaveTutorialLocal(selectedTutorial);
+        var updatedTutorial = new IHTutorialList();
+        updatedTutorial.downloadedTutorial = savedTutorial;
+        BuildView(new List<IHViewElement>(){ updatedTutorial });
+    }
+
+    public bool IsInTutorialEditor()
+    {
+        return TutorialEditorManager.Instance.isInTutorialEditor;
+    }
+
+    public bool IsInPlayMode()
+    {
+        ///TODO
+        return false;
+    }
+
+    private void SetTutorialValues()
+    {
+        selectedTutorial.title = tutorialNameField.text;
+        selectedTutorial.description = tutorialDescriptionField.text;
+    }
+}

@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 4202397294660022671}
   - component: {fileID: 1126047332726039395}
   - component: {fileID: 6385546258066934485}
+  - component: {fileID: 3940129785813430031}
   m_Layer: 5
   m_Name: SwitchViewButton
   m_TagString: Untagged
@@ -114,6 +115,22 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 957db363791a3a84a88174c68a8e0fa7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  button: {fileID: 3940129785813430031}
+  iconImage: {fileID: 3945263366740135942}
+  linkedView: {fileID: 0}
+  defaultColor: {r: 0.16078432, g: 0.1764706, b: 0.23529412, a: 0.92156863}
+--- !u!114 &3940129785813430031
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4109232734359511477}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   m_Navigation:

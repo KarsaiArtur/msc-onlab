@@ -16,7 +16,18 @@ public abstract class InfoHubView : MonoBehaviour
         button.onClick.AddListener(onSelect);
     }
 
-    public abstract List<IHViewElement> GetElements();
+    private List<IHViewElement> elements = new();
+    
+    public virtual List<IHViewElement> GetElements()
+    {
+        return elements;
+    }
+
+    public virtual void SetElements(List<IHViewElement> elements)
+    {
+        this.elements = elements;
+    }
+
     public virtual void DestroyView()
     {
         Destroy(gameObject);

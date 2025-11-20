@@ -1,4 +1,5 @@
 
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
@@ -8,6 +9,8 @@ public class SwitchViewButton : MonoBehaviour
     [SerializeField] Button button;
     [SerializeField] Image iconImage;
     [SerializeField] InfoHubView linkedView;
+    [SerializeField] Color defaultColor;
+    private List<IHViewElement> paramElements;
 
     void Start()
     {
@@ -22,11 +25,26 @@ public class SwitchViewButton : MonoBehaviour
     public void ChangeView()
     {
         var infoHub = transform.GetComponentInParent<InfoHub>();
-        infoHub.ChangeView(linkedView);
+        infoHub.ChangeView(linkedView, paramElements);
     }
 
     public void SetIcon(Sprite icon)
     {
         iconImage.sprite = icon;
+    }
+
+    public void AddListener(UnityAction action)
+    {
+        button.onClick.AddListener(action);
+    }
+
+    public void SetSelected(bool isSelected)
+    {
+        var image = button.GetComponent<Image>();
+        image.color = isSelected ? new Color(0.3137f, 0.41f, 0.5490f, 0.92f) : defaultColor;
+    }
+    public void SetparamElements(List<IHViewElement> elements)
+    {
+        paramElements = elements;
     }
 }

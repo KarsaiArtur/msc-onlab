@@ -1,17 +1,22 @@
 
+using System.Collections.Generic;
 using UnityEngine;
 
 public class InfoHubViewHandler : MonoBehaviour 
 {
     public InfoHubView currentView;
     [SerializeField] RectTransform background;
+    [SerializeField] InfoHubView defaultView;
     
     private void Start()
     {
-        currentView = background.GetChild(0).GetComponent<InfoHubView>();
+        if (defaultView != null)
+        {
+            SetView(defaultView, null);
+        }
     }
     
-    public void SetView(InfoHubView view)
+    public void SetView(InfoHubView view, List<IHViewElement> paramElements)
     {
         currentView?.DestroyView();
 
@@ -21,6 +26,6 @@ public class InfoHubViewHandler : MonoBehaviour
         Utilities.ResetTransformFromCopy(currentView.transform, transformCopy);
         
         var elements = view.GetElements();
-        currentView.BuildView(elements);
+        currentView.BuildView(paramElements ?? elements);
     }
 }

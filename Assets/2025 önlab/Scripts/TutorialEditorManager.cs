@@ -1,6 +1,4 @@
 using System;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class TutorialEditorManager : MonoBehaviour
@@ -15,6 +13,7 @@ public class TutorialEditorManager : MonoBehaviour
     }
     public IHTutorial currentTutorial;
     public IHTutorial CurrentTutorial { get { return currentTutorial; } }
+    public bool isInTutorialEditor = false;
 
     public void LoadTutorial(IHTutorial tutorial)
     {

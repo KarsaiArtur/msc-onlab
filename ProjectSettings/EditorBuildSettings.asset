@@ -6,6 +6,9 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: "Assets/2025 \xF6nlab/Scenes/TutorialMakerHub.unity"
+    guid: 456c2d15635cd7d47bdea8b962c95d9c
+  - enabled: 0
     path: Assets/Scenes/MainHub.unity
     guid: 99c9720ab356a0642a771bea13969a05
   - enabled: 0

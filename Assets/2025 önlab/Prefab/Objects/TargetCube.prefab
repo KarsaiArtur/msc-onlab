@@ -319,7 +319,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 4385401737501480899}
         m_TargetAssemblyTypeName: InteractiveObject, Assembly-CSharp
-        m_MethodName: EnableTransformGizmo
+        m_MethodName: ToggleTransformGizmo
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -1304,6 +1304,8 @@ MonoBehaviour:
   color: {r: 0.11764707, g: 0.69803923, b: 0.7568628, a: 1}
   ui: {fileID: 2711521180814959889}
   taskID: 
+  tagName: 
+  objectsInside: 0
 --- !u!1 &8282787945368956432
 GameObject:
   m_ObjectHideFlags: 0

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class TutorialEditorManager : MonoBehaviour
 {
@@ -14,16 +15,23 @@ public class TutorialEditorManager : MonoBehaviour
     }
     public IHTutorial currentTutorial;
     public IHTutorial CurrentTutorial { get { return currentTutorial; } }
-    public List<IHTask> tasks;
     public bool isInTutorialEditor = false;
 
     public void LoadTutorial(IHTutorial tutorial)
     {
         currentTutorial = tutorial;
-        ///spawn objects
+        isInTutorialEditor = true;
+        SceneManager.LoadScene("TutorialEditor");
     }
 
-    public IHTutorial SaveTutorial()
+    public void ExitTutorial()
+    {
+        isInTutorialEditor = false;
+        currentTutorial = null;
+        SceneManager.LoadScene("MainHub");
+    }
+
+    /*public IHTutorial SaveTutorial()
     {
         currentTutorial.id ??= Guid.NewGuid().ToString();
         var tutorialObjects = ObjectManager.Instance.GetAllPlacedObjects();
@@ -36,12 +44,11 @@ public class TutorialEditorManager : MonoBehaviour
             t.transform.localScale
         ));
         return CurrentTutorial;
-    }
+    }*/
     
     private void Start()
     {
         instance = this;
-        tasks = new List<IHTask>();
     }
 
     public void CreateTask(string id)
@@ -49,19 +56,16 @@ public class TutorialEditorManager : MonoBehaviour
         var newTask = new IHTask
         {
             id = id,
-            //title = "Task" + currentTutorial.tasks + 1,
-            title = "Task" + tasks + 1,
+            title = "Task" + currentTutorial.tasks + 1,
             description = "Task Description",
             completed = false,
-            imagePath = ""
+            imagePath = "",
         };
-        //currentTutorial.tasks.Add(newTask);
-        tasks.Add(newTask);
+        currentTutorial.tasks.Add(newTask);
     }
 
     public IHTask GetTaskByID(string id)
     {
-        //return currentTutorial.tasks.Find(t => t.id == id);
-        return tasks.Find(t => t.id == id);
+        return currentTutorial.tasks.Find(t => t.id == id);
     }
 }

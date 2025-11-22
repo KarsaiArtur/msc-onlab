@@ -131,8 +131,6 @@ public class HttpService
     {
         var tutorials = LoadTutorialTitlesFromJson();
 
-        Debug.Log(tutorials.Count);
-
         SaveTutorialJson(tutorial);
 
         var savedTutorial = new IHTutorialList();
@@ -191,7 +189,6 @@ public class HttpService
         {
             tutorial.id = GenerateObjectId();
         }
-        tutorial.lastModifiedAt = DateTime.Now;
 
         if (!Directory.Exists(savesPath))
             Directory.CreateDirectory(savesPath);

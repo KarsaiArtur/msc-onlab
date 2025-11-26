@@ -35,9 +35,9 @@ public class ObjectManager : MonoBehaviour
         return IHTutorialObjects;
     }
 
-    public List<TutorialObject> GetAllPlacedObjects()
+    public List<IHTutorialObject> GetAllPlacedObjects()
     {
-        return tutorialObjects;
+        return tutorialObjects.ConvertAll(t => new IHTutorialObject { tutorialObject = t });
     }
 
     public void TurnOfAll(TutorialObject tutorialObject = null)
@@ -54,6 +54,7 @@ public class ObjectManager : MonoBehaviour
     private void Start()
     {
         instance = this;
+        tutorialObjects ??= new();
 
         IHTutorialObjects = tutorialObjectPrefabs.ConvertAll(t => new IHTutorialObject { tutorialObject = t });
     }

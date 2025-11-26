@@ -1,7 +1,6 @@
 using System;
-using System.Collections;
 using System.Collections.Generic;
-using UnityEngine;
+using Newtonsoft.Json;
 
 [Serializable]
 public class IHTask : IHViewElement
@@ -13,6 +12,7 @@ public class IHTask : IHViewElement
     public string description { get; set; }
     public string imagePath { get; set; }
 
+    [JsonIgnore]
     public List<TargetArea> targetAreas { get; set; } = new List<TargetArea>();
     public string tagName { get; set; }
     public int targetNumber { get; set; } = 0;

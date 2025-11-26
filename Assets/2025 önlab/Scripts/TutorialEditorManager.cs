@@ -28,23 +28,22 @@ public class TutorialEditorManager : MonoBehaviour
     {
         isInTutorialEditor = false;
         currentTutorial = null;
-        SceneManager.LoadScene("MainHub");
+        SceneManager.LoadScene("TutorialMakerHub");
     }
 
-    /*public IHTutorial SaveTutorial()
+    public IHTutorial SaveTutorial()
     {
-        currentTutorial.id ??= Guid.NewGuid().ToString();
         var tutorialObjects = ObjectManager.Instance.GetAllPlacedObjects();
         currentTutorial.tutorialObjects = tutorialObjects.ConvertAll((t) => new TutorialObjectData
         (
-            t.name,
+            t.tutorialObject.name,
             "description",
-            t.transform.position,
-            t.transform.rotation.eulerAngles,
-            t.transform.localScale
+            t.tutorialObject.transform.position,
+            t.tutorialObject.transform.rotation.eulerAngles,
+            t.tutorialObject.transform.localScale
         ));
         return CurrentTutorial;
-    }*/
+    }
     
     private void Start()
     {
@@ -56,7 +55,7 @@ public class TutorialEditorManager : MonoBehaviour
         var newTask = new IHTask
         {
             id = id,
-            title = "Task" + currentTutorial.tasks + 1,
+            title = "Task" + currentTutorial.tasks.Count + 1,
             description = "Task Description",
             completed = false,
             imagePath = "",

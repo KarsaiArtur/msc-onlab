@@ -18,9 +18,18 @@ public class HttpService
         }
     }
 
+    ///BUILT APK
+    String applicationPath = Application.persistentDataPath;
+    ///BUILT APK
+    //String applicationPath = Application.dataPath;
+        
+
+    /// <summary>
+    /// Backend API
+    /// </summary>
     public List<IHTutorialList> LoadTutorialTitlesFromJson()
     {
-        string path = Path.Combine(Application.dataPath, $"JSON/tutorials.json");
+        string path = Path.Combine(applicationPath, $"JSON/tutorials.json");
 
         if (File.Exists(path))
         {
@@ -33,13 +42,17 @@ public class HttpService
         }
         else
         {
-            throw new FileNotFoundException("A json fájl nem található!", path);
+            Debug.LogError($"A json fájl nem található! {path}");
+            return new();
         }
     }
 
+    /// <summary>
+    /// Backend API
+    /// </summary>
     public void SaveTutorialsToJson(List<IHTutorialList> tutorials)
     {
-        string path = Path.Combine(Application.dataPath, $"JSON/tutorials.json");
+        string path = Path.Combine(applicationPath, $"JSON/tutorials.json");
 
         string dir = Path.GetDirectoryName(path);
         if (!Directory.Exists(dir))
@@ -87,9 +100,12 @@ public class HttpService
         return tutorials;
     }
 
+    /// <summary>
+    /// Backend API
+    /// </summary>
     public IHTutorial LoadTutorialFromJsonById(string id)
     {
-        string path = Path.Combine(Application.dataPath, $"JSON/{id}.json");
+        string path = Path.Combine(applicationPath, $"JSON/{id}.json");
 
         if (File.Exists(path))
         {
@@ -123,10 +139,6 @@ public class HttpService
         SaveTutorialsToJson(tutorials);
     }
 
-    /// <summary>
-    /// should be an API point
-    /// </summary>
-    /// <param name="tutorial"></param>
     public IHTutorial UploadTutorial(IHTutorial tutorial)
     {
         var tutorials = LoadTutorialTitlesFromJson();
@@ -144,9 +156,12 @@ public class HttpService
         return tutorial;
     }
 
+    /// <summary>
+    /// Backend API
+    /// </summary>
     public void SaveTutorialJson(IHTutorial tutorial)
     {
-        string dir = Path.Combine(Application.dataPath, "JSON");
+        string dir = Path.Combine(applicationPath, "JSON");
 
         if (!Directory.Exists(dir))
             Directory.CreateDirectory(dir);
@@ -166,7 +181,7 @@ public class HttpService
             return;
         }
 
-        string savesPath = Path.Combine(Application.dataPath, "saves");
+        string savesPath = Path.Combine(applicationPath, "saves");
 
         string zipPath = Path.Combine(savesPath, $"{tutorial.id}.zip");
 
@@ -182,8 +197,7 @@ public class HttpService
 
     public IHTutorial SaveTutorialLocal(IHTutorial tutorial)
     {
-        string persistentDataPath = Application.dataPath;
-        string savesPath = Path.Combine(persistentDataPath, "saves");
+        string savesPath = Path.Combine(applicationPath, "saves");
 
         if (string.IsNullOrWhiteSpace(tutorial.id) || tutorial.id.Length != 24)
         {
@@ -218,7 +232,7 @@ public class HttpService
 
     public List<IHTutorial> GetAllLocalSavedTutorials()
     {
-        string savesPath = Path.Combine(Application.dataPath, "saves");
+        string savesPath = Path.Combine(applicationPath, "saves");
 
         List<IHTutorial> tutorials = new List<IHTutorial>();
 

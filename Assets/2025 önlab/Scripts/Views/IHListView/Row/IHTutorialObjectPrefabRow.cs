@@ -3,7 +3,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class IHTestRow : IHListViewRow
+public class IHTutorialObjectPrefabRow : IHListViewRow
 {
     [SerializeField] TextMeshProUGUI title;
     [SerializeField] Button placeButton;

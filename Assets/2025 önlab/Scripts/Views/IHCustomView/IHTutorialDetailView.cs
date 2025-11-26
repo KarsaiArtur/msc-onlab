@@ -151,8 +151,12 @@ public class IHTutorialDetailView : InfoHubView
 
     private void Save()
     {
-        selectedTutorial = SetTutorialValues(selectedTutorial);
+        if (IsInTutorialEditor())
+        {
+            selectedTutorial = TutorialEditorManager.Instance.SaveTutorial();
+        }
         selectedTutorial.lastModifiedAt = DateTime.Now;
+        selectedTutorial = SetTutorialValues(selectedTutorial);
         var savedTutorial = HttpService.Instance.SaveTutorialLocal(selectedTutorial);
         var updatedTutorial = new IHTutorialList();
         updatedTutorial.downloadedTutorial = savedTutorial;
@@ -166,11 +170,8 @@ public class IHTutorialDetailView : InfoHubView
 
     private void SaveAndExit()
     {
-        var editedTutorial = TutorialEditorManager.Instance.CurrentTutorial;
-        editedTutorial = SetTutorialValues(editedTutorial);
-        editedTutorial.lastModifiedAt = DateTime.Now;
-        HttpService.Instance.SaveTutorialLocal(editedTutorial);
-        TutorialEditorManager.Instance.ExitTutorial();
+        Save();
+        Exit();
     }
 
     private void StartEditor()

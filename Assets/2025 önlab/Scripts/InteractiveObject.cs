@@ -19,13 +19,15 @@ public abstract class InteractiveObject : MonoBehaviour
 
         foreach (var renderer in renderers)
         {
-            var outline = renderer.AddComponent<outline.OutlineFx>();
+            var outline = renderer.GetComponent<outline.OutlineFx>();
+            outline ??= renderer.AddComponent<outline.OutlineFx>();
             outline.enabled = false;
             outline.Color = color;
         }
         foreach (var renderer in renderers2)
         {
-            var outline = renderer.AddComponent<outline.OutlineFx>();
+            var outline = renderer.GetComponent<outline.OutlineFx>();
+            outline ??= renderer.AddComponent<outline.OutlineFx>();
             outline.enabled = false;
             outline.Color = color;
         }

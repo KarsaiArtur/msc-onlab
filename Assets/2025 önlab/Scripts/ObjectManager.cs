@@ -4,8 +4,8 @@ using UnityEngine;
 
 public class ObjectManager : MonoBehaviour
 {
-
     List<TutorialObject> tutorialObjects;
+    List<TargetArea> targetAreas;
     [SerializeField] List<TutorialObject> tutorialObjectPrefabs;
     [SerializeField] public TargetArea targetAreaPrefab;
     List<IHTutorialObject> IHTutorialObjects;
@@ -28,6 +28,23 @@ public class ObjectManager : MonoBehaviour
     {
         tutorialObjects.Remove(tutorialObject);
         Destroy(tutorialObject.gameObject);
+    }
+
+    public void AddTargetArea(TargetArea targetArea)
+    {
+        targetAreas ??= new List<TargetArea>();
+        targetAreas.Add(targetArea);
+    }
+
+    public void DestroyTargetArea(TargetArea targetArea)
+    {
+        targetAreas.Remove(targetArea);
+        Destroy(targetArea.gameObject);
+    }
+
+    public List<TargetArea> GetAllTargetAreas()
+    {
+        return targetAreas;
     }
 
     public List<IHTutorialObject> GetAllTutorialObjects()

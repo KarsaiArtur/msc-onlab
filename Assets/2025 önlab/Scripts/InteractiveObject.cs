@@ -6,6 +6,7 @@ using outline = OutlineFx;
 
 public abstract class InteractiveObject : MonoBehaviour
 {
+    public string id;
     protected List<Renderer> renderers;
     [SerializeField] protected Color color;
     [SerializeField] protected GameObject ui;

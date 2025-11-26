@@ -36,8 +36,21 @@ public class SelectTransformGizmo : MonoBehaviour
     public InputActionProperty useActionRight;
     public InputActionProperty thumbstickActionLeft;
     public InputActionProperty thumbstickActionRight;
-    public CustomXRRayInteractor xrRayInteractorLeft;
-    public CustomXRRayInteractor xrRayInteractorRight;
+    CustomXRRayInteractor xrRayInteractorLeft;
+    CustomXRRayInteractor xrRayInteractorRight;
+    public CustomXRRayInteractor XrRayInteractorLeft
+    { 
+        get { 
+            return xrRayInteractorLeft ?? GameObject.FindGameObjectWithTag("LeftController").GetComponent<CustomXRRayInteractor>();
+        }
+    }
+    public CustomXRRayInteractor XrRayInteractorRight
+    {
+        get
+        {
+            return xrRayInteractorRight ?? GameObject.FindGameObjectWithTag("RightController").GetComponent<CustomXRRayInteractor>();
+        }
+    }
 
     private Transform highlightLeft;
     private Transform highlightRight;
@@ -89,8 +102,8 @@ public class SelectTransformGizmo : MonoBehaviour
     {
         //if (runtimeTransformGameObj.activeSelf)
         {
-            Ray rayLeft = xrRayInteractorLeft.GetRay();
-            Ray rayRight = xrRayInteractorRight.GetRay();
+            Ray rayLeft = XrRayInteractorLeft.GetRay();
+            Ray rayRight = XrRayInteractorRight.GetRay();
 
             highlightLeft = null;
             highlightRight = null;
@@ -113,12 +126,12 @@ public class SelectTransformGizmo : MonoBehaviour
 
             if (useActionLeft.action.WasPressedThisFrame())
             {
-                ActionPressed(rayLeft, ref highlightLeft, ActionLeft, xrRayInteractorLeft, true);
+                ActionPressed(rayLeft, ref highlightLeft, ActionLeft, XrRayInteractorLeft, true);
             }
 
             if (useActionRight.action.WasPressedThisFrame())
             {
-                ActionPressed(rayRight, ref highlightRight, ActionRight, xrRayInteractorRight, false);
+                ActionPressed(rayRight, ref highlightRight, ActionRight, XrRayInteractorRight, false);
             }
 
             ChangeHandleType();

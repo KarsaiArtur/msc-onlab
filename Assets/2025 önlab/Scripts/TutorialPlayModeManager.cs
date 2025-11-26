@@ -38,18 +38,20 @@ public class TutorialPlayModeManager : MonoBehaviour
 
     void SubscribeToTargetAreaEvents()
     {
-        foreach (var targetArea in tutorial.tasks[currentTaskIndex].targetAreas)
+        foreach (var targetArea in ObjectManager.Instance.GetAllTargetAreas())
         {
-            targetArea.TargetNumberChanged += ProgressChanged;
+            if (targetArea.taskID == tutorial.tasks[currentTaskIndex].id)
+                targetArea.TargetNumberChanged += ProgressChanged;
         }
     }
 
     void ProgressChanged(object sender, EventArgs e)
     {
         int targetNumber = 0;
-        foreach (var targetArea in tutorial.tasks[currentTaskIndex].targetAreas)
+        foreach (var targetArea in ObjectManager.Instance.GetAllTargetAreas())
         {
-            targetNumber += targetArea.objectsInside;
+            if (targetArea.taskID == tutorial.tasks[currentTaskIndex].id)
+                targetNumber += targetArea.objectsInside;
         }
 
         if (targetNumber == tutorial.tasks[currentTaskIndex].targetNumber)

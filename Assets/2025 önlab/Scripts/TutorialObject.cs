@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 public class TutorialObject : InteractiveObject
 {
@@ -18,6 +19,7 @@ public class TutorialObject : InteractiveObject
 
     public override void DeleteObject()
     {
+        GameObject.FindGameObjectWithTag("SelectTransformGizmo").GetComponent<SelectTransformGizmo>().DisableRuntimeTransformGameObj();
         ObjectManager.Instance.DestroyObject(this);
     }
 
@@ -64,8 +66,9 @@ public class TutorialObject : InteractiveObject
         if (taskID != "")
         {
             var tA = Instantiate(ObjectManager.Instance.targetAreaPrefab, new Vector3(transform.position.x + 0.5f, transform.position.y, transform.position.z), Quaternion.identity);
+            tA.id = Guid.NewGuid().ToString();
             tA.taskID = taskID;
-            TutorialEditorManager.Instance.GetTaskByID(taskID)?.targetAreas.Add(tA);
+            ObjectManager.Instance.AddTargetArea(tA);
         }
     }
 
@@ -73,9 +76,10 @@ public class TutorialObject : InteractiveObject
     {
         if (taskID != "")
         {
-            foreach (var tA in TutorialEditorManager.Instance.GetTaskByID(taskID)?.targetAreas)
+            foreach (var targetArea in ObjectManager.Instance.GetAllTargetAreas())
             {
-                tA.ShowCollider();
+                if (targetArea.taskID == taskID)
+                    targetArea.ShowCollider();
             }
         }
     }

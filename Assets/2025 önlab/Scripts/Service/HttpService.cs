@@ -42,7 +42,7 @@ public class HttpService
         }
         else
         {
-            Debug.LogError($"A json fájl nem található! {path}");
+            Debug.LogWarning($"A json fájl nem található! {path}");
             return new();
         }
     }

@@ -24,8 +24,8 @@ public class TargetArea : InteractiveObject
 
     public override void DeleteObject()
     {
-        TutorialEditorManager.Instance.GetTaskByID(taskID)?.targetAreas.Remove(this);
-        Destroy(gameObject);
+        GameObject.FindGameObjectWithTag("SelectTransformGizmo").GetComponent<SelectTransformGizmo>().DisableRuntimeTransformGameObj();
+        ObjectManager.Instance.DestroyTargetArea(this);
     }
 
     public void ShowCollider()

@@ -11,10 +11,9 @@ public class IHTask : IHViewElement
     public bool completed { get; set; } = false;
     public string description { get; set; }
     public string imagePath { get; set; }
-
-    [JsonIgnore]
-    public List<TargetArea> targetAreas { get; set; } = new List<TargetArea>();
+    public List<TargetAreaData> targetAreas { get; set; }
     public string tagName { get; set; }
     public int targetNumber { get; set; } = 0;
+    public bool detectObjects { get; set; } = true;
     public bool putObjects { get; set; } = true;
 }

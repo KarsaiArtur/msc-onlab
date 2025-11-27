@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.SceneManagement;
 
 public class TutorialEditorManager : MonoBehaviour
@@ -16,6 +17,14 @@ public class TutorialEditorManager : MonoBehaviour
     public IHTutorial currentTutorial;
     public IHTutorial CurrentTutorial { get { return currentTutorial; } }
     public bool isInTutorialEditor = false;
+    private ObservableList<IHTask> tutorialTasks;
+    private ObservableList<IHTask> TutorialTasks {
+        get
+        {
+            tutorialTasks ??= new ObservableList<IHTask>();
+            return tutorialTasks;
+        }
+    }
 
     public void LoadTutorial(IHTutorial tutorial)
     {
@@ -29,6 +38,11 @@ public class TutorialEditorManager : MonoBehaviour
         isInTutorialEditor = false;
         currentTutorial = null;
         SceneManager.LoadScene("TutorialMakerHub");
+    }
+
+    public List<IHTask> GetAllTutorialTasks()
+    {
+        return TutorialTasks;
     }
 
     public IHTutorial SaveTutorial()
@@ -55,16 +69,22 @@ public class TutorialEditorManager : MonoBehaviour
         var newTask = new IHTask
         {
             id = id,
-            title = "Task" + currentTutorial.tasks.Count + 1,
+            title = "Task" + (TutorialTasks.Count + 1),
             description = "Task Description",
             completed = false,
             imagePath = "",
         };
-        currentTutorial.tasks.Add(newTask);
+        TutorialTasks.Add(newTask);
+    }
+
+    public void AddTutorialTasksChangedAction(UnityAction action)
+    {
+        TutorialTasks.RemoveAllListeners();
+        TutorialTasks.Changed += action;
     }
 
     public IHTask GetTaskByID(string id)
     {
-        return currentTutorial.tasks.Find(t => t.id == id);
+        return TutorialTasks.Find(t => t.id == id);
     }
 }

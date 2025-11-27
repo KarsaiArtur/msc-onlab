@@ -4,7 +4,7 @@ using System.Collections.Generic;
 [Serializable]
 public class IHTutorial : IHViewElement
 {
-    public List<IHTask>? tasks { get; set; } = new List<IHTask>();
+    public List<IHTask> tasks { get; set; }
     public string title { get; set; }
     public string description { get; set; }
     public string id { get; set; }

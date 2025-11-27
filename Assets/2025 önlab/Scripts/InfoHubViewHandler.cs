@@ -28,4 +28,13 @@ public class InfoHubViewHandler : MonoBehaviour
         var elements = view.GetElements();
         currentView.BuildView(paramElements ?? elements);
     }
+
+    public void RebuildCurrentView()
+    {
+        if (currentView != null)
+        {
+            var elements = currentView.GetElements();
+            currentView.ReBuildView(elements);
+        }
+    }
 }

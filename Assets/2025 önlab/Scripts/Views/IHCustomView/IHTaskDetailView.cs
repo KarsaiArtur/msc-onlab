@@ -50,7 +50,7 @@ public class IHTaskDetailView : InfoHubView
         //}
         //else
         //{
-        //    Debug.LogError($"IHTaskDetailView csak IHTask elemekkel használható! ${elements[0].GetType()}");
+        //    Debug.LogError($"IHTaskDetailView csak IHTask elemekkel hasznï¿½lhatï¿½! ${elements[0].GetType()}");
         //}
 
         taskNameField.text = selectedTask.title;
@@ -98,5 +98,11 @@ public class IHTaskDetailView : InfoHubView
         var colors = button.colors;
         colors.normalColor = enabled ? Color.white : new Color(0.7f, 0.7f, 0.7f);
         button.colors = colors;
+    }
+
+    public override void ReBuildView(List<IHViewElement> elements)
+    {
+        ///TODO
+        throw new System.NotImplementedException();
     }
 }

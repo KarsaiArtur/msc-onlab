@@ -113,7 +113,6 @@ public class HttpService
             {
                 string json = r.ReadToEnd();
                 var tutorial = JsonConvert.DeserializeObject<IHTutorial>(json);
-                TutorialEditorManager.Instance.LoadTutorial(tutorial);
                 return tutorial;
             }
         }

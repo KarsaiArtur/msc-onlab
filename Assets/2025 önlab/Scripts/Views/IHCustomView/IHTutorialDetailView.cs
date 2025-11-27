@@ -136,7 +136,7 @@ public class IHTutorialDetailView : InfoHubView
         var updatedTutorial = new IHTutorialList();
         updatedTutorial.downloadedTutorial = savedTutorial;
         updatedTutorial.lastModifiedAt = savedTutorial.lastModifiedAt;
-        BuildView(new List<IHViewElement>(){ updatedTutorial });
+        ReBuildView(new List<IHViewElement>(){ updatedTutorial });
     }
 
     private void UpdateTutorial()
@@ -146,7 +146,7 @@ public class IHTutorialDetailView : InfoHubView
         var updatedTutorialList = new IHTutorialList();
         updatedTutorialList.downloadedTutorial = updatedTutorial;
         updatedTutorialList.lastModifiedAt = updatedTutorial.lastModifiedAt;
-        BuildView(new List<IHViewElement>(){ updatedTutorialList });
+        ReBuildView(new List<IHViewElement>(){ updatedTutorialList });
     }
 
     private void Save()
@@ -160,7 +160,7 @@ public class IHTutorialDetailView : InfoHubView
         var savedTutorial = HttpService.Instance.SaveTutorialLocal(selectedTutorial);
         var updatedTutorial = new IHTutorialList();
         updatedTutorial.downloadedTutorial = savedTutorial;
-        BuildView(new List<IHViewElement>(){ updatedTutorial });
+        ReBuildView(new List<IHViewElement>(){ updatedTutorial });
     }
 
     private void Exit()
@@ -195,5 +195,10 @@ public class IHTutorialDetailView : InfoHubView
         tutorial.title = tutorialNameField.text;
         tutorial.description = tutorialDescriptionField.text;
         return tutorial;
+    }
+
+    public override void ReBuildView(List<IHViewElement> elements)
+    {
+        BuildView(elements);
     }
 }

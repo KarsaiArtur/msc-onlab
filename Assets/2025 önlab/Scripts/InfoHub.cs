@@ -8,7 +8,6 @@ public class InfoHub : MonoBehaviour
     [SerializeField] RectTransform background;
     [SerializeField] InfoHubView viewInstance;
     XRGrabInteractable xRGrabInteractable;
-    static List<IHTutorialList> tutorials;
     [SerializeField] InfoHubViewHandler viewHandler;
 
     public void OnGrab(SelectEnterEventArgs args)
@@ -40,5 +39,10 @@ public class InfoHub : MonoBehaviour
     public void ChangeView(InfoHubView view, List<IHViewElement> paramElements)
     {
         viewHandler.SetView(view, paramElements);
+    }
+
+    public void ReBuildView()
+    {
+        viewHandler.RebuildCurrentView();
     }
 }

@@ -26,6 +26,16 @@ public class IHListView : InfoHubView
             rowInstances.Add(instance);
         }
     }
+
+    public override void ReBuildView(List<IHViewElement> elementList)
+    {
+        foreach (var row in rowInstances)
+        {
+            Destroy(row.gameObject);
+        }
+        rowInstances.Clear();
+        BuildView(elementList);
+    }
     
     public override List<IHViewElement> GetElements()
     {

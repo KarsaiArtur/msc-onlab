@@ -17,12 +17,15 @@ public abstract class InteractiveObject : MonoBehaviour
     protected ObjectGrabInteractable grabInteractable;
     public bool isLocked = false;
     [SerializeField] Image toggleLockImage;
+    protected Vector3 rotationEuler = Vector3.zero;
 
     protected void Start()
     {
         Init();
 
         toggleLockImage.color = isLocked ? Color.green : Color.red;
+
+        transform.rotation = Quaternion.Euler(rotationEuler.x, rotationEuler.y, rotationEuler.z);
     }
 
     public void Update()

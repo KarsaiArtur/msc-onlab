@@ -37,36 +37,7 @@ public class TutorialEditorManager : MonoBehaviour
         {
             tutorialTasks.Add(task);
         }
-
-        //SceneManager.sceneLoaded += OnSceneLoaded;
     }
-
-    //void OnSceneLoaded(Scene scene, LoadSceneMode mode)
-    //{
-    //    tutorialTasks = new ObservableList<IHTask>();
-    //    foreach (var task in currentTutorial.tasks)
-    //    {
-    //        tutorialTasks.Add(task);
-    //    }
-    //    if (currentTutorial.tutorialObjects != null)
-    //    {
-    //        foreach (var obj in currentTutorial.tutorialObjects)
-    //        {
-    //            ObjectManager.Instance.SpawnTutorialObjectFromData(obj);
-    //        }
-    //    }
-    //    foreach (var task in tutorialTasks)
-    //    {
-    //        if (task.targetAreas != null)
-    //        {
-    //            foreach (var targetAreaData in task.targetAreas)
-    //            {
-    //                ObjectManager.Instance.SpawnTargetAreaFromData(targetAreaData);
-    //            }
-    //        }
-    //    }
-    //    SceneManager.sceneLoaded -= OnSceneLoaded;
-    //}
 
     public void ExitTutorial()
     {
@@ -82,29 +53,17 @@ public class TutorialEditorManager : MonoBehaviour
 
     public IHTutorial SaveTutorial()
     {
-        //var tutorialObjects = ObjectManager.Instance.GetAllPlacedObjects();
-        //currentTutorial.tutorialObjects = tutorialObjects.ConvertAll((t) => new TutorialObjectData
-        //(
-        //    t.tutorialObject.id,
-        //    t.tutorialObject.name,
-        //    t.tutorialObject.transform.position,
-        //    t.tutorialObject.transform.rotation.eulerAngles,
-        //    t.tutorialObject.transform.localScale,
-        //    t.tutorialObject.taskID,
-        //    t.tutorialObject.tagName,
-        //    t.tutorialObject.isLocked,
-        //    t.tutorialObject.useGravity,
-        //    t.tutorialObject.holdableByPlayer
-        //));
-
         currentTutorial.tutorialObjects = new List<TutorialObjectData>();
         foreach (var tutorialObject in ObjectManager.Instance.GetAllPlacedObjects())
         {
             currentTutorial.tutorialObjects.Add(tutorialObject.tutorialObject.ToData());
         }
-        foreach (var targetArea in ObjectManager.Instance.GetAllTargetAreas())
+        foreach (var task in tutorialTasks)
         {
-            GetTaskByID(targetArea.taskID)?.targetAreas.Add(targetArea.ToData());
+            task.targetAreas = new List<TargetAreaData>();
+            var targetAreas = ObjectManager.Instance.GetTargetAreasByTaskID(task.id);
+            foreach (var targetArea in targetAreas)
+                task.targetAreas.Add(targetArea.ToData());
         }
 
         currentTutorial.tasks = tutorialTasks;
@@ -133,11 +92,6 @@ public class TutorialEditorManager : MonoBehaviour
     {
         TutorialTasks.RemoveAllListeners();
         TutorialTasks.Changed += action;
-    }
-
-    public IHTask GetTaskByID(string id)
-    {
-        return TutorialTasks.Find(t => t.id == id);
     }
 
     public void MoveTaskUp(string taskID)

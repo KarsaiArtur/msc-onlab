@@ -2,30 +2,48 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class TutorialPlayModeManager : MonoBehaviour
 {
-    IHTutorial tutorial;
+    static private TutorialPlayModeManager instance;
+    static public TutorialPlayModeManager Instance
+    {
+        get
+        {
+            return instance;
+        }
+    }
+    public IHTutorial currentTutorial;
     int currentTaskIndex = 0;
+    public bool isInPlayMode = false;
 
-    // Start is called before the first frame update
     void Start()
     {
-        SubscribeToTargetAreaEvents();
+        instance = this;
+        //SubscribeToTargetAreaEvents();
     }
 
-    // Update is called once per frame
-    void Update()
+    public void LoadTutorial(IHTutorial tutorial)
     {
+        currentTutorial = tutorial;
+        isInPlayMode = true;
+        SceneManager.LoadScene("TutorialEditor");
+    }
 
+    public void ExitTutorial()
+    {
+        isInPlayMode = false;
+        currentTutorial = null;
+        SceneManager.LoadScene("TutorialMakerHub");
     }
 
     public void TaskDone()
     {
-        if (tutorial != null && currentTaskIndex < tutorial.tasks.Count && tutorial.tasks[currentTaskIndex].completed)
+        if (currentTutorial != null && currentTaskIndex < currentTutorial.tasks.Count && currentTutorial.tasks[currentTaskIndex].completed)
         {
             currentTaskIndex++;
-            if (currentTaskIndex >= tutorial.tasks.Count)
+            if (currentTaskIndex >= currentTutorial.tasks.Count)
             {
                 // Tutorial completed
             }
@@ -40,7 +58,7 @@ public class TutorialPlayModeManager : MonoBehaviour
     {
         foreach (var targetArea in ObjectManager.Instance.GetAllTargetAreas())
         {
-            if (targetArea.taskID == tutorial.tasks[currentTaskIndex].id)
+            if (targetArea.taskID == currentTutorial.tasks[currentTaskIndex].id)
                 targetArea.TargetNumberChanged += ProgressChanged;
         }
     }
@@ -50,11 +68,11 @@ public class TutorialPlayModeManager : MonoBehaviour
         int targetNumber = 0;
         foreach (var targetArea in ObjectManager.Instance.GetAllTargetAreas())
         {
-            if (targetArea.taskID == tutorial.tasks[currentTaskIndex].id)
+            if (targetArea.taskID == currentTutorial.tasks[currentTaskIndex].id)
                 targetNumber += targetArea.objectsInside;
         }
 
-        if (targetNumber == tutorial.tasks[currentTaskIndex].targetNumber)
+        if (targetNumber == currentTutorial.tasks[currentTaskIndex].targetNumber)
         {
             //task done
         }

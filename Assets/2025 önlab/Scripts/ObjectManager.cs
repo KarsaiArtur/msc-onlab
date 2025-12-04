@@ -66,6 +66,12 @@ public class ObjectManager : MonoBehaviour
         return targetAreas ??= new List<TargetArea>();
     }
 
+    public List<TargetArea> GetTargetAreasByTaskID(string id)
+    {
+        targetAreas ??= new List<TargetArea>();
+        return targetAreas.FindAll(t => t.taskID == id);
+    }
+
     public List<IHTutorialObject> GetAllTutorialObjects()
     {
         return IHTutorialObjects;
@@ -94,14 +100,26 @@ public class ObjectManager : MonoBehaviour
 
         IHTutorialObjects = tutorialObjectPrefabs.ConvertAll(t => new IHTutorialObject { tutorialObject = t });
 
-        if (TutorialEditorManager.Instance.currentTutorial.tutorialObjects != null)
+        if (TutorialEditorManager.Instance.isInTutorialEditor)
         {
-            foreach (var obj in TutorialEditorManager.Instance.currentTutorial.tutorialObjects)
+            SpawnObjects(TutorialEditorManager.Instance.currentTutorial, TutorialEditorManager.Instance.GetAllTutorialTasks());
+        }
+        else if (TutorialPlayModeManager.Instance.isInPlayMode)
+        {
+            SpawnObjects(TutorialPlayModeManager.Instance.currentTutorial, TutorialPlayModeManager.Instance.currentTutorial.tasks);
+        }
+    }
+
+    private void SpawnObjects(IHTutorial currentTutorial, List<IHTask> tasks)
+    {
+        if (currentTutorial.tutorialObjects != null)
+        {
+            foreach (var obj in currentTutorial.tutorialObjects)
             {
                 SpawnTutorialObjectFromData(obj);
             }
         }
-        foreach (var task in TutorialEditorManager.Instance.GetAllTutorialTasks())
+        foreach (var task in tasks)
         {
             if (task.targetAreas != null)
             {
@@ -112,6 +130,7 @@ public class ObjectManager : MonoBehaviour
             }
         }
     }
+
 
     public void SpawnTutorialObjectFromData(TutorialObjectData objData)
     {

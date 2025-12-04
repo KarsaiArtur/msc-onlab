@@ -68,23 +68,28 @@ public class ObjectGrabInteractable : XRGrabInteractable
 
     public void ResetObject()
     {
-        if (!useGravity)
+        if (!useGravity || TutorialEditorManager.Instance.isInTutorialEditor)
         {
+            rb.isKinematic = true;
             rb.velocity = Vector3.zero;
             rb.angularVelocity = Vector3.zero;
             rb.constraints = RigidbodyConstraints.FreezeAll;
             transform.rotation = Quaternion.Euler(transform.rotation.eulerAngles.x, yRotation, transform.rotation.eulerAngles.z);
         }
-        else
+        else if (useGravity && TutorialPlayModeManager.Instance.isInPlayMode)
         {
+            rb.isKinematic = !useGravity;
             rb.constraints = RigidbodyConstraints.None;
         }
 
-        movementType = phaseThrough ? MovementType.Kinematic : MovementType.VelocityTracking;
+        if (TutorialPlayModeManager.Instance.isInPlayMode && !isLocked)
+        {
+            interactionLayers = holdableByPlayer ? InteractionLayerMask.GetMask("InteractiveObject") : InteractionLayerMask.GetMask("Nothing");
+        }
 
         rb.useGravity = useGravity;
-        rb.isKinematic = !useGravity;
-        interactionLayers = holdableByPlayer ? InteractionLayerMask.GetMask("InteractiveObject", "HoldableByPlayer") : InteractionLayerMask.GetMask("InteractiveObject");
+        movementType = phaseThrough ? MovementType.Kinematic : MovementType.VelocityTracking;
+        rb.interpolation = phaseThrough ? RigidbodyInterpolation.None : RigidbodyInterpolation.Interpolate;
     }
     
     protected override void OnSelectExited(SelectExitEventArgs args)
@@ -102,14 +107,20 @@ public class ObjectGrabInteractable : XRGrabInteractable
     {
         base.OnSelectEntered(args);
 
-        if (rb != null && !isLocked)
+        if (rb != null)
         {
-            rb.isKinematic = false;
-            rb.constraints = RigidbodyConstraints.FreezeRotation;
+            if (!isLocked)
+            {
+                rb.isKinematic = false;
+                rb.constraints = RigidbodyConstraints.FreezeRotation;
+            }
             yRotation = transform.rotation.eulerAngles.y;
-            tutorialObject.OnGrab();
 
-            GameObject.FindGameObjectWithTag("SelectTransformGizmo").GetComponent<SelectTransformGizmo>().DisableRuntimeTransformGameObj();
+            if (TutorialEditorManager.Instance.isInTutorialEditor)
+            {
+                tutorialObject.OnGrab();
+                GameObject.FindGameObjectWithTag("SelectTransformGizmo").GetComponent<SelectTransformGizmo>().DisableRuntimeTransformGameObj();
+            }
         }
     }
 }

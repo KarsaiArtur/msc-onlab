@@ -112,24 +112,18 @@ public class IHTaskDetailView : InfoHubView
         TutorialEditorManager.Instance.TutorialTasks.Remove(selectedTask);
     }
 
-    private void DisableButton(Button button, bool enabled)
-    {
-        button.enabled = enabled;
-        var colors = button.colors;
-        colors.normalColor = enabled ? Color.white : new Color(0.7f, 0.7f, 0.7f);
-        button.colors = colors;
-    }
-
     public override void ReBuildView(List<IHViewElement> elements)
     {
     }
 
-    public void OnDetectModeSwitched(){
+    public void OnDetectModeSwitched()
+    {
         var newMode = selectedTask.detectMode == DetectMode.DETECT_OBJECTS ? DetectMode.DETECT_PLAYERS : DetectMode.DETECT_OBJECTS;
         DetectModeChanged(newMode);
     }
 
-    public void OnObjectDetectModeSwitched(){
+    public void OnObjectDetectModeSwitched()
+    {
         var newMode = selectedTask.objectDetectMode == ObjectDetectMode.TAKE_AWAY_OBJECTS ? ObjectDetectMode.PUT_IN_OBJECTS : ObjectDetectMode.TAKE_AWAY_OBJECTS;
         ObjectDetectModeChanged(newMode);
     }

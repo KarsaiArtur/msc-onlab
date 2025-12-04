@@ -15,7 +15,16 @@ public class TargetArea : InteractiveObject
 
     void Start()
     {
+        base.Start();
+
         Init();
+
+        ShowCollider(false);
+
+        if (TutorialPlayModeManager.Instance.isInPlayMode)
+        {
+            r.enabled = false;
+        }
     }
 
     protected override void Init()
@@ -64,7 +73,7 @@ public class TargetArea : InteractiveObject
 
     void OnTriggerEnter(Collider other)
     {
-        if (/*play mode &&*/ other.CompareTag("InteractiveObject"))
+        if (TutorialPlayModeManager.Instance.isInPlayMode && other.CompareTag("InteractiveObject"))
         {
             var tutorialObject = other.GetComponent<TutorialObject>();
             if (tutorialObject != null && tutorialObject.tagName != null && tagName != null && tutorialObject.tagName == tagName)
@@ -77,7 +86,7 @@ public class TargetArea : InteractiveObject
 
     private void OnTriggerExit(Collider other)
     {
-        if (/*play mode &&*/ other.CompareTag("InteractiveObject"))
+        if (TutorialPlayModeManager.Instance.isInPlayMode && other.CompareTag("InteractiveObject"))
         {
             var tutorialObject = other.GetComponent<TutorialObject>();
             if (tutorialObject != null && tutorialObject.tagName != null && tagName != null && tutorialObject.tagName == tagName)
@@ -110,6 +119,7 @@ public class TargetArea : InteractiveObject
     public void FromData(TargetAreaData objData)
     {
         id = objData.id;
+        rotationEuler = new Vector3(objData.rotation.x, objData.rotation.y, objData.rotation.z);
         transform.localScale = new Vector3(objData.scale.x, objData.scale.y, objData.scale.z);
         taskID = objData.taskID;
         tagName = objData.tagName;

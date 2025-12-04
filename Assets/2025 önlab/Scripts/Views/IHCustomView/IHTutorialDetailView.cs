@@ -38,6 +38,7 @@ public class IHTutorialDetailView : InfoHubView
         saveAndExitButton.onClick.AddListener(SaveAndExit);
 
         startEditorButton.onClick.AddListener(StartEditor);
+        startTutorialButton.onClick.AddListener(StartPlayMode);
 
         removeButton.AddListener(Remove);
     }
@@ -179,6 +180,11 @@ public class IHTutorialDetailView : InfoHubView
         TutorialEditorManager.Instance.LoadTutorial(selectedTutorial);
     }
 
+    private void StartPlayMode()
+    {
+        TutorialPlayModeManager.Instance.LoadTutorial(selectedTutorial);
+    }
+
     public bool IsInTutorialEditor()
     {
         return TutorialEditorManager.Instance.isInTutorialEditor;
@@ -186,8 +192,7 @@ public class IHTutorialDetailView : InfoHubView
 
     public bool IsInPlayMode()
     {
-        ///TODO
-        return false;
+        return TutorialPlayModeManager.Instance.isInPlayMode;
     }
 
     private IHTutorial SetTutorialValues(IHTutorial tutorial)

@@ -20,11 +20,23 @@ public class TutorialObject : InteractiveObject
     void Start()
     {
         base.Start();
+
         EnableButtons();
 
         toggleGravityImage.color = useGravity.Value ? Color.green : Color.red;
         togglePhaseThroughImage.color = phaseThrough ? Color.green : Color.red;
         toggleHoldableByPlayerImage.color = holdableByPlayer.Value ? Color.green : Color.red;
+
+        SetGrabInteractableOptions();
+    }
+
+    private void SetGrabInteractableOptions()
+    {
+        grabInteractable.useGravity = useGravity.Value;
+        grabInteractable.phaseThrough = phaseThrough;
+        grabInteractable.holdableByPlayer = holdableByPlayer.Value;
+
+        grabInteractable.ResetObject();
     }
 
     void EnableButtons()
@@ -67,10 +79,6 @@ public class TutorialObject : InteractiveObject
         holdableByPlayer.Value = !holdableByPlayer.Value;
         grabInteractable.holdableByPlayer = holdableByPlayer.Value;
         toggleHoldableByPlayerImage.color = holdableByPlayer.Value ? Color.green : Color.red;
-
-        transform.rotation = Quaternion.Euler(rotationEuler.x, rotationEuler.y, rotationEuler.z);
-        Debug.Log("Setting position to: " + rotationEuler.x + ", " + rotationEuler.y + ", " + rotationEuler.z);
-        Debug.Log("position: " + transform.rotation.x + ", " + transform.rotation.y + ", " + transform.rotation.z);
     }
 
     public void CreateTask()
@@ -130,16 +138,11 @@ public class TutorialObject : InteractiveObject
         );
     }
 
-    Vector3 rotationEuler;
-
     public void FromData(TutorialObjectData objData)
     {
         id = objData.id;
         name = objData.name;
-        transform.rotation = Quaternion.Euler(objData.rotation.x, objData.rotation.y, objData.rotation.z);
         rotationEuler = new Vector3(objData.rotation.x, objData.rotation.y, objData.rotation.z);
-        Debug.Log("Setting position to: " + objData.rotation.x + ", " + objData.rotation.y + ", " + objData.rotation.z);
-        Debug.Log("position: " + transform.rotation.x + ", " + transform.rotation.y + ", " + transform.rotation.z);
         transform.localScale = new Vector3(objData.scale.x, objData.scale.y, objData.scale.z);
         taskID = objData.taskID;
         tagName = objData.tagName;

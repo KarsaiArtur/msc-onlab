@@ -1,12 +1,13 @@
 using System;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.UI;
 
 public class TutorialObject : InteractiveObject
 {
-    public bool useGravity = false;
+    public ObservableValue<bool> useGravity = new ObservableValue<bool>(false);
     public bool phaseThrough = false;
-    public bool holdableByPlayer = false;
+    public ObservableValue<bool> holdableByPlayer = new ObservableValue<bool>(false);
     public bool showTargetAreas = false;
     [SerializeField] Button createTaskButton;
     [SerializeField] Button createTargetAreaButton;
@@ -21,9 +22,9 @@ public class TutorialObject : InteractiveObject
         base.Start();
         EnableButtons();
 
-        toggleGravityImage.color = useGravity ? Color.green : Color.red;
+        toggleGravityImage.color = useGravity.Value ? Color.green : Color.red;
         togglePhaseThroughImage.color = phaseThrough ? Color.green : Color.red;
-        toggleHoldableByPlayerImage.color = holdableByPlayer ? Color.green : Color.red;
+        toggleHoldableByPlayerImage.color = holdableByPlayer.Value ? Color.green : Color.red;
     }
 
     void EnableButtons()
@@ -48,9 +49,9 @@ public class TutorialObject : InteractiveObject
 
     public void ToggleGravity()
     {
-        useGravity = !useGravity;
-        grabInteractable.useGravity = useGravity;
-        toggleGravityImage.color = useGravity ? Color.green : Color.red;
+        useGravity.Value = !useGravity.Value;
+        grabInteractable.useGravity = useGravity.Value;
+        toggleGravityImage.color = useGravity.Value ? Color.green : Color.red;
     }
 
     public void TogglePhaseThrough()
@@ -63,9 +64,9 @@ public class TutorialObject : InteractiveObject
 
     public void ToggleHoldableByPlayer()
     {
-        holdableByPlayer = !holdableByPlayer;
-        grabInteractable.holdableByPlayer = holdableByPlayer;
-        toggleHoldableByPlayerImage.color = holdableByPlayer ? Color.green : Color.red;
+        holdableByPlayer.Value = !holdableByPlayer.Value;
+        grabInteractable.holdableByPlayer = holdableByPlayer.Value;
+        toggleHoldableByPlayerImage.color = holdableByPlayer.Value ? Color.green : Color.red;
 
         transform.rotation = Quaternion.Euler(rotationEuler.x, rotationEuler.y, rotationEuler.z);
         Debug.Log("Setting position to: " + rotationEuler.x + ", " + rotationEuler.y + ", " + rotationEuler.z);
@@ -124,8 +125,8 @@ public class TutorialObject : InteractiveObject
             taskID,
             tagName,
             isLocked,
-            useGravity,
-            holdableByPlayer
+            useGravity.Value,
+            holdableByPlayer.Value
         );
     }
 
@@ -143,7 +144,19 @@ public class TutorialObject : InteractiveObject
         taskID = objData.taskID;
         tagName = objData.tagName;
         isLocked = objData.isLocked;
-        useGravity = objData.useGravity;
-        holdableByPlayer = objData.holdableByPlayer;
+        useGravity.Value = objData.useGravity;
+        holdableByPlayer.Value = objData.holdableByPlayer;
+    }
+
+    public void AddHoldableModeChangedAction(UnityAction<bool> action)
+    {
+        holdableByPlayer.RemoveAllListeners();
+        holdableByPlayer.Changed += action;
+    }
+
+    public void AddGravityModeChangedAction(UnityAction<bool> action)
+    {
+        useGravity.RemoveAllListeners();
+        useGravity.Changed += action;
     }
 }

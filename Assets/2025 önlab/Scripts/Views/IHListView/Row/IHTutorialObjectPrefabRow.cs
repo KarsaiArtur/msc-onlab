@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -38,6 +39,8 @@ public class IHTutorialObjectPrefabRow : IHListViewRow
         var camDir = Camera.main.transform.forward;
         var pos = camPos + camDir;
         var itemObject = Instantiate(tutorialObject.tutorialObject, new Vector3(pos.x, camPos.y - 0.5f, pos.z), Quaternion.identity);
+        itemObject.id = Guid.NewGuid().ToString();
+        itemObject.name = tutorialObject.tutorialObject.name;
 
         ObjectManager.Instance.AddObject(itemObject);
     }

@@ -41,8 +41,18 @@ public class InfoHub : MonoBehaviour
         viewHandler.SetView(view, paramElements);
     }
 
+    public void GoBackView()
+    {
+        viewHandler.GoBackView();
+    }
+
     public void ReBuildView()
     {
         viewHandler.RebuildCurrentView();
+    }
+
+    public void SetCurrentKeyboard(GameObject keyboard)
+    {
+        viewHandler.SetCurrentKeyboard(keyboard);
     }
 }

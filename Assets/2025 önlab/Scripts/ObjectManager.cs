@@ -1,10 +1,11 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Events;
 
 public class ObjectManager : MonoBehaviour
 {
-    List<TutorialObject> tutorialObjects;
+    ObservableList<TutorialObject> tutorialObjects;
     List<TargetArea> targetAreas;
     [SerializeField] List<TutorialObject> tutorialObjectPrefabs;
     [SerializeField] public TargetArea targetAreaPrefab;
@@ -19,6 +20,11 @@ public class ObjectManager : MonoBehaviour
         }
     }
 
+    public TutorialObject FindObjectById(string id)
+    {
+        return tutorialObjects.Find(obj => obj.id == id && id != null && id != "");
+    }
+
     public void SetActiveObject(InteractiveObject newActiveObject)
     {
         activeObject?.Deselect();
@@ -27,7 +33,7 @@ public class ObjectManager : MonoBehaviour
 
     public void AddObject(TutorialObject tutorialObject)
     {
-        tutorialObjects ??= new List<TutorialObject>();
+        tutorialObjects ??= new ObservableList<TutorialObject>();
         tutorialObjects.Add(tutorialObject);
     }
 
@@ -41,6 +47,12 @@ public class ObjectManager : MonoBehaviour
     {
         targetAreas ??= new List<TargetArea>();
         targetAreas.Add(targetArea);
+    }
+
+    public void AddInteractiveObjectChangedAction(UnityAction action)
+    {
+        tutorialObjects.RemoveAllListeners();
+        tutorialObjects.Changed += action;
     }
 
     public void DestroyTargetArea(TargetArea targetArea)

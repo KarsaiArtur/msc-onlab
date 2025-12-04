@@ -33,7 +33,7 @@ public class TutorialEditorManager : MonoBehaviour
         SceneManager.LoadScene("TutorialEditor");
 
         tutorialTasks = new ObservableList<IHTask>();
-        foreach (var task in currentTutorial.tasks)
+        foreach (var task in currentTutorial.tasks ?? new List<IHTask>())
         {
             tutorialTasks.Add(task);
         }

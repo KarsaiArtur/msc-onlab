@@ -9445,6 +9445,7 @@ GameObject:
   - component: {fileID: 7517050262702081021}
   - component: {fileID: 4316724261036078535}
   - component: {fileID: 5404460129991253996}
+  - component: {fileID: 8853621913125738669}
   m_Layer: 0
   m_Name: Custom Input Field
   m_TagString: Untagged
@@ -9503,19 +9504,7 @@ MonoBehaviour:
   m_ClearTextOnOpen: 0
   m_OnTextSubmitted:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 3341625780706945250}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: idk
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
   m_OnKeyboardOpened:
     m_PersistentCalls:
       m_Calls: []
@@ -9525,6 +9514,20 @@ MonoBehaviour:
   m_OnKeyboardFocusChanged:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &8853621913125738669
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2977779666318343527}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8786b79df72b4eb42aced124c8041ae4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  textInput: {fileID: 4306040014301584155}
+  keyboard: {fileID: 2867868974788290784}
 --- !u!1 &3015607902128412630
 GameObject:
   m_ObjectHideFlags: 0
@@ -11513,7 +11516,7 @@ Transform:
   m_GameObject: {fileID: 3341625780706945250}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
-  m_LocalPosition: {x: 0, y: -166.93, z: -10.02}
+  m_LocalPosition: {x: 0, y: -152.93, z: -10.02}
   m_LocalScale: {x: 50, y: 50, z: 50}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -18148,19 +18151,7 @@ MonoBehaviour:
       m_Calls: []
   m_OnSelect:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 3341625780706945250}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 1
-        m_CallState: 2
+      m_Calls: []
   m_OnDeselect:
     m_PersistentCalls:
       m_Calls: []

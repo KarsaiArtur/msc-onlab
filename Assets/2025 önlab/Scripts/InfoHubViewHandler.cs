@@ -5,9 +5,12 @@ using UnityEngine;
 public class InfoHubViewHandler : MonoBehaviour 
 {
     public InfoHubView currentView;
+    InfoHubView previousViewPrefab;
+    InfoHubView currentViewPrefab;
     [SerializeField] RectTransform background;
     [SerializeField] InfoHubView defaultView;
     private InfoHub infoHub;
+    private GameObject currentKeyboard;
     
     private void Start()
     {
@@ -20,6 +23,9 @@ public class InfoHubViewHandler : MonoBehaviour
     
     public void SetView(InfoHubView view, List<IHViewElement> paramElements)
     {
+        previousViewPrefab = currentViewPrefab;
+        currentViewPrefab = view;
+
         currentView?.DestroyView();
 
         currentView = Instantiate(view, background);
@@ -32,6 +38,14 @@ public class InfoHubViewHandler : MonoBehaviour
         currentView.BuildView(paramElements ?? elements);
     }
 
+    public void GoBackView()
+    {
+        if (previousViewPrefab != null)
+        {
+            SetView(previousViewPrefab, null);
+        }
+    }
+
     public void RebuildCurrentView()
     {
         if (currentView != null)
@@ -39,5 +53,16 @@ public class InfoHubViewHandler : MonoBehaviour
             var elements = currentView.GetElements();
             currentView.ReBuildView(elements);
         }
+    }
+
+    public void SetCurrentKeyboard(GameObject keyboard)
+    {
+        if (currentKeyboard != null)
+        {
+            currentKeyboard.SetActive(false);
+        }
+        currentKeyboard = keyboard;
+
+        currentKeyboard.SetActive(true);
     }
 }

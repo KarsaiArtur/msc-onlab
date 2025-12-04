@@ -318,7 +318,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   title: {fileID: 4319736172605675083}
-  placeButton: {fileID: 2618559848239557270}
+  openDetailButton: {fileID: 6185030223971600214}
 --- !u!1 &8102739497037275923
 GameObject:
   m_ObjectHideFlags: 0
@@ -332,6 +332,7 @@ GameObject:
   - component: {fileID: 6025851405043021188}
   - component: {fileID: 2618559848239557270}
   - component: {fileID: 1101746575650404467}
+  - component: {fileID: 6185030223971600214}
   m_Layer: 5
   m_Name: Button
   m_TagString: Untagged
@@ -461,6 +462,23 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+--- !u!114 &6185030223971600214
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8102739497037275923}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 957db363791a3a84a88174c68a8e0fa7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  button: {fileID: 2618559848239557270}
+  iconImage: {fileID: 7194327761687517739}
+  linkedView: {fileID: 2691392680868373286, guid: ac2ae66899e1be945b8cc0e6703b629c,
+    type: 3}
+  defaultColor: {r: 0, g: 0, b: 0, a: 0}
 --- !u!1 &8865436994319814070
 GameObject:
   m_ObjectHideFlags: 0

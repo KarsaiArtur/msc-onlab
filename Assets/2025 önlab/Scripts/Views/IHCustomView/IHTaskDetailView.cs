@@ -107,7 +107,17 @@ public class IHTaskDetailView : InfoHubView
 
     void Remove()
     {
+        var tutorialObject = ObjectManager.Instance.GetAllPlacedObjects().Find(t => t.tutorialObject.taskID == selectedTask.id);
+        tutorialObject.tutorialObject.taskID = "";
         TutorialEditorManager.Instance.TutorialTasks.Remove(selectedTask);
+    }
+
+    private void DisableButton(Button button, bool enabled)
+    {
+        button.enabled = enabled;
+        var colors = button.colors;
+        colors.normalColor = enabled ? Color.white : new Color(0.7f, 0.7f, 0.7f);
+        button.colors = colors;
     }
 
     public override void ReBuildView(List<IHViewElement> elements)

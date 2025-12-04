@@ -66,7 +66,7 @@ public class ObjectGrabInteractable : XRGrabInteractable
         return Math.Round(angle / 90) % 2 == 0 && (thumbstickValue.x != 0 || thumbstickValue.y != 0);
     }
 
-    private void ResetObject()
+    public void ResetObject()
     {
         if (!useGravity)
         {
@@ -108,6 +108,8 @@ public class ObjectGrabInteractable : XRGrabInteractable
             rb.constraints = RigidbodyConstraints.FreezeRotation;
             yRotation = transform.rotation.eulerAngles.y;
             tutorialObject.OnGrab();
+
+            GameObject.FindGameObjectWithTag("SelectTransformGizmo").GetComponent<SelectTransformGizmo>().DisableRuntimeTransformGameObj();
         }
     }
 }

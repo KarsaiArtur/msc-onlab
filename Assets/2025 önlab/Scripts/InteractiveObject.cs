@@ -2,6 +2,8 @@ using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.UI;
+using UnityEngine.XR.Interaction.Toolkit;
 using outline = OutlineFx;
 
 public abstract class InteractiveObject : MonoBehaviour
@@ -12,8 +14,32 @@ public abstract class InteractiveObject : MonoBehaviour
     [SerializeField] protected GameObject ui;
     public string taskID;
     public string tagName;
+    protected ObjectGrabInteractable grabInteractable;
+    public bool isLocked = false;
+    [SerializeField] Image toggleLockImage;
 
     protected void Start()
+    {
+        Init();
+
+        toggleLockImage.color = isLocked ? Color.green : Color.red;
+    }
+
+    public void Update()
+    {
+        if (ui.activeSelf)
+        {
+            var tempV3 = Vector3.one * Vector3.Distance(Camera.main.transform.position, ui.transform.position) * 0.2f;
+            tempV3 = new Vector3(Mathf.Clamp(tempV3.x, 0.1f, 0.3f), Mathf.Clamp(tempV3.y, 0.1f, 0.3f), 0.1f);
+            ui.transform.localScale = new Vector3(tempV3.x * 0.5f / transform.localScale.x, tempV3.y * 0.5f / transform.localScale.y, 0.1f);
+
+            ui.transform.localPosition = new Vector3(0, 0.35f / transform.localScale.y, 0);
+
+            //ui.transform.rotation = Quaternion.LookRotation(ui.transform.position - Camera.main.transform.position);
+        }
+    }
+
+    protected virtual void Init()
     {
         renderers = new List<Renderer>(GetComponentsInChildren<MeshRenderer>());
         List<Renderer> renderers2 = new List<Renderer>(GetComponentsInChildren<SkinnedMeshRenderer>());
@@ -34,9 +60,14 @@ public abstract class InteractiveObject : MonoBehaviour
         }
 
         renderers2.ForEach(r => renderers.Add(r));
+        grabInteractable = GetComponent<ObjectGrabInteractable>();
     }
 
-    public abstract void DeleteObject();
+    public virtual void DeleteObject()
+    {
+        ObjectManager.Instance.SetActiveObject(null);
+        GameObject.FindGameObjectWithTag("SelectTransformGizmo").GetComponent<SelectTransformGizmo>().DisableRuntimeTransformGameObj();
+    }
 
     public void Deselect()
     {
@@ -45,11 +76,14 @@ public abstract class InteractiveObject : MonoBehaviour
             renderer.GetComponent<outline.OutlineFx>().enabled = false;
         }
 
+        GameObject.FindGameObjectWithTag("SelectTransformGizmo").GetComponent<SelectTransformGizmo>().DisableRuntimeTransformGameObj();
         ui.SetActive(false);
     }
 
-    public void Select()
+    public virtual void Select()
     {
+        ObjectManager.Instance.SetActiveObject(this);
+
         foreach (var renderer in renderers)
         {
             renderer.GetComponent<outline.OutlineFx>().enabled = true;
@@ -71,6 +105,14 @@ public abstract class InteractiveObject : MonoBehaviour
     public void ToggleTransformGizmo()
     {
         GameObject.FindGameObjectWithTag("SelectTransformGizmo").GetComponent<SelectTransformGizmo>().EnableRuntimeTransformGameObj(this.gameObject);
+
+    }
+
+    public void ToggleIsLocked()
+    {
+        isLocked = !isLocked;
+        grabInteractable.isLocked = isLocked;
+        toggleLockImage.color = isLocked ? Color.green : Color.red;
     }
 
     public void SetTagName(string newTagName)

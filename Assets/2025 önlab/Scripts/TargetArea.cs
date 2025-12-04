@@ -6,7 +6,6 @@ using UnityEngine.XR.Interaction.Toolkit;
 
 public class TargetArea : InteractiveObject
 {
-    int alpha = 1;
     Renderer r;
     BoxCollider bc;
     Material mat;
@@ -16,27 +15,37 @@ public class TargetArea : InteractiveObject
 
     void Start()
     {
-        base.Start();
+        Init();
+    }
+
+    protected override void Init()
+    {
+        base.Init();
 
         r = GetComponentInChildren<Renderer>();
         bc = GetComponent<BoxCollider>();
+        mat = r.material;
+        c = mat.color;
     }
 
     public override void DeleteObject()
     {
-        GameObject.FindGameObjectWithTag("SelectTransformGizmo").GetComponent<SelectTransformGizmo>().DisableRuntimeTransformGameObj();
+        base.DeleteObject();
+
         ObjectManager.Instance.DestroyTargetArea(this);
     }
 
-    public void ShowCollider()
+    public void ShowCollider(bool active)
     {
-        mat = r.material;
-        c = mat.color;
-        alpha = (alpha + 1) % 2;
-        c.a = alpha / 2f;
+        if (mat == null || r == null || bc == null)
+        {
+            Init();
+        }
+
+        c.a = active ? 0.5f : 0f;
         mat.color = c;
 
-        bc.isTrigger = alpha == 0;
+        bc.isTrigger = !active;
 
         Deselect();
     }
@@ -46,7 +55,6 @@ public class TargetArea : InteractiveObject
         base.OnGrab();
         bc.isTrigger = true;
     }
-
 
     public override void OnRelease()
     {
@@ -83,5 +91,28 @@ public class TargetArea : InteractiveObject
     public void RaiseChange()
     {
         TargetNumberChanged?.Invoke(this, EventArgs.Empty);
+    }
+
+    public TargetAreaData ToData()
+    {
+        return new TargetAreaData
+        (
+            id,
+            transform.position,
+            transform.rotation.eulerAngles,
+            transform.localScale,
+            taskID,
+            tagName,
+            isLocked
+        );
+    }
+
+    public void FromData(TargetAreaData objData)
+    {
+        id = objData.id;
+        transform.localScale = new Vector3(objData.scale.x, objData.scale.y, objData.scale.z);
+        taskID = objData.taskID;
+        tagName = objData.tagName;
+        isLocked = objData.isLocked;
     }
 }

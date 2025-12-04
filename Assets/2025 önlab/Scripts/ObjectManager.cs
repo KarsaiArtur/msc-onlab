@@ -10,12 +10,19 @@ public class ObjectManager : MonoBehaviour
     [SerializeField] public TargetArea targetAreaPrefab;
     List<IHTutorialObject> IHTutorialObjects;
     static private ObjectManager instance;
+    InteractiveObject activeObject;
     static public ObjectManager Instance
     {
         get
         {
             return instance;
         }
+    }
+
+    public void SetActiveObject(InteractiveObject newActiveObject)
+    {
+        activeObject?.Deselect();
+        activeObject = newActiveObject;
     }
 
     public void AddObject(TutorialObject tutorialObject)
@@ -44,7 +51,7 @@ public class ObjectManager : MonoBehaviour
 
     public List<TargetArea> GetAllTargetAreas()
     {
-        return targetAreas;
+        return targetAreas ??= new List<TargetArea>();
     }
 
     public List<IHTutorialObject> GetAllTutorialObjects()
@@ -74,5 +81,45 @@ public class ObjectManager : MonoBehaviour
         tutorialObjects ??= new();
 
         IHTutorialObjects = tutorialObjectPrefabs.ConvertAll(t => new IHTutorialObject { tutorialObject = t });
+
+        if (TutorialEditorManager.Instance.currentTutorial.tutorialObjects != null)
+        {
+            foreach (var obj in TutorialEditorManager.Instance.currentTutorial.tutorialObjects)
+            {
+                SpawnTutorialObjectFromData(obj);
+            }
+        }
+        foreach (var task in TutorialEditorManager.Instance.GetAllTutorialTasks())
+        {
+            if (task.targetAreas != null)
+            {
+                foreach (var targetAreaData in task.targetAreas)
+                {
+                    SpawnTargetAreaFromData(targetAreaData);
+                }
+            }
+        }
+    }
+
+    public void SpawnTutorialObjectFromData(TutorialObjectData objData)
+    {
+        var tutorialObject = Instantiate(
+            tutorialObjectPrefabs[0],
+            new Vector3(objData.position.x, objData.position.y, objData.position.z),
+            Quaternion.Euler(objData.rotation.x, objData.rotation.y, objData.rotation.z)
+        );
+        AddObject(tutorialObject);
+        tutorialObject.FromData(objData);
+    }
+
+    public void SpawnTargetAreaFromData(TargetAreaData objData)
+    {
+        var targetArea = Instantiate(
+            targetAreaPrefab,
+            new Vector3(objData.position.x, objData.position.y, objData.position.z),
+            Quaternion.Euler(objData.rotation.x, objData.rotation.y, objData.rotation.z)
+        );
+        AddTargetArea(targetArea);
+        targetArea.FromData(objData);
     }
 }

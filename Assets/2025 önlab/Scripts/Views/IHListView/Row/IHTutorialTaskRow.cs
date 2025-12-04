@@ -6,15 +6,14 @@ using UnityEngine.UI;
 public class IHTutorialTaskRow : IHListViewRow
 {
     [SerializeField] TextMeshProUGUI title;
-    [SerializeField] Button placeButton;
-
+    [SerializeField] SwitchViewButton openDetailButton;
+    [SerializeField] Button moveUpOrderButton;
+    [SerializeField] Button moveDownOrderButton;
+    IHTask task;
     void Awake()
     {
-        var infoHub = transform.GetComponentInParent<InfoHub>();
-        TutorialEditorManager.Instance.AddTutorialTasksChangedAction(() =>
-        {
-          infoHub.ReBuildView();
-        });
+        moveUpOrderButton.onClick.AddListener(OnMoveUpOrderButtonPressed);
+        moveDownOrderButton.onClick.AddListener(OnMoveDownOrderButtonPressed);
     }
 
     public override void BuildRow(IHViewElement element)
@@ -29,6 +28,15 @@ public class IHTutorialTaskRow : IHListViewRow
         }
     }
 
+    public override void InitListeners(InfoHub infoHub)
+    {
+        base.InitListeners(infoHub);
+        TutorialEditorManager.Instance.AddTutorialTasksChangedAction(() =>
+        {
+            infoHub?.ReBuildView();
+        });
+    }
+
     public override List<IHViewElement> GetElements()
     {
         return TutorialEditorManager.Instance.GetAllTutorialTasks().ConvertAll(task => task as IHViewElement);
@@ -36,10 +44,29 @@ public class IHTutorialTaskRow : IHListViewRow
 
     private void BuildRow(IHTask task)
     {
+        this.task = task;
         title.text = task.title;
+        openDetailButton.SetparamElements(new List<IHViewElement>(){ task });
+
+        DisableButton(moveUpOrderButton, TutorialEditorManager.Instance.GetTaskIndex(task.id) != 0);
+        DisableButton(moveDownOrderButton, TutorialEditorManager.Instance.GetTaskIndex(task.id) != TutorialEditorManager.Instance.GetAllTutorialTasks().Count - 1);
     }
 
-    private void SelectObject(IHTask task)
+    private void DisableButton(Button button, bool enabled)
     {
+        button.interactable = enabled;
+        var colors = button.colors;
+        //colors.normalColor = enabled ? Color.white : new Color(0.7f, 0.7f, 0.7f);
+        button.colors = colors;
+    }
+
+    void OnMoveUpOrderButtonPressed()
+    {
+        TutorialEditorManager.Instance.MoveTaskUp(task.id);
+    }
+
+    void OnMoveDownOrderButtonPressed()
+    {
+        TutorialEditorManager.Instance.MoveTaskDown(task.id);
     }
 }

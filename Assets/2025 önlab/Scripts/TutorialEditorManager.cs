@@ -18,7 +18,7 @@ public class TutorialEditorManager : MonoBehaviour
     public IHTutorial CurrentTutorial { get { return currentTutorial; } }
     public bool isInTutorialEditor = false;
     private ObservableList<IHTask> tutorialTasks;
-    private ObservableList<IHTask> TutorialTasks {
+    public ObservableList<IHTask> TutorialTasks {
         get
         {
             tutorialTasks ??= new ObservableList<IHTask>();
@@ -86,5 +86,32 @@ public class TutorialEditorManager : MonoBehaviour
     public IHTask GetTaskByID(string id)
     {
         return TutorialTasks.Find(t => t.id == id);
+    }
+
+    public void MoveTaskUp(string taskID)
+    {
+        var originalIndex = TutorialTasks.FindIndex(t => t.id == taskID);
+
+        var newIndex = Math.Max(0, originalIndex - 1);
+
+        var task = TutorialTasks[originalIndex];
+        TutorialTasks.RemoveAt(originalIndex);
+        TutorialTasks.Insert(newIndex, task);
+    }
+
+    public void MoveTaskDown(string taskID)
+    {
+        var originalIndex = TutorialTasks.FindIndex(t => t.id == taskID);
+
+        var newIndex = Math.Min(TutorialTasks.Count - 1, originalIndex + 1);
+        
+        var task = TutorialTasks[originalIndex];
+        TutorialTasks.RemoveAt(originalIndex);
+        TutorialTasks.Insert(newIndex, task);
+    }
+
+    public int GetTaskIndex(string taskID)
+    {
+        return TutorialTasks.FindIndex(t => t.id == taskID);
     }
 }

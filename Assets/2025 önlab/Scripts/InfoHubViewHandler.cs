@@ -7,9 +7,11 @@ public class InfoHubViewHandler : MonoBehaviour
     public InfoHubView currentView;
     [SerializeField] RectTransform background;
     [SerializeField] InfoHubView defaultView;
+    private InfoHub infoHub;
     
     private void Start()
     {
+        infoHub = transform.GetComponentInParent<InfoHub>();
         if (defaultView != null)
         {
             SetView(defaultView, null);
@@ -25,6 +27,7 @@ public class InfoHubViewHandler : MonoBehaviour
         var transformCopy = Utilities.CopyTransform(currentView.transform);
         Utilities.ResetTransformFromCopy(currentView.transform, transformCopy);
         
+        view.InitListeners(infoHub);
         var elements = view.GetElements();
         currentView.BuildView(paramElements ?? elements);
     }

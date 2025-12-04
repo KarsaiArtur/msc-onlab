@@ -126,8 +126,6 @@ public class HttpService
     {
         var tutorials = LoadTutorialTitlesFromJson();
 
-        Debug.Log(tutorials.Count);
-
         SaveTutorialJson(tutorial);
 
         var savedTutorial = new IHTutorialList();

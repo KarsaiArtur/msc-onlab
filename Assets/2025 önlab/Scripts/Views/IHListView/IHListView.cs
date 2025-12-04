@@ -36,6 +36,11 @@ public class IHListView : InfoHubView
         rowInstances.Clear();
         BuildView(elementList);
     }
+
+    public override void InitListeners(InfoHub infoHub)
+    {
+        rowPrefab.InitListeners(infoHub);
+    }
     
     public override List<IHViewElement> GetElements()
     {

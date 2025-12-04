@@ -14,6 +14,18 @@ public class IHTask : IHViewElement
     public List<TargetAreaData> targetAreas { get; set; }
     public string tagName { get; set; }
     public int targetNumber { get; set; } = 0;
-    public bool detectObjects { get; set; } = true;
-    public bool putObjects { get; set; } = true;
+    public DetectMode detectMode { get; set; } = DetectMode.DETECT_OBJECTS;
+    public ObjectDetectMode objectDetectMode { get; set; } = ObjectDetectMode.PUT_IN_OBJECTS;
+}
+
+public enum DetectMode
+{
+    DETECT_OBJECTS,
+    DETECT_PLAYERS,
+}
+
+public enum ObjectDetectMode
+{
+    TAKE_AWAY_OBJECTS,
+    PUT_IN_OBJECTS,
 }

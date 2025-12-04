@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using UnityEngine;
 
 public class ObservableList<T> : List<T>
 {
@@ -26,6 +27,12 @@ public class ObservableList<T> : List<T>
     public new void Clear()
     {
         base.Clear();
+        Changed?.Invoke();
+    }
+
+    public new void Insert(int index, T item)
+    {
+        base.Insert(index, item);
         Changed?.Invoke();
     }
 }

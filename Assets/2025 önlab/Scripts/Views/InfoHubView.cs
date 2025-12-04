@@ -11,6 +11,7 @@ public abstract class InfoHubView : MonoBehaviour
 
     public abstract void BuildView(List<IHViewElement> elements);
     public abstract void ReBuildView(List<IHViewElement> elements);
+    public virtual void InitListeners(InfoHub infoHub) {}
     public virtual void SetOnSelect(Button button, UnityAction onSelect)
     {
         button.transform.GetChild(0).GetComponent<Image>().sprite = buttonIcon;

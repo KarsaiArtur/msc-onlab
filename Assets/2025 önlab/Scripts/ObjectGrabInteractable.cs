@@ -9,7 +9,7 @@ using System;
 
 public class ObjectGrabInteractable : XRGrabInteractable
 {
-    float yRotation = 0;
+    public float yRotation = 0;
     public InputActionProperty leftThumbstickAction;
     public InputActionProperty rightThumbstickAction;
     Rigidbody rb;
@@ -90,6 +90,7 @@ public class ObjectGrabInteractable : XRGrabInteractable
         rb.useGravity = useGravity;
         movementType = phaseThrough ? MovementType.Kinematic : MovementType.VelocityTracking;
         rb.interpolation = phaseThrough ? RigidbodyInterpolation.None : RigidbodyInterpolation.Interpolate;
+
     }
     
     protected override void OnSelectExited(SelectExitEventArgs args)

@@ -2157,7 +2157,6 @@ GameObject:
   - component: {fileID: 605206765396143696}
   - component: {fileID: 8682798623754642768}
   - component: {fileID: 255876181369078729}
-  - component: {fileID: 8074707797902517135}
   m_Layer: 0
   m_Name: Cube
   m_TagString: TransformableObject
@@ -2230,27 +2229,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!65 &8074707797902517135
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4845419839928131366}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &5093710273776068903
 GameObject:
   m_ObjectHideFlags: 0
@@ -3818,6 +3796,7 @@ MonoBehaviour:
   m_StartingMultipleGrabTransformers:
   - {fileID: 0}
   m_AddDefaultGrabTransformers: 1
+  yRotation: 0
   leftThumbstickAction:
     m_UseReference: 0
     m_Action:
@@ -3883,9 +3862,7 @@ MonoBehaviour:
   tagName: 
   isLocked: 0
   toggleLockImage: {fileID: 7759889294348891230}
-  useGravity: 0
   phaseThrough: 0
-  holdableByPlayer: 0
   showTargetAreas: 0
   createTaskButton: {fileID: 1060360706104293534}
   createTargetAreaButton: {fileID: 2628286410301280459}

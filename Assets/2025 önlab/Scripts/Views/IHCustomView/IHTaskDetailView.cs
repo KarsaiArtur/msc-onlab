@@ -109,6 +109,7 @@ public class IHTaskDetailView : InfoHubView
     {
         var tutorialObject = ObjectManager.Instance.GetAllPlacedObjects().Find(t => t.tutorialObject.taskID == selectedTask.id);
         tutorialObject.tutorialObject.taskID = "";
+        ObjectManager.Instance.FindAndDeleteTargetAreasByTaskID(selectedTask.id);
         TutorialEditorManager.Instance.TutorialTasks.Remove(selectedTask);
     }
 

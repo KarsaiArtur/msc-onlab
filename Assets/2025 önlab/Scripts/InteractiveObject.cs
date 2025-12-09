@@ -25,6 +25,7 @@ public abstract class InteractiveObject : MonoBehaviour
 
         toggleLockImage.color = isLocked ? Color.green : Color.red;
 
+        grabInteractable.yRotation = rotationEuler.y;
         transform.rotation = Quaternion.Euler(rotationEuler.x, rotationEuler.y, rotationEuler.z);
     }
 

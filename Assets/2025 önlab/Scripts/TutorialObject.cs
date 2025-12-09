@@ -56,6 +56,8 @@ public class TutorialObject : InteractiveObject
     {
         base.DeleteObject();
 
+        TutorialEditorManager.Instance.GetAllTutorialTasks().RemoveAll(t => t.id == taskID);
+
         ObjectManager.Instance.DestroyObject(this);
     }
 

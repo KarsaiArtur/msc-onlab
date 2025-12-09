@@ -39,8 +39,18 @@ public class ObjectManager : MonoBehaviour
 
     public void DestroyObject(TutorialObject tutorialObject)
     {
+        FindAndDeleteTargetAreasByTaskID(tutorialObject.taskID);
         tutorialObjects.Remove(tutorialObject);
         Destroy(tutorialObject.gameObject);
+    }
+
+    public void FindAndDeleteTargetAreasByTaskID(string taskID)
+    {
+        var targetAreasToDelete = targetAreas?.FindAll(t => t.taskID == taskID);
+        foreach (var targetArea in targetAreasToDelete)
+        {
+            targetArea.DeleteObject();
+        }
     }
 
     public void AddTargetArea(TargetArea targetArea)
@@ -82,17 +92,6 @@ public class ObjectManager : MonoBehaviour
         return tutorialObjects.ConvertAll(t => new IHTutorialObject { tutorialObject = t });
     }
 
-    public void TurnOfAll(TutorialObject tutorialObject = null)
-    {
-        foreach (var obj in tutorialObjects)
-        {
-            if (obj != tutorialObject)
-            {
-                //obj.TurnOffCollider();
-            }
-        }
-    }
-
     private void Start()
     {
         instance = this;
@@ -107,6 +106,7 @@ public class ObjectManager : MonoBehaviour
         else if (TutorialPlayModeManager.Instance.isInPlayMode)
         {
             SpawnObjects(TutorialPlayModeManager.Instance.currentTutorial, TutorialPlayModeManager.Instance.currentTutorial.tasks);
+            TutorialPlayModeManager.Instance.InitTargetAreas();
         }
     }
 
@@ -131,7 +131,6 @@ public class ObjectManager : MonoBehaviour
         }
     }
 
-
     public void SpawnTutorialObjectFromData(TutorialObjectData objData)
     {
         var tutorialObject = Instantiate(
@@ -150,6 +149,7 @@ public class ObjectManager : MonoBehaviour
             new Vector3(objData.position.x, objData.position.y, objData.position.z),
             Quaternion.Euler(objData.rotation.x, objData.rotation.y, objData.rotation.z)
         );
+        targetArea.ShowCollider(false);
         AddTargetArea(targetArea);
         targetArea.FromData(objData);
     }

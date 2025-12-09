@@ -18,7 +18,8 @@ public class TutorialEditorManager : MonoBehaviour
     public IHTutorial CurrentTutorial { get { return currentTutorial; } }
     public bool isInTutorialEditor = false;
     private ObservableList<IHTask> tutorialTasks;
-    public ObservableList<IHTask> TutorialTasks {
+    public ObservableList<IHTask> TutorialTasks
+    {
         get
         {
             tutorialTasks ??= new ObservableList<IHTask>();
@@ -63,7 +64,10 @@ public class TutorialEditorManager : MonoBehaviour
             task.targetAreas = new List<TargetAreaData>();
             var targetAreas = ObjectManager.Instance.GetTargetAreasByTaskID(task.id);
             foreach (var targetArea in targetAreas)
+            {
+                targetArea.tagName = task.tagName;
                 task.targetAreas.Add(targetArea.ToData());
+            }
         }
 
         currentTutorial.tasks = tutorialTasks;

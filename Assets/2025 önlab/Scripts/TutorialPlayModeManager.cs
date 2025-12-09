@@ -15,13 +15,12 @@ public class TutorialPlayModeManager : MonoBehaviour
         }
     }
     public IHTutorial currentTutorial;
-    int currentTaskIndex = 0;
+    public int currentTaskIndex = 0;
     public bool isInPlayMode = false;
 
     void Start()
     {
         instance = this;
-        //SubscribeToTargetAreaEvents();
     }
 
     public void LoadTutorial(IHTutorial tutorial)
@@ -54,10 +53,27 @@ public class TutorialPlayModeManager : MonoBehaviour
         }
     }
 
+    public void InitTargetAreas()
+    {
+        StartCoroutine(InitTargetAreasDelay());
+    }
+
+    public IEnumerator InitTargetAreasDelay()
+    {
+        yield return new WaitForSeconds(1f);
+        SubscribeToTargetAreaEvents();
+        foreach (var targetArea in ObjectManager.Instance.GetAllTargetAreas())
+        {
+            targetArea.startingObjectsInside = targetArea.objectsInside;
+        }
+    }
+
     void SubscribeToTargetAreaEvents()
     {
         foreach (var targetArea in ObjectManager.Instance.GetAllTargetAreas())
         {
+            if (currentTaskIndex > 0 && targetArea.taskID == currentTutorial.tasks[currentTaskIndex - 1].id)
+                targetArea.TargetNumberChanged -= ProgressChanged;
             if (targetArea.taskID == currentTutorial.tasks[currentTaskIndex].id)
                 targetArea.TargetNumberChanged += ProgressChanged;
         }
@@ -66,15 +82,32 @@ public class TutorialPlayModeManager : MonoBehaviour
     void ProgressChanged(object sender, EventArgs e)
     {
         int targetNumber = 0;
-        foreach (var targetArea in ObjectManager.Instance.GetAllTargetAreas())
+        if (currentTutorial.tasks[currentTaskIndex].detectMode == DetectMode.DETECT_OBJECTS && currentTutorial.tasks[currentTaskIndex].objectDetectMode == ObjectDetectMode.PUT_IN_OBJECTS)
         {
-            if (targetArea.taskID == currentTutorial.tasks[currentTaskIndex].id)
-                targetNumber += targetArea.objectsInside;
+            foreach (var targetArea in ObjectManager.Instance.GetAllTargetAreas())
+            {
+                if (targetArea.taskID == currentTutorial.tasks[currentTaskIndex].id)
+                    targetNumber += targetArea.objectsInside;
+            }
+        }
+        if (currentTutorial.tasks[currentTaskIndex].detectMode == DetectMode.DETECT_OBJECTS && currentTutorial.tasks[currentTaskIndex].objectDetectMode == ObjectDetectMode.TAKE_AWAY_OBJECTS)
+        {
+            int startingObjects = 0;
+            foreach (var targetArea in ObjectManager.Instance.GetAllTargetAreas())
+            {
+                if (targetArea.taskID == currentTutorial.tasks[currentTaskIndex].id)
+                {
+                    startingObjects += targetArea.startingObjectsInside;
+                    targetNumber += targetArea.objectsInside;
+                }
+            }
+            targetNumber = startingObjects - targetNumber;
         }
 
         if (targetNumber == currentTutorial.tasks[currentTaskIndex].targetNumber)
         {
             //task done
+            Debug.Log($"Task {currentTaskIndex + 1} completed!");
         }
     }
 }

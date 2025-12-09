@@ -86,7 +86,6 @@ public class TutorialEditorManager : MonoBehaviour
             id = id,
             title = "Task" + (TutorialTasks.Count + 1),
             description = "Task Description",
-            completed = false,
             imagePath = "",
         };
         TutorialTasks.Add(newTask);

@@ -26,6 +26,9 @@ EditorBuildSettings:
   - enabled: 1
     path: "Assets/2025 \xF6nlab/Scenes/TutorialEditor.unity"
     guid: 0abb2f56a29b0de41bd7fa8afd66910b
+  - enabled: 1
+    path: "Assets/2025 \xF6nlab/Scenes/TutorialPlayMode.unity"
+    guid: 99c21addfd9d1494e846c7da912cd607
   m_configObjects:
     Unity.XR.Oculus.Settings: {fileID: 11400000, guid: ed72be55522c8448bae8b0d66fa21adf,
       type: 2}

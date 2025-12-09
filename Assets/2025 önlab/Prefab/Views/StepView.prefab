@@ -1561,8 +1561,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   buttonIcon: {fileID: 0}
+  titleText: {fileID: 0}
   descriptionText: {fileID: 8286621328262772653}
   doneButton: {fileID: 4782380311066911277}
+  completedIcon: {fileID: 0}
   extraButton: {fileID: 6010475859467270918}
   backwardButton: {fileID: 4318676708599383369}
   forwardButton: {fileID: 1646380440206189251}

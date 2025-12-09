@@ -7,8 +7,10 @@ using UnityEngine.UI;
 
 public class IHStepView : InfoHubView
 {
+    [SerializeField] protected TextMeshProUGUI titleText;
     [SerializeField] protected TextMeshProUGUI descriptionText;
     [SerializeField] protected Button doneButton;
+    [SerializeField] protected Image completedIcon;
     [SerializeField] protected Button extraButton;
     [SerializeField] protected Button backwardButton;
     [SerializeField] protected Button forwardButton;

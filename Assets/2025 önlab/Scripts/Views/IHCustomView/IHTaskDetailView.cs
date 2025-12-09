@@ -62,16 +62,16 @@ public class IHTaskDetailView : InfoHubView
         taskDescriptionField.text = selectedTask.description;
         taskTagField.text = selectedTask.tagName;;
         targetNumberText.text = selectedTask.targetNumber.ToString();
-        DetectModeChanged(selectedTask.detectMode);
-        ObjectDetectModeChanged(selectedTask.objectDetectMode);
+        DetectModeChanged(selectedTask.detectMode, false);
+        ObjectDetectModeChanged(selectedTask.objectDetectMode, false);
     }
 
-    void DetectModeChanged(DetectMode value)
+    void DetectModeChanged(DetectMode value, bool animate = true)
     {
         selectedTask.detectMode = value;
 
         var pos = selectedTask.detectMode == DetectMode.DETECT_PLAYERS ? 48 : -48;
-        detectModeSwitch.transform.DOLocalMoveX(pos,0.2f);
+        detectModeSwitch.transform.DOLocalMoveX(pos, animate ? 0.2f : 0f);
 
         objectDetectModePanel.SetActive(selectedTask.detectMode == DetectMode.DETECT_OBJECTS);
 
@@ -82,12 +82,12 @@ public class IHTaskDetailView : InfoHubView
         takeAwayModeText.text = selectedTask.detectMode == DetectMode.DETECT_OBJECTS ? "Take Away Objects" : "Exit Area";
     }
 
-    void ObjectDetectModeChanged(ObjectDetectMode value)
+    void ObjectDetectModeChanged(ObjectDetectMode value, bool animate = true)
     {
         selectedTask.objectDetectMode = value;
 
         var pos = selectedTask.objectDetectMode == ObjectDetectMode.TAKE_AWAY_OBJECTS ? 48 : -48;
-        objectDetectModeSwitch.transform.DOLocalMoveX(pos,0.2f);
+        objectDetectModeSwitch.transform.DOLocalMoveX(pos, animate ? 0.2f : 0f);
 
         putInModeText.color = selectedTask.objectDetectMode == ObjectDetectMode.PUT_IN_OBJECTS ? new Color(0.85f, 1f, 0.98f) : new Color(0.96f, 0.77f, 0.40f);
         takeAwayModeText.color = selectedTask.objectDetectMode == ObjectDetectMode.TAKE_AWAY_OBJECTS ? new Color(0.85f, 1f, 0.98f) : new Color(0.96f, 0.77f, 0.40f);

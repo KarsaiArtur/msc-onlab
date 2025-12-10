@@ -12,6 +12,7 @@ public class ObjectManager : MonoBehaviour
     List<IHTutorialObject> IHTutorialObjects;
     static private ObjectManager instance;
     InteractiveObject activeObject;
+    [SerializeField] GameObject spawnPointCube;
     static public ObjectManager Instance
     {
         get
@@ -102,12 +103,19 @@ public class ObjectManager : MonoBehaviour
         if (TutorialEditorManager.Instance.isInTutorialEditor)
         {
             SpawnObjects(TutorialEditorManager.Instance.currentTutorial, TutorialEditorManager.Instance.GetAllTutorialTasks());
+            var spawnPosition = TutorialEditorManager.Instance.currentTutorial.spawnPosition;
+            SetSpawnPointCube(new Vector3(spawnPosition.x, spawnPointCube.transform.position.y, spawnPosition.z));
         }
         else if (TutorialPlayModeManager.Instance.isInPlayMode)
         {
             SpawnObjects(TutorialPlayModeManager.Instance.currentTutorial, TutorialPlayModeManager.Instance.currentTutorial.tasks);
             TutorialPlayModeManager.Instance.InitTargetAreas();
         }
+    }
+
+    public void SetSpawnPointCube(Vector3 position)
+    {
+        spawnPointCube.transform.position = new Vector3(position.x, spawnPointCube.transform.position.y, position.z);
     }
 
     private void SpawnObjects(IHTutorial currentTutorial, List<IHTask> tasks)

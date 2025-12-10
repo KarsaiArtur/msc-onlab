@@ -82,6 +82,7 @@ public class TutorialEditorManager : MonoBehaviour
     {
         var position = Camera.main.transform.localPosition + GameObject.FindGameObjectWithTag("XRRig").transform.position;
         currentTutorial.spawnPosition = new Vector3Data(position);
+        ObjectManager.Instance.SetSpawnPointCube(position);
     }
 
     private void Start()

@@ -63,8 +63,10 @@ public class TutorialEditorManager : MonoBehaviour
         }
         foreach (var task in tutorialTasks)
         {
-            if (task.detectMode == DetectMode.DETECT_PLAYERS)
+            if (task.detectMode == DetectMode.DETECT_PLAYERS && task.objectDetectMode == ObjectDetectMode.PUT_IN_OBJECTS)
                 task.targetNumber = 1;
+            if (task.detectMode == DetectMode.DETECT_PLAYERS && task.objectDetectMode == ObjectDetectMode.TAKE_AWAY_OBJECTS)
+                task.targetNumber = 0;
             task.targetAreas = new List<TargetAreaData>();
             var targetAreas = ObjectManager.Instance.GetTargetAreasByTaskID(task.id);
             foreach (var targetArea in targetAreas)

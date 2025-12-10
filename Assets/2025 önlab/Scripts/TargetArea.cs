@@ -78,7 +78,7 @@ public class TargetArea : InteractiveObject
 
     void OnTriggerEnter(Collider other)
     {
-        if (TutorialPlayModeManager.Instance.isInPlayMode && TutorialPlayModeManager.Instance.CurrentTask.detectMode == DetectMode.DETECT_OBJECTS && other.CompareTag("InteractiveObject"))
+        if (TutorialPlayModeManager.Instance.isInPlayMode && TutorialPlayModeManager.Instance.GetTaskByID(taskID).detectMode == DetectMode.DETECT_OBJECTS && other.CompareTag("InteractiveObject"))
         {
             var tutorialObject = other.GetComponent<TutorialObject>();
             if (tutorialObject != null && tutorialObject.tagName != null && tagName != null && tutorialObject.tagName == tagName)
@@ -86,7 +86,7 @@ public class TargetArea : InteractiveObject
                 ObjectsInsideChanged(1);
             }
         }
-        if (TutorialPlayModeManager.Instance.isInPlayMode && TutorialPlayModeManager.Instance.CurrentTask.detectMode == DetectMode.DETECT_PLAYERS && other.CompareTag("MainCamera"))
+        if (TutorialPlayModeManager.Instance.isInPlayMode && TutorialPlayModeManager.Instance.GetTaskByID(taskID).detectMode == DetectMode.DETECT_PLAYERS && other.CompareTag("MainCamera"))
         {
             ObjectsInsideChanged(1);
         }
@@ -94,7 +94,7 @@ public class TargetArea : InteractiveObject
 
     private void OnTriggerExit(Collider other)
     {
-        if (TutorialPlayModeManager.Instance.isInPlayMode && TutorialPlayModeManager.Instance.CurrentTask.detectMode == DetectMode.DETECT_OBJECTS && other.CompareTag("InteractiveObject"))
+        if (TutorialPlayModeManager.Instance.isInPlayMode && TutorialPlayModeManager.Instance.GetTaskByID(taskID).detectMode == DetectMode.DETECT_OBJECTS && other.CompareTag("InteractiveObject"))
         {
             var tutorialObject = other.GetComponent<TutorialObject>();
             if (tutorialObject != null && tutorialObject.tagName != null && tagName != null && tutorialObject.tagName == tagName)
@@ -102,7 +102,7 @@ public class TargetArea : InteractiveObject
                 ObjectsInsideChanged(-1);
             }
         }
-        if (TutorialPlayModeManager.Instance.isInPlayMode && TutorialPlayModeManager.Instance.CurrentTask.detectMode == DetectMode.DETECT_PLAYERS && other.CompareTag("MainCamera"))
+        if (TutorialPlayModeManager.Instance.isInPlayMode && TutorialPlayModeManager.Instance.GetTaskByID(taskID).detectMode == DetectMode.DETECT_PLAYERS && other.CompareTag("MainCamera"))
         {
             ObjectsInsideChanged(-1);
         }

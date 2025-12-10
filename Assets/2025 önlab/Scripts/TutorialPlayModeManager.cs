@@ -110,6 +110,11 @@ public class TutorialPlayModeManager : MonoBehaviour
         }
     }
 
+    public IHTask GetTaskByID(string id)
+    {
+        return currentTutorial.tasks.Find(t => t.id == id);
+    }
+
     void ProgressChanged(object sender, EventArgs e)
     {
         int targetNumber = 0;

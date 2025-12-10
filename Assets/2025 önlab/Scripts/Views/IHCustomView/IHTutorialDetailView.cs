@@ -164,6 +164,10 @@ public class IHTutorialDetailView : InfoHubView
         }
         selectedTutorial.lastModifiedAt = DateTime.Now;
         selectedTutorial = SetTutorialValues(selectedTutorial);
+        if (selectedTutorial.id == null)
+        {
+            selectedTutorial.spawnPosition = new Vector3Data(new Vector3(0, 0, 0));
+        }
         var savedTutorial = HttpService.Instance.SaveTutorialLocal(selectedTutorial);
         var updatedTutorial = new IHTutorialList();
         updatedTutorial.downloadedTutorial = savedTutorial;

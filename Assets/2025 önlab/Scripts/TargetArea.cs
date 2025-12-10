@@ -83,14 +83,12 @@ public class TargetArea : InteractiveObject
             var tutorialObject = other.GetComponent<TutorialObject>();
             if (tutorialObject != null && tutorialObject.tagName != null && tagName != null && tutorialObject.tagName == tagName)
             {
-                objectsInside++;
-                RaiseChange();
+                ObjectsInsideChanged(1);
             }
         }
         if (TutorialPlayModeManager.Instance.isInPlayMode && TutorialPlayModeManager.Instance.CurrentTask.detectMode == DetectMode.DETECT_PLAYERS && other.CompareTag("MainCamera"))
         {
-            objectsInside++;
-            RaiseChange();
+            ObjectsInsideChanged(1);
         }
     }
 
@@ -101,15 +99,19 @@ public class TargetArea : InteractiveObject
             var tutorialObject = other.GetComponent<TutorialObject>();
             if (tutorialObject != null && tutorialObject.tagName != null && tagName != null && tutorialObject.tagName == tagName)
             {
-                objectsInside--;
-                RaiseChange();
+                ObjectsInsideChanged(-1);
             }
         }
         if (TutorialPlayModeManager.Instance.isInPlayMode && TutorialPlayModeManager.Instance.CurrentTask.detectMode == DetectMode.DETECT_PLAYERS && other.CompareTag("MainCamera"))
         {
-            objectsInside--;
-            RaiseChange();
+            ObjectsInsideChanged(-1);
         }
+    }
+
+    void ObjectsInsideChanged(int number)
+    {
+        objectsInside += number;
+        RaiseChange();
     }
 
     public void RaiseChange()

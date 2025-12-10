@@ -32,6 +32,7 @@ public class TutorialEditorManager : MonoBehaviour
         currentTutorial = tutorial;
         isInTutorialEditor = true;
         SceneManager.LoadScene("TutorialEditor");
+        SpawnPointManager.Instance.SetPositions(Camera.main.transform.localPosition, currentTutorial.spawnPosition);
 
         tutorialTasks = new ObservableList<IHTask>();
         foreach (var task in currentTutorial.tasks ?? new List<IHTask>())
@@ -45,6 +46,7 @@ public class TutorialEditorManager : MonoBehaviour
         isInTutorialEditor = false;
         currentTutorial = null;
         SceneManager.LoadScene("TutorialMakerHub");
+        SpawnPointManager.Instance.SetPositions(Camera.main.transform.localPosition, new Vector3Data(Vector3.zero));
     }
 
     public List<IHTask> GetAllTutorialTasks()
@@ -61,6 +63,8 @@ public class TutorialEditorManager : MonoBehaviour
         }
         foreach (var task in tutorialTasks)
         {
+            if (task.detectMode == DetectMode.DETECT_PLAYERS)
+                task.targetNumber = 1;
             task.targetAreas = new List<TargetAreaData>();
             var targetAreas = ObjectManager.Instance.GetTargetAreasByTaskID(task.id);
             foreach (var targetArea in targetAreas)
@@ -73,7 +77,13 @@ public class TutorialEditorManager : MonoBehaviour
         currentTutorial.tasks = tutorialTasks;
         return CurrentTutorial;
     }
-    
+
+    public void SetSpawnPoint()
+    {
+        var position = Camera.main.transform.localPosition + GameObject.FindGameObjectWithTag("XRRig").transform.position;
+        currentTutorial.spawnPosition = new Vector3Data(position);
+    }
+
     private void Start()
     {
         instance = this;

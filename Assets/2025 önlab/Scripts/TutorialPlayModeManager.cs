@@ -23,6 +23,11 @@ public class TutorialPlayModeManager : MonoBehaviour
 
     void Start()
     {
+        if (instance != null && instance != this)
+        {
+            Destroy(this.gameObject);
+            return;
+        }
         instance = this;
     }
 
@@ -32,6 +37,7 @@ public class TutorialPlayModeManager : MonoBehaviour
         incompletedTasks = new List<IHTask>(currentTutorial.tasks);
         isInPlayMode = true;
         SceneManager.LoadScene("TutorialPlayMode");
+        SpawnPointManager.Instance.SetPositions(Camera.main.transform.localPosition, currentTutorial.spawnPosition);
     }
 
     public void ExitTutorial()
@@ -39,6 +45,7 @@ public class TutorialPlayModeManager : MonoBehaviour
         isInPlayMode = false;
         currentTutorial = null;
         SceneManager.LoadScene("TutorialMakerHub");
+        SpawnPointManager.Instance.SetPositions(Camera.main.transform.localPosition, new Vector3Data(Vector3.zero));
     }
 
     public void TaskDone()
@@ -99,14 +106,14 @@ public class TutorialPlayModeManager : MonoBehaviour
         {
             if (incompletedTasks.Count == 0)
                 Debug.LogError("No incompleted tasks available!");
-            return incompletedTasks.First();;
+            return incompletedTasks.First();
         }
     }
 
     void ProgressChanged(object sender, EventArgs e)
     {
         int targetNumber = 0;
-        if (CurrentTask.detectMode == DetectMode.DETECT_OBJECTS && CurrentTask.objectDetectMode == ObjectDetectMode.PUT_IN_OBJECTS)
+        if (CurrentTask.objectDetectMode == ObjectDetectMode.PUT_IN_OBJECTS)
         {
             foreach (var targetArea in ObjectManager.Instance.GetAllTargetAreas())
             {
@@ -114,7 +121,7 @@ public class TutorialPlayModeManager : MonoBehaviour
                     targetNumber += targetArea.objectsInside;
             }
         }
-        if (CurrentTask.detectMode == DetectMode.DETECT_OBJECTS && CurrentTask.objectDetectMode == ObjectDetectMode.TAKE_AWAY_OBJECTS)
+        else if (CurrentTask.objectDetectMode == ObjectDetectMode.TAKE_AWAY_OBJECTS)
         {
             int startingObjects = 0;
             foreach (var targetArea in ObjectManager.Instance.GetAllTargetAreas())
@@ -131,7 +138,9 @@ public class TutorialPlayModeManager : MonoBehaviour
         if (targetNumber == CurrentTask.targetNumber)
         {
             isCurrentTaskCompleted.Value = true;
-        } else if (isCurrentTaskCompleted.Value)
+            Debug.Log("Task completed!");
+        }
+        else if (isCurrentTaskCompleted.Value)
         {
             isCurrentTaskCompleted.Value = false;
         }

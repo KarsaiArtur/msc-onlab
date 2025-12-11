@@ -712,7 +712,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2e30e505cb83eef49b946fc962f00f58, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  buttonIcon: {fileID: 0}
+  buttonIcon: {fileID: 21300000, guid: 8081b21f1e1e58147a3344497d59875d, type: 3}
   titleText: {fileID: 4992383639362023109}
   descriptionText: {fileID: 869657540172121670}
   tasksCountText: {fileID: 3774908804963164350}

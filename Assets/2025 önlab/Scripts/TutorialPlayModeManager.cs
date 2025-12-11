@@ -53,9 +53,10 @@ public class TutorialPlayModeManager : MonoBehaviour
         if (currentTutorial != null && 0 < incompletedTasks.Count)
         {
             incompletedTasks.RemoveAt(0);
+            isCurrentTaskCompleted.Value = false;
             if (0 == incompletedTasks.Count)
             {
-                // Tutorial completed
+                Debug.Log("Tutorial completed!");
             }
             else
             {
@@ -106,7 +107,7 @@ public class TutorialPlayModeManager : MonoBehaviour
         get
         {
             if (incompletedTasks.Count == 0)
-                Debug.LogError("No incompleted tasks available!");
+                return null;
             return incompletedTasks.First();
         }
     }
@@ -118,6 +119,9 @@ public class TutorialPlayModeManager : MonoBehaviour
 
     void ProgressChanged(object sender, EventArgs e)
     {
+        if (CurrentTask == null)
+            return;
+            
         int targetNumber = 0;
         if (CurrentTask.objectDetectMode == ObjectDetectMode.PUT_IN_OBJECTS)
         {

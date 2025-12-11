@@ -1931,7 +1931,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e795e6ec6e90d2045a004e0d538785b8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  buttonIcon: {fileID: 21300000, guid: ef3fa25bd644e604293bd4f46ac84ac4, type: 3}
+  buttonIcon: {fileID: 21300000, guid: 18de1f1a8e704f94393277249a0a2259, type: 3}
   titleText: {fileID: 4992383639362023109}
   tutorialNameField: {fileID: 4818209364028361552}
   tutorialDescriptionField: {fileID: 5771015197041975769}

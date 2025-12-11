@@ -35,6 +35,6 @@ public class IHStepView : InfoHubView
 
     public override void ReBuildView(List<IHViewElement> elements)
     {
-        throw new System.NotImplementedException();
+        BuildView(elements);
     }
 }

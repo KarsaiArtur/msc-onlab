@@ -1,12 +1,15 @@
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.Rendering.Universal.Internal;
 using UnityEngine.UI;
 
 public class IHTutorialTasksView : IHStepView
 {
     int currentTaskIndex = 0;
     [SerializeField] Image targetImage;
+    [SerializeField] Color disabledButtonColor;
+    [SerializeField] Color enabledButtonColor;
     int lastTaskIndex = 0;
     IHTask currentElement;
 
@@ -30,6 +33,7 @@ public class IHTutorialTasksView : IHStepView
             allStepText.text = (lastTaskIndex + 1).ToString();
 
             currentTaskIndex = TutorialPlayModeManager.Instance.CurrentTaskIndex();
+            currentTaskIndex = currentTaskIndex < 0 ? lastTaskIndex : currentTaskIndex;
             
             BuildStep();
         }
@@ -56,10 +60,7 @@ public class IHTutorialTasksView : IHStepView
 
     void TutorialDone()
     {
-        if (!isLastElement())
-        {
-            Step(1);
-        }
+        TutorialPlayModeManager.Instance.TaskDone();
     }
 
     void BuildStep()
@@ -73,13 +74,26 @@ public class IHTutorialTasksView : IHStepView
         forwardButton.gameObject.SetActive(!isLastElement());
 
         var isTaskCompleted = TutorialPlayModeManager.Instance.IsCompleted(currentElement);
-        doneButton.gameObject.SetActive(!isTaskCompleted);
+
+        var currentTask = TutorialPlayModeManager.Instance.CurrentTask;
+        
+        var isCurrentElementTheCurrentTask = currentTask != null ? currentTask.id.Equals(currentElement.id) : false;
+        Debug.Log(isCurrentElementTheCurrentTask);
+
+        doneButton.gameObject.SetActive(!isTaskCompleted && isCurrentElementTheCurrentTask);
         completedIcon.gameObject.SetActive(isTaskCompleted);
+
 
         
         var isCurrentTaskCompleted = TutorialPlayModeManager.Instance.isCurrentTaskCompleted.Value;
-        doneButton.enabled = isCurrentTaskCompleted;
+        DisableButton(doneButton, isCurrentTaskCompleted);
         //extraButton.interactable = currentElement.imagePath != null;
+    }
+
+    private void DisableButton(Button button, bool enabled)
+    {
+        button.enabled = enabled;
+        button.GetComponent<Image>().color = enabled ? enabledButtonColor : disabledButtonColor;
     }
     
     bool isLastElement()

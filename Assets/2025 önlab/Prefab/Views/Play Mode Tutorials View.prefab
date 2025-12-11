@@ -499,7 +499,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 7.355, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6985859476459543017
@@ -803,7 +803,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 18.39, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 29.43}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &144625571562136400
@@ -952,7 +952,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 29.425, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 29.43}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8637130399026980730
@@ -1637,7 +1637,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7ff244775a24ca64086185a5cbc3de45, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  buttonIcon: {fileID: 0}
+  buttonIcon: {fileID: 21300000, guid: a0a1f15842bb3fc4c9f4efb2498fe17e, type: 3}
   titleText: {fileID: 8399904380451524465}
   descriptionText: {fileID: 8286621328262772653}
   doneButton: {fileID: 4782380311066911277}
@@ -1648,6 +1648,8 @@ MonoBehaviour:
   currentStepText: {fileID: 5874021200391585482}
   allStepText: {fileID: 1126376021964685037}
   targetImage: {fileID: 2419783888604390474}
+  disabledButtonColor: {r: 0.554717, g: 0.5515771, b: 0.5515771, a: 1}
+  enabledButtonColor: {r: 0.520411, g: 0.93207544, b: 0.4414168, a: 1}
 --- !u!1 &4958179086749107754
 GameObject:
   m_ObjectHideFlags: 0

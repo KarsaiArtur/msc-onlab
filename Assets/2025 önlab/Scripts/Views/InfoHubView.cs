@@ -25,6 +25,11 @@ public abstract class InfoHubView : MonoBehaviour
         return elements;
     }
 
+    public Sprite GetIcon()
+    {
+        return buttonIcon;
+    }
+
     public virtual void SetElements(List<IHViewElement> elements)
     {
         this.elements = elements;

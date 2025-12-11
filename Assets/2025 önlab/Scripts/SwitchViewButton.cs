@@ -20,6 +20,7 @@ public class SwitchViewButton : MonoBehaviour
     public void SetView(InfoHubView view)
     {
         linkedView = view;
+        SetIcon(view.GetIcon());
     }
 
     public void ChangeView()

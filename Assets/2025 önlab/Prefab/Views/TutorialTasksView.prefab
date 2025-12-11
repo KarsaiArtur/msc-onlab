@@ -260,7 +260,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b034b857297852543b604d5d9c565adf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  buttonIcon: {fileID: 21300000, guid: a4314df13f3ee084fa5ffed79ffe1900, type: 3}
+  buttonIcon: {fileID: 21300000, guid: 86d6a54bbeb882045bb3470340f86b57, type: 3}
   title: Tutorial tasks
   rowPrefab: {fileID: -1250855011682311290, guid: 0a3a4065a4e463c44b28123623be363f,
     type: 3}

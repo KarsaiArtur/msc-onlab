@@ -20,6 +20,7 @@ public class TutorialPlayModeManager : MonoBehaviour
     public bool isInPlayMode = false;
     public List<IHTask> incompletedTasks;
     public ObservableValue<bool> isCurrentTaskCompleted = new ObservableValue<bool>(false);
+    public ObservableValue<bool> isTutorialCompleted = new ObservableValue<bool>(false);
 
     void Start()
     {
@@ -56,7 +57,7 @@ public class TutorialPlayModeManager : MonoBehaviour
             isCurrentTaskCompleted.Value = false;
             if (0 == incompletedTasks.Count)
             {
-                Debug.Log("Tutorial completed!");
+                isTutorialCompleted.Value = true;
             }
             else
             {
@@ -149,7 +150,6 @@ public class TutorialPlayModeManager : MonoBehaviour
         if (targetNumber == CurrentTask.targetNumber)
         {
             isCurrentTaskCompleted.Value = true;
-            Debug.Log("Task completed!");
         }
         else if (isCurrentTaskCompleted.Value)
         {
@@ -161,5 +161,11 @@ public class TutorialPlayModeManager : MonoBehaviour
     {
         isCurrentTaskCompleted.RemoveAllListeners();
         isCurrentTaskCompleted.Changed += action;
+    }
+
+    public void AddTutorialCompletedChangedAction(UnityAction<bool> action)
+    {
+        isTutorialCompleted.RemoveAllListeners();
+        isTutorialCompleted.Changed += action;
     }
 }

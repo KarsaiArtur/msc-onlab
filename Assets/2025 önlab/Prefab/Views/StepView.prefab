@@ -1571,6 +1571,8 @@ MonoBehaviour:
   currentStepText: {fileID: 5874021200391585482}
   allStepText: {fileID: 1126376021964685037}
   targetImage: {fileID: 2419783888604390474}
+  disabledButtonColor: {r: 0, g: 0, b: 0, a: 0}
+  enabledButtonColor: {r: 0, g: 0, b: 0, a: 0}
 --- !u!1 &5001801004778015622
 GameObject:
   m_ObjectHideFlags: 0

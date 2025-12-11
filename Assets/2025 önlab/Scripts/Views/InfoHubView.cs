@@ -18,7 +18,7 @@ public abstract class InfoHubView : MonoBehaviour
         button.onClick.AddListener(onSelect);
     }
 
-    private List<IHViewElement> elements = new();
+    protected List<IHViewElement> elements = new();
     
     public virtual List<IHViewElement> GetElements()
     {

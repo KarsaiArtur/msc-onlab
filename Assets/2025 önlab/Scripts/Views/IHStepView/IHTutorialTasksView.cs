@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using TMPro;
 using UnityEngine;
 using UnityEngine.Rendering.Universal.Internal;
 using UnityEngine.UI;
@@ -9,7 +10,9 @@ public class IHTutorialTasksView : IHStepView
     int currentTaskIndex = 0;
     [SerializeField] Image targetImage;
     [SerializeField] Color disabledButtonColor;
+    [SerializeField] Color disabledTextColor;
     [SerializeField] Color enabledButtonColor;
+    [SerializeField] Image tutorialCompletedIcon;
     int lastTaskIndex = 0;
     IHTask currentElement;
 
@@ -50,6 +53,11 @@ public class IHTutorialTasksView : IHStepView
         {
             infoHub?.ReBuildView();
         });
+        
+        TutorialPlayModeManager.Instance.AddTutorialCompletedChangedAction((bool isCompleted) =>
+        {
+            infoHub?.ReBuildView();
+        });
     }
 
     void Step(int stepCount)
@@ -78,7 +86,6 @@ public class IHTutorialTasksView : IHStepView
         var currentTask = TutorialPlayModeManager.Instance.CurrentTask;
         
         var isCurrentElementTheCurrentTask = currentTask != null ? currentTask.id.Equals(currentElement.id) : false;
-        Debug.Log(isCurrentElementTheCurrentTask);
 
         doneButton.gameObject.SetActive(!isTaskCompleted && isCurrentElementTheCurrentTask);
         completedIcon.gameObject.SetActive(isTaskCompleted);
@@ -88,12 +95,15 @@ public class IHTutorialTasksView : IHStepView
         var isCurrentTaskCompleted = TutorialPlayModeManager.Instance.isCurrentTaskCompleted.Value;
         DisableButton(doneButton, isCurrentTaskCompleted);
         //extraButton.interactable = currentElement.imagePath != null;
+
+        tutorialCompletedIcon.gameObject.SetActive(TutorialPlayModeManager.Instance.isTutorialCompleted.Value);
     }
 
     private void DisableButton(Button button, bool enabled)
     {
         button.enabled = enabled;
         button.GetComponent<Image>().color = enabled ? enabledButtonColor : disabledButtonColor;
+        button.transform.GetChild(0).GetComponent<TextMeshProUGUI>().color = enabled ? Color.white : disabledTextColor;
     }
     
     bool isLastElement()

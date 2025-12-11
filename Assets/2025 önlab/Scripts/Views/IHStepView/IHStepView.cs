@@ -16,7 +16,6 @@ public class IHStepView : InfoHubView
     [SerializeField] protected Button forwardButton;
     [SerializeField] protected TextMeshProUGUI currentStepText;
     [SerializeField] protected TextMeshProUGUI allStepText;
-    protected List<IHViewElement> elements;
 
     public override void BuildView(List<IHViewElement> elements)
     {

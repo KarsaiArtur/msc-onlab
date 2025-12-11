@@ -60,6 +60,7 @@ public class TutorialPlayModeManager : MonoBehaviour
             else
             {
                 SubscribeToTargetAreaEvents();
+                ProgressChanged(this, EventArgs.Empty);
             }
         }
     }
@@ -137,7 +138,8 @@ public class TutorialPlayModeManager : MonoBehaviour
                     targetNumber += targetArea.objectsInside;
                 }
             }
-            targetNumber = startingObjects - targetNumber;
+            if (CurrentTask.detectMode == DetectMode.DETECT_OBJECTS)
+                targetNumber = startingObjects - targetNumber;
         }
 
         if (targetNumber == CurrentTask.targetNumber)

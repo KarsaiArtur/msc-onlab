@@ -187,11 +187,13 @@ public class IHTutorialDetailView : InfoHubView
 
     private void StartEditor()
     {
+        Save();
         TutorialEditorManager.Instance.LoadTutorial(selectedTutorial);
     }
 
     private void StartPlayMode()
     {
+        Save();
         TutorialEditorManager.Instance.isInTutorialEditor = false;
         TutorialPlayModeManager.Instance.LoadTutorial(selectedTutorial);
     }

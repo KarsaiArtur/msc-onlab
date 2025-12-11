@@ -47,7 +47,7 @@ public class ObjectManager : MonoBehaviour
 
     public void FindAndDeleteTargetAreasByTaskID(string taskID)
     {
-        var targetAreasToDelete = targetAreas?.FindAll(t => t.taskID == taskID);
+        var targetAreasToDelete = targetAreas?.FindAll(t => t.taskID == taskID) ?? new ();
         foreach (var targetArea in targetAreasToDelete)
         {
             targetArea.DeleteObject();

@@ -479,6 +479,41 @@ PrefabInstance:
       propertyPath: m_StartingGroupMembers.Array.data[1]
       value: 
       objectReference: {fileID: 1288118901}
+    - target: {fileID: 5813655638217843602, guid: 5b7698e6170dfe244ab97475db401738,
+        type: 3}
+      propertyPath: m_StartingInteractionOverridesMap.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5813655638217843602, guid: 5b7698e6170dfe244ab97475db401738,
+        type: 3}
+      propertyPath: m_StartingInteractionOverridesMap.Array.data[0].groupMember
+      value: 
+      objectReference: {fileID: 1288118901}
+    - target: {fileID: 5813655638217843602, guid: 5b7698e6170dfe244ab97475db401738,
+        type: 3}
+      propertyPath: m_StartingInteractionOverridesMap.Array.data[1].groupMember
+      value: 
+      objectReference: {fileID: 738916491}
+    - target: {fileID: 5813655638217843602, guid: 5b7698e6170dfe244ab97475db401738,
+        type: 3}
+      propertyPath: m_StartingInteractionOverridesMap.Array.data[0].overrideGroupMembers.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5813655638217843602, guid: 5b7698e6170dfe244ab97475db401738,
+        type: 3}
+      propertyPath: m_StartingInteractionOverridesMap.Array.data[1].overrideGroupMembers.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5813655638217843602, guid: 5b7698e6170dfe244ab97475db401738,
+        type: 3}
+      propertyPath: m_StartingInteractionOverridesMap.Array.data[0].overrideGroupMembers.Array.data[0]
+      value: 
+      objectReference: {fileID: 738916491}
+    - target: {fileID: 5813655638217843602, guid: 5b7698e6170dfe244ab97475db401738,
+        type: 3}
+      propertyPath: m_StartingInteractionOverridesMap.Array.data[1].overrideGroupMembers.Array.data[0]
+      value: 
+      objectReference: {fileID: 1288118901}
     - target: {fileID: 6353486687733310680, guid: 5b7698e6170dfe244ab97475db401738,
         type: 3}
       propertyPath: m_ModelPrefab
@@ -979,6 +1014,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: LeftHand Custom Ray Interactor
       objectReference: {fileID: 0}
+    - target: {fileID: 3695917857242776274, guid: d163f134de43ed74482f4c97235aab1b,
+        type: 3}
+      propertyPath: m_InteractionLayers.m_Bits
+      value: 239
+      objectReference: {fileID: 0}
     - target: {fileID: 5283168737655188860, guid: d163f134de43ed74482f4c97235aab1b,
         type: 3}
       propertyPath: m_LocalPosition.x
@@ -1069,6 +1109,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 775a2d34d4980f041a76e4699f0d2b1f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  currentTutorial:
+    spawnPosition:
+      x: 0
+      y: 0
+      z: 0
   isInTutorialEditor: 0
 --- !u!4 &1045716655
 Transform:
@@ -1217,6 +1262,21 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1585244241}
     m_Modifications:
+    - target: {fileID: 1932222891859888549, guid: 5bc64def0f6aef141b16faf85effc545,
+        type: 3}
+      propertyPath: m_HitClosestOnly
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1932222891859888549, guid: 5bc64def0f6aef141b16faf85effc545,
+        type: 3}
+      propertyPath: m_RaycastMask.m_Bits
+      value: 33
+      objectReference: {fileID: 0}
+    - target: {fileID: 1932222891859888549, guid: 5bc64def0f6aef141b16faf85effc545,
+        type: 3}
+      propertyPath: m_InteractionLayers.m_Bits
+      value: 512
+      objectReference: {fileID: 0}
     - target: {fileID: 6350879685344750757, guid: 5bc64def0f6aef141b16faf85effc545,
         type: 3}
       propertyPath: m_LocalPosition.x
@@ -1789,6 +1849,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b948fa26b480e64f9adf99336f10478, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  currentTutorial:
+    spawnPosition:
+      x: 0
+      y: 0
+      z: 0
   isInPlayMode: 0
   incompletedTasks: []
 --- !u!4 &1868216030
@@ -2020,6 +2085,21 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1521484911}
     m_Modifications:
+    - target: {fileID: 1932222891859888549, guid: 5bc64def0f6aef141b16faf85effc545,
+        type: 3}
+      propertyPath: m_HitClosestOnly
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1932222891859888549, guid: 5bc64def0f6aef141b16faf85effc545,
+        type: 3}
+      propertyPath: m_RaycastMask.m_Bits
+      value: 33
+      objectReference: {fileID: 0}
+    - target: {fileID: 1932222891859888549, guid: 5bc64def0f6aef141b16faf85effc545,
+        type: 3}
+      propertyPath: m_InteractionLayers.m_Bits
+      value: 512
+      objectReference: {fileID: 0}
     - target: {fileID: 6350879685344750757, guid: 5bc64def0f6aef141b16faf85effc545,
         type: 3}
       propertyPath: m_LocalPosition.x
@@ -2122,7 +2202,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 4294967295
   m_InteractionLayers:
-    m_Bits: 2147483648
+    m_Bits: 512
   m_DistanceCalculationMode: 1
   m_SelectMode: 1
   m_FocusMode: 1
@@ -2272,6 +2352,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2572532037624112007, guid: a0df80050f8442e45b2d47e74c66f156,
+        type: 3}
+      propertyPath: m_InteractionLayers.m_Bits
+      value: 239
       objectReference: {fileID: 0}
     - target: {fileID: 7233093297128823098, guid: a0df80050f8442e45b2d47e74c66f156,
         type: 3}

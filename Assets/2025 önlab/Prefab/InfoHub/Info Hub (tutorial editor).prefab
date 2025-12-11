@@ -649,6 +649,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1488527565090906340}
   - component: {fileID: 6130593371054000778}
+  - component: {fileID: 4880820044638530706}
   m_Layer: 5
   m_Name: UI
   m_TagString: Untagged
@@ -688,6 +689,27 @@ MonoBehaviour:
   background: {fileID: 8892610922392810643}
   viewInstance: {fileID: 0}
   viewHandler: {fileID: 6549604321845167629}
+--- !u!65 &4880820044638530706
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8639723919168940565}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.65, y: 0.001, z: 0.55}
+  m_Center: {x: 0.325, y: -0.975, z: 0.4425}
 --- !u!1 &9056048037765345561
 GameObject:
   m_ObjectHideFlags: 0

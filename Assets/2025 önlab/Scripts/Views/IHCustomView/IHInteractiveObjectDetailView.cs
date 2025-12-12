@@ -77,6 +77,13 @@ public class IHInteractiveObjectDetailView : InfoHubView
         });
     }
 
+    public override void DisposeListeners()
+    {
+        base.DisposeListeners();
+        selectedTutorialObject.tutorialObject.ResetHoldableModeChangedAction();
+        selectedTutorialObject.tutorialObject.ResetGravityModeChangedAction();
+    }
+
     public void OnHoldableModeChanged()
     {
         selectedTutorialObject.tutorialObject.ToggleHoldableByPlayer();

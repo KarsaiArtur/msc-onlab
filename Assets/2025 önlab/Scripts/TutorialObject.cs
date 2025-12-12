@@ -164,4 +164,14 @@ public class TutorialObject : InteractiveObject
         useGravity.RemoveAllListeners();
         useGravity.Changed += action;
     }
+
+    public void ResetHoldableModeChangedAction()
+    {
+        holdableByPlayer.RemoveAllListeners();
+    }
+
+    public void ResetGravityModeChangedAction()
+    {
+        useGravity.RemoveAllListeners();
+    }
 }

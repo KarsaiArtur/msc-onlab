@@ -57,6 +57,15 @@ public class IHTutorialDetailView : InfoHubView
         }
     }
 
+    public override void InitListeners(InfoHub infoHub)
+    {
+        base.InitListeners(infoHub);
+        TutorialEditorManager.Instance.AddTutorialTasksChangedAction(() =>
+        {
+            infoHub?.ReBuildView();
+        });
+    }
+
     private void BuildEditorView()
     {
         selectedTutorial = TutorialEditorManager.Instance.currentTutorial;
@@ -74,6 +83,7 @@ public class IHTutorialDetailView : InfoHubView
         setSpawnPanel.SetActive(true);
 
         DisableButton(saveButton, tutorialNameField.text.Length > 0);
+        DisableButton(startTutorialButton, TutorialEditorManager.Instance.GetAllTutorialTasks().Count != 0);
 
         titleText.text = "Edit tutorial";
     }
@@ -95,7 +105,7 @@ public class IHTutorialDetailView : InfoHubView
 
         if (selectedTutorial == null)
         {
-            selectedTutorial = new IHTutorial("", "", false);
+            selectedTutorial = new IHTutorial("", "", new());
         }
 
         tutorialNameField.text = selectedTutorial.title;
@@ -109,6 +119,7 @@ public class IHTutorialDetailView : InfoHubView
         createButton.gameObject.SetActive(!IsInTutorialEditor() && !IsInPlayMode() && selectedTutorial.id == null);
         removeButton.gameObject.SetActive(!IsInTutorialEditor() && !IsInPlayMode() && selectedTutorial.id != null);
         setSpawnPanel.SetActive(false);
+        DisableButton(startTutorialButton, (selectedTutorial.tasks ?? new()).Count != 0);
 
         if (!IsInPlayMode() && selectedTutorial.id != null)
         {

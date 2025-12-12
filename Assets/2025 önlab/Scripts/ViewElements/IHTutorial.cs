@@ -11,9 +11,10 @@ public class IHTutorial : IHViewElement
     public DateTime lastModifiedAt { get; set; }
     public List<TutorialObjectData> tutorialObjects { get; set; }
     public Vector3Data spawnPosition;
-    public IHTutorial(string title, string description, bool completed)
+    public IHTutorial(string title, string description, List<IHTask> tasks)
     {
         this.title = title;
         this.description = description;
+        this.tasks = tasks;
     }
 }

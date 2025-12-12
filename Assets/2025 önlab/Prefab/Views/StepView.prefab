@@ -422,10 +422,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 3447471791841087723}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 7.355, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 7.355, y: -14.715}
+  m_SizeDelta: {x: 14.71, y: 29.43}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6985859476459543017
 CanvasRenderer:
@@ -726,10 +726,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 3447471791841087723}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 18.39, y: 0}
-  m_SizeDelta: {x: 0, y: 29.43}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 18.39, y: -14.715}
+  m_SizeDelta: {x: 7.36, y: 29.43}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &144625571562136400
 CanvasRenderer:
@@ -875,10 +875,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 3447471791841087723}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 29.425, y: 0}
-  m_SizeDelta: {x: 0, y: 29.43}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 29.425, y: -14.715}
+  m_SizeDelta: {x: 14.71, y: 29.43}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8637130399026980730
 CanvasRenderer:
@@ -1572,7 +1572,9 @@ MonoBehaviour:
   allStepText: {fileID: 1126376021964685037}
   targetImage: {fileID: 2419783888604390474}
   disabledButtonColor: {r: 0, g: 0, b: 0, a: 0}
+  disabledTextColor: {r: 0, g: 0, b: 0, a: 0}
   enabledButtonColor: {r: 0, g: 0, b: 0, a: 0}
+  tutorialCompletedIcon: {fileID: 0}
 --- !u!1 &5001801004778015622
 GameObject:
   m_ObjectHideFlags: 0

@@ -35,7 +35,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 38, y: -38.00049}
-  m_SizeDelta: {x: 45, y: 45}
+  m_SizeDelta: {x: 60, y: 60}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3612337198644260354
 CanvasRenderer:
@@ -343,7 +343,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 2100000, guid: 6ac8a0b3e9b3bf946aef79cb713f600e, type: 2}
-  m_Color: {r: 0.71742654, g: 0.72156864, b: 0.38431373, a: 1}
+  m_Color: {r: 0.8156863, g: 0.8862745, b: 0.38039216, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -1463,6 +1463,7 @@ MonoBehaviour:
   m_StartingMultipleGrabTransformers:
   - {fileID: 0}
   m_AddDefaultGrabTransformers: 1
+  yRotation: 0
   leftThumbstickAction:
     m_UseReference: 0
     m_Action:
@@ -1529,6 +1530,7 @@ MonoBehaviour:
   isLocked: 0
   toggleLockImage: {fileID: 6129672864989991446}
   objectsInside: 0
+  startingObjectsInside: 0
 --- !u!1 &8246621961101900549
 GameObject:
   m_ObjectHideFlags: 0
@@ -1601,7 +1603,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 38, y: -38.00049}
-  m_SizeDelta: {x: 45, y: 45}
+  m_SizeDelta: {x: 50, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7813188768092548413
 CanvasRenderer:

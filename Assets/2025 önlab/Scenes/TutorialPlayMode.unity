@@ -1059,6 +1059,11 @@ PrefabInstance:
       propertyPath: m_InteractionLayers.m_Bits
       value: 512
       objectReference: {fileID: 0}
+    - target: {fileID: 2216261364362853739, guid: 5bc64def0f6aef141b16faf85effc545,
+        type: 3}
+      propertyPath: m_OverrideInteractorLineLength
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6350879685344750757, guid: 5bc64def0f6aef141b16faf85effc545,
         type: 3}
       propertyPath: m_LocalPosition.x
@@ -1597,6 +1602,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_InteractionLayers.m_Bits
       value: 512
+      objectReference: {fileID: 0}
+    - target: {fileID: 2216261364362853739, guid: 5bc64def0f6aef141b16faf85effc545,
+        type: 3}
+      propertyPath: m_OverrideInteractorLineLength
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6350879685344750757, guid: 5bc64def0f6aef141b16faf85effc545,
         type: 3}

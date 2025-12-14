@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 974319465004626724}
   - component: {fileID: 3612337198644260354}
   - component: {fileID: 2949545491585328533}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Icon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -87,7 +87,7 @@ GameObject:
   - component: {fileID: 8197412333314782626}
   - component: {fileID: 2852778426600194710}
   - component: {fileID: 3257534817909549449}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Toggle lock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -219,7 +219,7 @@ GameObject:
   - component: {fileID: 1474380133632309808}
   - component: {fileID: 3696193589196731237}
   - component: {fileID: 6129672864989991446}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Image
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -295,7 +295,7 @@ GameObject:
   - component: {fileID: 4763831960960665022}
   - component: {fileID: 8382973427764221577}
   - component: {fileID: 5614027096050163856}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Toggle gizmo
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -428,7 +428,7 @@ GameObject:
   - component: {fileID: 1707215222081538552}
   - component: {fileID: 7001243530672548147}
   - component: {fileID: 102409958134537228}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Deselect
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -687,7 +687,7 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -787,7 +787,7 @@ GameObject:
   - component: {fileID: 8881850520681736869}
   - component: {fileID: 3458948136385545536}
   - component: {fileID: 1995593017997433815}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Icon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -862,7 +862,7 @@ GameObject:
   - component: {fileID: 3867509966933645957}
   - component: {fileID: 1011142867016871293}
   - component: {fileID: 2678485756466863296}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Animal Actions
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -939,7 +939,7 @@ GameObject:
   - component: {fileID: 198409102558335866}
   - component: {fileID: 4137727011626450444}
   - component: {fileID: 6968655259476898117}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Delete
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1070,7 +1070,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2720825976296160486}
   - component: {fileID: 3144574482346361239}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Buttons
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1137,7 +1137,7 @@ GameObject:
   - component: {fileID: 2374635626438061446}
   - component: {fileID: 7273038628433391552}
   - component: {fileID: 2577580986290603335}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Icon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1276,12 +1276,12 @@ MonoBehaviour:
   m_ConstrainedAxisDisplacementMode: 1
   m_TwoHandedRotationMode: 1
   m_AllowOneHandedScaling: 0
-  m_AllowTwoHandedScaling: 1
+  m_AllowTwoHandedScaling: 0
   m_OneHandedScaleSpeed: 0.5
   m_ThresholdMoveRatioForScale: 0.05
   m_ClampScaling: 1
-  m_MinimumScaleRatio: 0.25
-  m_MaximumScaleRatio: 2
+  m_MinimumScaleRatio: 0.1
+  m_MaximumScaleRatio: 10
   m_ScaleMultiplier: 0.25
 --- !u!54 &5290433577816829324
 Rigidbody:
@@ -1540,7 +1540,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4128264687669101785}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Toggle lock root
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1579,7 +1579,7 @@ GameObject:
   - component: {fileID: 442354297766761679}
   - component: {fileID: 7813188768092548413}
   - component: {fileID: 5148939212888106978}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Icon
   m_TagString: Untagged
   m_Icon: {fileID: 0}

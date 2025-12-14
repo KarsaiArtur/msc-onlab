@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 9021001085991990202}
   - component: {fileID: 3244668705873514261}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Buttons row 2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -75,7 +75,7 @@ GameObject:
   - component: {fileID: 8415937263139206204}
   - component: {fileID: 42005698272728710}
   - component: {fileID: 7719369870602350579}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Icon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -151,7 +151,7 @@ GameObject:
   - component: {fileID: 3194545242204174123}
   - component: {fileID: 6851159276325791770}
   - component: {fileID: 1421411040895248316}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Toggle gravity
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -281,7 +281,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 627472870118924080}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Group name
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -320,7 +320,7 @@ GameObject:
   - component: {fileID: 5773354733753725849}
   - component: {fileID: 7258647227569723362}
   - component: {fileID: 2666437256628408460}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Toggle lock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -450,7 +450,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8593070631635905079}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Group name
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -488,7 +488,7 @@ GameObject:
   - component: {fileID: 6302735198558887479}
   - component: {fileID: 2387143751975526761}
   - component: {fileID: 3267190405317087846}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -622,7 +622,7 @@ GameObject:
   - component: {fileID: 1746187022633043732}
   - component: {fileID: 2684717764766952421}
   - component: {fileID: 8538186270946020049}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Image
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -697,7 +697,7 @@ GameObject:
   - component: {fileID: 3513639071849062588}
   - component: {fileID: 6073534320155776094}
   - component: {fileID: 2540648959071456464}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -832,7 +832,7 @@ GameObject:
   - component: {fileID: 3469020234529557844}
   - component: {fileID: 116453700808748039}
   - component: {fileID: 1060360706104293534}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Create task
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -964,7 +964,7 @@ GameObject:
   - component: {fileID: 2578411454332835989}
   - component: {fileID: 2162149152875211263}
   - component: {fileID: 1260102223980294337}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Icon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1037,7 +1037,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5777974657292580429}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Toggle phase through root
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1076,7 +1076,7 @@ GameObject:
   - component: {fileID: 6101285610187351459}
   - component: {fileID: 8648835335739680093}
   - component: {fileID: 2878673894608348551}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Icon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1152,7 +1152,7 @@ GameObject:
   - component: {fileID: 1707215222081538552}
   - component: {fileID: 7001243530672548147}
   - component: {fileID: 102409958134537228}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Deselect
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1285,7 +1285,7 @@ GameObject:
   - component: {fileID: 4031884495987817617}
   - component: {fileID: 8429780345438622824}
   - component: {fileID: 2746680519990164871}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Toggle target areas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1544,7 +1544,7 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -1559,7 +1559,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4235121108116052956}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Group name
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1598,7 +1598,7 @@ GameObject:
   - component: {fileID: 8744018977773095089}
   - component: {fileID: 5120412828540781847}
   - component: {fileID: 1880236247215101460}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Toggle phase through
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1728,7 +1728,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1984132486627706101}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Toggle holdable by player root
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1767,7 +1767,7 @@ GameObject:
   - component: {fileID: 2481313970849201991}
   - component: {fileID: 2319429886623828345}
   - component: {fileID: 3511155696105125079}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Image
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1841,7 +1841,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4456471671446220129}
   - component: {fileID: 5932865879836274344}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Clear Group
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1906,7 +1906,7 @@ GameObject:
   - component: {fileID: 5528492266279590848}
   - component: {fileID: 1604989429519186894}
   - component: {fileID: 7759889294348891230}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Image
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1979,7 +1979,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1826031533236943142}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Toggle gravity root
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2017,7 +2017,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2322305342970774835}
   - component: {fileID: 1659718040975654693}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Button parent
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2082,7 +2082,7 @@ GameObject:
   - component: {fileID: 9168586261180248900}
   - component: {fileID: 878859797574813296}
   - component: {fileID: 5484269126696002978}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Icon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2240,7 +2240,7 @@ GameObject:
   - component: {fileID: 3063044450796579524}
   - component: {fileID: 4753295065458173605}
   - component: {fileID: 3138311543328352775}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2373,7 +2373,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7088109684147077854}
   - component: {fileID: 2873535206676102903}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Editor Group
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2437,7 +2437,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8378480875919368836}
   - component: {fileID: 4323547671403893703}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Buttons
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2502,7 +2502,7 @@ GameObject:
   - component: {fileID: 8881850520681736869}
   - component: {fileID: 3458948136385545536}
   - component: {fileID: 1995593017997433815}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Icon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2575,7 +2575,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8167916053672907523}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Toggle lock root
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2614,7 +2614,7 @@ GameObject:
   - component: {fileID: 3867509966933645957}
   - component: {fileID: 1011142867016871293}
   - component: {fileID: 2678485756466863296}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Animal Actions
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2688,7 +2688,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7849325341676357544}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Toggle target areas root
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2727,7 +2727,7 @@ GameObject:
   - component: {fileID: 1306724389247812666}
   - component: {fileID: 8135828710670560401}
   - component: {fileID: 6738854872056345107}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Icon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2802,7 +2802,7 @@ GameObject:
   - component: {fileID: 699239804504722033}
   - component: {fileID: 3796829188481777398}
   - component: {fileID: 7224159184047669947}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Icon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2878,7 +2878,7 @@ GameObject:
   - component: {fileID: 198409102558335866}
   - component: {fileID: 4137727011626450444}
   - component: {fileID: 6968655259476898117}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Delete
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3009,7 +3009,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3626443627343149852}
   - component: {fileID: 1275607890839733420}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Buttons
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3074,7 +3074,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7241223757423768567}
   - component: {fileID: 2434176089481207522}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Buttons
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3139,7 +3139,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2720825976296160486}
   - component: {fileID: 3144574482346361239}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Buttons row 1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3204,7 +3204,7 @@ GameObject:
   - component: {fileID: 2374635626438061446}
   - component: {fileID: 7273038628433391552}
   - component: {fileID: 2577580986290603335}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Icon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3280,7 +3280,7 @@ GameObject:
   - component: {fileID: 7544922126173189874}
   - component: {fileID: 2625451973705978418}
   - component: {fileID: 2628286410301280459}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Create target area
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3413,7 +3413,7 @@ GameObject:
   - component: {fileID: 3295657174965831636}
   - component: {fileID: 4148412814653263695}
   - component: {fileID: 1033277589342086791}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Toggle gizmo
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3609,12 +3609,12 @@ MonoBehaviour:
   m_ConstrainedAxisDisplacementMode: 1
   m_TwoHandedRotationMode: 1
   m_AllowOneHandedScaling: 0
-  m_AllowTwoHandedScaling: 1
+  m_AllowTwoHandedScaling: 0
   m_OneHandedScaleSpeed: 0.5
   m_ThresholdMoveRatioForScale: 0.05
   m_ClampScaling: 1
-  m_MinimumScaleRatio: 0.25
-  m_MaximumScaleRatio: 2
+  m_MinimumScaleRatio: 0.1
+  m_MaximumScaleRatio: 10
   m_ScaleMultiplier: 0.25
 --- !u!54 &5290433577816829324
 Rigidbody:
@@ -3882,7 +3882,7 @@ GameObject:
   - component: {fileID: 2381911418990309285}
   - component: {fileID: 3908449404927764737}
   - component: {fileID: 8353669368053763032}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Image
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3957,7 +3957,7 @@ GameObject:
   - component: {fileID: 1487540987296995891}
   - component: {fileID: 4789582261189874118}
   - component: {fileID: 459138542240733352}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Icon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4031,7 +4031,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1200681364093402318}
   - component: {fileID: 5844671638976508915}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Task Group
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4096,7 +4096,7 @@ GameObject:
   - component: {fileID: 1284149944295079635}
   - component: {fileID: 9205204054434550784}
   - component: {fileID: 8493863134595155661}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Icon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4171,7 +4171,7 @@ GameObject:
   - component: {fileID: 7302709596322864993}
   - component: {fileID: 903783578340044753}
   - component: {fileID: 7082216009836874959}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4306,7 +4306,7 @@ GameObject:
   - component: {fileID: 4689617970757541013}
   - component: {fileID: 8924690527176410314}
   - component: {fileID: 4405206953715301735}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Toggle holdably by player
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4436,7 +4436,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2773323849596243279}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Group name
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4473,7 +4473,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3663298021169214854}
   - component: {fileID: 5791577171047402573}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Play Mode Group
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4537,7 +4537,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7652613050924028435}
   - component: {fileID: 7624162328686123077}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Buttons
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4602,7 +4602,7 @@ GameObject:
   - component: {fileID: 4858761674143442109}
   - component: {fileID: 9194592994568240460}
   - component: {fileID: 2452191801484412994}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Image
   m_TagString: Untagged
   m_Icon: {fileID: 0}

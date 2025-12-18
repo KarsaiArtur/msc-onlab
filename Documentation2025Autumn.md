@@ -81,12 +81,15 @@ Ez felelős a játék mód vezérléséért.
  - #### TutorialPlayModeManager.cs
     Singleton osztály. Tutorial betöltésekor a SpawnPointManager osztály segítségével a szerkesztőt a tutorialban megadott kezdőpozícióra teszi. Tutorial betöltésekor elmenteti a célterületekkel, hogy mennyi objektum szerepel bennük kezdetben. Ezután az első feladat célterületeinek `TargetNumberChanged` eseményére feliratkoztatja a `ProgressChanged` függvényét. Ez a metódus összeszámolja a jelenlegi feladat célterületeiben lévő objektumok számát, és ha ez megegyezik a feladatban megadott `targetNumber` értékkel, akkor elkészült a feladat. Amikor a játékos tovább lép a következő feladatra, akkor lefut a `TaskDone` függvény, ami beállítja az új feladatot, és feliratkozik a célterületeinek eseményére.
 
+  - #### DontDestroyScript.cs
+    Az objektum, amin rajta van ez a szkript, nem szűnik meg létezni scene váltáskor.
+
 ## Objektum vezérlő
 Ez felelős az objektumok vezérléséért szerkesztő és játék módban is.
 ### Szkriptek
  - #### ObjectManager.cs
     Singleton osztály. A `Start` függvényében, ami akkor fut le, amikor létrejön ez a gameObject, létrehozza az éppen betöltött tutorial objektumait és célterületeit. Ennek az osztálynak a segítségével lehet a jelenlegi tutorialban lévő objektumokat és célterületeket lekérni, hozzáadni, törölni és megtalálni.
-
+    
 ## IHViewElement
 Az oldalakon megjelenített adatok osztályai.
 ### Szkriptek
@@ -94,19 +97,19 @@ Az oldalakon megjelenített adatok osztályai.
     Az oldalakon megjelenített adatok ősosztálya.
 
  - #### IHTask.cs
-    Az `IHViewElement` osztályból származik le, és a feladat információit tartalmazza. A `DetectMode` azt adja meg, hogy a feladatban objektumok, vagy pedig a játékos pozícióját kell vizsgálni. Az `ObjectDetectMode` pedig azt adja meg, hogy belerakást/belépést vagy kivételt/távozást kell vizsgálni. A `tagName` az a címke, amiáltal ellenőrizni tudják a célterületek, hogy a velük interakcióba lépett objektumok a megfelelőek-e. A célterületek a feladataiktól kapják ezt a címkét, tutorial objektumoknak pedig meg lehet adni. Jelenleg 4 fajta feladat hozható létre. Adott számú objektum elhelyezése egy területen; adott számú objektum eltávolítása onnan; a játékos belépése egy adott helyre; illetve a játékos távozása egy adott területről.
+    Az ***IHViewElement*** osztályból származik le, és a feladat információit tartalmazza. A `DetectMode` azt adja meg, hogy a feladatban objektumok, vagy pedig a játékos pozícióját kell vizsgálni. Az `ObjectDetectMode` pedig azt adja meg, hogy belerakást/belépést vagy kivételt/távozást kell vizsgálni. A `tagName` az a címke, amiáltal ellenőrizni tudják a célterületek, hogy a velük interakcióba lépett objektumok a megfelelőek-e. A célterületek a feladataiktól kapják ezt a címkét, tutorial objektumoknak pedig meg lehet adni. Jelenleg 4 fajta feladat hozható létre. Adott számú objektum elhelyezése egy területen; adott számú objektum eltávolítása onnan; a játékos belépése egy adott helyre; illetve a játékos távozása egy adott területről.
 
  - #### IHTutorial.cs
-    Az `IHViewElement` osztályból származik le, és a tutorial információit tartalmazza. 
+    Az ***IHViewElement*** osztályból származik le, és a tutorial információit tartalmazza. 
 
  - #### IHTutorialList.cs
-    Az `IHViewElement` osztályból származik le, és a tutorial lista nézetben megjelenő információit tartalmazza. 
+    Az ***IHViewElement*** osztályból származik le, és a tutorial lista nézetben megjelenő információit tartalmazza. 
 
  - #### IHTutorialObject.cs
-    Az `IHViewElement` osztályból származik le, és az objektum információit tartalmazza. 
+    Az ***IHViewElement*** osztályból származik le, és az objektum információit tartalmazza. 
 
  - #### IHTutorialSimple.cs
-    Az `IHViewElement` osztályból származik le, és a tutorial legalapabb információit tartalmazza. 
+    Az ***IHViewElement*** osztályból származik le, és a tutorial legalapabb információit tartalmazza. 
 
 ## InfoHub tablet
 Ez az eszköz a program 3D-s főmenüjeként szolgál. A felhasználó ezen az eszközön keresztül vezérelheti a program működését és annak interaktív elemeit. Továbbá ezen a felületen keresztül jeleníthetők meg a felhasználó számára fontos információk és visszajelzések. Minden jelenetben/módban (Főmenü, Szerkesztő mód és Játék mód) különböző ablakokkal felkonfigurált InfoHub prefabok elérhetőek, így mindig csak a releváns ablakok nyithatóak meg.
@@ -168,7 +171,6 @@ Ez az eszköz a program 3D-s főmenüjeként szolgál. A felhasználó ezen az e
   - #### Custom Input Field
     Az ablakokon megjelenített bemeneti mezők ezt a komponenst használják. Segítségével belekattintásra egy virtuális billentyűzet jelenik meg.
 
-        
 ### Szkriptek
   - #### InfoHub.cs
     Az ***Info Hub*** eszköz irányításáért felel. Felelőssége az ablakok kezelése:
@@ -222,10 +224,15 @@ Ez az eszköz a program 3D-s főmenüjeként szolgál. A felhasználó ezen az e
     - #### IHTutorialDetailView.cs
     - #### IHTutorialPlayModeView.cs
 
+  - #### InfoHubGrabHandler.cs
+    Azért felel, hogy az ***InfoHub*** megfogásakor megjelenítse a UI felületét, de csak akkor, ha nem egy socket fogta meg.
+
+  - #### SocketRespawner.cs
+    Ez egy általános célú szkript, amely objektumok automatikus létrehozására szolgál. Egy megadott prefab alapján új példányt hoz létre, valahányszor az aktuális példány eltávolításra kerül. Beállítható, hogy mekkora távolságra kell kerülnie a meglévő példánynak, vagy mennyi időnek kell eltelnie az elvétel után az új példány létrehozásához. A socket meg is fogja az objektumot, tehát ha egy olyan prefab van megadva, ami akciót hajt végre megfogásra, akkor arra külön figyelni kell.
+
 ## HTTPService.cs
 Egy Singleton mintát megvalósító szolgáltatásosztály, amely a tutorialok kezeléséért felel. Feladata a tutorialok lokális mentése és betöltése, a JSON és ZIP alapú fájlkezelés, valamint a lokális és felhőben elérhető tutorialok összehangolása. Kezeli a tutorialok listázását, letöltött állapotuk nyilvántartását, illetve a csak lokálisan létező tutorialok felismerését is.
 Azokon a pontokon, ahol jelenleg fájlalapú működés található (Backend API megjelöléssel), a későbbiekben egyszerűen integrálható valódi backend API-hívás, például tutorialok lekérésére, feltöltésére vagy frissítésére.
-
 
 ## XR Rig és controllerek
 Az ***XR Rig*** a felhasználó VR-beli nézőpontját és vezérlését biztosítja. Tartalmazza a főkamerát, valamint a bal és jobb kézhez tartozó kontrollereket, amelyekhez különféle interaktorok kapcsolhatók a környezettel való interakciókhoz és a mozgáshoz.
@@ -250,7 +257,3 @@ Az ***XR Rig*** a felhasználó VR-beli nézőpontját és vezérlését biztos�
 ### Szkriptek
   - #### CustomXRRayInteractor.cs
     Az ***XRRayInteractor*** osztályból származik. A listában lévő tag-gel rendelkező objektumokat nem ForceGrab mechanizmussal fogja meg, a többinek viszont beállítja a pozícióját a sajátjára.
-
-## Egyéb osztályok
-  - #### DontDestroyScript.cs
-    Az objektum, amin rajta van ez a szkript, nem szűnik meg létezni scene váltáskor.

@@ -2615,7 +2615,7 @@ GameObject:
   - component: {fileID: 1011142867016871293}
   - component: {fileID: 2678485756466863296}
   m_Layer: 5
-  m_Name: Animal Actions
+  m_Name: Actions
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

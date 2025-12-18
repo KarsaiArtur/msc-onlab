@@ -1,167 +1,231 @@
-InfoHub
-	-menu
-		-create tutorial/tutorial detail
-		-tutorial list
-	-editor
-		-tutorial detail
-		-spawn objects
-		-placed objects
-		-object detail
-		-task list
-		-task detail
-	-play mode
-		-play mode task detail
-		-task step view
-tutorial
-	-save
-	-load
-task
-	-fajták
-		-put object
-		-take object
-		-go to
-		-leave
-interactive cube
-	-funkciók
-		-lock
-		-gizmo
-		-phase through
-		-holdable by player
-		-gravity
-		-create task
-		-create target area
-		-show target areas
-target area
-editor
-playmode
-spawnpoin
-
-## Interaktív objektumok
-A felhasználó bizonyos modellekhez létrehozhat egy lekicsinyített interaktív másolatot, amelyen különféle műveleteket végezhet el. Az alapvető interakciók közé tartozik a megfogással történő mozgatás, forgatás, valamint a nagyítás és kicsinyítés. Emellett egy dedikált panelen további, gombnyomással aktiválható egyedi akciók is definiálhatók.
+## Tutorial objektumok
+A felhasználó létrehozhat interaktív objektumokat, amelyen különféle műveleteket végezhet el. Az alapvető interakciók közé tartozik a megfogással történő mozgatás, forgatás. Emellett egy dedikált panelen további, gombnyomással aktiválható akciók is vannak. Ez a panel az objektum megfogásakor jelenik meg, és ilyenkor ki is jelölődik az objektum. Egyszerre csak egy objektum lehet kijelölve.
 ### Prefab-ek
- - #### GeneralInteractiveObject
-    Egy általános prefab sablon az interaktív objektumok számára, amely előre be van állítva a különféle akciók kezelésére. Új interaktív objektum létrehozásához elegendő ezt a prefabot lemásolni, majd gyermekobjektumként hozzárendelni a kívánt 3D modellt. Ezután az ***Item UI*** gyerekének meg lehet adni az ***Actions Panel***-t, illetve az ***Info Buttons Panel*** és az ***Interactive Buttons Panel***-nek pedig az ***Info Button*** és ***Interactive Button*** gombokat lehet beállítani. Az objektum méretének korlátait az ***XR General Grab Transformer*** komponensben lehet megadni a minimális és maximális értékek beállításával. A forgatási sebesség pedig a ***Levitate Grab Interactable*** komponens Rotation Speed értékének módosításával állítható.
-
-  - #### Action Button
-    Ez a gomb, amellyel megadhatóak további akciók. Új akció hozzáadásához egy onClick eseményt kell hozzáadni.
-    ##### Fontosabb gyerekei
-    - ##### Icon
-      Konfigurálható az akciógomb ikonja és színe.
-
- - #### Actions Panel
-    Ez a panel a lekicsinyített modell alatt jeleníthető meg, és lehetőséget biztosít egyéb akciógombok megjelenítésére. Egy új modellhez le kell ezt másolni, illetve hozzáadni az ***Action Button*** prefab-eket.
-    ##### Fontosabb gyerekei
-    - ##### Buttons 
-      A kívánt ***Action Button gombokat*** ennek a panelnek a gyerekeként kell hozzáadni. A rendszer ezeket automatikusan egymás mellé, egy sorban helyezi el.
-    - ##### Action Functions
-      A kívánt akció függvények ezen az objektumon keresztül érthetőek el. Az ***Action Button gombok*** onClick hozzáadásakor ezt az objektumot kell hozzárendelni, majd kiválasztani a lefuttatni kívánt függvényt.
-
- - #### Interaction Button
-    Ez egy 3D-s gomb, amelyet el lehet helyezni az interaktív objektumon belül, amely megnyomásának hatására kiváltható egy esemény. A gomb átlátszódik a modellen, tehát a belselyébe is elhelyezhető.
-
- - #### Info Button
-    Ez egy 3D-s gomb, amelyet el lehet helyezni az interaktív objektumon belül, amely megnyomásának hatására megjelenik egy ablak, amelyben egyedi információ jeleníthető meg. Az ablak konfigurálását (szöveg, színek) egyszerűbb a rajta található ***InfoButton.cs*** szkripttel végezni.
+ - #### InteractiveCube
+    Jelenleg az egyetlen tutorial objektum. Ezeket tudja a szerkesztő létrehozni és tutorialt összerakni belőle.
 
 ### Szkriptek
- - #### Actions.cs
-    Ebben az osztályban definiálhatóak azok a függvények amelyeket az ***Action Button gombok*** megnyomásakor szeretne a felhasználó lefuttatni. Az ***Actions Panel*** prefab-ben található ***Action Functions*** objektumra van rárakva.
+ - #### InteractiveObject.cs
+    A ***TutorialObject*** és a ***TargetArea*** osztályok közös absztrakt őse. Megvalósítja az objektumok közös viselkedését, és közös akció gombjaiknak a funkcióit.
+    - ##### DeleteObject:
+      Kitörli az objektumot, és ha van a hozzá tartozó feladatot és célterületeket.
+    - ##### Deselect:
+      Megszünteti az objektum kijelölését.
+    - ##### ToggleIsLocked:
+      Zárolja, vagy feloldja az objektum mozgatását.
+    - ##### ToggleTransformGizmo:
+      Be vagy kikapcsolja a futásidejű gizmokat.
 
- - #### LevitateGrabInteractable.cs
-    Ez az osztály van az interaktív objektumokon, a ***XRGrabInteractable*** osztályból öröklődik. Az objektum kívánt viselkedését szabályozza megfogáskor és elengedéskor illetve a forgatását valósítja meg. Elengedéskor az objektum pozíciója lefagy, megfogáskor viszont feloldódik ez a korlátozás.
+ - #### TutorialObject.cs
+    Az ***InteractiveObject*** osztályból öröklődik. Megvalósítja az ***InteractiveObject*** által még meg nem valósított gombjainak a funkcióit.
+    - ##### ToggleGravity:
+      Be vagy kikapcsolja, hogy hasson-e az objektumra a gravitáció játék módban.
+    - ##### ToggleHoldableByPlayer:
+      Be vagy kikapcsolja, hogy megfogható legyen-e az objektum a játékos által játék módban.
+    - ##### TogglePhaseThrough:
+      Be vagy kikapcsolja, hogy átmehessen-e más objektumokon.
+    - ##### CreateTask:
+      Létrehoz egy új feladatot az objektumhoz.
+    - ##### CreateTargetArea:
+      Létrehoz egy új célterületet az objektumhoz tartozó feladathoz.
+    - ##### ToggleTargetAreas:
+      Be vagy kikapcsolja, hogy látszódjanak-e az objektumhoz tartozó feladat célterületei.
 
- - #### ItemObject.cs
-    Ebben az osztályban lehet megadni az interaktív objektumhoz tartozó fontos adatokat.
-    További fontos adatok megadásához érdemes leszármaztatni egy szkriptet ebből az osztályból és azt ráhelyezni a ***GeneralInteractiveObject*** objektumra. Ha a leszármaztatott osztály ezen információira esetlegesen később szükség lenne, az ***itemProperties*** Dictionary-ben ezeket el lehet tárolni kulcs-érték párokként, így könnyen hozzáférhető például egy prefab.
-    - Példa:
+ - #### ObjectGrabInteractable.cs
+    Az ***XRGrabInteractable*** osztályból öröklődik. Az objektum kívánt viselkedését szabályozza megfogáskor és elengedéskor illetve a forgatását valósítja meg. Elengedéskor az objektum pozíciója lefagy, megfogáskor viszont feloldódik ez a korlátozás.
 
-          public class Animal : ItemObject {
-            [SerializeField] GameObject foodPrefab;
+ - #### TutorialObject.Data.cs
+    Mentéskor a ***TutorialObject*** példányokat átkonvertáljuk ebbe az osztályba, hogy könnyen elmenthetőek legyenek JSON-ben.
 
-            override public void InitProperties()
-            {
-                base.InitProperties();
-                itemProperties["foodPrefab"] = foodPrefab;
-            }
-          }
- - #### InteractiveButton.cs
-    Az ***Interaction Button*** prefab-en található szkript, amelyben definiálható, hogy milyen esemény váltódjon ki a megnyomás hatására.
+## Célterületek
+A felhasználó létrehozhat célterületeket, amik a tutorial elkészültségének vizsgálásához szükségesek.
+### Prefab-ek
+ - #### TargetCube
+    A cél terület, ami félig átlátszó, és nem ütközik más objektumokkal.
 
- - #### InfoButton.cs
-    Az ***Info Button*** prefab-en található szkript. A `SetData(InfoButonData data)` függvénnyel egyszerűen beállítható többek között az ablak és a szöveg színe, a gomb pozíciója a modellhez képest, illetve maga a szöveg. Továbbá az is megadható, hogy az ablak a gombhoz képest melyik irányba nyíljon meg: TopLeft, TopRight, BottomLeft, BottomRight.
+### Szkriptek
+ - #### TargetArea.cs
+    Az ***InteractiveObject*** osztályból öröklődik. A `ShowCollider` függvényével a láthatósága állítható, játék módban viszont teljesen láthatatlan, mert kikapcsolom a renderer-ét. Az `OnTriggerEnter` és az `OnTriggerExit` metódusaiban ellenőrzi, hogy a vele interakcióba lépett objektum tutorial címkéje megyezik-e a sajátjával, és ha igen kiváltja a `TargetNumberChanged` eseményét.
+
+ - #### TargetArea.Data.cs
+    Mentéskor a ***TargetArea*** példányokat átkonvertáljuk ebbe az osztályba, hogy könnyen elmenthetőek legyenek JSON-ben.
+
+ - #### Vector3.Data.cs
+    Mentéskor a ***Vector3*** mezőket átkonvertáljuk ebbe az osztályba, hogy könnyen elmenthetőek legyenek JSON-ben.
+
+## Futásidejű Gizmo
+Futásidejű gizmok objektumokhoz. Lehet vele az objektumokat mozgatni, forgatni és átméretezni.
+### Prefab-ek
+ - #### SelectTransformGizmo
+    Kell azokba a jelenetekbe, ahol szeretnénk futásidejű gizmokat.
+
+### Szkriptek
+ - #### SelectTransformGizmo.cs
+    Nem a saját osztályom, csak átalakítottam, hogy VR-ban is működjön. Bekapcsolja és vezérli a futásidejű gizmokat. Forrás: DA LAB (https://www.youtube.com/@DA-LAB).
+
+ - #### Egyéb osztályok
+    Sok más osztály, amik a gizmok megfelelő működéséhez kellenek, amiket nem én csináltam, csak átalakítottam, hogy VR-ban is működjenek. Forrás: Peter @sHTiF Stefcek.
+
+## Tutorial szerkesztő vezérlő
+Ez felelős a szerkesztő mód vezérléséért. 
+### Szkriptek
+ - #### TutorialEditorManager.cs
+    Singleton osztály. Tutorial betöltésekor a SpawnPointManager osztály segítségével a szerkesztőt a tutorialban megadott kezdőpozícióra teszi. A `SaveTutorial` függvénye a tutorialban szereplő tutorial objektumokat és célterületeket átkonvertálja az adat osztályaikká, és így menti. A `SetSpawnPoint` függvénye beállítja a tutorial kezdőpozícióját a szerkesztő jelenlegi helyzetére. A `CreateTask` metódusa, hoz létre új feladatot. A feladatok sorrendjének változtatását is ez az osztály végzi a `MoveTaskUp` és a `MoveTaskDown` függvényeivel.
+
+ - #### SpawnPointManager.cs
+    Singleton osztály. A `SetPositions` függvényével adható meg neki, hogy mi a kamera pozíciója, és hogy mi legyen a felhasználó helyzete. Az `OnSceneLoaded` metódusa, akkor fut le, amikor betöltődött egy új jelenet. Ilyenkor állítja be a felhasználó pozícióját a korábban megadottra.
+
+## Tutorial játék mód vezérlő
+Ez felelős a játék mód vezérléséért. 
+### Szkriptek
+ - #### TutorialPlayModeManager.cs
+    Singleton osztály. Tutorial betöltésekor a SpawnPointManager osztály segítségével a szerkesztőt a tutorialban megadott kezdőpozícióra teszi. Tutorial betöltésekor elmenteti a célterületekkel, hogy mennyi objektum szerepel bennük kezdetben. Ezután az első feladat célterületeinek `TargetNumberChanged` eseményére feliratkoztatja a `ProgressChanged` függvényét. Ez a metódus összeszámolja a jelenlegi feladat célterületeiben lévő objektumok számát, és ha ez megegyezik a feladatban megadott `targetNumber` értékkel, akkor elkészült a feladat. Amikor a játékos tovább lép a következő feladatra, akkor lefut a `TaskDone` függvény, ami beállítja az új feladatot, és feliratkozik a célterületeinek eseményére.
+
+## Objektum vezérlő
+Ez felelős az objektumok vezérléséért szerkesztő és játék módban is.
+### Szkriptek
+ - #### ObjectManager.cs
+    Singleton osztály. A `Start` függvényében, ami akkor fut le, amikor létrejön ez a gameObject, létrehozza az éppen betöltött tutorial objektumait és célterületeit. Ennek az osztálynak a segítségével lehet a jelenlegi tutorialban lévő objektumokat és célterületeket lekérni, hozzáadni, törölni és megtalálni.
+
+## IHViewElement
+Az oldalakon megjelenített adatok osztályai.
+### Szkriptek
+ - #### IHViewElement.cs
+    Az oldalakon megjelenített adatok ősosztálya.
+
+ - #### IHTask.cs
+    Az `IHViewElement` osztályból származik le, és a feladat információit tartalmazza. A `DetectMode` azt adja meg, hogy a feladatban objektumok, vagy pedig a játékos pozícióját kell vizsgálni. Az `ObjectDetectMode` pedig azt adja meg, hogy belerakást/belépést vagy kivételt/távozást kell vizsgálni. A `tagName` az a címke, amiáltal ellenőrizni tudják a célterületek, hogy a velük interakcióba lépett objektumok a megfelelőek-e. A célterületek a feladataiktól kapják ezt a címkét, tutorial objektumoknak pedig meg lehet adni. Jelenleg 4 fajta feladat hozható létre. Adott számú objektum elhelyezése egy területen; adott számú objektum eltávolítása onnan; a játékos belépése egy adott helyre; illetve a játékos távozása egy adott területről.
+
+ - #### IHTutorial.cs
+    Az `IHViewElement` osztályból származik le, és a tutorial információit tartalmazza. 
+
+ - #### IHTutorialList.cs
+    Az `IHViewElement` osztályból származik le, és a tutorial lista nézetben megjelenő információit tartalmazza. 
+
+ - #### IHTutorialObject.cs
+    Az `IHViewElement` osztályból származik le, és az objektum információit tartalmazza. 
+
+ - #### IHTutorialSimple.cs
+    Az `IHViewElement` osztályból származik le, és a tutorial legalapabb információit tartalmazza. 
 
 ## InfoHub tablet
-Ez az eszköz a program 3D-s főmenüjeként szolgál. A felhasználó ezen az eszközön keresztül vezérelheti a program működését és annak interaktív elemeit. Itt határozható meg, hogy milyen típusú interaktív objektumok jelenjenek meg a programban. Az eszköz emellett hozzáférést biztosít a Tutorial-ok irányításához, lehetővé téve a lépések közötti navigációt és a tanulási folyamat támogatását. Továbbá ezen a felületen keresztül jeleníthetők meg a felhasználó számára fontos információk és visszajelzések.
+Ez az eszköz a program 3D-s főmenüjeként szolgál. A felhasználó ezen az eszközön keresztül vezérelheti a program működését és annak interaktív elemeit. Továbbá ezen a felületen keresztül jeleníthetők meg a felhasználó számára fontos információk és visszajelzések. Minden jelenetben/módban (Főmenü, Szerkesztő mód és Játék mód) különböző ablakokkal felkonfigurált InfoHub prefabok elérhetőek, így mindig csak a releváns ablakok nyithatóak meg.
 ### Prefab-ek
   - #### Info Hub
     Maga a felhasználó által megfogható eszköz, amelyhez tartozik a megjelenített felhasználói felület.
     ##### Fontosabb gyerekei
     - ##### UI 
-      A programban megadható, hogy az interaktív modellek milyen fő kategóriára bonthatók. Ezek a főkategóriák itt adhatóak meg. Továbbá az is megadható, hogy milyen ablakok jelenjenek meg az ***Info Hub*** felhasználói felületén. Ez maximum 2 darab lehet.
-    - ##### Tabs
-      A két megjelenített ablak között vált.
+      Az UI egy állandó háttérrel rendelkezik, amelyre mindig az aktuálisan megnyitott ablak tartalma kerül. Ablakváltáskor mindig a View példányok cserélődnek.
+    - ##### Menu
+      Az InfoHub-nak megadható, hogy milyen ablakok legyenek megnyithatóak, amelyek itt adhatóak meg. A menu gyerekei lesznek azok a menügombok, amelyeket megnyomva kerül sor ablakváltásra.
+    - ##### View Hander
+      A jelenleg megjelenített ablakért, illetve az ablakok váltásáért felel. InfoHubonként egy példány.
 
   - #### Info Hub Spawner
     Ez egy asztal, ami az ***InfoHub*** létrehozását intézi. Ha a felhasználó elveszi róla az aktuális ***InfoHub***-ot, akkor automatikusan létrehoz egy újat. Az ***Info Hub Socket***-nek a ***Socket Respawner*** komponensén lehet megadni a létrehozni kívánt ***InfoHub*** prefab-jét, és beállítani néhány paramétert.
 
-  - #### Information Window
-    Ezen az ablakon jelennek meg az elérhető interaktív modellek és azok főkategóriái. A felhasználó itt böngészhet a különböző típusok között, majd egy kiválasztott modellt a jelenetbe helyezhet.
-    
-  - #### Tutorials Window
-    Ezen az ablakon jelennek meg az elérhető interaktív modellekhez tartozó Tutorialok szintekre bontva. Megadhatóak olyan Tutorial szintek is, amelyek alapból nincsenek feloldva, csak ha a többi már teljesítve van.
-    
-  - #### Tutorials Window
-    Ezen az ablakon jelennek meg az elérhető interaktív modellekhez tartozó Tutorialok szintekre bontva. Megadhatóak olyan Tutorial szintek is, amelyek alapból nincsenek feloldva, csak ha a többi már teljesítve van.
+  - #### View típusok
+    - #### Újrahasználható nézetek
+      Olyan nézetek, amelyek valamilyen célra szolgálnak és konnyen újra lehet használni őket, azonos de másra, ilyen a listás és a lépéses nézet.
+      - #### ListView
+        Listás nézet, amely felsorolja vertikálisan a megadott elemeket. Ezt a prefabet nem szabad módosítani, használatához le kell másolni.
+        - #### Placed Tutorial Objects View
+          Listás nézetet használó oldal, amely felsorolja a tutorialban lerakott Tutorial objektumokat.
+        - #### Tutorial List View
+          Listás nézetet használó oldal, amely felsorolja a felhőben és lokálisan elérhető tutorialokat.
+        - #### Tutorial Object Prefabs View
+          Listás nézetet használó oldal, amely szerkeztő módban felsorolja a lerakható objektumokat.
+        - #### Tutorial Tasks View
+          Listás nézetet használó oldal, amely  szerkeztő módban felsorolja a tutorialban létrehozott taskokat.
+          
+        A listás nézeteknél meg kell adni a sorok felépítését egy előre elkészített prefabbel.
+        - #### IH Placed Tutorial Object View
+          Lerakott tutorial objektumok listázásához megadja, hogy egy sor hogyan épüljön fel. A sor elején kiírásra kerül az objektum neve, mellette pedig megjelenik egy gomb, amelyet megnyomva az objektum szerkesztő oldalra navigál.
+        - #### IH Tutorial Row
+          Az elérhető tutorialok listázásához megadja, hogy egy sor hogyan épüljön fel. A sor elején kiírásra kerül az tutorial neve, illetve egy ikon, amely jelzi, hogy a tutorialnak még csak lokális mentése létezik (felhőbe nincs feltöltve). Mellette két gomb közül az egyik jelenik meg, attól függően, hogy a tutorial le van-e töltve: letöltés gomb, vagy részletes nézet gomb.
+        - #### IH Tutorial Object Prefab Row
+          A lerakható objektumok listázásához megadja, hogy egy sor hogyan épüljön fel. A sor elején kiírásra kerül az objektum neve, mellette pedig megjelenik egy gomb, amelyet megnyomva az objektum lerakásra kerül a jelenetbe.
+        - #### IH Tutorial Task Row
+          A létrehozott taskok listázásához megadja, hogy egy sor hogyan épüljön fel. A sor elején kiírásra kerül a task neve, mellette pedig egy fel és le gomb. Ezekkel változtatni lehet a taskok sorrendjét. Ezektől jobbra még található egy task szerkesztő oldal megnyitás gomb.
+      - #### ListView
+        Lépéses nézet, amely előre-hátra lépkedve teszi lehetővé a hozzá csatolt elemek bejárását. Ezt a prefabet nem szabad módosítani, használatához le kell másolni.
+        - #### Play Mode Tutorials View
+          Lépéses nézetet használó oldal, amely felsorolja a tutorialban teljesítendő feladatokat. Egyszerre mindig csak egy adott tutorial task részleteit jeleníti meg: név és leírás. Emellett ha játék módban ez az éppen aktív feladat, akkor középen megjelenik egy "Done" gomb is, amely megnyomhatóvá változik, ha teljesültek a feladat követelményei. Továbbá az már elkészült taskok is egy ikonnal vannak jelezve. A felhasználó az ablak alján található gombokkal tud a feladatokon lépkedni.
+    - #### Egyedi ablakok
+      További egyedi ablakok.
+      - #### Tutorial Detail View
+        Az InfoHub egyik központi oldala. A felhasználó itt tud létrehozni új tutorialt, illetve szerkeszteni annak címét és leírását. Ha az oldal már egy létrehozott tutorialt dolgoz fel további akciógombokat is megjeleníthet. Továbbá ezen gombok megjelenítése jelenettől is függő.
+      - #### Tutorial Object Detail View
+        Ezen az oldalon szerkeszthető egy már lerakott objektum konfigurációja. Megadható a neve, a címkéje, illetve egyébb beállításai.
+      - #### Tutorial Play Mode View
+        Ezen az oldalon egy elindított tutorial legfontosabb adatai találhatóak, mint például: cím, leírás, taszkok száma, stb.
+      - #### Tutorial Task Detail View
+        Ezen az oldalon szerkeszthető egy már létrehozott task konfigurációja. Megadható a neve, leírása, a címkéje, illetve egyébb beállításai.
 
-  - #### Tutorial
-    Egy adott interaktív objektumhoz tartozó Tutorial UI prefab-je. Az objektum nevét írja ki automatikusan.
+  - #### Switch View Button
+    Egy gomb komponens. Felparaméterezhető egy View-val, amelyet a komponens gombnyomásra betölt.
 
-  - #### Tutorial Level
-    Egy adott interaktív objektumhoz tartozó Tutorial egy szintjének az UI prefab-je. A szint nevét írja ki automatikusan. Továbbá ikonnal automatikusan jelződik a szint státusza: nem megcsinált, megcsinált, zárolt.
-    
-  - #### Tutorial Informations Window
-    Tutorial közben itt vannak megjelenítve a felhasználó számára fontos információk. A jelenlegi feladat leírása, és hogy hol tart benne, illetve az egész tutorial progressziója.
+  - #### Custom Input Field
+    Az ablakokon megjelenített bemeneti mezők ezt a komponenst használják. Segítségével belekattintásra egy virtuális billentyűzet jelenik meg.
 
-  - #### Main Category
-    Az ***Information Window*** bal oldali paneljén megjelenített főkategóriák prefabje. Kiírja a megadott nevet.
-
-  - #### Item
-    A főkategóriákhoz tartozó interaktív modellek felhasználói felületi prefabje. Az ***Information Window*** jobb oldalán jelennek meg. Kiírja a megadott nevet.
-
-
+        
 ### Szkriptek
-  - #### Window.cs
-    A felhasználói felületen megjelenített ablakok ősosztálya. Definiálható benne, hogy mi történjen annál az eseménynél, amikor egy ***Info Hub*** megfogásra kerül, vagy egy Tutorial elkészül.
-  
-  - #### InformationWindow.cs
-    Az ***Information Window*** prefab-hez tartozó szkript. Létrehozza a főkategóriákat, illetve beállítja, hogy az adott kategóriához tartozó modellek jelenjenek meg.
-
-  - #### TutorialProgressionWindow.cs
-    A ***Tutorial Informations Window*** prefab-hez tartozó szkript. Feliratkozik minden tutorial feladat `ProgressChanged` eseményére, és ha ez kiváltódik, akkor frissíti az ablak állapotát, az új információkkal.
-    
-  - #### MainCategory.cs
-    A ***Main Category*** prefab-hez tartozó szkript. Megadható a főkategóriához, hogy milyen interaktív modellek (***Item***) tartozzanak. Továbbá megadható a kategória neve is.
-
   - #### InfoHub.cs
-    Az ***Info Hub*** eszköz irányításáért felel. Felelőssége az ablakok kezelése: ablakok létrehozása, tab váltás, eszköz megfogásakor onGrab lefuttatás, illetve Tutorial teljesítésénél onTutorialComplete lefuttatás.
+    Az ***Info Hub*** eszköz irányításáért felel. Felelőssége az ablakok kezelése:
+    hívások továbbítása a ViewHandler felé.
 
-  - #### Item.cs
-    Ez a szkript az ***Item*** prefab-hez tartozik. Segítségével megadható a hozzárendelt lekicsinyített modell (***ItemObject***), amely a felhasználó gombnyomására automatikusan elhelyezésre kerül a jelenetben. Továbbá itt kerülnek inicializálásra az ***ItemObject***-ek ***itemProperties*** Dictionary-je.
+  - #### ObservableList.cs
+    Egy generikus osztály, amely a List osztályból származik le. Kiegészítésként rendelkezik egy Changed eventtel, amely a legtöbb módosítás esetén (pl: Add, Remove) kiváltódik, így értesítve a feliratkozottakat.
+
+  - #### ObservableValue.cs
+    Egy generikus osztály, amely eltárol egy T értéket, illetve rendelkezik egy Changed eventtel. Ezentúl rendelkezik egy C# property-vel is, amely set-eléskor, ha változott az érték, kiváltja a Changed eventet, így értesíti a feliratkozottakat a változásról.
+
+  - #### InfoHubMenu.cs
+    Az InfoHubhoz tartozó menüpanelért felel. Létrejöttekor a megadott View prefabekhez egyenként létrehoz egy SwitchViewButton-t, amelyet felparaméterez a megadott View típussal.
+
+  - #### InfoHubView.cs
+    Az InfoHubon megjelenő összes ablak absztrakt ősosztálya. Több fontos életciklus fügvénnyel is rendelkezik
+    - BuildView függvényében megadható az ablak felépítése. A felületen megjelenített IHViewElement adatok itt kerülnek a View számára átadásra.
+    - InitListeners függvényben fel lehet iratkozni különböző eseményekre.
+    - DisposeListeners függvényében megszüntethetőek a feliratkozások. Automatikusan lefut az ablak törlésekor.
+
+  - #### InfoHubViewHandler.cs
+    A megjelenített ablakok váltásáért és azok életciklus függvényeinek kezeléséért felelős. A SetView függvényét meghívva lehet megjeleníteni egy paraméterként megadott ablakot. Elsőként DestroyView függvénnyel törlésre kerül a jelenleg megjelenített ablak, majd létrehozásra kerül a betölteni kívánt. Létrehozás után az újonnan betöltött ablakon meghívásra kerül a BuildView és az InitListeners függvény. További felelőssége, hogy InfoHubonként mindig egyszerre csak egy  virtuális billentyűzet lehessen aktív.
     
-  - #### TutorialsWindow.cs
-    Ez a szkript a ***Tutorial Window*** prefab működését vezérli. A `CreateOrUpdateTutorials(string mainCategory)` függvény alapján létrehozza a megadott ***MainCategory Item***-ekhez tartozó Tutorial-okat. Minden egyes Tutorial több szintet tartalmaz, amelyek Unity Scene-ként vannak definiálva. Egy szintre kattintva automatikusan betöltődik a hozzá tartozó jelenet. A betölthető szintek nevét két külön listában lehet megadni: az egyik a szabadon elérhető (sima), a másik a zárolt szinteket tartalmazza. Ez a szkript felelős azért, hogy értesítse a ***TutorialLevel***-eket a felhasználói felület frissítésének szükségességéről, amennyiben változás történik a szintek státuszában. Ez a folyamat független attól, hogy az ***Info Hub*** eszköz éppen a felhasználó kezében van, vagy csak most veszi fel azt – a frissítés mindkét esetben automatikusan megtörténik.
-  
-  - #### Tutorial.cs
-    A ***Tutorial*** prefab-hoz tartozó szkript. Felelőssége a hozzá tartozó interaktív objektum Tutorial szintek státuszának inicializálása.
-  
-  - #### TutorialLevel.cs
-    Egy Tutorial szinthez tartozó szkript. El van benne tárolva a szint jelenlegi státusza egy ***TutorialLevelStatus*** enum-ként. Státusz változás során felelőssége a felhasználói felületen a státusz ikon frissítése.
+  - #### IHListView.cs
+    A listás nézet osztálya. Az ablak felépítésekor a paraméterként kapott IHViewElementek alapján létrehozza a sorokat a megadott IHListViewRow prefab segítségével, majd minden soron meghívja a BuildRow függvényt.
+
+  - #### IHListViewRow.cs
+    A listás nézethez tartozó sorok absztrakt főosztálya. Fő függvénye a BuildRow, amelyben a paraméterként kapott IHViewElement alapján felépíti a nézet egy sorát.
+    Illetve megadja a listanézetnek, hogy milyen elemeket jelenítsen meg.
     
+  - #### IHPlacedTutorialObjectRow.cs
+    Lerakott tutorial objektumok listázásához megadja, hogy egy sor hogyan épüljön fel. Az ObjectManagerben számon tartott lerakott objektumok kerülnek minden sorba (IHTutorialObject-ek).
 
-  - #### InfoHubGrabHandler.cs
-    Azért felel, hogy az ***InfoHub*** megfogásakor megjelenítse a UI felületét, de csak akkor, ha nem egy socket fogta meg.
+  - #### IHTutorialRow.cs
+    Az elérhető tutorialok listázásához megadja, hogy egy sor hogyan épüljön fel. A HTTP klienstől lekéri az összes tutorialt és ezek kerülnek minden sorba (IHTutorialList-ek). A letöltés és részletes nézeg gomb megjelenítése attól függ, hogy letöltött tutorialt kezel-e az adott sor. A letöltés gomb megnyomására a HTTP kliensen keresztül ID alapján letöltésre kerül a tutorial, majd újraépítésre kerül a sor.
 
-  - #### SocketRespawner.cs
-    Ez egy általános célú szkript, amely objektumok automatikus létrehozására szolgál. Egy megadott prefab alapján új példányt hoz létre, valahányszor az aktuális példány eltávolításra kerül. Beállítható, hogy mekkora távolságra kell kerülnie a meglévő példánynak, vagy mennyi időnek kell eltelnie az elvétel után az új példány létrehozásához. A socket meg is fogja az objektumot, tehát ha egy olyan prefab van megadva, ami akciót hajt végre megfogásra, akkor arra külön figyelni kell.
+  - #### IHTutorialObjectPrefabRow.cs
+    A lerakható objektumok listázásához megadja, hogy egy sor hogyan épüljön fel. Az ObjectManagerben számon tartott lerakható objektum prefabek kerülnek minden sorba (IHTutorialObject-ek). A lerakás gomb megnyomására a játékos kamerája elé kerül az objektum.
+
+  - #### IHTutorialTaskRow.cs
+    A létrehozott taskok listázásához megadja, hogy egy sor hogyan épüljön fel. A TutorialEditorManagerben számon tartott taskok kerülnek minden sorba (IHTask-ok). A fel és le gombok nyomására a TutorialEditorManager listájában kerülnek módosításra a taskok sorrendje.
+
+  - #### IHTutorialTasksView.cs
+    A játékmódban teljesítendő taskok lépéses ablak felépítését adja meg. Rendelkezik egy BuildStep függvénnyel, amely a jelenlegi oldalhoz tartozó task adatait jeleníti meg. Az előre hátra gombok megnyomására pedig a Step függvénye hívódik meg, amely változtatja a megfelelő irányba a jelenleg kiválasztott task indexét. Az oldal feliratkozik a TutorialPlayModeManager isCurrentTaskCompleted ObservableValue eseményére, amely akkor változik, ha a Task teljesítve lett, vagy elrontva. A változás hatására az oldal újraépül.
+
+  - #### Custom Views
+    A többi ablak is az InfoHubView ősosztályból került leszármaztatásra, de felépítésül többnyire egyedi. Létrehozásukhoz azonban az előzőleg már felsorolt komponenseket használtuk: ObservableValue és ObservableList eseményeire feliratkozás, SwitchViewButton komponens, HTTP kliens irányába függvényhívás.
+
+    - #### IHInteractiveObjectDetailView.cs
+    - #### IHTaskDetailView.cs
+    - #### IHTutorialDetailView.cs
+    - #### IHTutorialPlayModeView.cs
+
+## HTTPService.cs
+Egy Singleton mintát megvalósító szolgáltatásosztály, amely a tutorialok kezeléséért felel. Feladata a tutorialok lokális mentése és betöltése, a JSON és ZIP alapú fájlkezelés, valamint a lokális és felhőben elérhető tutorialok összehangolása. Kezeli a tutorialok listázását, letöltött állapotuk nyilvántartását, illetve a csak lokálisan létező tutorialok felismerését is.
+Azokon a pontokon, ahol jelenleg fájlalapú működés található (Backend API megjelöléssel), a későbbiekben egyszerűen integrálható valódi backend API-hívás, például tutorialok lekérésére, feltöltésére vagy frissítésére.
+
 
 ## XR Rig és controllerek
 Az ***XR Rig*** a felhasználó VR-beli nézőpontját és vezérlését biztosítja. Tartalmazza a főkamerát, valamint a bal és jobb kézhez tartozó kontrollereket, amelyekhez különféle interaktorok kapcsolhatók a környezettel való interakciókhoz és a mozgáshoz.
@@ -187,121 +251,6 @@ Az ***XR Rig*** a felhasználó VR-beli nézőpontját és vezérlését biztos�
   - #### CustomXRRayInteractor.cs
     Az ***XRRayInteractor*** osztályból származik. A listában lévő tag-gel rendelkező objektumokat nem ForceGrab mechanizmussal fogja meg, a többinek viszont beállítja a pozícióját a sajátjára.
 
-## Tutorial
-
-### Prefab-ek
-  - #### Boundary
-    Egy láthatatlan téglatest alakú korlát, amely megakadályozza, hogy a felhasználó túllépje a meghatározott terület határait. A ***Boundary*** komponensének meg kell adni az ***XR Rig*** releváns részeit, valamint a korlát közepét és méretét. Ezek mellett megadható egy ***Plane*** is, ami szintén akkora lesz mint a korlát. Itt érdemes egy ***Teleportation Area*** komponenssel rendelkező objektumot megadni, mert akkor a felhasználónak a teleportálás csak a korláton belül lesz megengedve.
-    ##### Fontosabb gyerekei
-    - ##### DarkEffect
-      Ez a vizuális figyelmeztető rendszer azt a célt szolgálja, hogy jelezze a felhasználónak, ha túl közel kerül a határhoz. Ilyenkor a képernyő fokozatosan elsötétül, csökkentve ezzel a térérzékelési zavarokból eredő kellemetlenségeket, mint a szédülés vagy hányinger. A ***Dark Effect*** komponensen az ***Offset*** megadásával állítható be, hogy a korláttól mennyire kezdődjön az effektus, a ***Fade Duration*** beállításával pedig, hogy mennyi idő alatt feketedjen el teljesen.
-
-    - ##### Canvas
-      A fekete képet tartalmazza, aminek az átlátszósága változik.
-
-### Szkriptek
-  - #### TutorialController.cs
-    Ez az osztály kezeli a ***TutorialTask***-okat, amelyeket egy listában tárol. Minden tutorial scene-hez kell egy külön. Amikor elkészül egy feladat, akkor a `TaskDone()` függvénye lefut, ami vált a következő feladatra, vagy ha kész, akkor értesíti a ***TutorialManager***-t. Le lehet tőle kérni a jelenlegi feladat leírását és állapotát, illetve az egész tutorial progresszióját.
-  
-  - #### TutorialTask.cs
-    A tutorial feladatok alapját képező ősosztály, amelyből minden egyes feladatnak származnia kell. Itt van számontartva a teendő leírása, célja, jelenlegi állása, és, hogy készen van-e. Egy eseményt is biztosít, amelyet a leszármazott osztályok a `RaiseChange()` metódus meghívásával válthatnak ki. Erre az eseményre iratkozik fel a ***TutorialProgressionWindow***, hogy tudja mikor kell frissítenie magát. Amikor egy leszármazott osztály feladat elkészül, akkor a `TaskCompleted()` függvényt kell meghívnia, és ez értesíti a ***TutorialController***-t a `TaskDone()` metódusa meghívásával.
-  
-  - #### TutorialManager.cs
-    Ez egy singleton osztály, amely a teljes Tutorial rendszer központi vezérléséért felelős. Jelenetek között megőrzi az interaktív objektumokhoz tartozó szintek állapotát, egy belső Dictionary segítségével, amely nyomon követi, hogy melyik modell melyik szintje milyen státuszban van. Az osztály tartalmazza az aktuálisan betöltött Tutorial jelenet nevét is, valamint lehetőséget biztosít a jelenlegi interaktív objektumhoz tartozó ***itemProperty***-k lekérdezésére, amelyeket a Tutorial jelenetben lehet hasznosítani. Ezen felül tárolja a felhasználó által éppen megfogott ***Info Hub*** eszközt is, amely automatikus értesítést kap, ha egy Tutorial szint teljesítésre került. A jelenetek közötti váltásért szintén ez az osztály felel. DontDestroyOnLoad segítségével jelenetek között is megmarad.
-
-  - #### Boundary.cs
-    A megadott pozíció és méret alapján meghatározza a határok méretét és elhelyezkedését, valamint opcionálisan a hozzá tartozó ***Plane*** méretét is. A `LateUpdate()` metódus során folyamatosan ellenőrzi, hogy a felhasználó az érvényes területen belül tartózkodik-e, és ha túllépi a határt, automatikusan visszaállítja az ***XR Rig*** pozícióját. Mivel a ***Main Camera*** helyzete nem módosítható közvetlenül, a mozgás korrekcióját az ***XR Rig*** mozgatásával végzi.
-
-  - #### DarkEffect.cs
-    A határközeli vizuális visszajelzést vezérli a ***Boundary*** adatai alapján. Beállítja a ***Collider*** pozícióját és méretét úgy, hogy az az ***Offset*** érték figyelembevételével kissé kisebb legyen a tényleges korlátnál. Az ***OnTriggerExit*** és ***OnTriggerEnter*** események hatására ***Coroutine*** segítségével elindítja az elsötétedést vagy a kivilágosodást, a folyamatot pedig szükség esetén megszakítja. A sötétedés egy fekete UI-kép alfa csatornájának fokozatos változtatásával valósul meg.
-
-## Példa implementáció
-  ### ItemObject implementáció
-  - #### Animal.cs
-    Egy állatot modellez. Megadható benne, hogy milyen táplálékot fogyaszt, illetve milyen éghajlatú talajt preferál. Ezek utána elmentésre kerülnek az ***itemProperties*** attribútumban, így ezeket az információkat fel lehet használni később a Tutorial-okban.
-    Emellett az állat modell egyes tulajdonságai JSON fájllal is konfigurálható, így akár szervertől is lekérhetőek a fájlok. Ilyen az állat neve, illetve az ***Interaction*** és ***Info Button***-ök. Ezek külön data osztályok segítségével működnek (InfoButtonData, InteractionButtonData, AnimalData), amelyekbe beolvasódik az adat, majd a megadott paraméterek alapján beállítódnak.
-
-    Példa JSON file:
-
-        {
-          "name": "Horse",
-          "infoButtons":[
-              {
-                  "buttonName": "nose",
-                  "offset": {
-                      "x": 0.078,
-                      "y": 2.7,
-                      "z": 2.441
-                  },
-                  "direction":"bottomLeft",
-                  "color": "00FF00",
-                  "textColor": "99FFCC",
-                  "text": "Horse nose."
-              },
-              {
-                  "buttonName": "head",
-                  "offset": {
-                      "x": 0,
-                      "y": 3.359,
-                      "z": 3
-                  },
-                  "direction":"topRight",
-                  "color": "9933FF",
-                  "text": "Big AHHHH head"
-              }
-          ],
-          "interactionButtons":[
-              {
-                  "offset": {
-                      "x": 0.55,
-                      "y": 1.2,
-                      "z": 0.81
-                  },
-                  "bones":[
-                      {
-                          "name":"Leg2",
-                          "rotationOffset":{
-                              "x":40,
-                              "y":11,
-                              "z":8
-                          }
-                      }
-                  ]
-              }
-          ]
-        }
-  ### Interactive Button implementáció
-  - #### AnimalInteractiveButton.cs
-    Az implementáció működéséhez szükséges, hogy a modellnek legyenek csontjai. A gomb megnyomására a megadott csontok a megadott irányba elfordulnak, majd újbóli megnyomás hatására visszafordulnak eredeti pozíciójukba. Itt figyelni kell, mert a Blender Z tengelyt használ felfelé irányként, és eltérő alapértelmezett csontforgatási rendszert alkalmaz. Exportáláskor, mivel a Unity Y-tengelyes rendszert használ más előre irányuló tengellyel, a gyermekcsontok forgatása tükrözöttnek tűnhet a szülőjükhöz képest.
-
-  ### Tutorial Task implementációk
-  - #### Bin.cs
-    Az ***OntriggerEnter*** és ***OnTriggerExit*** függvényeiben ellenőrzi az objektum tag-jét, és ha az "Dropping", akkor növeli, vagy csökkenti a `progression` változót, és meghívja a `RaiseChange()` metódust. Ha pedig a `progression` annyi mint a `goal`, akkor a `TaskCompleted()` függvényt is meghívja.
-  
-  - #### AnimalFoodSocketManager.cs
-    Egy listában tárolja a tutorialban lévő ***AnimalFoodSocket*** példányokat. Az `Update()` függvényében ellenőrzi, hogy a socket-ekben megfelelő objektum van-e, és ha szükséges frissíti a `progression` értéket illetve meghívja a `RaiseChange()` metódust. Ha pedig a `progression` annyi mint a `goal`, akkor a `TaskCompleted()` függvényt is meghívja.
-
-  - #### CoordManager.cs
-    Egy grid alapú talaj felületet hoz létre, amelynek a talaj textúrája megváltoztatható. Létrehoz koordinátákat egy listában, amely alapján a felület felosztódik gridekre. ***TerrainType***-ok is hozzárendelődnek a koordinátákhoz, amelyek megváltoztatásával, majd az `Initialize()` függvény újbóli meghívásával a felületen más talaj textúra renderelődik ki. A Tutorial-ban ellenőrizve van az állat által preferált talajtípus, amely ellenőrizve van minden ***TerrainType*** változáskor és ha mind megfelelő, a ***TutorialTask*** elkészült.
-  
-  ### Egyéb tutorial-hoz tartozó osztályok
-  - #### TerrainTool.cs
-    Egy eszköz, amely segítségével teljesíthető a talajtípusos Tutorial-t. Megfogásakor az eszköz fölött megjelenik egy kis felhasználói felület, ahol a kontroller balra és jobbra mozgatásával lehet váltani a talajtextúrák között. A ***CooordManager*** felületére mutatva körvonalazódik egy adott grid, majd a kontroller használatával megváltoztatható a talaj textúrája a jelenleg kiválaszottra. A gombot letartva egyszerre több grid talajtípusa is könnyedén megváltoztatható.
-
-  - #### LaserSoundController.cs
-    Tartalmaz három ***AudioSource*** változót, egy eleje, egy közepe és egy vége hangot. A `PlayActivationSound()` függvény meghívására lejátsza az eleje hangot és utána ismétlődve a közepét. A `PlayDeactivationSound()` metódus megállítja az ismétlődést, és lejátsza a vége hangot.
-
-  - #### AnimalFoodSocket.cs
-    Egy socket, ami ellenőrzi, hogy a nála lévő objektum `foodName` változója megegyezik-e a neki megadottal, és ha igen, akkor az `isCorrect` változója igaz értéket vesz fel.
-  
-  - #### Tool.cs
-    Kétkezes eszközökhöz készült. Amikor megfogja a felhasználó, akkor beállítódik, hogy meglehessen kettő kézzel fogni. Erre azért volt szükség, mert csak így működött jól, hogyha elvettem egy socket-től.
-
-  - #### FeedableAnimal.cs
-    Létrehozza a ***TutorialManager***-ben megadott állat egy példányát.
-
-  - #### AnimalFood.cs
-    Megadható neki egy `foodIcon` kép és egy `foodName`, hogy ezeket később el lehessen kérni.
-
+## Egyéb osztályok
   - #### DontDestroyScript.cs
     Az objektum, amin rajta van ez a szkript, nem szűnik meg létezni scene váltáskor.

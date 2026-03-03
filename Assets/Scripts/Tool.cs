@@ -5,11 +5,11 @@ using UnityEngine.XR.Interaction.Toolkit;
 
 public class Tool : MonoBehaviour
 {
-    private XRGrabInteractable grabInteractable;
+    private UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable grabInteractable;
 
     private void Awake()
     {
-        grabInteractable = GetComponent<XRGrabInteractable>();
+        grabInteractable = GetComponent<UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable>();
         grabInteractable.selectEntered.AddListener(OnGrab);
     }
 
@@ -20,15 +20,15 @@ public class Tool : MonoBehaviour
 
     private void OnGrab(SelectEnterEventArgs args)
     {
-        if (args.interactorObject is XRDirectInteractor)
+        if (args.interactorObject is UnityEngine.XR.Interaction.Toolkit.Interactors.XRDirectInteractor)
         {
-            grabInteractable.selectMode = InteractableSelectMode.Multiple;
-            grabInteractable.focusMode = InteractableFocusMode.Multiple;
+            grabInteractable.selectMode = UnityEngine.XR.Interaction.Toolkit.Interactables.InteractableSelectMode.Multiple;
+            grabInteractable.focusMode = UnityEngine.XR.Interaction.Toolkit.Interactables.InteractableFocusMode.Multiple;
         }
-        else if (args.interactorObject is XRSocketInteractor)
+        else if (args.interactorObject is UnityEngine.XR.Interaction.Toolkit.Interactors.XRSocketInteractor)
         {
-            grabInteractable.selectMode = InteractableSelectMode.Single;
-            grabInteractable.focusMode = InteractableFocusMode.Single;
+            grabInteractable.selectMode = UnityEngine.XR.Interaction.Toolkit.Interactables.InteractableSelectMode.Single;
+            grabInteractable.focusMode = UnityEngine.XR.Interaction.Toolkit.Interactables.InteractableFocusMode.Single;
         }
     }
 }

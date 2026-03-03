@@ -1,20 +1,20 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.XR.Interaction.Toolkit;
+
 
 public class SocketRespawner : MonoBehaviour
 {
     public GameObject objectPrefab;
     protected GameObject spawnedObject;
-    protected XRSocketInteractor socket;
+    protected UnityEngine.XR.Interaction.Toolkit.Interactors.XRSocketInteractor socket;
     private float time = 0f;
     [SerializeField] float timeBetweenSpawns = 1f;
     [SerializeField] float distanceForSpawn = 5f;
 
     private void Start()
     {
-        socket = GetComponent<XRSocketInteractor>();
+        socket = GetComponent<UnityEngine.XR.Interaction.Toolkit.Interactors.XRSocketInteractor>();
         RespawnObject();
     }
 
@@ -36,11 +36,11 @@ public class SocketRespawner : MonoBehaviour
         if (objectPrefab != null)
         {
             spawnedObject = Instantiate(objectPrefab, transform.position, transform.rotation);
-            var grabbable = spawnedObject.GetComponent<XRGrabInteractable>();
+            var grabbable = spawnedObject.GetComponent<UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable>();
 
             if (grabbable != null)
             {
-                socket.StartManualInteraction((IXRSelectInteractable)grabbable);
+                socket.StartManualInteraction((UnityEngine.XR.Interaction.Toolkit.Interactables.IXRSelectInteractable)grabbable);
             }
         }
     }

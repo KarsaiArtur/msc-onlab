@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit;
 
-public class CustomXRRayInteractor : XRRayInteractor
+public class CustomXRRayInteractor : UnityEngine.XR.Interaction.Toolkit.Interactors.XRRayInteractor
 {
     [SerializeField] List<string> notForceGrabTags = new();
     [SerializeField] SelectTransformGizmo selectTransformGizmo;
@@ -16,7 +16,7 @@ public class CustomXRRayInteractor : XRRayInteractor
 
     protected override void OnSelectEntered(SelectEnterEventArgs args)
     {
-        var interactable = args.interactableObject as XRBaseInteractable;
+        var interactable = args.interactableObject as UnityEngine.XR.Interaction.Toolkit.Interactables.XRBaseInteractable;
         if (interactable != null && !notForceGrabTags.Contains(interactable.tag))
         {
             attachTransform.position = transform.position;

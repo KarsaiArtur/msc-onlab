@@ -7,18 +7,18 @@ public class InfoHubGrabHandler : MonoBehaviour
 {
     [SerializeField] GameObject UI;
     [SerializeField] InfoHub infoHub;
-    private XRGrabInteractable grabInteractable;
+    private UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable grabInteractable;
 
     private void Awake()
     {
-        grabInteractable = GetComponent<XRGrabInteractable>();
+        grabInteractable = GetComponent<UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable>();
         grabInteractable.selectEntered.AddListener(OnGrab);
         grabInteractable.selectEntered.AddListener(infoHub.OnGrab);
     }
 
     private void OnGrab(SelectEnterEventArgs args)
     {
-        if (args.interactorObject is XRSocketInteractor)
+        if (args.interactorObject is UnityEngine.XR.Interaction.Toolkit.Interactors.XRSocketInteractor)
         {
             UI.SetActive(false);
         }

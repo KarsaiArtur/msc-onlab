@@ -7,7 +7,7 @@ public class InfoHub : MonoBehaviour
 {
     [SerializeField] RectTransform background;
     [SerializeField] InfoHubView viewInstance;
-    XRGrabInteractable xRGrabInteractable;
+    UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable xRGrabInteractable;
     [SerializeField] InfoHubViewHandler viewHandler;
 
     public void OnGrab(SelectEnterEventArgs args)
@@ -33,7 +33,7 @@ public class InfoHub : MonoBehaviour
 
     void Awake()
     {
-        xRGrabInteractable = GetComponentInParent<XRGrabInteractable>();
+        xRGrabInteractable = GetComponentInParent<UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable>();
     }
 
     public void ChangeView(InfoHubView view, List<IHViewElement> paramElements)

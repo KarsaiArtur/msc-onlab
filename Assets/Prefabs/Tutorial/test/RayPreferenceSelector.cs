@@ -3,16 +3,16 @@ using UnityEngine.XR.Interaction.Toolkit;
 
 namespace Unity.XRContent.Interaction
 {
-    [RequireComponent(typeof(XRRayInteractor))]
+    [RequireComponent(typeof(UnityEngine.XR.Interaction.Toolkit.Interactors.XRRayInteractor))]
     public class RayPreferenceSelector : MonoBehaviour
     {
-        XRRayInteractor m_RayInteractor;
+        UnityEngine.XR.Interaction.Toolkit.Interactors.XRRayInteractor m_RayInteractor;
         Vector3 m_OriginalAttachPosition;
         Quaternion m_OriginalAttachRotation;
 
         void Start()
         {
-            m_RayInteractor = GetComponent<XRRayInteractor>();
+            m_RayInteractor = GetComponent<UnityEngine.XR.Interaction.Toolkit.Interactors.XRRayInteractor>();
             if (m_RayInteractor == null)
                 return;
 

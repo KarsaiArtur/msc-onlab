@@ -7,7 +7,7 @@ using TMPro;
 using UnityEngine.XR;
 using System;
 
-public class ObjectGrabInteractable : XRGrabInteractable
+public class ObjectGrabInteractable : UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable
 {
     public float yRotation = 0;
     public InputActionProperty leftThumbstickAction;
@@ -71,7 +71,7 @@ public class ObjectGrabInteractable : XRGrabInteractable
         if (!useGravity || TutorialEditorManager.Instance.isInTutorialEditor)
         {
             rb.isKinematic = true;
-            rb.velocity = Vector3.zero;
+            rb.linearVelocity = Vector3.zero;
             rb.angularVelocity = Vector3.zero;
             rb.constraints = RigidbodyConstraints.FreezeAll;
             transform.rotation = Quaternion.Euler(transform.rotation.eulerAngles.x, yRotation, transform.rotation.eulerAngles.z);

@@ -18,7 +18,7 @@ public class InfoHub_old : MonoBehaviour
     [SerializeField] GameObject windowsPanel;
     [SerializeField] RectTransform background;
     GameObject currentWindow;
-    XRGrabInteractable xRGrabInteractable;
+    UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable xRGrabInteractable;
     [SerializeField] Window[] windows;
 
     public void OnGrab(SelectEnterEventArgs args)
@@ -46,7 +46,7 @@ public class InfoHub_old : MonoBehaviour
     {
         mainCategories = new List<MainCategory>();
         mainCategories.AddRange(_mainCategories);
-        xRGrabInteractable = GetComponentInParent<XRGrabInteractable>();
+        xRGrabInteractable = GetComponentInParent<UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable>();
 
         for (int i = 0; i < windows.Length; i++)
         {

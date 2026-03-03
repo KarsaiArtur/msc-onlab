@@ -14,19 +14,19 @@ using static CoordManager;
 
 public class TerrainTool : MonoBehaviour
 {
-    public XRRayInteractor rayInteractor;
+    public UnityEngine.XR.Interaction.Toolkit.Interactors.XRRayInteractor rayInteractor;
     CoordManager coordManager;
     LineRenderer lineRenderer;
     public InputActionProperty leftThumbstickAction;
     public InputActionProperty rightThumbstickAction;
-    XRGrabInteractable xRGrabInteractable;
+    UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable xRGrabInteractable;
     int currentTerrainTypeIndex;
     public InputActionProperty rightPrimaryButtonAction;
     public InputActionProperty leftPrimaryButtonAction;
     [SerializeField] GameObject UI;
     [SerializeField] GameObject Laser;
     [SerializeField] SoundController soundController;
-    [SerializeField] XRInteractorLineVisual laserOrigin;
+    [SerializeField] UnityEngine.XR.Interaction.Toolkit.Interactors.Visuals.XRInteractorLineVisual laserOrigin;
     bool isGrabbed = false;
     void Awake()
     {
@@ -36,7 +36,7 @@ public class TerrainTool : MonoBehaviour
         leftPrimaryButtonAction.action.Enable();
         coordManager = GameObject.FindGameObjectWithTag("Terrain").GetComponent<CoordManager>();
         lineRenderer = GetComponent<LineRenderer>();
-        xRGrabInteractable = GetComponent<XRGrabInteractable>();
+        xRGrabInteractable = GetComponent<UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable>();
         AddEvents();
         currentTerrainTypeIndex = 0;
     }
@@ -47,7 +47,7 @@ public class TerrainTool : MonoBehaviour
         {
             isGrabbed = true;
 
-            if (eventArgs.interactorObject is XRSocketInteractor)
+            if (eventArgs.interactorObject is UnityEngine.XR.Interaction.Toolkit.Interactors.XRSocketInteractor)
             {
                 UI.SetActive(false);
                 Laser.SetActive(false);

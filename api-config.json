@@ -1,0 +1,14 @@
+{
+  "activeProvider": "gemini",
+  "globalSettings": {
+    "maxTokens": 150,
+    "temperature": 0.7
+  },
+  "providers": {
+    "gemini": {
+      "apiKey": "AIzaSyDr2rFuzD4dH5iYhEuHs2jiT5tOI1_Uz3E",
+      "apiUrl": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite-preview:generateContent",
+      "model": "gemini-3.1-flash-lite-preview"
+    }
+  }
+}

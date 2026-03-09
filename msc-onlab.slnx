@@ -6,8 +6,8 @@
   <Project Path="Mirror.Editor.csproj" />
   <Project Path="RuntimeTransformHandle.csproj" />
   <Project Path="Mirror.Examples.csproj" />
-  <Project Path="kcp2k.csproj" />
   <Project Path="Meta.Voice.Samples.Dictation.csproj" />
+  <Project Path="kcp2k.csproj" />
   <Project Path="Unity.XR.Hands.Samples.VisualizerSample.csproj" />
   <Project Path="Mirror.csproj" />
   <Project Path="SimpleWebTransport.csproj" />

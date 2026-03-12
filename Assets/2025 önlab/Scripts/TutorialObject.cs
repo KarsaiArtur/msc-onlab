@@ -5,6 +5,33 @@ using UnityEngine.UI;
 
 public class TutorialObject : InteractiveObject
 {
+    private GravityPresenter presenter;
+
+    public void SetPresenter(GravityPresenter presenter)
+    {
+        this.presenter = presenter;
+        presenter.AddListenerOnGravityChanged(OnGravityChanged);
+    }
+
+    public void ToggleGravity()
+    {
+        presenter.ToggleGravity("todo");
+    }
+
+    private void OnGravityChanged(GravityChangedEventArgs args)
+    {
+        Debug.Log("Gravity changed: " + args.useGravity);
+        Debug.Log("Object ID: " + args.objectId);
+        Debug.Log("Current ID: " + id);
+
+        if (args.objectId == id) {
+            grabInteractable.useGravity = args.useGravity;
+            toggleGravityImage.color = args.useGravity ? Color.green : Color.red;
+        }
+    }
+
+    //********************************************************************************
+
     public ObservableValue<bool> useGravity = new ObservableValue<bool>(false);
     public bool phaseThrough = false;
     public ObservableValue<bool> holdableByPlayer = new ObservableValue<bool>(false);
@@ -59,13 +86,6 @@ public class TutorialObject : InteractiveObject
         TutorialEditorManager.Instance.GetAllTutorialTasks().RemoveAll(t => t.id == taskID);
 
         ObjectManager.Instance.DestroyObject(this);
-    }
-
-    public void ToggleGravity()
-    {
-        useGravity.Value = !useGravity.Value;
-        grabInteractable.useGravity = useGravity.Value;
-        toggleGravityImage.color = useGravity.Value ? Color.green : Color.red;
     }
 
     public void TogglePhaseThrough()

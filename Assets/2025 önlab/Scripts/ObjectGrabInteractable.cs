@@ -68,7 +68,7 @@ public class ObjectGrabInteractable : UnityEngine.XR.Interaction.Toolkit.Interac
 
     public void ResetObject()
     {
-        if (!useGravity || TutorialEditorManager.Instance.isInTutorialEditor)
+        /*if (!useGravity || TutorialEditorManager.Instance.isInTutorialEditor)
         {
             rb.isKinematic = true;
             rb.linearVelocity = Vector3.zero;
@@ -77,6 +77,20 @@ public class ObjectGrabInteractable : UnityEngine.XR.Interaction.Toolkit.Interac
             transform.rotation = Quaternion.Euler(transform.rotation.eulerAngles.x, yRotation, transform.rotation.eulerAngles.z);
         }
         else if (useGravity && TutorialPlayModeManager.Instance.isInPlayMode)
+        {
+            rb.isKinematic = !useGravity;
+            rb.constraints = RigidbodyConstraints.None;
+        }*/
+        
+        if (!useGravity)
+        {
+            rb.isKinematic = true;
+            rb.linearVelocity = Vector3.zero;
+            rb.angularVelocity = Vector3.zero;
+            rb.constraints = RigidbodyConstraints.FreezeAll;
+            transform.rotation = Quaternion.Euler(transform.rotation.eulerAngles.x, yRotation, transform.rotation.eulerAngles.z);
+        }
+        else if (useGravity)
         {
             rb.isKinematic = !useGravity;
             rb.constraints = RigidbodyConstraints.None;

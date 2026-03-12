@@ -14,7 +14,7 @@ public abstract class InteractiveObject : MonoBehaviour
     [SerializeField] protected GameObject ui;
     public string taskID;
     public string tagName;
-    protected ObjectGrabInteractable grabInteractable;
+    public ObjectGrabInteractable grabInteractable;
     public bool isLocked = false;
     [SerializeField] Image toggleLockImage;
     protected Vector3 rotationEuler = Vector3.zero;

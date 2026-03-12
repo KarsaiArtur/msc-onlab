@@ -20,6 +20,20 @@ public class ObjectManager : MonoBehaviour
             return instance;
         }
     }
+    public GravityPresenter gravityPresenter
+    {
+        get
+        {
+            return AppInit.Instance.GravityPresenter;
+        }
+    }
+    public string ActiveObjectID
+    {
+        get
+        {
+            return activeObject != null ? activeObject.id : null;
+        }
+    }
 
     public TutorialObject FindObjectById(string id)
     {
@@ -30,6 +44,12 @@ public class ObjectManager : MonoBehaviour
     {
         activeObject?.Deselect();
         activeObject = newActiveObject;
+
+        if (activeObject is TutorialObject)
+        {
+            Debug.Log("Active object set to: " + (activeObject as TutorialObject).useGravity.Value);
+            gravityPresenter.SetGravity((activeObject as TutorialObject).grabInteractable.useGravity);
+        }
     }
 
     public void AddObject(TutorialObject tutorialObject)

@@ -52,6 +52,8 @@ namespace RuntimeHandle
         public bool wasSelectPressedThisFrame;
         public bool wasSelectReleasedThisFrame;
 
+        public bool proportionalScale = false;
+
         void Start()
         {
             if (handleCamera == null)

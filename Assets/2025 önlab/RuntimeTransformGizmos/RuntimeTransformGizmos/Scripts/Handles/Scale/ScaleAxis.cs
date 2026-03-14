@@ -83,7 +83,17 @@ namespace RuntimeHandle
             }
 
             delta = axisScaleDelta;
-            Vector3 scale = Vector3.Scale(_startScale, _axis * axisScaleDelta + Vector3.one);
+            //Vector3 scale = Vector3.Scale(_startScale, _axis * axisScaleDelta + Vector3.one);
+
+            Vector3 scale;
+            if (_parentTransformHandle.proportionalScale)
+            {
+                scale = _startScale * (1 + axisScaleDelta);
+            }
+            else
+            {
+                scale = Vector3.Scale(_startScale, _axis * axisScaleDelta + Vector3.one);
+            }
 
             _parentTransformHandle.target.localScale = scale;
 

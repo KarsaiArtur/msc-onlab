@@ -40,7 +40,8 @@ public class SelectTransformGizmo : MonoBehaviour
     CustomXRRayInteractor xrRayInteractorRight;
     public CustomXRRayInteractor XrRayInteractorLeft
     { 
-        get { 
+        get
+        { 
             return xrRayInteractorLeft ?? GameObject.FindGameObjectWithTag("LeftController").GetComponent<CustomXRRayInteractor>();
         }
     }
@@ -82,6 +83,11 @@ public class SelectTransformGizmo : MonoBehaviour
         runtimeTransformHandle.autoScaleFactor = 1.0f;
         runtimeTransformGameObj.SetActive(false);
         runtimeTransformGameObj.GetComponent<RuntimeTransformHandle>().action += () => ActionRight();
+    }
+
+    public void SetProportionalScale(bool proportionalScale)
+    {
+        runtimeTransformHandle.proportionalScale = proportionalScale;
     }
 
     void ActionLeft()

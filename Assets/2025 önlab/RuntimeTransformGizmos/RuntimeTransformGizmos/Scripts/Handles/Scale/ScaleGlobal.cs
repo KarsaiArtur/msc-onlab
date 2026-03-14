@@ -32,7 +32,7 @@ namespace RuntimeHandle
             MeshRenderer mr = o.AddComponent<MeshRenderer>();
             mr.material = _material;
             MeshFilter mf = o.AddComponent<MeshFilter>();
-            mf.mesh = MeshUtils.CreateBox(.35f, .35f, .35f);
+            mf.mesh = MeshUtils.CreateBox(0.5f, 0.5f, 0.5f);
             MeshCollider mc = o.AddComponent<MeshCollider>();
 
             return this;

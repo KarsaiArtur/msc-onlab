@@ -16,7 +16,9 @@ public abstract class InteractiveObject : MonoBehaviour
     public string tagName;
     protected ObjectGrabInteractable grabInteractable;
     public bool isLocked = false;
+    public bool proportionalScale = false;
     [SerializeField] Image toggleLockImage;
+    [SerializeField] Image toggleProportionalScaleImage;
     protected Vector3 rotationEuler = Vector3.zero;
 
     protected void Start()
@@ -108,8 +110,16 @@ public abstract class InteractiveObject : MonoBehaviour
 
     public void ToggleTransformGizmo()
     {
-        GameObject.FindGameObjectWithTag("SelectTransformGizmo").GetComponent<SelectTransformGizmo>().EnableRuntimeTransformGameObj(this.gameObject);
+        var gizmo = GameObject.FindGameObjectWithTag("SelectTransformGizmo").GetComponent<SelectTransformGizmo>();
+        gizmo.EnableRuntimeTransformGameObj(this.gameObject);
+        gizmo.SetProportionalScale(proportionalScale);
+    }
 
+    public void ToggleTransformGizmoProportionalScale()
+    {
+        proportionalScale = !proportionalScale;
+        GameObject.FindGameObjectWithTag("SelectTransformGizmo").GetComponent<SelectTransformGizmo>().SetProportionalScale(proportionalScale);
+        toggleProportionalScaleImage.color = proportionalScale ? Color.green : Color.red;
     }
 
     public void ToggleIsLocked()

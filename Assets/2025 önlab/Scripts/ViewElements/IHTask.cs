@@ -16,15 +16,3 @@ public class IHTask : IHViewElement
     public DetectMode detectMode { get; set; } = DetectMode.DETECT_OBJECTS;
     public ObjectDetectMode objectDetectMode { get; set; } = ObjectDetectMode.PUT_IN_OBJECTS;
 }
-
-public enum DetectMode
-{
-    DETECT_OBJECTS,
-    DETECT_PLAYERS,
-}
-
-public enum ObjectDetectMode
-{
-    TAKE_AWAY_OBJECTS,
-    PUT_IN_OBJECTS,
-}

@@ -1,19 +1,18 @@
 using UnityEngine;
-using UnityEngine.UI;
 
 public class ItemUiView : MonoBehaviour
 {
-    private GravityPresenter gravityPresenter;
+    private TutorialObjectPresenter gravityPresenter;
 
     [SerializeField]
     private ActionButton gravityButton;
 
     void Start()
     {
-        gravityPresenter = AppInit.Instance.GravityPresenter;
+        gravityPresenter = AppInit.Instance.TutorialObjectPresenter;
         gravityButton.onClick.AddListener(() =>
         {
-            gravityPresenter.ToggleGravity(ObjectManager.Instance.ActiveObjectID);
+            gravityPresenter.ToggleGravity();
         }
         );
     }

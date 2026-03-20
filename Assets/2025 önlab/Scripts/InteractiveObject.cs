@@ -8,6 +8,29 @@ using outline = OutlineFx;
 
 public abstract class InteractiveObject : MonoBehaviour
 {
+    public void OnSelectedChanged(SelectedChangedEventArgs args)
+    {
+        var isObjectSelected = args.objectId == id;
+        ui.SetActive(isObjectSelected);
+        foreach (var renderer in renderers)
+        {
+            renderer.GetComponent<outline.OutlineFx>().enabled = isObjectSelected;
+        }
+
+        if (isObjectSelected) {
+            SelectTransformGizmo.Instance.DisableRuntimeTransformGameObj();
+        }
+    }
+
+    public void OnLockedChanged(LockedChangedEventArgs args)
+    {
+        if (args.objectId == id) {
+            grabInteractable.isLocked = args.isLocked;
+            toggleLockImage.color = args.isLocked ? Color.green : Color.red;
+        }
+    }
+
+    //********************************************************************************
     public string id;
     protected List<Renderer> renderers;
     [SerializeField] protected Color color;
@@ -69,31 +92,14 @@ public abstract class InteractiveObject : MonoBehaviour
 
     public virtual void DeleteObject()
     {
-        ObjectManager.Instance.SetActiveObject(null);
         GameObject.FindGameObjectWithTag("SelectTransformGizmo").GetComponent<SelectTransformGizmo>().DisableRuntimeTransformGameObj();
-    }
-
-    public void Deselect()
-    {
-        foreach (var renderer in renderers)
-        {
-            renderer.GetComponent<outline.OutlineFx>().enabled = false;
-        }
-
-        GameObject.FindGameObjectWithTag("SelectTransformGizmo").GetComponent<SelectTransformGizmo>().DisableRuntimeTransformGameObj();
-        ui.SetActive(false);
     }
 
     public virtual void Select()
     {
-        ObjectManager.Instance.SetActiveObject(this);
-
-        foreach (var renderer in renderers)
-        {
-            renderer.GetComponent<outline.OutlineFx>().enabled = true;
-        }
-
-        ui.SetActive(true);
+    }
+    public virtual void Deselect()
+    {
     }
 
     public virtual void OnGrab()
@@ -110,13 +116,6 @@ public abstract class InteractiveObject : MonoBehaviour
     {
         GameObject.FindGameObjectWithTag("SelectTransformGizmo").GetComponent<SelectTransformGizmo>().EnableRuntimeTransformGameObj(this.gameObject);
 
-    }
-
-    public void ToggleIsLocked()
-    {
-        isLocked = !isLocked;
-        grabInteractable.isLocked = isLocked;
-        toggleLockImage.color = isLocked ? Color.green : Color.red;
     }
 
     public void SetTagName(string newTagName)

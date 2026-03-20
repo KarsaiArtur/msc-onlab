@@ -96,7 +96,7 @@ public class TutorialPlayModeManager : MonoBehaviour
     {
         foreach (var targetArea in ObjectManager.Instance.GetAllTargetAreas())
         {
-            targetArea.RemoveListeners();
+            targetArea.ResetTargetNumber();
 
             if (targetArea.taskID == CurrentTask.id)
                 targetArea.TargetNumberChanged += ProgressChanged;

@@ -1,11 +1,62 @@
 using System;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.XR.Interaction.Toolkit;
 
 public class TargetArea : InteractiveObject
 {
+    private TargetAreaPresenter presenter;
+
+    public void SetPresenter(TargetAreaPresenter presenter)
+    {
+        this.presenter = presenter;
+        presenter.AddListenerOnDeleted(OnDeleted);
+        presenter.AddListenerOnSelectedChanged(OnSelectedChanged);
+        presenter.AddListenerOnLockedChanged(OnLockedChanged);
+
+        presenter.AddTargetArea(ToData());
+    }
+
+    public override void Select()
+    {
+        base.Select();
+        presenter.SelectTargetArea(id);
+    }
+
+    public override void Deselect()
+    {
+        base.Deselect();
+        presenter.SelectTargetArea(null);
+    }
+
+    public override void DeleteObject()
+    {
+        base.DeleteObject();
+        presenter.RemoveTargetArea(id);
+    }
+
+    public void ToggleLocked()
+    {
+        presenter.ToggleTargetAreaLocked();
+    }
+
+    public void OnDeleted(TargetAreaDeletedEventArgs args)
+    {
+        if (args.objectId == id) {
+            RemoveListeners();
+            
+            Destroy(gameObject);
+        }
+    }
+
+    private void RemoveListeners()
+    {
+        if (presenter == null) return;
+        
+        presenter.RemoveListenerOnDeleted(OnDeleted);
+        presenter.RemoveListenerOnSelectedChanged(OnSelectedChanged);
+        presenter.RemoveListenerOnLockedChanged(OnLockedChanged);
+    }
+    
+    //********************************************************************************
     Renderer r;
     BoxCollider bc;
     Material mat;
@@ -14,7 +65,7 @@ public class TargetArea : InteractiveObject
     public event EventHandler TargetNumberChanged;
     public int startingObjectsInside = 0;
 
-    public void RemoveListeners()
+    public void ResetTargetNumber()
     {
         TargetNumberChanged = null;
     }
@@ -42,13 +93,6 @@ public class TargetArea : InteractiveObject
         c = mat.color;
     }
 
-    public override void DeleteObject()
-    {
-        base.DeleteObject();
-
-        ObjectManager.Instance.DestroyTargetArea(this);
-    }
-
     public void ShowCollider(bool active)
     {
         if (mat == null || r == null || bc == null)
@@ -61,7 +105,7 @@ public class TargetArea : InteractiveObject
 
         bc.isTrigger = !active;
 
-        Deselect();
+        //Deselect();
     }
 
     public override void OnGrab()
@@ -129,13 +173,14 @@ public class TargetArea : InteractiveObject
             transform.localScale,
             taskID,
             tagName,
-            isLocked
+            isLocked,
+            false
         );
     }
 
     public void FromData(TargetAreaData objData)
     {
-        id = objData.id;
+        id = objData.Id;
         rotationEuler = new Vector3(objData.rotation.x, objData.rotation.y, objData.rotation.z);
         transform.localScale = new Vector3(objData.scale.x, objData.scale.y, objData.scale.z);
         taskID = objData.taskID;

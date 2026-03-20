@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -5,13 +6,74 @@ using UnityEngine.Events;
 
 public class ObjectManager : MonoBehaviour
 {
+    public TutorialObjectPresenter TutorialObjectPresenter
+    {
+        get
+        {
+            return AppInit.Instance.TutorialObjectPresenter;
+        }
+    }
+    public TargetAreaPresenter TargetAreaPresenter
+    {
+        get
+        {
+            return AppInit.Instance.TargetAreaPresenter;
+        }
+    }
+    
+    public void CreateNewObject(TutorialObject tutorialObject)
+    {
+        Vector3 camPos = Camera.main.transform.position;
+        var camDir = Camera.main.transform.forward;
+        var pos = camPos + camDir;
+        var itemObject = Instantiate(tutorialObject, new Vector3(pos.x, camPos.y - 0.5f, pos.z), Quaternion.identity);
+        itemObject.id = Guid.NewGuid().ToString();
+        itemObject.name = tutorialObject.name;
+        
+        itemObject.SetPresenter(TutorialObjectPresenter);
+    }
+    
+    public void CreateNewTargetArea(TutorialObject tutorialObject)
+    {
+        var targetArea = Instantiate(targetAreaPrefab, new Vector3(tutorialObject.transform.position.x + 0.5f, tutorialObject.transform.position.y, tutorialObject.transform.position.z), Quaternion.identity);
+        targetArea.id = Guid.NewGuid().ToString();
+        targetArea.taskID = tutorialObject.taskID;
+
+        targetArea.SetPresenter(TargetAreaPresenter);
+    }
+    
+    public void SpawnTutorialObjectFromData(TutorialObjectData objData)
+    {
+        var tutorialObject = Instantiate(
+            tutorialObjectPrefabs[0],
+            objData.position.ToVector3(),
+            Quaternion.Euler(objData.rotation.x, objData.rotation.y, objData.rotation.z)
+        );
+        tutorialObject.FromData(objData);
+        
+        tutorialObject.SetPresenter(TutorialObjectPresenter);
+    }
+
+    public void SpawnTargetAreaFromData(TargetAreaData objData)
+    {
+        var targetArea = Instantiate(
+            targetAreaPrefab,
+            new Vector3(objData.position.x, objData.position.y, objData.position.z),
+            Quaternion.Euler(objData.rotation.x, objData.rotation.y, objData.rotation.z)
+        );
+        targetArea.ShowCollider(false);
+        targetArea.FromData(objData);
+        targetArea.SetPresenter(TargetAreaPresenter);
+    }
+
+    //********************************************************************************
     ObservableList<TutorialObject> tutorialObjects;
     List<TargetArea> targetAreas;
     [SerializeField] List<TutorialObject> tutorialObjectPrefabs;
     [SerializeField] public TargetArea targetAreaPrefab;
     List<IHTutorialObject> IHTutorialObjects;
     static private ObjectManager instance;
-    InteractiveObject activeObject;
+    InteractiveObject ActiveObject { get; set; }
     [SerializeField] GameObject spawnPointCube;
     static public ObjectManager Instance
     {
@@ -20,42 +82,12 @@ public class ObjectManager : MonoBehaviour
             return instance;
         }
     }
-    public GravityPresenter gravityPresenter
-    {
-        get
-        {
-            return AppInit.Instance.GravityPresenter;
-        }
-    }
     public string ActiveObjectID
     {
         get
         {
-            return activeObject != null ? activeObject.id : null;
+            return ActiveObject != null ? ActiveObject.id : null;
         }
-    }
-
-    public TutorialObject FindObjectById(string id)
-    {
-        return tutorialObjects.Find(obj => obj.id == id && id != null && id != "");
-    }
-
-    public void SetActiveObject(InteractiveObject newActiveObject)
-    {
-        activeObject?.Deselect();
-        activeObject = newActiveObject;
-
-        if (activeObject is TutorialObject)
-        {
-            Debug.Log("Active object set to: " + (activeObject as TutorialObject).useGravity.Value);
-            gravityPresenter.SetGravity((activeObject as TutorialObject).grabInteractable.useGravity);
-        }
-    }
-
-    public void AddObject(TutorialObject tutorialObject)
-    {
-        tutorialObjects ??= new ObservableList<TutorialObject>();
-        tutorialObjects.Add(tutorialObject);
     }
 
     public void DestroyObject(TutorialObject tutorialObject)
@@ -157,28 +189,5 @@ public class ObjectManager : MonoBehaviour
                 }
             }
         }
-    }
-
-    public void SpawnTutorialObjectFromData(TutorialObjectData objData)
-    {
-        var tutorialObject = Instantiate(
-            tutorialObjectPrefabs[0],
-            new Vector3(objData.position.x, objData.position.y, objData.position.z),
-            Quaternion.Euler(objData.rotation.x, objData.rotation.y, objData.rotation.z)
-        );
-        AddObject(tutorialObject);
-        tutorialObject.FromData(objData);
-    }
-
-    public void SpawnTargetAreaFromData(TargetAreaData objData)
-    {
-        var targetArea = Instantiate(
-            targetAreaPrefab,
-            new Vector3(objData.position.x, objData.position.y, objData.position.z),
-            Quaternion.Euler(objData.rotation.x, objData.rotation.y, objData.rotation.z)
-        );
-        targetArea.ShowCollider(false);
-        AddTargetArea(targetArea);
-        targetArea.FromData(objData);
     }
 }

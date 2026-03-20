@@ -14,4 +14,9 @@ public class Vector3Data
         this.y = vector3.y;
         this.z = vector3.z;
     }
+
+    public Vector3 ToVector3()
+    {
+        return new Vector3(x, y, z);
+    }
 }

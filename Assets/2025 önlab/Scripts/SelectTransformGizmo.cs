@@ -66,6 +66,14 @@ public class SelectTransformGizmo : MonoBehaviour
     private List<HandleType> handleTypes = new() { HandleType.POSITION, HandleType.ROTATION, HandleType.SCALE };
     private float lastChangeTime = 0f;
     private float changeInterval = 0.2f;
+    static private SelectTransformGizmo instance;
+    static public SelectTransformGizmo Instance
+    {
+        get
+        {
+            return instance;
+        }
+    }
 
     private void Start()
     {
@@ -82,6 +90,7 @@ public class SelectTransformGizmo : MonoBehaviour
         runtimeTransformHandle.autoScaleFactor = 1.0f;
         runtimeTransformGameObj.SetActive(false);
         runtimeTransformGameObj.GetComponent<RuntimeTransformHandle>().action += () => ActionRight();
+        instance = this;
     }
 
     void ActionLeft()

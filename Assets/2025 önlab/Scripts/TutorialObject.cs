@@ -5,29 +5,107 @@ using UnityEngine.UI;
 
 public class TutorialObject : InteractiveObject
 {
-    private GravityPresenter presenter;
+    private TutorialObjectPresenter presenter;
 
-    public void SetPresenter(GravityPresenter presenter)
+    public void SetPresenter(TutorialObjectPresenter presenter)
     {
         this.presenter = presenter;
         presenter.AddListenerOnGravityChanged(OnGravityChanged);
+        presenter.AddListenerOnPhaseThroughChanged(OnPhaseTroughChanged);
+        presenter.AddListenerOnSelectedChanged(OnSelectedChanged);
+        presenter.AddListenerOnLockedChanged(OnLockedChanged);
+        presenter.AddListenerOnDeleted(OnDeleted);
+        presenter.AddListenerOnHoldableChanged(OnHoldableChanged);
+
+        presenter.AddObject(ToData());
     }
 
     public void ToggleGravity()
     {
-        presenter.ToggleGravity("todo");
+        presenter.ToggleGravity();
     }
 
     private void OnGravityChanged(GravityChangedEventArgs args)
     {
-        Debug.Log("Gravity changed: " + args.useGravity);
-        Debug.Log("Object ID: " + args.objectId);
-        Debug.Log("Current ID: " + id);
-
         if (args.objectId == id) {
             grabInteractable.useGravity = args.useGravity;
             toggleGravityImage.color = args.useGravity ? Color.green : Color.red;
         }
+    }
+
+    public void TogglePhaseThrough()
+    {
+        presenter.TogglePhaseThrough();
+    }
+
+    private void OnPhaseTroughChanged(PhaseThroughChangedEventArgs args)
+    {
+        if (args.objectId == id) {
+            grabInteractable.phaseThrough = args.phaseThrough;
+            togglePhaseThroughImage.color = args.phaseThrough ? Color.green : Color.red;
+            grabInteractable.ResetObject();
+        }
+    }
+
+    public override void Select()
+    {
+        base.Select();
+        presenter.SelectTutorialObject(id);
+        EnableButtons();
+    }
+
+    public override void Deselect()
+    {
+        base.Deselect();
+        presenter.SelectTutorialObject(null);
+    }
+
+    public void ToggleLocked()
+    {
+        presenter.ToggleTutorialObjectLocked();
+    }
+
+    public override void DeleteObject()
+    {
+        base.DeleteObject();
+
+        TutorialEditorManager.Instance.GetAllTutorialTasks().RemoveAll(t => t.id == taskID);
+
+        presenter.RemoveTutorialObject(id, taskID);
+    }
+
+    public void OnDeleted(TutorialObjectDeletedEventArgs args)
+    {
+        if (args.objectId == id) {
+            RemoveListeners();
+            
+            Destroy(gameObject);
+        }
+    }
+
+    public void OnHoldableChanged(HoldableChangedEventArgs args)
+    {
+        if (args.objectId == id) {
+            grabInteractable.holdableByPlayer = args.holdableByPlayer;
+            toggleHoldableByPlayerImage.color = args.holdableByPlayer ? Color.green : Color.red;
+        }
+    }
+
+    public void ToggleHoldableByPlayer()
+    {
+        presenter.ToggleHoldableByPlayer();
+    }
+
+    private void RemoveListeners()
+    {
+        if (presenter == null) return;
+        
+        presenter.RemoveListenerOnSelectedChanged(OnSelectedChanged);
+        presenter.RemoveListenerOnDeleted(OnDeleted);
+        presenter.RemoveListenerOnLockedChanged(OnLockedChanged);
+        presenter.RemoveListenerOnGravityChanged(OnGravityChanged);
+        presenter.RemoveListenerOnPhaseThroughChanged(OnPhaseTroughChanged);
+        presenter.RemoveListenerOnHoldableChanged(OnHoldableChanged);
     }
 
     //********************************************************************************
@@ -73,36 +151,6 @@ public class TutorialObject : InteractiveObject
         toggleTargetAreasButton.interactable = !string.IsNullOrEmpty(taskID);
     }
 
-    public override void Select()
-    {
-        base.Select();
-        EnableButtons();
-    }
-
-    public override void DeleteObject()
-    {
-        base.DeleteObject();
-
-        TutorialEditorManager.Instance.GetAllTutorialTasks().RemoveAll(t => t.id == taskID);
-
-        ObjectManager.Instance.DestroyObject(this);
-    }
-
-    public void TogglePhaseThrough()
-    {
-        phaseThrough = !phaseThrough;
-        grabInteractable.phaseThrough = phaseThrough;
-        togglePhaseThroughImage.color = phaseThrough ? Color.green : Color.red;
-        grabInteractable.ResetObject();
-    }
-
-    public void ToggleHoldableByPlayer()
-    {
-        holdableByPlayer.Value = !holdableByPlayer.Value;
-        grabInteractable.holdableByPlayer = holdableByPlayer.Value;
-        toggleHoldableByPlayerImage.color = holdableByPlayer.Value ? Color.green : Color.red;
-    }
-
     public void CreateTask()
     {
         if (taskID == "")
@@ -117,10 +165,7 @@ public class TutorialObject : InteractiveObject
     {
         if (taskID != "")
         {
-            var tA = Instantiate(ObjectManager.Instance.targetAreaPrefab, new Vector3(transform.position.x + 0.5f, transform.position.y, transform.position.z), Quaternion.identity);
-            tA.id = Guid.NewGuid().ToString();
-            tA.taskID = taskID;
-            ObjectManager.Instance.AddTargetArea(tA);
+            ObjectManager.Instance.CreateNewTargetArea(this);
 
             if (!showTargetAreas)
             {
@@ -156,13 +201,14 @@ public class TutorialObject : InteractiveObject
             tagName,
             isLocked,
             useGravity.Value,
-            holdableByPlayer.Value
+            holdableByPlayer.Value,
+            phaseThrough
         );
     }
 
     public void FromData(TutorialObjectData objData)
     {
-        id = objData.id;
+        id = objData.Id;
         name = objData.name;
         rotationEuler = new Vector3(objData.rotation.x, objData.rotation.y, objData.rotation.z);
         transform.localScale = new Vector3(objData.scale.x, objData.scale.y, objData.scale.z);
@@ -171,6 +217,7 @@ public class TutorialObject : InteractiveObject
         isLocked = objData.isLocked;
         useGravity.Value = objData.useGravity;
         holdableByPlayer.Value = objData.holdableByPlayer;
+        phaseThrough = objData.phaseThrough;
     }
 
     public void AddHoldableModeChangedAction(UnityAction<bool> action)

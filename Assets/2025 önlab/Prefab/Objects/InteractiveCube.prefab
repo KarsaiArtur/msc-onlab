@@ -419,7 +419,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1230596069859661697}
         m_TargetAssemblyTypeName: TutorialObject, Assembly-CSharp
-        m_MethodName: ToggleIsLocked
+        m_MethodName: ToggleLocked
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -3855,6 +3855,7 @@ MonoBehaviour:
   ui: {fileID: 2711521180814959889}
   taskID: 
   tagName: 
+  grabInteractable: {fileID: 0}
   isLocked: 0
   toggleLockImage: {fileID: 7759889294348891230}
   phaseThrough: 0

@@ -35,15 +35,6 @@ public class IHTutorialObjectPrefabRow : IHListViewRow
 
     private void PlaceObject(IHTutorialObject tutorialObject)
     {
-        Vector3 camPos = Camera.main.transform.position;
-        var camDir = Camera.main.transform.forward;
-        var pos = camPos + camDir;
-        var itemObject = Instantiate(tutorialObject.tutorialObject, new Vector3(pos.x, camPos.y - 0.5f, pos.z), Quaternion.identity);
-        itemObject.id = Guid.NewGuid().ToString();
-        var presenter = AppInit.Instance.GravityPresenter;
-        itemObject.SetPresenter(presenter);
-        itemObject.name = tutorialObject.tutorialObject.name;
-
-        ObjectManager.Instance.AddObject(itemObject);
+        ObjectManager.Instance.CreateNewObject(tutorialObject.tutorialObject);
     }
 }

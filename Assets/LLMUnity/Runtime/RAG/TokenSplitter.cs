@@ -16,7 +16,7 @@ namespace LLMUnity
     {
         /// <summary> number of tokens by which to split phrases into chunks </summary>
         [Tooltip("number of tokens by which to split phrases into chunks")]
-        public int numTokens = 10;
+        public int numTokens = 100;
 
         protected int DetermineEndIndex(string input, string detokenised, int startIndex, int searchRange = 5, int charsFromEnd = 3)
         {

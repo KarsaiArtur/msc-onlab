@@ -1319,7 +1319,7 @@ MonoBehaviour:
   _parallelPrompts: -1
   _contextSize: 8192
   _batchSize: 512
-  _model: Qwen3-1.7B-Q4_K_M.gguf
+  _model: models/Qwen3-1.7B-Q4_K_M.gguf
   _flashAttention: 0
   _reasoning: 0
   _lora: 
@@ -1356,7 +1356,6 @@ GameObject:
   - component: {fileID: 1091532316}
   - component: {fileID: 1091532315}
   - component: {fileID: 1091532319}
-  - component: {fileID: 1091532318}
   m_Layer: 0
   m_Name: RAG
   m_TagString: Untagged
@@ -1415,8 +1414,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   searchType: 0
   search: {fileID: 1091532319}
-  chunkingType: 3
-  chunking: {fileID: 1091532318}
+  chunkingType: 0
+  chunking: {fileID: 0}
 --- !u!4 &1091532317
 Transform:
   m_ObjectHideFlags: 0
@@ -1432,19 +1431,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1091532318
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1091532312}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 354c2418b0d6913efbfb73dccd540d23, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: undream.llmunity.Runtime::LLMUnity.SentenceSplitter
-  delimiters: 2e0021003a003b003f000a000d00
 --- !u!114 &1091532319
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1878,7 +1864,7 @@ MonoBehaviour:
   _parallelPrompts: -1
   _contextSize: 512
   _batchSize: 512
-  _model: bge-small-en-v1.5-q4_k_m.gguf
+  _model: models/bge-small-en-v1.5-q4_k_m.gguf
   _flashAttention: 0
   _reasoning: 0
   _lora: 

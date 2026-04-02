@@ -1,4 +1,4 @@
 public interface IData
 {
-    string Id { get; }
+    string id { get; }
 }

@@ -4,5 +4,5 @@ using System.Collections.Generic;
 [Serializable]
 public class SaveTutorial
 {
-    public List<TutorialObjectData> tutorialObjects;
+    public List<TutorialObjectDto> tutorialObjects;
 }

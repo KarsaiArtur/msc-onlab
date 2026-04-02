@@ -5,115 +5,20 @@ using UnityEngine.UI;
 
 public class TutorialObject : InteractiveObject
 {
-    private TutorialObjectPresenter presenter;
-
-    public void SetPresenter(TutorialObjectPresenter presenter)
+    public TutorialObjectPresenter TutorialObjectPresenter
     {
-        this.presenter = presenter;
-        presenter.AddListenerOnGravityChanged(OnGravityChanged);
-        presenter.AddListenerOnPhaseThroughChanged(OnPhaseTroughChanged);
-        presenter.AddListenerOnSelectedChanged(OnSelectedChanged);
-        presenter.AddListenerOnLockedChanged(OnLockedChanged);
-        presenter.AddListenerOnDeleted(OnDeleted);
-        presenter.AddListenerOnHoldableChanged(OnHoldableChanged);
-
-        presenter.AddObject(ToData());
-    }
-
-    public void ToggleGravity()
-    {
-        presenter.ToggleGravity();
-    }
-
-    private void OnGravityChanged(GravityChangedEventArgs args)
-    {
-        if (args.objectId == id) {
-            grabInteractable.useGravity = args.useGravity;
-            toggleGravityImage.color = args.useGravity ? Color.green : Color.red;
+        get
+        {
+            return AppInit.Instance.TutorialObjectPresenter;
         }
     }
-
-    public void TogglePhaseThrough()
+    public TutorialTaskPresenter TutorialTaskPresenter
     {
-        presenter.TogglePhaseThrough();
-    }
-
-    private void OnPhaseTroughChanged(PhaseThroughChangedEventArgs args)
-    {
-        if (args.objectId == id) {
-            grabInteractable.phaseThrough = args.phaseThrough;
-            togglePhaseThroughImage.color = args.phaseThrough ? Color.green : Color.red;
-            grabInteractable.ResetObject();
+        get
+        {
+            return AppInit.Instance.TutorialTaskPresenter;
         }
     }
-
-    public override void Select()
-    {
-        base.Select();
-        presenter.SelectTutorialObject(id);
-        EnableButtons();
-    }
-
-    public override void Deselect()
-    {
-        base.Deselect();
-        presenter.SelectTutorialObject(null);
-    }
-
-    public void ToggleLocked()
-    {
-        presenter.ToggleTutorialObjectLocked();
-    }
-
-    public override void DeleteObject()
-    {
-        base.DeleteObject();
-
-        TutorialEditorManager.Instance.GetAllTutorialTasks().RemoveAll(t => t.id == taskID);
-
-        presenter.RemoveTutorialObject(id, taskID);
-    }
-
-    public void OnDeleted(TutorialObjectDeletedEventArgs args)
-    {
-        if (args.objectId == id) {
-            RemoveListeners();
-            
-            Destroy(gameObject);
-        }
-    }
-
-    public void OnHoldableChanged(HoldableChangedEventArgs args)
-    {
-        if (args.objectId == id) {
-            grabInteractable.holdableByPlayer = args.holdableByPlayer;
-            toggleHoldableByPlayerImage.color = args.holdableByPlayer ? Color.green : Color.red;
-        }
-    }
-
-    public void ToggleHoldableByPlayer()
-    {
-        presenter.ToggleHoldableByPlayer();
-    }
-
-    private void RemoveListeners()
-    {
-        if (presenter == null) return;
-        
-        presenter.RemoveListenerOnSelectedChanged(OnSelectedChanged);
-        presenter.RemoveListenerOnDeleted(OnDeleted);
-        presenter.RemoveListenerOnLockedChanged(OnLockedChanged);
-        presenter.RemoveListenerOnGravityChanged(OnGravityChanged);
-        presenter.RemoveListenerOnPhaseThroughChanged(OnPhaseTroughChanged);
-        presenter.RemoveListenerOnHoldableChanged(OnHoldableChanged);
-    }
-
-    //********************************************************************************
-
-    public ObservableValue<bool> useGravity = new ObservableValue<bool>(false);
-    public bool phaseThrough = false;
-    public ObservableValue<bool> holdableByPlayer = new ObservableValue<bool>(false);
-    public bool showTargetAreas = false;
     [SerializeField] Button createTaskButton;
     [SerializeField] Button createTargetAreaButton;
     [SerializeField] Button toggleTargetAreasButton;
@@ -125,120 +30,220 @@ public class TutorialObject : InteractiveObject
     void Start()
     {
         base.Start();
-
-        EnableButtons();
-
-        toggleGravityImage.color = useGravity.Value ? Color.green : Color.red;
-        togglePhaseThroughImage.color = phaseThrough ? Color.green : Color.red;
-        toggleHoldableByPlayerImage.color = holdableByPlayer.Value ? Color.green : Color.red;
-
-        SetGrabInteractableOptions();
+        
+        Initialize();
     }
 
-    private void SetGrabInteractableOptions()
+    public void SetPresenter()
     {
-        grabInteractable.useGravity = useGravity.Value;
-        grabInteractable.phaseThrough = phaseThrough;
-        grabInteractable.holdableByPlayer = holdableByPlayer.Value;
-
-        grabInteractable.ResetObject();
+        TutorialObjectPresenter.AddListenerOnGravityChanged(OnGravityChanged);
+        TutorialObjectPresenter.AddListenerOnPhaseThroughChanged(OnPhaseTroughChanged);
+        TutorialObjectPresenter.AddListenerOnSelectedChanged(OnSelectedChanged);
+        TutorialObjectPresenter.AddListenerOnLockedChanged(OnLockedChanged);
+        TutorialObjectPresenter.AddListenerOnDeleted(OnDeleted);
+        TutorialObjectPresenter.AddListenerOnHoldableChanged(OnHoldableChanged);
+        TutorialObjectPresenter.AddListenerOnTargetAreaToggled(OnTargetAreaToggled);
+        TutorialTaskPresenter.AddListenerOnRemoved(OnTutorialTaskRemoved);
+        AppInit.Instance.TutorialTaskPresenter.AddListenerOnAdded(OnTaskAdded);
     }
 
-    void EnableButtons()
+    private void RemoveListeners()
     {
-        createTaskButton.interactable = string.IsNullOrEmpty(taskID);
-        createTargetAreaButton.interactable = !string.IsNullOrEmpty(taskID);
-        toggleTargetAreasButton.interactable = !string.IsNullOrEmpty(taskID);
+        if (TutorialObjectPresenter == null) return;
+        
+        TutorialObjectPresenter.RemoveListenerOnSelectedChanged(OnSelectedChanged);
+        TutorialObjectPresenter.RemoveListenerOnDeleted(OnDeleted);
+        TutorialObjectPresenter.RemoveListenerOnLockedChanged(OnLockedChanged);
+        TutorialObjectPresenter.RemoveListenerOnGravityChanged(OnGravityChanged);
+        TutorialObjectPresenter.RemoveListenerOnPhaseThroughChanged(OnPhaseTroughChanged);
+        TutorialObjectPresenter.RemoveListenerOnHoldableChanged(OnHoldableChanged);
+        TutorialObjectPresenter.RemoveListenerOnTargetAreaToggled(OnTargetAreaToggled);
+        AppInit.Instance.TutorialTaskPresenter.RemoveListenerOnAdded(OnTaskAdded);
     }
 
-    public void CreateTask()
+    public void Initialize()
     {
-        if (taskID == "")
+        var tutorialObjectData = TutorialObjectPresenter.GetTutorialObjectById(id);
+
+        EnableButtons(tutorialObjectData);
+
+        toggleLockImage.color = tutorialObjectData.isLocked ? Color.green : Color.red;
+        toggleGravityImage.color = tutorialObjectData.useGravity ? Color.green : Color.red;
+        togglePhaseThroughImage.color = tutorialObjectData.phaseThrough ? Color.green : Color.red;
+        toggleHoldableByPlayerImage.color = tutorialObjectData.holdableByPlayer ? Color.green : Color.red;
+
+        SetGrabInteractableOptions(tutorialObjectData);
+    }
+
+    private void OnTutorialTaskRemoved(TutorialTaskRemovedEventArgs args)
+    {
+        if (args.tutorialObjectId == id)
         {
-            taskID = Guid.NewGuid().ToString();
-            TutorialEditorManager.Instance.CreateTask(taskID);
-            EnableButtons();
+            TutorialObjectPresenter.SetTaskId("");
+            var tutorialObjectData = TutorialObjectPresenter.GetTutorialObjectById(id);
+            EnableButtons(tutorialObjectData);
+            toggleTargetAreasImage.color = Color.red;
         }
+    }
+
+    public void ToggleGravity()
+    {
+        TutorialObjectPresenter.ToggleGravity();
+    }
+
+    private void OnGravityChanged(GravityChangedEventArgs args)
+    {
+        if (args.objectId == id)
+        {
+            grabInteractable.useGravity = args.useGravity;
+            toggleGravityImage.color = args.useGravity ? Color.green : Color.red;
+        }
+    }
+
+    public void TogglePhaseThrough()
+    {
+        TutorialObjectPresenter.TogglePhaseThrough();
+    }
+
+    private void OnPhaseTroughChanged(PhaseThroughChangedEventArgs args)
+    {
+        if (args.objectId == id)
+        {
+            grabInteractable.phaseThrough = args.phaseThrough;
+            togglePhaseThroughImage.color = args.phaseThrough ? Color.green : Color.red;
+            grabInteractable.ResetObject();
+        }
+    }
+
+    public override void Select()
+    {
+        base.Select();
+        TutorialObjectPresenter.SelectTutorialObject(id);
+        EnableButtons(TutorialObjectPresenter.GetTutorialObjectById(id));
+    }
+
+    public override void Deselect()
+    {
+        base.Deselect();
+        TutorialObjectPresenter.SelectTutorialObject(null);
+    }
+
+    public override void SetTransform()
+    {
+        TutorialObjectPresenter.SetTutorialObjectTransform(id, transform.position, transform.rotation.eulerAngles, transform.localScale);
+    }
+
+    public void ToggleLocked()
+    {
+        TutorialObjectPresenter.ToggleTutorialObjectLocked();
+    }
+
+    public override void DeleteObject()
+    {
+        base.DeleteObject();
+
+        TutorialObjectPresenter.RemoveTutorialObject(id);
+    }
+
+    public void OnDeleted(TutorialObjectDeletedEventArgs args)
+    {
+        if (args.objectId == id)
+        {
+            RemoveListeners();
+            Destroy(gameObject);
+        }
+    }
+
+    public void OnHoldableChanged(HoldableChangedEventArgs args)
+    {
+        if (args.objectId == id)
+        {
+            grabInteractable.holdableByPlayer = args.holdableByPlayer;
+            toggleHoldableByPlayerImage.color = args.holdableByPlayer ? Color.green : Color.red;
+        }
+    }
+
+    public void ToggleHoldableByPlayer()
+    {
+        TutorialObjectPresenter.ToggleHoldableByPlayer();
     }
 
     public void CreateTargetArea()
     {
-        if (taskID != "")
-        {
-            ObjectManager.Instance.CreateNewTargetArea(this);
+        var tutorialObjectData = TutorialObjectPresenter.GetTutorialObjectById(id);
 
-            if (!showTargetAreas)
-            {
-                ToggleTargetAreas();
-            }
+        ObjectManager.Instance.CreateTargetAreaFromData(new TargetAreaDto
+        (
+            Guid.NewGuid().ToString(),
+            new Vector3(transform.position.x + 0.5f, transform.position.y, transform.position.z),
+            Quaternion.identity.eulerAngles,
+            Vector3.one,
+            tutorialObjectData.taskId,
+            "",
+            false,
+            false,
+            true,
+            true
+        ));
+
+        if (!tutorialObjectData.showTargetAreas)
+        {
+            ToggleTargetAreas();
         }
     }
 
     public void ToggleTargetAreas()
     {
-        if (taskID != "")
+        TutorialObjectPresenter.ToggleTargetAreas();
+    }
+
+    public void OnTargetAreaToggled(TargetAreaColliderChangedEventArgs args)
+    {
+        if (args.taskId != null && args.objectId == id)
         {
-            showTargetAreas = !showTargetAreas;
-            toggleTargetAreasImage.color = showTargetAreas ? Color.green : Color.red;
-            foreach (var targetArea in ObjectManager.Instance.GetAllTargetAreas())
-            {
-                if (targetArea.taskID == taskID)
-                    targetArea.ShowCollider(showTargetAreas);
-            }
+            toggleTargetAreasImage.color = args.ColliderEnabled ? Color.green : Color.red;
         }
     }
 
-    public TutorialObjectData ToData()
+    public void CreateTask()
     {
-        return new TutorialObjectData
-        (
-            id,
-            name,
-            transform.position,
-            transform.rotation.eulerAngles,
-            transform.localScale,
-            taskID,
-            tagName,
-            isLocked,
-            useGravity.Value,
-            holdableByPlayer.Value,
-            phaseThrough
-        );
+        var newtaskId = Guid.NewGuid().ToString();
+        TutorialObjectPresenter.SetTaskId(newtaskId);
+        AppInit.Instance.TutorialTaskPresenter.CreateTutorialTask(newtaskId, id);
     }
 
-    public void FromData(TutorialObjectData objData)
+    public void OnTaskAdded(EventArgs args)
     {
-        id = objData.Id;
+        EnableButtons(TutorialObjectPresenter.GetTutorialObjectById(id));
+    }
+
+    void EnableButtons(TutorialObjectDto tutorialObjectData)
+    {
+        createTaskButton.interactable = string.IsNullOrEmpty(tutorialObjectData.taskId);
+        createTargetAreaButton.interactable = !string.IsNullOrEmpty(tutorialObjectData.taskId);
+        toggleTargetAreasButton.interactable = !string.IsNullOrEmpty(tutorialObjectData.taskId);
+    }
+
+    private void SetGrabInteractableOptions(TutorialObjectDto tutorialObjectData)
+    {
+        grabInteractable.useGravity = tutorialObjectData.useGravity;
+        grabInteractable.phaseThrough = tutorialObjectData.phaseThrough;
+        grabInteractable.holdableByPlayer = tutorialObjectData.holdableByPlayer;
+
+        grabInteractable.ResetObject();
+    }
+    
+    public override void ToggleTransformGizmo()
+    {
+        base.ToggleTransformGizmo();
+        TutorialObjectPresenter.ToggleTransformGizmo(transform);
+    }
+
+    public void FromData(TutorialObjectDto objData)
+    {
+        id = objData.id;
         name = objData.name;
         rotationEuler = new Vector3(objData.rotation.x, objData.rotation.y, objData.rotation.z);
         transform.localScale = new Vector3(objData.scale.x, objData.scale.y, objData.scale.z);
-        taskID = objData.taskID;
-        tagName = objData.tagName;
-        isLocked = objData.isLocked;
-        useGravity.Value = objData.useGravity;
-        holdableByPlayer.Value = objData.holdableByPlayer;
-        phaseThrough = objData.phaseThrough;
-    }
-
-    public void AddHoldableModeChangedAction(UnityAction<bool> action)
-    {
-        holdableByPlayer.RemoveAllListeners();
-        holdableByPlayer.Changed += action;
-    }
-
-    public void AddGravityModeChangedAction(UnityAction<bool> action)
-    {
-        useGravity.RemoveAllListeners();
-        useGravity.Changed += action;
-    }
-
-    public void ResetHoldableModeChangedAction()
-    {
-        holdableByPlayer.RemoveAllListeners();
-    }
-
-    public void ResetGravityModeChangedAction()
-    {
-        useGravity.RemoveAllListeners();
     }
 }

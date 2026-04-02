@@ -33,9 +33,10 @@ public class InfoHubViewHandler : MonoBehaviour
         var transformCopy = Utilities.CopyTransform(currentView.transform);
         Utilities.ResetTransformFromCopy(currentView.transform, transformCopy);
         
-        view.InitListeners(infoHub);
+        //view.InitListeners(infoHub);
         var elements = view.GetElements();
         currentView.BuildView(paramElements ?? elements);
+        currentView.InitListeners(infoHub);
     }
 
     public void GoBackView()

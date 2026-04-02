@@ -9,6 +9,48 @@ using UnityEngine.UI;
 
 public class IHInteractiveObjectDetailView : InfoHubView
 {
+    public TutorialObjectPresenter Presenter
+    {
+        get
+        {
+            return AppInit.Instance.TutorialObjectPresenter;
+        }
+    }
+
+    public void ToggleHoldableByPlayer()
+    {
+        Presenter.ToggleHoldableByPlayer();
+    }
+
+    private void OnHoldableChanged(HoldableChangedEventArgs args)
+    {
+        ChangeHoldableSwitch(args.holdableByPlayer);
+    }
+
+    public void ToggleGravity()
+    {
+        Presenter.ToggleGravity();
+    }
+
+    public void OnGravityChanged(GravityChangedEventArgs args)
+    {
+        ChangeGravitySwitch(args.useGravity);
+    }
+
+    public void OnTutorialObjectRemoved(TutorialObjectDeletedEventArgs args)
+    {
+        removeButton.ChangeView();
+    }
+
+    public void OnTutorialObjectNameChanged(TutorialObjectNameChangedEventArgs args)
+    {
+        taskNameField.text = args.newName;
+    }
+
+    public void OnTutorialObjectTagChanged(TutorialObjectTagChangedEventArgs args)
+    {
+        taskTagField.text = args.newTag;
+    }
     [SerializeField] TMP_InputField taskNameField;
     [SerializeField] TMP_InputField taskTagField;
     [SerializeField] SwitchViewButton removeButton;
@@ -18,77 +60,79 @@ public class IHInteractiveObjectDetailView : InfoHubView
     [SerializeField] TextMeshProUGUI gravityModeOffText;
     [SerializeField] GameObject holdableModeSwitch;
     [SerializeField] GameObject gravityModeSwitch;
-    private IHTutorialObject selectedTutorialObject;
+    [SerializeField] Button holdableModeSwitchButton;
+    [SerializeField] Button gravityModeSwitchButton;
+    private string tutorialObjectId;
 
     void Awake()
     {
         removeButton.AddListener(Remove);
         taskNameField.onValueChanged.AddListener((value) =>
         {
-            selectedTutorialObject.tutorialObject.name = value;
+            Presenter.SetTutorialObjectName(value);
         });
         taskTagField.onValueChanged.AddListener((value) =>
         {
-            selectedTutorialObject.tutorialObject.tagName = value;
+            Presenter.SetTutorialObjectTag(value);
         });
+
+        holdableModeSwitchButton.onClick.AddListener(ToggleHoldableByPlayer);
+        gravityModeSwitchButton.onClick.AddListener(ToggleGravity);
     }
 
     public override void BuildView(List<IHViewElement> elements)
     {
-        if (elements.All(e => e is IHTutorialObject))
+        TutorialObjectDto selectedTutorialObject = null;
+        if (elements.All(e => e is IHTutorialObjectList))
         {
             if (elements.Count != 0)
             {
-                selectedTutorialObject = elements[0] as IHTutorialObject;
+                tutorialObjectId = (elements[0] as IHTutorialObjectList).TutorailObjectID;
+                selectedTutorialObject = Presenter.GetTutorialObjectById(tutorialObjectId);
             }
         }
         else
         {
-            Debug.LogError($"IHTaskDetailView csak IHTask elemekkel használható! ${elements[0].GetType()}");
+            Debug.LogError($"IHTaskDetailView csak IHTutorialObjectList elemekkel használható! ${elements[0].GetType()}");
+            return;
         }
 
-        taskNameField.text = selectedTutorialObject.tutorialObject.name;
-        taskTagField.text = selectedTutorialObject.tutorialObject.tagName;
-        ChangeGravitySwitch(selectedTutorialObject.tutorialObject.useGravity.Value, false);
-        ChangeHoldableSwitch(selectedTutorialObject.tutorialObject.holdableByPlayer.Value, false);
-        
-        selectedTutorialObject.tutorialObject.AddHoldableModeChangedAction((bool value) =>
-        {
-            ChangeHoldableSwitch(value);
-        });
-        
-        selectedTutorialObject.tutorialObject.AddGravityModeChangedAction((bool value) =>
-        {
-            ChangeGravitySwitch(value);
-        });
+        taskNameField.text = selectedTutorialObject.name;
+        taskTagField.text = selectedTutorialObject.tagName;
+        ChangeGravitySwitch(selectedTutorialObject.useGravity, false);
+        ChangeHoldableSwitch(selectedTutorialObject.holdableByPlayer, false);
     }
 
     void Remove()
     {
-        selectedTutorialObject.tutorialObject.DeleteObject();
+        Presenter.RemoveTutorialObject(tutorialObjectId);
+    }
+
+    private void OnSelectedChanged(SelectedChangedEventArgs args)
+    {
+        ReBuildView(new List<IHViewElement>(){ IHTutorialObjectList.fromId(args.objectId) });
     }
 
     public override void InitListeners(InfoHub infoHub)
     {
         base.InitListeners(infoHub);
-        ObjectManager.Instance.AddInteractiveObjectChangedAction(() =>
-        {
-            infoHub.GoBackView();
-        });
+        Presenter.AddListenerOnSelectedChanged(OnSelectedChanged);
+        Presenter.AddListenerOnHoldableChanged(OnHoldableChanged);
+        Presenter.AddListenerOnGravityChanged(OnGravityChanged);
+        Presenter.AddListenerOnDeleted(OnTutorialObjectRemoved);
+        Presenter.AddListenerOnTutorialObjectNameChanged(OnTutorialObjectNameChanged);
+        Presenter.AddListenerOnTutorialObjectTagChanged(OnTutorialObjectTagChanged);
     }
 
     public override void DisposeListeners()
     {
         base.DisposeListeners();
-        selectedTutorialObject.tutorialObject.ResetHoldableModeChangedAction();
-        selectedTutorialObject.tutorialObject.ResetGravityModeChangedAction();
-    }
-
-    public void OnHoldableModeChanged()
-    {
-        selectedTutorialObject.tutorialObject.ToggleHoldableByPlayer();
-        
-        ChangeHoldableSwitch(selectedTutorialObject.tutorialObject.holdableByPlayer.Value);
+        Presenter.RemoveListenerOnSelectedChanged(OnSelectedChanged);
+        Presenter.RemoveListenerOnHoldableChanged(OnHoldableChanged);
+        Presenter.RemoveListenerOnGravityChanged(OnGravityChanged);
+        Presenter.RemoveListenerOnDeleted(OnTutorialObjectRemoved);
+        Presenter.RemoveListenerOnTutorialObjectNameChanged(OnTutorialObjectNameChanged);
+        Presenter.RemoveListenerOnTutorialObjectTagChanged(OnTutorialObjectTagChanged);
     }
 
     void ChangeHoldableSwitch(bool value, bool useAnimation = true)
@@ -98,13 +142,6 @@ public class IHInteractiveObjectDetailView : InfoHubView
 
         holdableModeOnText.color = value ? Color.green : Color.red;
         holdableModeOffText.color = !value ? Color.green : Color.red;
-    }
-
-    public void OnGravityModeChanged()
-    {
-        selectedTutorialObject.tutorialObject.ToggleGravity();
-        
-        ChangeGravitySwitch(selectedTutorialObject.tutorialObject.useGravity.Value);
     }
 
     void ChangeGravitySwitch(bool value, bool useAnimation = true)
@@ -118,5 +155,6 @@ public class IHInteractiveObjectDetailView : InfoHubView
 
     public override void ReBuildView(List<IHViewElement> elements)
     {
+        BuildView(elements);
     }
 }

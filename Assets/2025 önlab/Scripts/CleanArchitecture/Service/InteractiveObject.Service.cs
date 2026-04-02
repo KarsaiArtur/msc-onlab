@@ -5,10 +5,10 @@ using UnityEngine;
 
 public class InteractiveObjectService : IInteractiveObjectService
 {
-    private Repository<TutorialObjectData> _tutorialObjectRepository;
-    private Repository<TargetAreaData> _targetAreaRepository;
+    private Repository<TutorialObjectDto> _tutorialObjectRepository;
+    private Repository<TargetAreaDto> _targetAreaRepository;
 
-    public InteractiveObjectService(Repository<TutorialObjectData> tutorialObjectRepository, Repository<TargetAreaData> targetAreaRepository)
+    public InteractiveObjectService(Repository<TutorialObjectDto> tutorialObjectRepository, Repository<TargetAreaDto> targetAreaRepository)
     {
         _tutorialObjectRepository = tutorialObjectRepository;
         _targetAreaRepository = targetAreaRepository;
@@ -25,16 +25,20 @@ public class InteractiveObjectService : IInteractiveObjectService
         });
         _tutorialObjectRepository.UpdateByFilter(item =>
         {
-            if ((item.Id != objectId || isObjectIdNull) && item.isSelected)
+            if ((item.id != objectId || isObjectIdNull) && item.isSelected)
             {
                 item.isSelected = false;
-            } else if (item.Id == objectId && !isObjectIdNull)
+            } else if (item.id == objectId && !isObjectIdNull)
             {
                 item.isSelected = true;
             }
             return item;
         });
-        return new SelectedChangedEventArgs(objectId);
+
+        var index = _tutorialObjectRepository.GetIndexByFilter(item => item.id == objectId);
+
+
+        return new SelectedChangedEventArgs(objectId, index);
     }
 
     public SelectedChangedEventArgs SelectTargetArea(string objectId)
@@ -48,15 +52,15 @@ public class InteractiveObjectService : IInteractiveObjectService
         });
         _targetAreaRepository.UpdateByFilter(item =>
         {
-            if ((item.Id != objectId || isObjectIdNull) && item.isSelected)
+            if ((item.id != objectId || isObjectIdNull) && item.isSelected)
             {
                 item.isSelected = false;
-            } else if (item.Id == objectId && !isObjectIdNull)
+            } else if (item.id == objectId && !isObjectIdNull)
             {
                 item.isSelected = true;
             }
             return item;
         });
-        return new SelectedChangedEventArgs(objectId);
+        return new SelectedChangedEventArgs(objectId, -1);
     }
 }

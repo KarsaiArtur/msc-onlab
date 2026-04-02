@@ -6,6 +6,7 @@ public class AppInit : MonoBehaviour
 
     public TutorialObjectPresenter TutorialObjectPresenter { get; private set; }
     public TargetAreaPresenter TargetAreaPresenter { get; private set; }
+    public TutorialTaskPresenter TutorialTaskPresenter { get; private set; }
 
     void Awake()
     {
@@ -24,15 +25,19 @@ public class AppInit : MonoBehaviour
     public void Initialize()
     {
         //Repositories
-        var tutorialObjectRepository = new Repository<TutorialObjectData>();
-        var targetAreaRepository = new Repository<TargetAreaData>();
-        var tutorialTaskRepository = new Repository<TutorialTaskData>();
+        var tutorialObjectRepository = new Repository<TutorialObjectDto>();
+        var targetAreaRepository = new Repository<TargetAreaDto>();
+        var tutorialTaskRepository = new Repository<TutorialTaskDto>();
+        var deletedTutorialObjectRepository = new Repository<TutorialObjectDto>();
+        var deletedTargetAreaRepository = new Repository<TargetAreaDto>();
+        var deletedTutorialTaskRepository = new Repository<TutorialTaskDto>();
         var tutorialRepository = new Repository<TutorialData>();
 
         //Services
-        var newTutorialObjectService = new TutorialObjectService(tutorialObjectRepository);
+        var newTutorialObjectService = new TutorialObjectService(tutorialObjectRepository, deletedTutorialObjectRepository);
+        var newTutorialTaskService = new TutorialTaskService(tutorialTaskRepository, deletedTutorialTaskRepository);
         var newInteractiveObjectService = new InteractiveObjectService(tutorialObjectRepository, targetAreaRepository);
-        var newTargetAreaService = new TargetAreaService(targetAreaRepository);
+        var newTargetAreaService = new TargetAreaService(targetAreaRepository, deletedTargetAreaRepository);
 
         //Usecases
         var newToggleGravityUsecase = new ToggleGravityUsecase(newTutorialObjectService);
@@ -45,9 +50,32 @@ public class AppInit : MonoBehaviour
         var newToggleTargetAreaLockedUsecase = new ToggleTargetAreaLockedUsecase(newTargetAreaService);
         var newRemoveTutorialObjectUsecase = new RemoveTutorialObjectUsecase(newTutorialObjectService);
         var newToggleHoldableByUserUsecase = new ToggleHoldableByUserUsecase(newTutorialObjectService);
+        var newGetTutorialObjectUsecase = new GetTutorialObjectUsecase(newTutorialObjectService);
+        var newGetTargetAreaUsecase = new GetTargetAreaUsecase(newTargetAreaService);
+        var newToggleTargetAreaUsecase = new ToggleTargetAreaUsecase(newTargetAreaService, newTutorialObjectService);
+        var newSetTutorialObjectNameUsecase = new SetTutorialObjectNameUsecase(newTutorialObjectService);
+        var newSetTutorialObjectTagUsecase = new SetTutorialObjectTagUsecase(newTutorialObjectService);
+        var newSetTaskIdUsecase = new SetTaskIdUsecase(newTutorialObjectService);
+        var newChangeObjectsInsideUsecase = new ChangeObjectsInsideUsecase(newTargetAreaService);
+        var newSetTargetAreaTransformUsecase = new SetTargetAreaTransformUsecase(newTargetAreaService);
+        var newSetTutorialObjectTransformUsecase = new SetTutorialObjectTransformUsecase(newTutorialObjectService);
+        var newAddTutorialTaskUsecase = new AddTutorialTaskUsecase(newTutorialTaskService);
+        var newRemoveTutorialTaskUsecase = new RemoveTutorialTaskUsecase(newTutorialTaskService);
+        var newMoveTutorialTaskUsecase = new MoveTutorialTaskUsecase(newTutorialTaskService);
+        var newGetTutorialTaskUsecase = new GetTutorialTaskUsecase(newTutorialTaskService);
+        var newSetActiveTaskUsecase = new SetActiveTaskUsecase(newTutorialTaskService);
+        var newSetActiveTargetAreasUsecase = new SetActiveTargetAreasUsecase(newTargetAreaService);
+        var newSetStartingObjectsInsideUsecase = new SetStartingObjectsInsideUsecase(newTutorialTaskService);
+        var newCheckTaskCompletionUsecase = new CheckTaskCompletionUsecase(newTutorialTaskService);
+        var newToggleDetectModeUsecase = new ToggleDetectModeUsecase(newTutorialTaskService);
+        var newToggleObjectDetectModeUsecase = new ToggleObjectDetectModeUsecase(newTutorialTaskService);
+        var newChangeTargetNumberUsecase = new ChangeTargetNumberUsecase(newTutorialTaskService);
+        var newSetTutorialTaskNameUsecase = new SetTutorialTaskNameUsecase(newTutorialTaskService);
+        var newSetTutorialTaskTagUsecase = new SetTutorialTaskTagUsecase(newTutorialTaskService);
+        var newSetTutorialTaskDescriptionUsecase = new SetTutorialTaskDescriptionUsecase(newTutorialTaskService);
 
         //Presenters
-        GameObject tutorialObjectPresenterObj = new GameObject("TutorialObjectActionPresenter");
+        GameObject tutorialObjectPresenterObj = new GameObject("TutorialObjectPresenter");
         TutorialObjectPresenter = tutorialObjectPresenterObj.AddComponent<TutorialObjectPresenter>();
         TutorialObjectPresenter.SetUsecases(
             newToggleGravityUsecase,
@@ -56,15 +84,43 @@ public class AppInit : MonoBehaviour
             newAddTutorialObjectUsecase,
             newToggleTutorialObjectLockedUsecase,
             newRemoveTutorialObjectUsecase,
-            newToggleHoldableByUserUsecase
+            newToggleHoldableByUserUsecase,
+            newGetTutorialObjectUsecase,
+            newToggleTargetAreaUsecase,
+            newSetTutorialObjectNameUsecase,
+            newSetTutorialObjectTagUsecase,
+            newSetTaskIdUsecase,
+            newSetTutorialObjectTransformUsecase
         );
-        GameObject targetAreaPresenterObj = new GameObject("TargetAreaActionPresenter");
+        GameObject targetAreaPresenterObj = new GameObject("TargetAreaPresenter");
         TargetAreaPresenter = targetAreaPresenterObj.AddComponent<TargetAreaPresenter>();
         TargetAreaPresenter.SetUsecases(
             newSelectInteractiveObjectUsecase,
             newAddTargetAreaUsecase,
             newRemoveTargetAreaUsecase,
-            newToggleTargetAreaLockedUsecase
+            newToggleTargetAreaLockedUsecase,
+            newToggleTargetAreaUsecase,
+            newGetTargetAreaUsecase,
+            newChangeObjectsInsideUsecase,
+            newSetTargetAreaTransformUsecase,
+            newSetActiveTargetAreasUsecase
+        );
+        GameObject tutorialTaskPresenterObj = new GameObject("TutorialTaskPresenter");
+        TutorialTaskPresenter = tutorialTaskPresenterObj.AddComponent<TutorialTaskPresenter>();
+        TutorialTaskPresenter.SetUsecases(
+            newAddTutorialTaskUsecase,
+            newRemoveTutorialTaskUsecase,
+            newMoveTutorialTaskUsecase,
+            newGetTutorialTaskUsecase,
+            newSetActiveTaskUsecase,
+            newSetStartingObjectsInsideUsecase,
+            newCheckTaskCompletionUsecase,
+            newToggleDetectModeUsecase,
+            newToggleObjectDetectModeUsecase,
+            newChangeTargetNumberUsecase,
+            newSetTutorialTaskNameUsecase,
+            newSetTutorialTaskTagUsecase,
+            newSetTutorialTaskDescriptionUsecase
         );
     }
 }

@@ -259,9 +259,9 @@ public class SelectTransformGizmo : MonoBehaviour
         runtimeTransformGameObj?.SetActive(false);
     }
 
-    public void EnableRuntimeTransformGameObj(GameObject gameObject)
+    public void EnableRuntimeTransformGameObj(Transform transform)
     {
-        selection = gameObject.transform;
+        selection = transform;
         runtimeTransformHandle.target = selection;
         runtimeTransformGameObj.SetActive(!runtimeTransformGameObj.activeSelf);
     }

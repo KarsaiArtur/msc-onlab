@@ -16,29 +16,81 @@ public class TutorialPlayModeManager : MonoBehaviour
             return instance;
         }
     }
-    public IHTutorial currentTutorial;
-    public bool isInPlayMode = false;
-    public List<IHTask> incompletedTasks;
-    public ObservableValue<bool> isCurrentTaskCompleted = new ObservableValue<bool>(false);
-    public ObservableValue<bool> isTutorialCompleted = new ObservableValue<bool>(false);
+    public TutorialTaskPresenter TutorialTaskPresenter
+    {
+        get
+        {
+            return AppInit.Instance.TutorialTaskPresenter;
+        }
+    }
 
+    public TargetAreaPresenter TargetAreaPresenter
+    {
+        get
+        {
+            return AppInit.Instance.TargetAreaPresenter;
+        }
+    }
+    
     void Start()
     {
         if (instance != null && instance != this)
         {
-            Destroy(this.gameObject);
+            Destroy(gameObject);
             return;
         }
         instance = this;
+
+        TargetAreaPresenter.AddListenerOnActiveTargetAreasChanged(OnStartingObjectsInsideChanged);
+        TargetAreaPresenter.AddListenerOnObjectsInsideChanged(OnObjectsInsideChanged);
+        TutorialTaskPresenter.AddListenerOnActiveTaskChanged(OnActiveTaskChanged);
     }
+    
+    public void OnStartingObjectsInsideChanged(ActiveTargetAreasChangedEventArgs args)
+    {
+        TutorialTaskPresenter.SetStartingObjectsInside(args.startingObjectsInside);
+    }
+
+    public void OnObjectsInsideChanged(ObjectsInsideChangedEventArgs args)
+    {
+        TutorialTaskPresenter.CheckTaskCompletion(args.objectsInside);
+    }
+
+    public void OnActiveTaskChanged(ActiveTaskChangedEventArgs args)
+    {
+        if (args.taskId != null)
+        {
+            TargetAreaPresenter.SetActiveTargetAreas(args.taskId, args.detectMode);
+        }
+    }
+
+    public void TaskDone()
+    {
+        TutorialTaskPresenter.SetActiveTask();
+    }
+
+    //********************************************************************************
+
+    public IHTutorial currentTutorial;
+    public bool isInPlayMode = false;
+    //public List<IHTask> incompletedTasks;
+    //public ObservableValue<bool> isCurrentTaskCompleted = new ObservableValue<bool>(false);
+    //public ObservableValue<bool> isTutorialCompleted = new ObservableValue<bool>(false);
 
     public void LoadTutorial(IHTutorial tutorial)
     {
         currentTutorial = tutorial;
-        incompletedTasks = new List<IHTask>(currentTutorial.tasks);
+        //incompletedTasks = new List<IHTask>(currentTutorial.tasks);
         isInPlayMode = true;
         SceneManager.LoadScene("TutorialPlayMode");
         SpawnPointManager.Instance.SetPositions(Camera.main.transform.localPosition, currentTutorial.spawnPosition);
+
+        foreach (var task in currentTutorial.tasks)
+        {
+            TutorialTaskPresenter.AddTutorialTask(task.ToData());
+        }
+        
+        TutorialTaskPresenter.SetActiveTask();
     }
 
     public void ExitTutorial()
@@ -47,9 +99,11 @@ public class TutorialPlayModeManager : MonoBehaviour
         currentTutorial = null;
         SceneManager.LoadScene("TutorialMakerHub");
         SpawnPointManager.Instance.SetPositions(Camera.main.transform.localPosition, new Vector3Data(Vector3.zero));
+
+        TutorialTaskPresenter.ClearTutorialTasks();
     }
 
-    public void TaskDone()
+    /*public void TaskDone()
     {
         if (currentTutorial != null && 0 < incompletedTasks.Count)
         {
@@ -61,13 +115,13 @@ public class TutorialPlayModeManager : MonoBehaviour
             }
             else
             {
-                SubscribeToTargetAreaEvents();
-                ProgressChanged(this, EventArgs.Empty);
+                //SubscribeToTargetAreaEvents();
+                //ProgressChanged(this, EventArgs.Empty);
             }
         }
-    }
+    }*/
 
-    public void InitTargetAreas()
+    /*public void InitTargetAreas()
     {
         StartCoroutine(InitTargetAreasDelay());
     }
@@ -80,30 +134,30 @@ public class TutorialPlayModeManager : MonoBehaviour
         {
             targetArea.startingObjectsInside = targetArea.objectsInside;
         }
-    }
+    }*/
     
-    public bool IsCompleted(IHTask task)
+    /*public bool IsCompleted(IHTask task)
     {
         return !incompletedTasks.Any((t) => t.id == task.id);
-    }
+    }*/
 
-    public int CurrentTaskIndex()
+    /*public int CurrentTaskIndex()
     {
         return currentTutorial.tasks.IndexOf(CurrentTask);
-    }
+    }*/
 
-    void SubscribeToTargetAreaEvents()
+    /*public void SubscribeToTargetAreaEvents()
     {
         foreach (var targetArea in ObjectManager.Instance.GetAllTargetAreas())
         {
             targetArea.ResetTargetNumber();
 
-            if (targetArea.taskID == CurrentTask.id)
+            if (targetArea.taskId == CurrentTask.id)
                 targetArea.TargetNumberChanged += ProgressChanged;
         }
-    }
+    }*/
 
-    public IHTask CurrentTask
+    /*public IHTask CurrentTask
     {
         get
         {
@@ -116,9 +170,9 @@ public class TutorialPlayModeManager : MonoBehaviour
     public IHTask GetTaskByID(string id)
     {
         return currentTutorial.tasks.Find(t => t.id == id);
-    }
+    }*/
 
-    void ProgressChanged(object sender, EventArgs e)
+    /*void ProgressChanged(object sender, EventArgs e)
     {
         if (CurrentTask == null)
             return;
@@ -128,7 +182,7 @@ public class TutorialPlayModeManager : MonoBehaviour
         {
             foreach (var targetArea in ObjectManager.Instance.GetAllTargetAreas())
             {
-                if (targetArea.taskID == CurrentTask.id)
+                if (targetArea.taskId == CurrentTask.id)
                     targetNumber += targetArea.objectsInside;
             }
         }
@@ -137,7 +191,7 @@ public class TutorialPlayModeManager : MonoBehaviour
             int startingObjects = 0;
             foreach (var targetArea in ObjectManager.Instance.GetAllTargetAreas())
             {
-                if (targetArea.taskID == CurrentTask.id)
+                if (targetArea.taskId == CurrentTask.id)
                 {
                     startingObjects += targetArea.startingObjectsInside;
                     targetNumber += targetArea.objectsInside;
@@ -155,9 +209,9 @@ public class TutorialPlayModeManager : MonoBehaviour
         {
             isCurrentTaskCompleted.Value = false;
         }
-    }
+    }*/
 
-    public void AddCurrentTaskCompletedChangedAction(UnityAction<bool> action)
+    /*public void AddCurrentTaskCompletedChangedAction(UnityAction<bool> action)
     {
         isCurrentTaskCompleted.RemoveAllListeners();
         isCurrentTaskCompleted.Changed += action;
@@ -167,5 +221,5 @@ public class TutorialPlayModeManager : MonoBehaviour
     {
         isTutorialCompleted.RemoveAllListeners();
         isTutorialCompleted.Changed += action;
-    }
+    }*/
 }

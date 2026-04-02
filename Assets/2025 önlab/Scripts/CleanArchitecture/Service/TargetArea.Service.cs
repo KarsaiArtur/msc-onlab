@@ -4,40 +4,48 @@ using UnityEngine;
 
 public class TargetAreaService : ITargetAreaService
 {
-    private Repository<TargetAreaData> _repository;
+    private Repository<TargetAreaDto> _repository;
+    private Repository<TargetAreaDto> _repositoryDeleted;
 
-    public TargetAreaService(Repository<TargetAreaData> repository)
+    public TargetAreaService(Repository<TargetAreaDto> repository, Repository<TargetAreaDto> repositoryDeleted)
     {
         _repository = repository;
+        _repositoryDeleted = repositoryDeleted;
     }
 
-    public void AddTargetArea(TargetAreaData targetAreaData)
+    public void AddTargetArea(TargetAreaDto targetAreaData)
     {
         _repository.AddItem(targetAreaData);
     }
 
     public void RemoveTargetArea(string objectId)
     {
+        var targetArea = _repository.GetItemById(objectId);
         _repository.DeleteItemById(objectId);
+        if (targetArea.isNew == false)
+        {
+            _repositoryDeleted.AddItem(targetArea);
+        }
     }
 
     public LockedChangedEventArgs ToggleLocked()
     {
-        var tutorialObject = _repository.GetItemsByFilter(item => item.isSelected).FirstOrDefault();
-        tutorialObject.isLocked = !tutorialObject.isLocked;
-        var _isLocked = tutorialObject.isLocked;
-        _repository.UpdateItem(tutorialObject);
-        return new LockedChangedEventArgs(_isLocked, tutorialObject.Id);
+        var targetArea = _repository.GetItemsByFilter(item => item.isSelected).FirstOrDefault();
+        targetArea.isLocked = !targetArea.isLocked;
+        targetArea.isEdited = true;
+        var _isLocked = targetArea.isLocked;
+        _repository.UpdateItem(targetArea);
+        return new LockedChangedEventArgs(_isLocked, targetArea.id);
     }
 
     public List<string> GetTargetAreasByTaskId(string taskId)
     {
-        var targetAreas = _repository.GetItemsByFilter(item => item.taskID == taskId).ToArray();
+        var targetAreas = _repository.GetItemsByFilter(item => item.taskId == taskId).ToArray();
         List<string> targetAreaIds = new List<string>();
 
         foreach (var targetArea in targetAreas)
         {
-            targetAreaIds.Add(targetArea.Id);
+            targetAreaIds.Add(targetArea.id);
         }
 
         return targetAreaIds;
@@ -45,7 +53,90 @@ public class TargetAreaService : ITargetAreaService
 
     public bool GetLocked(string objectId)
     {
-        var tutorialObject = _repository.GetItemById(objectId);
-        return tutorialObject.isLocked;
+        var targetArea = _repository.GetItemById(objectId);
+        return targetArea.isLocked;
+    }
+
+    public ObjectsInsideChangedEventArgs ChangeObjectsInside(string objectId, int number, string objectTag, TutorialObjectDto tutorialObjectData)
+    {
+        var targetArea = _repository.GetItemById(objectId);
+        bool activeChanged = false;
+
+        if (tutorialObjectData != null && targetArea.detectMode == DetectMode.DETECT_OBJECTS && objectTag == "InteractiveObject" && tutorialObjectData.tagName == targetArea.tagName)
+        {
+            targetArea.objectsInside += number;
+            activeChanged = true;
+        }
+        if (targetArea.detectMode == DetectMode.DETECT_PLAYERS && objectTag == "MainCamera")
+        {
+            targetArea.objectsInside += number;
+            activeChanged = true;
+        }
+
+        _repository.UpdateItem(targetArea);
+
+        int allObjectsInside = 0;
+        foreach (var item in _repository.GetItemsByFilter(item => item.isActive))
+        {
+            allObjectsInside += item.objectsInside;
+        }
+
+        activeChanged = activeChanged && targetArea.isActive;
+
+        return new ObjectsInsideChangedEventArgs(targetArea.id, allObjectsInside, activeChanged);
+    }
+
+    public void SetTargetAreaTransform(string objectId, Vector3 position, Vector3 rotation, Vector3 scale)
+    {
+        var targetArea = _repository.GetItemById(objectId);
+        targetArea.isEdited = true;
+        targetArea.position = new Vector3Data(position);
+        targetArea.rotation = new Vector3Data(rotation);
+        targetArea.scale = new Vector3Data(scale);
+        _repository.UpdateItem(targetArea);
+    }
+
+    public TargetAreaDto GetTargetAreaById(string id)
+    {
+        return _repository.GetItemById(id);
+    }
+
+    public void SetStartingObjectsInside(string objectId)
+    {
+        var targetArea = _repository.GetItemById(objectId);
+        targetArea.startingObjectsInside = targetArea.objectsInside;
+        _repository.UpdateItem(targetArea);
+    }
+
+    public int SetActiveTargetAreas(string taskId, DetectMode detectMode)
+    {
+        _repository.UpdateByFilter(item =>
+        {
+            if (item.taskId == taskId)
+            {
+                item.isActive = true;
+                item.detectMode = detectMode;
+            }
+            else
+            {
+                item.isActive = false;
+            }
+            return item;
+        });
+        
+        int startingObjectsInside = 0;
+
+        foreach (var item in _repository.GetItemsByFilter(item => item.isActive))
+        {
+            startingObjectsInside += item.startingObjectsInside;
+        }
+
+        return startingObjectsInside;
+    }
+    
+    public List<TargetAreaDto> GetEditedTargetAreas()
+    {
+        var editedTargetAreas = _repository.GetItemsByFilter(item => item.isEdited == true).ToArray();
+        return new List<TargetAreaDto>(editedTargetAreas);
     }
 }

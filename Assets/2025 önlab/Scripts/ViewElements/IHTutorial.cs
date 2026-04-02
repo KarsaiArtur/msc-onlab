@@ -9,7 +9,7 @@ public class IHTutorial : IHViewElement
     public string description { get; set; }
     public string id { get; set; }
     public DateTime lastModifiedAt { get; set; }
-    public List<TutorialObjectData> tutorialObjects { get; set; }
+    public List<TutorialObjectDto> tutorialObjects { get; set; }
     public Vector3Data spawnPosition;
     public IHTutorial(string title, string description, List<IHTask> tasks)
     {

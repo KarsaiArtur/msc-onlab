@@ -1,0 +1,24 @@
+using System.Collections.Generic;
+
+public interface ITutorialTaskService
+{
+    TutorialTaskAddedEventArgs AddTutorialTask(TutorialTaskDto tutorialTaskData);
+    TutorialTaskRemovedEventArgs RemoveTutorialTask(string taskId);
+    TutorialTaskMovedEventArgs MoveTutorialTask(string id, bool isUp);
+    List<TutorialTaskDto> GetAllTutorialTasks();
+    TutorialTaskDto GetTutorialTaskById(string id);
+    ActiveTaskChangedEventArgs SetActiveTask();
+    void SetStartingObjectsInside(int objectsInside);
+    TaskCompletionChangedEventArgs CheckTaskCompletion(int objectsInside);
+    void ClearTutorialTasks();
+    DetectModeChangedEventArgs ToggleDetectMode(string taskId);
+    ObjectDetectModeChangedEventArgs ToggleObjectDetectMode(string taskId);
+    TargetNumberChangedEventArgs ChangeTargetNumber(string taskId, bool increment);
+    TutorialTaskNameChangedEventArgs SetTutorialTaskName(string taskId, string name);
+    TutorialTaskTagChangedEventArgs SetTutorialTaskTag(string taskId, string tagName);
+    TutorialTaskDescriptionChangedEventArgs SetTutorialTaskDescription(string taskId, string description);
+    GetTutorialTaskAndIndexDto GetTutorialTaskAndIndex(string id);
+    string GetActiveTaskId();
+    string GetAdjacentTaskId(string id, int step);
+    List<TutorialTaskDto> GetEditedTutorialTasks();
+}

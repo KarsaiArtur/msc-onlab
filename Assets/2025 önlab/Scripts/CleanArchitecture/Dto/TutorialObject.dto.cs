@@ -1,0 +1,58 @@
+using System;
+using UnityEngine;
+
+[Serializable]
+public class TutorialObjectDto : IData
+{
+    public string id { get; set; }
+    public bool isEdited { get; set; }
+    public bool isNew = false;
+    public string name;
+    public Vector3Data position;
+    public Vector3Data rotation;
+    public Vector3Data scale;
+    public string taskId;
+    public string tagName;
+    public bool isLocked;
+    public bool useGravity;
+    public bool holdableByPlayer;
+    public bool phaseThrough;
+    public bool isSelected;
+    public bool showTargetAreas;
+
+    public TutorialObjectDto(string id, string name, Vector3 position, Vector3 rotation, Vector3 scale, string taskID, string tagName, bool isLocked, bool useGravity, bool holdableByPlayer, bool phaseThrough, bool isEdited = false, bool isNew = false)
+    {
+        this.id = id;
+        this.name = name;
+        this.position = new Vector3Data(position);
+        this.rotation = new Vector3Data(rotation);
+        this.scale = new Vector3Data(scale);
+        this.taskId = taskID;
+        this.tagName = tagName;
+        this.isLocked = isLocked;
+        this.useGravity = useGravity;
+        this.holdableByPlayer = holdableByPlayer;
+        this.phaseThrough = phaseThrough;
+        this.isEdited = isEdited;
+        this.isNew = isNew;
+    }
+
+    public TutorialObjectData ToData()
+    {
+        return new TutorialObjectData
+        (
+            id,
+            name,
+            position.ToVector3(),
+            rotation.ToVector3(),
+            scale.ToVector3(),
+            taskId,
+            tagName,
+            isLocked,
+            useGravity,
+            holdableByPlayer,
+            phaseThrough,
+            isEdited
+        );
+    }
+}

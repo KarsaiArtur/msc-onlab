@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class TutorialObjectPresenter : MonoBehaviour
@@ -15,6 +16,12 @@ public class TutorialObjectPresenter : MonoBehaviour
     private ToggleTutorialObjectLockedUsecase _toggleTutorialObjectLockedUsecase;
     private RemoveTutorialObjectUsecase _removeTutorialObjectUsecase;
     private ToggleHoldableByUserUsecase _toggleHoldableByUserUsecase;
+    private GetTutorialObjectUsecase _getTutorialObjectUsecase;
+    private ToggleTargetAreaUsecase _toggleTargetAreaUsecase;
+    private SetTutorialObjectNameUsecase _setTutorialObjectNameUsecase;
+    private SetTaskIdUsecase _setTaskIdUsecase;
+    private SetTutorialObjectTransformUsecase _setTutorialObjectTransformUsecase;
+    private SetTutorialObjectTagUsecase _setTutorialObjectTagUsecase;
 
     public void SetUsecases(
         ToggleGravityUsecase toggleGravityUsecase,
@@ -22,16 +29,28 @@ public class TutorialObjectPresenter : MonoBehaviour
         SelectInteractiveObjectUsecase selectUsecase,
         AddTutorialObjectUsecase addUsecase,
         ToggleTutorialObjectLockedUsecase toggleTutorialObjectLockedUsecase,
-        RemoveTutorialObjectUsecase removeTutorialObjectLockedUsecase,
-        ToggleHoldableByUserUsecase toggleHoldableByUserUsecase
+        RemoveTutorialObjectUsecase removeTutorialObjectUsecase,
+        ToggleHoldableByUserUsecase toggleHoldableByUserUsecase,
+        GetTutorialObjectUsecase getTutorialObjectUsecase,
+        ToggleTargetAreaUsecase toggleTargetAreaUsecase,
+        SetTutorialObjectNameUsecase setTutorialObjectNameUsecase,
+        SetTutorialObjectTagUsecase setTutorialObjectTagUsecase,
+        SetTaskIdUsecase setTaskIdUsecase,
+        SetTutorialObjectTransformUsecase setTutorialObjectTransformUsecase
     ) {
         _toggleGravityUsecase = toggleGravityUsecase;
         _togglePhaseTroughUsecase = phaseThroughUsecase;
         _selectTutorialObjectUsecase = selectUsecase;
         _addTutorialObjectUsecase = addUsecase;
         _toggleTutorialObjectLockedUsecase = toggleTutorialObjectLockedUsecase;
-        _removeTutorialObjectUsecase = removeTutorialObjectLockedUsecase;
+        _removeTutorialObjectUsecase = removeTutorialObjectUsecase;
         _toggleHoldableByUserUsecase = toggleHoldableByUserUsecase;
+        _getTutorialObjectUsecase = getTutorialObjectUsecase;
+        _toggleTargetAreaUsecase = toggleTargetAreaUsecase;
+        _setTutorialObjectNameUsecase = setTutorialObjectNameUsecase;
+        _setTaskIdUsecase = setTaskIdUsecase;
+        _setTutorialObjectTransformUsecase = setTutorialObjectTransformUsecase;
+        _setTutorialObjectTagUsecase = setTutorialObjectTagUsecase;
     }
 
     public void ToggleGravity()
@@ -49,14 +68,15 @@ public class TutorialObjectPresenter : MonoBehaviour
         _selectTutorialObjectUsecase.SelectTutorialObject(objectId);
     }
 
-    public void AddObject(TutorialObjectData tutorialObject)
+    public void AddObject(TutorialObjectDto tutorialObject)
     {
         _addTutorialObjectUsecase.AddTutorialObject(tutorialObject);
     }
 
-    public void RemoveTutorialObject(string objectId, string taskId)
+    public void RemoveTutorialObject(string objectId)
     {
-        AppInit.Instance.TargetAreaPresenter.RemoveTargetAreasByTaskId(taskId);
+        string taskId = _getTutorialObjectUsecase.GetTutorialObjectById(objectId).taskId;
+        AppInit.Instance.TutorialTaskPresenter.RemoveTutorialTask(taskId);
         _removeTutorialObjectUsecase.RemoveTutorialObject(objectId);
     }
 
@@ -68,6 +88,56 @@ public class TutorialObjectPresenter : MonoBehaviour
     public void ToggleHoldableByPlayer()
     {
         _toggleHoldableByUserUsecase.ToggleHoldableByPlayer();
+    }
+
+    public List<TutorialObjectDto> GetAllTutorialObjects()
+    {
+        return _getTutorialObjectUsecase.GetAllTutorialObjects();
+    }
+
+    public TutorialObjectDto GetTutorialObjectById(string id)
+    {
+        return _getTutorialObjectUsecase.GetTutorialObjectById(id);
+    }
+
+    public void ToggleTargetAreas()
+    {
+        _toggleTargetAreaUsecase.ToggleTargetAreas();
+    }
+
+    public void SetTutorialObjectName(string name)
+    {
+        _setTutorialObjectNameUsecase.SetTutorialObjectName(name);
+    }
+
+    public void SetTutorialObjectTag(string tag)
+    {
+        _setTutorialObjectTagUsecase.SetTutorialObjectTag(tag);
+    }
+
+    public void SetTaskId(string taskId)
+    {
+        _setTaskIdUsecase.SetTaskId(taskId);
+    }
+
+    public GetSelectedTutorialObjectDto GetSelectedTutorialObject()
+    {
+        return _getTutorialObjectUsecase.GetSelectedTutorialObject();
+    }
+
+    public void SetTutorialObjectTransform(string objectId, Vector3 position, Vector3 rotation, Vector3 scale)
+    {
+        _setTutorialObjectTransformUsecase.SetTutorialObjectTransform(objectId, position, rotation, scale);
+    }
+
+    public void ToggleTransformGizmo(Transform transform)
+    {
+        GameObject.FindGameObjectWithTag("SelectTransformGizmo").GetComponent<SelectTransformGizmo>().EnableRuntimeTransformGameObj(transform);
+    }
+
+    public List<TutorialObjectDto> GetEditedTutorialObjects()
+    {
+        return _getTutorialObjectUsecase.GetEditedTutorialObjects();
     }
 
     //Add Listeners
@@ -101,6 +171,26 @@ public class TutorialObjectPresenter : MonoBehaviour
         _toggleHoldableByUserUsecase.OnChange(listener);
     }
 
+    public void AddListenerAdded(Action<EventArgs> listener)
+    {
+        _addTutorialObjectUsecase.OnChange(listener);
+    }
+
+    public void AddListenerOnTargetAreaToggled(Action<TargetAreaColliderChangedEventArgs> listener)
+    {
+        _toggleTargetAreaUsecase.OnChange(listener);
+    }
+
+    public void AddListenerOnTutorialObjectNameChanged(Action<TutorialObjectNameChangedEventArgs> listener)
+    {
+        _setTutorialObjectNameUsecase.OnChange(listener);
+    }
+
+    public void AddListenerOnTutorialObjectTagChanged(Action<TutorialObjectTagChangedEventArgs> listener)
+    {
+        _setTutorialObjectTagUsecase.OnChange(listener);
+    }
+
     //Remove Listeners
     public void RemoveListenerOnGravityChanged(Action<GravityChangedEventArgs> listener)
     {
@@ -130,5 +220,25 @@ public class TutorialObjectPresenter : MonoBehaviour
     public void RemoveListenerOnHoldableChanged(Action<HoldableChangedEventArgs> listener)
     {
         _toggleHoldableByUserUsecase.RemoveListener(listener);
+    }
+
+    public void RemoveListenerOnAdded(Action<EventArgs> listener)
+    {
+        _addTutorialObjectUsecase.RemoveListener(listener);
+    }
+
+    public void RemoveListenerOnTargetAreaToggled(Action<TargetAreaColliderChangedEventArgs> listener)
+    {
+        _toggleTargetAreaUsecase.RemoveListener(listener);
+    }
+
+    public void RemoveListenerOnTutorialObjectNameChanged(Action<TutorialObjectNameChangedEventArgs> listener)
+    {
+        _setTutorialObjectNameUsecase.RemoveListener(listener);
+    }
+
+    public void RemoveListenerOnTutorialObjectTagChanged(Action<TutorialObjectTagChangedEventArgs> listener)
+    {
+        _setTutorialObjectTagUsecase.RemoveListener(listener);
     }
 }

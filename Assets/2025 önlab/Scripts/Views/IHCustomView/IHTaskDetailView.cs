@@ -1,5 +1,3 @@
-using System;
-using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using DG.Tweening;
@@ -9,6 +7,13 @@ using UnityEngine.UI;
 
 public class IHTaskDetailView : InfoHubView
 {
+    public TutorialTaskPresenter Presenter
+    {
+        get
+        {
+            return AppInit.Instance.TutorialTaskPresenter;
+        }
+    }
     [SerializeField] TMP_InputField taskNameField;
     [SerializeField] TMP_InputField taskDescriptionField;
     [SerializeField] TMP_InputField taskTagField;
@@ -23,109 +28,180 @@ public class IHTaskDetailView : InfoHubView
     [SerializeField] TextMeshProUGUI playerModeText;
     [SerializeField] TextMeshProUGUI putInModeText;
     [SerializeField] TextMeshProUGUI takeAwayModeText;
-    private IHTask selectedTask;
+    [SerializeField] Button detectModeSwitchButton;
+    [SerializeField] Button objectDetectModeSwitchButton;
+    private string selectedTaskId;
 
     void Awake()
     {
-        decrementTargetButton.onClick.AddListener(DecrementTargetButtonPressed);
-        incrementTargetButton.onClick.AddListener(IncrementTargetButtonPressed);
-        removeButton.AddListener(Remove);
+        decrementTargetButton.onClick.AddListener(() =>
+        {
+            Presenter.ChangeTargetNumber(selectedTaskId, false);
+        });
+        incrementTargetButton.onClick.AddListener(() =>
+        {
+            Presenter.ChangeTargetNumber(selectedTaskId, true);
+        });
+        removeButton.AddListener(() =>
+        {
+            Presenter.RemoveTutorialTask(selectedTaskId);
+        });
+        detectModeSwitchButton.onClick.AddListener(() =>
+        {
+            Presenter.ToggleDetectMode(selectedTaskId);
+        });
+        objectDetectModeSwitchButton.onClick.AddListener(() =>
+        {
+            Presenter.ToggleObjectDetectMode(selectedTaskId);
+        });
         taskNameField.onValueChanged.AddListener((value) =>
         {
-            selectedTask.title = value;
-        });
-        taskDescriptionField.onValueChanged.AddListener((value) =>
-        {
-            selectedTask.description = value;
+            Presenter.SetTutorialTaskName(selectedTaskId, value);
         });
         taskTagField.onValueChanged.AddListener((value) =>
         {
-            selectedTask.tagName = value;
+            Presenter.SetTutorialTaskTag(selectedTaskId, value);
+        });
+        taskDescriptionField.onValueChanged.AddListener((value) =>
+        {
+            Presenter.SetTutorialTaskDescription(selectedTaskId, value);
         });
     }
 
     public override void BuildView(List<IHViewElement> elements)
     {
-        if (elements.All(e => e is IHTask))
+        TutorialTaskDto selectedTutorialTask = null;
+        if (elements.All(e => e is IHTutorialTaskList))
         {
             if (elements.Count != 0)
             {
-                selectedTask = elements[0] as IHTask;
+                selectedTaskId = (elements[0] as IHTutorialTaskList).TutorialTaskID;
+                selectedTutorialTask = Presenter.GetTutorialTaskById(selectedTaskId);
             }
         }
         else
         {
-            Debug.LogError($"IHTaskDetailView csak IHTask elemekkel haszn�lhat�! ${elements[0].GetType()}");
+            Debug.LogError($"IHTaskDetailView csak IHTutorialTaskList elemekkel használható! ${elements[0].GetType()}");
+            return;
         }
 
-        taskNameField.text = selectedTask.title;
-        taskDescriptionField.text = selectedTask.description;
-        taskTagField.text = selectedTask.tagName;;
-        targetNumberText.text = selectedTask.targetNumber.ToString();
-        DetectModeChanged(selectedTask.detectMode, false);
-        ObjectDetectModeChanged(selectedTask.objectDetectMode, false);
+        taskNameField.text = selectedTutorialTask.title;
+        taskDescriptionField.text = selectedTutorialTask.description;
+        taskTagField.text = selectedTutorialTask.tagName;
+        targetNumberText.text = selectedTutorialTask.targetNumber.ToString();
+
+        ChangeDetectModeSwitch(selectedTutorialTask.detectMode, false);
+        ChangeObjectDetectModeSwitch(selectedTutorialTask.objectDetectMode, false);
     }
 
-    void DetectModeChanged(DetectMode value, bool animate = true)
+    void ChangeDetectModeSwitch(DetectMode value, bool animate = true)
     {
-        selectedTask.detectMode = value;
+        var isDetectObjects = value == DetectMode.DETECT_OBJECTS;
+        var isDetectPlayers = value == DetectMode.DETECT_PLAYERS;
 
-        var pos = selectedTask.detectMode == DetectMode.DETECT_PLAYERS ? 48 : -48;
+        var pos = isDetectPlayers ? 48 : -48;
         detectModeSwitch.transform.DOLocalMoveX(pos, animate ? 0.2f : 0f);
 
-        objectDetectModePanel.SetActive(selectedTask.detectMode == DetectMode.DETECT_OBJECTS);
+        objectDetectModePanel.SetActive(isDetectObjects);
 
-        objectModeText.color = selectedTask.detectMode == DetectMode.DETECT_OBJECTS ? Color.green : Color.red;
-        playerModeText.color = selectedTask.detectMode == DetectMode.DETECT_PLAYERS ? Color.green : Color.red;
+        objectModeText.color = isDetectObjects ? Color.green : Color.red;
+        playerModeText.color = isDetectPlayers ? Color.green : Color.red;
 
-        putInModeText.text = selectedTask.detectMode == DetectMode.DETECT_OBJECTS ? "Put In Objects" : "Enter Area";
-        takeAwayModeText.text = selectedTask.detectMode == DetectMode.DETECT_OBJECTS ? "Take Away Objects" : "Exit Area";
+        putInModeText.text = isDetectObjects ? "Put In Objects" : "Enter Area";
+        takeAwayModeText.text = isDetectObjects ? "Take Away Objects" : "Exit Area";
     }
 
-    void ObjectDetectModeChanged(ObjectDetectMode value, bool animate = true)
+    void ChangeObjectDetectModeSwitch(ObjectDetectMode value, bool useAnimation = true)
     {
-        selectedTask.objectDetectMode = value;
+        var isTakeAwayMode = value == ObjectDetectMode.TAKE_AWAY_OBJECTS;
+        var isPutInMode = value == ObjectDetectMode.PUT_IN_OBJECTS;
 
-        var pos = selectedTask.objectDetectMode == ObjectDetectMode.TAKE_AWAY_OBJECTS ? 48 : -48;
-        objectDetectModeSwitch.transform.DOLocalMoveX(pos, animate ? 0.2f : 0f);
+        var pos = isTakeAwayMode ? 48 : -48;
+        objectDetectModeSwitch.transform.DOLocalMoveX(pos, useAnimation ? 0.2f : 0f);
 
-        putInModeText.color = selectedTask.objectDetectMode == ObjectDetectMode.PUT_IN_OBJECTS ? new Color(0.85f, 1f, 0.98f) : new Color(0.96f, 0.77f, 0.40f);
-        takeAwayModeText.color = selectedTask.objectDetectMode == ObjectDetectMode.TAKE_AWAY_OBJECTS ? new Color(0.85f, 1f, 0.98f) : new Color(0.96f, 0.77f, 0.40f);
+        putInModeText.color = isPutInMode ? new Color(0.85f, 1f, 0.98f) : new Color(0.96f, 0.77f, 0.40f);
+        takeAwayModeText.color = isTakeAwayMode ? new Color(0.85f, 1f, 0.98f) : new Color(0.96f, 0.77f, 0.40f);
     }
 
-    void DecrementTargetButtonPressed()
+    public override void ReBuildView(List<IHViewElement> elements) {}
+
+    public void OnDetectModeSwitched(DetectModeChangedEventArgs args)
     {
-        selectedTask.targetNumber = Math.Max(0, selectedTask.targetNumber - 1);
-        targetNumberText.text = selectedTask.targetNumber.ToString();
+        if (args.taskId == selectedTaskId)
+        {
+            ChangeDetectModeSwitch(args.detectMode, true);
+        }
     }
 
-    void IncrementTargetButtonPressed()
+    public void ToggleObjectDetectMode(ObjectDetectModeChangedEventArgs args)
     {
-        selectedTask.targetNumber++;
-        targetNumberText.text = selectedTask.targetNumber.ToString();
+        if (args.taskId == selectedTaskId)
+        {
+            ChangeObjectDetectModeSwitch(args.objectDetectMode, true);
+        }
     }
 
-    void Remove()
+    public void OnTargetNumberChanged(TargetNumberChangedEventArgs args)
     {
-        var tutorialObject = ObjectManager.Instance.GetAllPlacedObjects().Find(t => t.tutorialObject.taskID == selectedTask.id);
-        tutorialObject.tutorialObject.taskID = "";
-        ObjectManager.Instance.FindAndDeleteTargetAreasByTaskID(selectedTask.id);
-        TutorialEditorManager.Instance.TutorialTasks.Remove(selectedTask);
+        if (args.taskId == selectedTaskId)
+        {
+            targetNumberText.text = args.targetNumber.ToString();
+        }
     }
 
-    public override void ReBuildView(List<IHViewElement> elements)
+    public void OnTutorialTaskRemoved(TutorialTaskRemovedEventArgs args)
     {
+        if (args.taskId == selectedTaskId)
+        {
+            removeButton.ChangeView();
+        }
     }
 
-    public void OnDetectModeSwitched()
+    public void OnTutorialTaskNameChanged(TutorialTaskNameChangedEventArgs args)
     {
-        var newMode = selectedTask.detectMode == DetectMode.DETECT_OBJECTS ? DetectMode.DETECT_PLAYERS : DetectMode.DETECT_OBJECTS;
-        DetectModeChanged(newMode);
+        if (args.taskId == selectedTaskId)
+        {
+            taskNameField.text = args.newName;
+        }
     }
 
-    public void OnObjectDetectModeSwitched()
+    public void OnTutorialTaskTagChanged(TutorialTaskTagChangedEventArgs args)
     {
-        var newMode = selectedTask.objectDetectMode == ObjectDetectMode.TAKE_AWAY_OBJECTS ? ObjectDetectMode.PUT_IN_OBJECTS : ObjectDetectMode.TAKE_AWAY_OBJECTS;
-        ObjectDetectModeChanged(newMode);
+        if (args.taskId == selectedTaskId)
+        {
+            taskTagField.text = args.newTag;
+        }
+    }
+
+    public void OnTutorialTaskDescriptionChanged(TutorialTaskDescriptionChangedEventArgs args)
+    {
+        if (args.taskId == selectedTaskId)
+        {
+            taskDescriptionField.text = args.newDescription;
+        }
+    }
+
+    public override void InitListeners(InfoHub infoHub)
+    {
+        base.InitListeners(infoHub);
+        Presenter.AddListenerOnDetectModeChanged(OnDetectModeSwitched);
+        Presenter.AddListenerOnObjectDetectModeChanged(ToggleObjectDetectMode);
+        Presenter.AddListenerOnTargetNumberChanged(OnTargetNumberChanged);
+        Presenter.AddListenerOnRemoved(OnTutorialTaskRemoved);
+        Presenter.AddListenerOnTutorialTaskNameChanged(OnTutorialTaskNameChanged);
+        Presenter.AddListenerOnTutorialTaskTagChanged(OnTutorialTaskTagChanged);
+        Presenter.AddListenerOnTutorialTaskDescriptionChanged(OnTutorialTaskDescriptionChanged);
+    }
+
+    public override void DisposeListeners()
+    {
+        base.DisposeListeners();
+        Presenter.RemoveListenerOnDetectModeChanged(OnDetectModeSwitched);
+        Presenter.RemoveListenerOnObjectDetectModeChanged(ToggleObjectDetectMode);
+        Presenter.RemoveListenerOnTargetNumberChanged(OnTargetNumberChanged);
+        Presenter.RemoveListenerOnRemoved(OnTutorialTaskRemoved);
+        Presenter.RemoveListenerOnTutorialTaskNameChanged(OnTutorialTaskNameChanged);
+        Presenter.RemoveListenerOnTutorialTaskTagChanged(OnTutorialTaskTagChanged);
+        Presenter.RemoveListenerOnTutorialTaskDescriptionChanged(OnTutorialTaskDescriptionChanged);
     }
 }

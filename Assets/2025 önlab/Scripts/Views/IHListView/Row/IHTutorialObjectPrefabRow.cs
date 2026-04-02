@@ -8,7 +8,6 @@ public class IHTutorialObjectPrefabRow : IHListViewRow
 {
     [SerializeField] TextMeshProUGUI title;
     [SerializeField] Button placeButton;
-    int id;
 
     public override void BuildRow(IHViewElement element)
     {

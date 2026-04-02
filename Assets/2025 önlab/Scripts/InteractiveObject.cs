@@ -35,18 +35,13 @@ public abstract class InteractiveObject : MonoBehaviour
     protected List<Renderer> renderers;
     [SerializeField] protected Color color;
     [SerializeField] protected GameObject ui;
-    public string taskID;
-    public string tagName;
     public ObjectGrabInteractable grabInteractable;
-    public bool isLocked = false;
-    [SerializeField] Image toggleLockImage;
+    [SerializeField] protected Image toggleLockImage;
     protected Vector3 rotationEuler = Vector3.zero;
 
     protected void Start()
     {
         Init();
-
-        toggleLockImage.color = isLocked ? Color.green : Color.red;
 
         grabInteractable.yRotation = rotationEuler.y;
         transform.rotation = Quaternion.Euler(rotationEuler.x, rotationEuler.y, rotationEuler.z);
@@ -100,6 +95,7 @@ public abstract class InteractiveObject : MonoBehaviour
     }
     public virtual void Deselect()
     {
+        SetTransform();
     }
 
     public virtual void OnGrab()
@@ -109,17 +105,16 @@ public abstract class InteractiveObject : MonoBehaviour
 
     public virtual void OnRelease()
     {
-
+        SetTransform();
     }
 
-    public void ToggleTransformGizmo()
-    {
-        GameObject.FindGameObjectWithTag("SelectTransformGizmo").GetComponent<SelectTransformGizmo>().EnableRuntimeTransformGameObj(this.gameObject);
-
+    public virtual void SetTransform()
+    {   
     }
 
-    public void SetTagName(string newTagName)
+    public virtual void ToggleTransformGizmo()
     {
-        tagName = newTagName;
+        //GameObject.FindGameObjectWithTag("SelectTransformGizmo").GetComponent<SelectTransformGizmo>().EnableRuntimeTransformGameObj(this.gameObject);
+        SetTransform();
     }
 }

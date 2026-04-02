@@ -4,24 +4,25 @@ using UnityEngine;
 
 public class TargetAreaData: IData
 {
-    public string Id { get; }
+    public string id { get; }
+    public bool isEdited { get; set; }
     public Vector3Data position;
     public Vector3Data rotation;
     public Vector3Data scale;
-    public string taskID;
+    public string taskId;
     public string tagName;
     public bool isLocked;
-    public bool isSelected;
+    public DetectMode detectMode = DetectMode.DETECT_OBJECTS;
 
-    public TargetAreaData(string id, Vector3 position, Vector3 rotation, Vector3 scale, string taskID, string tagName, bool isLocked, bool isSelected)
+    public TargetAreaData(string id, Vector3 position, Vector3 rotation, Vector3 scale, string taskID, string tagName, bool isLocked, bool isEdited = false)
     {
-        this.Id = id;
+        this.id = id;
         this.position = new Vector3Data(position);
         this.rotation = new Vector3Data(rotation);
         this.scale = new Vector3Data(scale);
-        this.taskID = taskID;
+        this.taskId = taskID;
         this.tagName = tagName;
         this.isLocked = isLocked;
-        this.isSelected = isSelected;
+        this.isEdited = isEdited;
     }
 }

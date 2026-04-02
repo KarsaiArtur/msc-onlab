@@ -15,7 +15,6 @@ public class TutorialEditorManager : MonoBehaviour
         }
     }
     public IHTutorial currentTutorial;
-    public IHTutorial CurrentTutorial { get { return currentTutorial; } }
     public bool isInTutorialEditor = false;
     private ObservableList<IHTask> tutorialTasks;
     public ObservableList<IHTask> TutorialTasks
@@ -56,8 +55,8 @@ public class TutorialEditorManager : MonoBehaviour
 
     public IHTutorial SaveTutorial()
     {
-        currentTutorial.tutorialObjects = new List<TutorialObjectData>();
-        foreach (var tutorialObject in ObjectManager.Instance.GetAllPlacedObjects())
+        currentTutorial.tutorialObjects = new List<TutorialObjectDto>();
+        /*foreach (var tutorialObject in ObjectManager.Instance.GetAllPlacedObjects())
         {
             currentTutorial.tutorialObjects.Add(tutorialObject.tutorialObject.ToData());
         }
@@ -76,8 +75,8 @@ public class TutorialEditorManager : MonoBehaviour
             }
         }
 
-        currentTutorial.tasks = tutorialTasks;
-        return CurrentTutorial;
+        currentTutorial.tasks = tutorialTasks;*/
+        return currentTutorial;
     }
 
     public void SetSpawnPoint()
@@ -92,25 +91,13 @@ public class TutorialEditorManager : MonoBehaviour
         instance = this;
     }
 
-    public void CreateTask(string id)
-    {
-        var newTask = new IHTask
-        {
-            id = id,
-            title = "Task" + (TutorialTasks.Count + 1),
-            description = "Task Description",
-            imagePath = "",
-        };
-        TutorialTasks.Add(newTask);
-    }
-
     public void AddTutorialTasksChangedAction(UnityAction action)
     {
         TutorialTasks.RemoveAllListeners();
         TutorialTasks.Changed += action;
     }
 
-    public void MoveTaskUp(string taskID)
+    /*public void MoveTaskUp(string taskID)
     {
         var originalIndex = TutorialTasks.FindIndex(t => t.id == taskID);
 
@@ -135,5 +122,5 @@ public class TutorialEditorManager : MonoBehaviour
     public int GetTaskIndex(string taskID)
     {
         return TutorialTasks.FindIndex(t => t.id == taskID);
-    }
+    }*/
 }

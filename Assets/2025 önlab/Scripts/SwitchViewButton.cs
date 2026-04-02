@@ -8,7 +8,7 @@ public class SwitchViewButton : MonoBehaviour
 {
     [SerializeField] Button button;
     [SerializeField] Image iconImage;
-    [SerializeField] InfoHubView linkedView;
+    [SerializeField] public InfoHubView linkedView;
     [SerializeField] Color defaultColor;
     private List<IHViewElement> paramElements;
 
@@ -25,6 +25,8 @@ public class SwitchViewButton : MonoBehaviour
 
     public void ChangeView()
     {
+        if (linkedView == null) return;
+        
         var infoHub = transform.GetComponentInParent<InfoHub>();
         infoHub.ChangeView(linkedView, paramElements);
     }

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
@@ -41,9 +42,14 @@ public class IHListView : InfoHubView
     {
         rowPrefab.InitListeners(infoHub);
     }
-    
-    public override List<IHViewElement> GetElements()
+
+    public override void DisposeListeners()
     {
-        return rowPrefab.GetElements();
+        rowPrefab.DisposeListeners();
+    }
+    
+    public override async Task<List<IHViewElement>> GetElements()
+    {
+        return await rowPrefab.GetElements();
     }
 }

@@ -20,6 +20,7 @@ public abstract class InteractiveObject : MonoBehaviour
     [SerializeField] Image toggleLockImage;
     [SerializeField] Image toggleProportionalScaleImage;
     protected Vector3 rotationEuler = Vector3.zero;
+    public float uiYPosition = 0.35f;
 
     protected void Start()
     {
@@ -39,7 +40,7 @@ public abstract class InteractiveObject : MonoBehaviour
             tempV3 = new Vector3(Mathf.Clamp(tempV3.x, 0.1f, 0.3f), Mathf.Clamp(tempV3.y, 0.1f, 0.3f), 0.1f);
             ui.transform.localScale = new Vector3(tempV3.x * 0.5f / transform.localScale.x, tempV3.y * 0.5f / transform.localScale.y, 0.1f);
 
-            ui.transform.localPosition = new Vector3(0, 0.35f / transform.localScale.y, 0);
+            ui.transform.localPosition = new Vector3(0, uiYPosition / transform.localScale.y, 0);
 
             //ui.transform.rotation = Quaternion.LookRotation(ui.transform.position - Camera.main.transform.position);
         }

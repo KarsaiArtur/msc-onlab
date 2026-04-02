@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Threading.Tasks;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -26,9 +27,9 @@ public class IHPlacedTutorialObjectRow : IHListViewRow
         }
     }
 
-    public override List<IHViewElement> GetElements()
+    public override Task<List<IHViewElement>> GetElements()
     {
-        return ObjectManager.Instance.GetAllPlacedObjects().ConvertAll(obj => obj as IHViewElement);
+        return Task.FromResult(ObjectManager.Instance.GetAllPlacedObjects().ConvertAll(obj => obj as IHViewElement));
     }
 
     private void BuildRow(IHTutorialObject tutorialObject)
@@ -45,6 +46,12 @@ public class IHPlacedTutorialObjectRow : IHListViewRow
         {
             infoHub?.ReBuildView();
         });
+    }
+
+    public override void DisposeListeners()
+    {
+        base.DisposeListeners();
+        ObjectManager.Instance.ResetInteractiveObjectChangedAction();
     }
 
     private void SelectObject(IHTutorialObject tutorialObject)

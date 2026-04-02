@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -21,10 +22,10 @@ public class IHTaskRow : IHListViewRow
         }
     }
 
-    public override List<IHViewElement> GetElements()
+    public override Task<List<IHViewElement>> GetElements()
     {
         var tutorial = HttpService.Instance.LoadTutorialFromJsonById("id");
-        return tutorial.tasks.Select((step) => step as IHViewElement).ToList();
+        return Task.FromResult(tutorial.tasks.Select((step) => step as IHViewElement).ToList());
     }
 
     private void buildRow(IHTask task)

@@ -18,6 +18,7 @@ TagManager:
   - TransformableObject
   - SelectTransformGizmo
   - XRRig
+  - InteractiveObjectChild
   layers:
   - Default
   - TransparentFX

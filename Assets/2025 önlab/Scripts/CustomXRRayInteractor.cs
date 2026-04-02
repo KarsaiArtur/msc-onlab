@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit;
+using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
 public class CustomXRRayInteractor : UnityEngine.XR.Interaction.Toolkit.Interactors.XRRayInteractor
 {
@@ -28,5 +29,17 @@ public class CustomXRRayInteractor : UnityEngine.XR.Interaction.Toolkit.Interact
         }
 
         base.OnSelectEntered(args);
+    }
+
+    protected override void OnHoverEntered(HoverEnterEventArgs args)
+    {
+        var interactable = args.interactableObject as XRBaseInteractable;
+
+        if (interactable != null && interactable.CompareTag("InteractiveObjectChild"))
+        {
+            Debug.Log("OKKKK");
+        }
+
+        base.OnHoverEntered(args);
     }
 }

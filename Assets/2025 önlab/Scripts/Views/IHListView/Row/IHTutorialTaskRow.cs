@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Threading.Tasks;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -37,9 +38,15 @@ public class IHTutorialTaskRow : IHListViewRow
         });
     }
 
-    public override List<IHViewElement> GetElements()
+    public override void DisposeListeners()
     {
-        return TutorialEditorManager.Instance.GetAllTutorialTasks().ConvertAll(task => task as IHViewElement);
+        base.DisposeListeners();
+        TutorialEditorManager.Instance.ResetTutorialTasksChangedAction();
+    }
+
+    public override Task<List<IHViewElement>> GetElements()
+    {
+        return Task.FromResult(TutorialEditorManager.Instance.GetAllTutorialTasks().ConvertAll(task => task as IHViewElement));
     }
 
     private void BuildRow(IHTask task)

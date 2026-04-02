@@ -6,6 +6,7 @@ using UnityEngine.XR.Interaction.Toolkit;
 using TMPro;
 using UnityEngine.XR;
 using System;
+using System.Linq;
 
 public class ObjectGrabInteractable : UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable
 {
@@ -24,8 +25,26 @@ public class ObjectGrabInteractable : UnityEngine.XR.Interaction.Toolkit.Interac
     {
         leftThumbstickAction.action.Enable();
         rightThumbstickAction.action.Enable();
+        
         rb = GetComponent<Rigidbody>();
+
+        colliders.Clear();
+        foreach (var col in GetComponentsInChildren<Collider>())
+        {
+            colliders.Add(col);
+        }
+
         ResetObject();
+    }
+
+    public void ReAddColliders()
+    {
+        colliders.Clear();
+        var childColliders = GetComponentsInChildren<Collider>().ToList();
+        foreach (var col in childColliders)
+        {
+            colliders.Add(col);
+        }
     }
 
     private void LateUpdate()
@@ -92,7 +111,7 @@ public class ObjectGrabInteractable : UnityEngine.XR.Interaction.Toolkit.Interac
         rb.interpolation = phaseThrough ? RigidbodyInterpolation.None : RigidbodyInterpolation.Interpolate;
 
     }
-    
+
     protected override void OnSelectExited(SelectExitEventArgs args)
     {
         base.OnSelectExited(args);

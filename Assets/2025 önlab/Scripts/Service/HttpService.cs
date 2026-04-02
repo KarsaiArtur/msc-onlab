@@ -3,8 +3,14 @@ using System.Collections.Generic;
 using System.IO;
 using System.IO.Compression;
 using System.Linq;
+using System.Threading.Tasks;
 using Newtonsoft.Json;
 using UnityEngine;
+using System.Runtime.CompilerServices;
+using UnityEngine.Networking;
+using System.Text;
+using static Objloader;
+using GLTFast;
 
 public class HttpService
 {
@@ -16,6 +22,137 @@ public class HttpService
             instance ??= new HttpService();
             return instance;
         }
+    }
+    async Task<byte[]> Download(string url, string method, object body)
+    {
+        UnityWebRequest req = null;
+        if (method == "POST")
+        {
+
+            string json = body != null ? JsonUtility.ToJson(body) : "{}";
+            byte[] bodyRaw = Encoding.UTF8.GetBytes(json);
+
+            req = new UnityWebRequest(url, "POST")
+            {
+                uploadHandler = new UploadHandlerRaw(bodyRaw),
+                downloadHandler = new DownloadHandlerBuffer()
+            };
+            req.SetRequestHeader("Content-Type", "application/json");
+        }
+        else
+        {
+            req = UnityWebRequest.Get(url);
+        }
+
+        await req.SendWebRequest();
+
+        if (req.result != UnityWebRequest.Result.Success)
+        {
+            Debug.LogError(req.error);
+            return null;
+        }
+
+        return req.downloadHandler.data;
+    }
+
+    private string apiUrl = "http://localhost:3000/app/model";
+
+    public async Task<List<IHCustomObject>> ListCustomObjects()
+    {
+        int page = 1;
+        var body = new PageRequest{ page = page };
+
+        byte[] zipData = await Download(apiUrl + "/list/custom-objects", "POST", body);
+
+        if (zipData == null)
+            return new ();
+
+        Dictionary<string, Texture2D> previews = new Dictionary<string, Texture2D>();
+        List<IHCustomObject> metadata = new ();
+
+        using (MemoryStream ms = new MemoryStream(zipData))
+        using (ZipArchive archive = new ZipArchive(ms))
+        {
+            foreach (ZipArchiveEntry entry in archive.Entries)
+            {
+                if (entry.FullName == "metadata.json")
+                {
+                    using var stream = entry.Open();
+                    using var reader = new StreamReader(stream);
+
+                    string json = reader.ReadToEnd();
+
+                    metadata = JsonHelper.FromJson<IHCustomObject>(json).ToList();
+                }
+                else
+                {
+                    using var stream = entry.Open();
+                    using var mem = new MemoryStream();
+                    stream.CopyTo(mem);
+
+                    Texture2D tex = new Texture2D(2,2);
+                    tex.LoadImage(mem.ToArray());
+
+                    string id = Path.GetFileNameWithoutExtension(entry.FullName);
+
+                    previews[id] = tex;
+                }
+            }
+        }
+
+        foreach (var obj in metadata)
+        {
+            Texture2D preview = previews[obj.id];
+
+            if (preview != null)
+            {
+                Sprite sprite = Sprite.Create(
+                    preview,
+                    new Rect(0, 0, preview.width, preview.height),
+                    new Vector2(0.5f, 0.5f)
+                );
+
+                obj.imageSprite = sprite;
+            }
+        }
+
+        return metadata;
+    }
+    
+    async public Task<byte[]> LoadGlb(string customObjectId)
+    {
+        byte[] glbData = await Download(apiUrl + "/get-glb/" + customObjectId, "GET", null);
+        return glbData;
+    }
+
+    async public Task<GameObject> LoadCustomObject(byte[] glbData)
+    {
+        var gltf = new GltfImport();
+
+        await gltf.Load(glbData);
+
+        GameObject customObject = new GameObject("Model");
+        await gltf.InstantiateMainSceneAsync(customObject.transform);
+        customObject.transform.position = Vector3.zero;
+
+        return customObject;
+    }
+    
+    async public Task<IHCustomObject> EditScale(string customObjectId, Scale editScale)
+    {
+        byte[] data = await Download(
+            apiUrl + "/edit-scale/" + customObjectId,
+            "POST",
+            editScale
+        );
+
+        if (data == null) return null;
+
+        string json = Encoding.UTF8.GetString(data);
+
+        IHCustomObject obj = JsonUtility.FromJson<IHCustomObject>(json);
+
+        return obj;
     }
 
     ///BUILT APK
@@ -274,5 +411,17 @@ public class HttpService
         byte[] bytes = new byte[12];
         System.Security.Cryptography.RandomNumberGenerator.Fill(bytes);
         return BitConverter.ToString(bytes).Replace("-", "").ToLower();
+    }
+}
+
+public static class UnityWebRequestExtension
+{
+    public static TaskAwaiter GetAwaiter(this UnityWebRequestAsyncOperation asyncOp)
+    {
+        var tcs = new TaskCompletionSource<object>();
+
+        asyncOp.completed += _ => tcs.SetResult(null);
+
+        return ((Task)tcs.Task).GetAwaiter();
     }
 }

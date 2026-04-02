@@ -110,6 +110,11 @@ public class TutorialEditorManager : MonoBehaviour
         TutorialTasks.Changed += action;
     }
 
+    public void ResetTutorialTasksChangedAction()
+    {
+        TutorialTasks.RemoveAllListeners();
+    }
+
     public void MoveTaskUp(string taskID)
     {
         var originalIndex = TutorialTasks.FindIndex(t => t.id == taskID);

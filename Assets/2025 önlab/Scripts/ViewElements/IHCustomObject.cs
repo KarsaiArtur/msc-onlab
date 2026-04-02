@@ -1,0 +1,14 @@
+
+
+using System;
+using UnityEngine;
+
+[Serializable]
+public class IHCustomObject : IHViewElement
+{
+    public string id;
+    public string name;
+    public string glbId;
+    public Sprite imageSprite;
+    public Scale scale;
+}

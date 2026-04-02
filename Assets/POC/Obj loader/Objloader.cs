@@ -1,10 +1,15 @@
+using System.Collections.Generic;
 using System.IO;
+using System.IO.Compression;
 using System.Runtime.CompilerServices;
+using System.Text;
 using System.Threading.Tasks;
 using Dummiesman;
 using GLTFast;
+using TMPro;
 using UnityEngine;
 using UnityEngine.Networking;
+using UnityEngine.UI;
 
 public class Objloader : MonoBehaviour
 {
@@ -21,6 +26,154 @@ public class Objloader : MonoBehaviour
     }
 
     private string apiUrl = "http://localhost:3000/app/model";
+
+    public async void ListGlbs()
+    {
+        try
+        {
+            await DownloadAndLoadZip();
+        }
+        catch (System.Exception e)
+        {
+            Debug.LogError(e);
+        }
+    }
+
+    async Task DownloadAndLoadZip()
+    {
+        byte[] zipData = await Download(apiUrl + "/list/custom-objects", "POST");
+
+        if (zipData == null)
+            return;
+
+        Dictionary<string, Texture2D> previews = new Dictionary<string, Texture2D>();
+        CustomObjectMeta[] metadata = null;
+
+        using (MemoryStream ms = new MemoryStream(zipData))
+        using (ZipArchive archive = new ZipArchive(ms))
+        {
+            foreach (ZipArchiveEntry entry in archive.Entries)
+            {
+                if (entry.FullName == "metadata.json")
+                {
+                    using var stream = entry.Open();
+                    using var reader = new StreamReader(stream);
+
+                    string json = reader.ReadToEnd();
+
+                    metadata = JsonHelper.FromJson<CustomObjectMeta>(json);
+                }
+                else
+                {
+                    using var stream = entry.Open();
+                    using var mem = new MemoryStream();
+                    stream.CopyTo(mem);
+
+                    Texture2D tex = new Texture2D(2,2);
+                    tex.LoadImage(mem.ToArray());
+
+                    string id = Path.GetFileNameWithoutExtension(entry.FullName);
+
+                    previews[id] = tex;
+                }
+            }
+        }
+
+        Debug.Log("Objects found: " + metadata.Length);
+
+        foreach (var obj in metadata)
+        {
+            Texture2D preview = previews[obj.id];
+
+            if (preview != null)
+            {
+                Sprite sprite = Sprite.Create(
+                    preview,
+                    new Rect(0, 0, preview.width, preview.height),
+                    new Vector2(0.5f, 0.5f)
+                );
+
+                var previewGO = Instantiate(customObjectPrefab, customObjectsPanel.transform);
+                var previewImage = previewGO.GetComponentsInChildren<Image>();
+                previewImage[1].sprite = sprite;
+                previewGO.GetComponentInChildren<TextMeshProUGUI>().text = obj.name;
+                previewGO.transform.SetParent(customObjectsPanel.transform, false);
+                previewGO.GetComponentInChildren<Button>().onClick.AddListener(async () => await DownloadAndLoadGlb(obj.id));
+            }
+        }
+    }
+
+    [SerializeField] private GameObject customObjectsPanel;
+    [SerializeField] private GameObject customObjectPrefab;
+
+    [System.Serializable]
+    public class CustomObjectMeta
+    {
+        public string id;
+        public string name;
+        public string glbId;
+    }
+
+    public static class JsonHelper
+    {
+        public static T[] FromJson<T>(string json)
+        {
+            string newJson = "{ \"array\": " + json + "}";
+            Wrapper<T> wrapper = JsonUtility.FromJson<Wrapper<T>>(newJson);
+            return wrapper.array;
+        }
+
+        [System.Serializable]
+        private class Wrapper<T>
+        {
+            public T[] array;
+        }
+    }
+
+    /*async Task DownloadAndLoadZip()
+    {
+        byte[] zipData = await Download(apiUrl + "/list-glb", "POST");
+
+        if (zipData == null)
+            return;
+
+        int glbCount = 0;
+
+        using (MemoryStream ms = new MemoryStream(zipData))
+        using (ZipArchive archive = new ZipArchive(ms))
+        {
+            foreach (ZipArchiveEntry entry in archive.Entries)
+            {
+                if (entry.FullName.EndsWith(".glb"))
+                {
+                    glbCount++;
+
+                    using var entryStream = entry.Open();
+                    using var mem = new MemoryStream();
+                    entryStream.CopyTo(mem);
+
+                    byte[] glbData = mem.ToArray();
+
+                    await LoadGlb(glbData);
+                }
+            }
+        }
+
+        Debug.Log("GLB files in zip: " + glbCount);
+    }*/
+    
+    async Task LoadGlb(byte[] glbData)
+    {
+        var gltf = new GltfImport();
+
+        await gltf.Load(glbData);
+
+        GameObject go = new GameObject("Model");
+
+        await gltf.InstantiateMainSceneAsync(go.transform);
+
+        go.transform.position = Vector3.zero;
+    }
 
     public async void UploadMonkey()
     {
@@ -55,7 +208,7 @@ public class Objloader : MonoBehaviour
             "application/octet-stream"
         );
 
-        using UnityWebRequest request = UnityWebRequest.Post(apiUrl + "/upload-obj", form);
+        using UnityWebRequest request = UnityWebRequest.Post(apiUrl + "/upload-glb", form);
 
         await request.SendWebRequest();
         
@@ -63,7 +216,7 @@ public class Objloader : MonoBehaviour
 
         if (request.result != UnityWebRequest.Result.Success)
         {
-            Debug.LogError("Upload failed " + apiUrl + "/upload-obj: " + request.error);
+            Debug.LogError("Upload failed " + apiUrl + "/upload-glb: " + request.error);
         }
         else
         {
@@ -164,7 +317,7 @@ public class Objloader : MonoBehaviour
         try
         {
             //await DownloadAndLoadObj();
-            await DownloadAndLoadGlb();
+            await DownloadAndLoadGlb("todo");
         }
         catch (System.Exception e)
         {
@@ -203,9 +356,9 @@ public class Objloader : MonoBehaviour
         obj.transform.position = Vector3.zero;
     }*/
     
-    async Task DownloadAndLoadGlb()
+    async Task DownloadAndLoadGlb(string customObjectId)
     {
-        byte[] glbData = await Download(apiUrl + "/get-obj/69ae10ea69467ec647d9c2f8");
+        byte[] glbData = await Download(apiUrl + "/get-glb/" + customObjectId, "GET");
 
         var gltf = new GltfImport();
 
@@ -218,9 +371,26 @@ public class Objloader : MonoBehaviour
         go.transform.position = Vector3.zero;
     }
 
-    async Task<byte[]> Download(string url)
+    async Task<byte[]> Download(string url, string method)
     {
-        using UnityWebRequest req = UnityWebRequest.Get(url);
+        UnityWebRequest req = null;
+        if (method == "POST")
+        {
+            string json = "{\"page\":1}";
+            byte[] bodyRaw = Encoding.UTF8.GetBytes(json);
+
+            req = new UnityWebRequest(url, "POST")
+            {
+                uploadHandler = new UploadHandlerRaw(bodyRaw),
+                downloadHandler = new DownloadHandlerBuffer()
+            };
+            req.SetRequestHeader("Content-Type", "application/json");
+        }
+        else
+        {
+            req = UnityWebRequest.Get(url);
+        }
+
         await req.SendWebRequest();
 
         if (req.result != UnityWebRequest.Result.Success)
@@ -230,17 +400,5 @@ public class Objloader : MonoBehaviour
         }
 
         return req.downloadHandler.data;
-    }
-}
-
-public static class UnityWebRequestExtension
-{
-    public static TaskAwaiter GetAwaiter(this UnityWebRequestAsyncOperation asyncOp)
-    {
-        var tcs = new TaskCompletionSource<object>();
-
-        asyncOp.completed += _ => tcs.SetResult(null);
-
-        return ((Task)tcs.Task).GetAwaiter();
     }
 }

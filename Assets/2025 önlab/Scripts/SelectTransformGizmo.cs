@@ -25,6 +25,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.XR.Interaction.Toolkit;
 using System;
 using Unity.VisualScripting;
+using System.Linq;
 
 /**
  * Modified for OpenXR + Input System with the help of GitHub Copilot
@@ -116,28 +117,42 @@ public class SelectTransformGizmo : MonoBehaviour
             if (Physics.Raycast(rayLeft, out raycastHit))
             {
                 highlightLeft = raycastHit.transform;
-                if (!(highlightLeft.CompareTag("InteractiveObject") && highlightLeft != selection))
+                /*if (!(highlightLeft.CompareTag("InteractiveObject") && highlightLeft != selection))
                 {
                     highlightLeft = null;
-                }
+                }*/
             }
             if (Physics.Raycast(rayRight, out raycastHit))
             {
                 highlightRight = raycastHit.transform;
-                if (!(highlightRight.CompareTag("InteractiveObject") && highlightRight != selection))
+                /*if (!(highlightRight.CompareTag("InteractiveObject") && highlightRight != selection))
                 {
                     highlightRight = null;
-                }
+                }*/
             }
 
             if (useActionLeft.action.WasPressedThisFrame())
             {
-                ActionPressed(rayLeft, ref highlightLeft, ActionLeft, XrRayInteractorLeft, true);
+                var actualTarget = highlightLeft;
+                if (actualTarget != null &&!actualTarget.CompareTag("InteractiveObject"))
+                {
+                    var parent = actualTarget.transform.GetComponentsInParent<Transform>().FirstOrDefault(t => t.CompareTag("InteractiveObject"));
+                    actualTarget = parent;
+                }
+
+
+                ActionPressed(rayLeft, ref actualTarget, ActionLeft, XrRayInteractorLeft, true);
             }
 
             if (useActionRight.action.WasPressedThisFrame())
             {
-                ActionPressed(rayRight, ref highlightRight, ActionRight, XrRayInteractorRight, false);
+                var actualTarget = highlightRight;
+                if (actualTarget != null && !actualTarget.CompareTag("InteractiveObject"))
+                {
+                    var parent = actualTarget.transform.GetComponentsInParent<Transform>().FirstOrDefault(t => t.CompareTag("InteractiveObject"));
+                    actualTarget = parent;
+                }
+                ActionPressed(rayRight, ref actualTarget, ActionRight, XrRayInteractorRight, false);
             }
 
             ChangeHandleType();
@@ -205,7 +220,18 @@ public class SelectTransformGizmo : MonoBehaviour
 
     private void ActionPressed(Ray ray, ref Transform highlight, Action action, CustomXRRayInteractor xrRayInteractor, bool isLeft)
     {
+        if (highlight == null)
+            return;
+
         ApplyLayerToChildren(runtimeTransformGameObj);
+
+        if (runtimeTransformGameObj.activeSelf && runtimeTransformHandle.target == highlight)
+        {
+            runtimeTransformGameObj.GetComponent<RuntimeTransformHandle>().action += () => action();
+            runtimeTransformGameObj.GetComponent<RuntimeTransformHandle>().rayOrigin = xrRayInteractor.transform;
+            isUsingLeft = isLeft;
+        }
+        /*ApplyLayerToChildren(runtimeTransformGameObj);
         if (Physics.Raycast(ray, out raycastHit))
         {
             if (runtimeTransformGameObj.activeSelf && runtimeTransformHandle.target == raycastHit.transform)
@@ -247,7 +273,7 @@ public class SelectTransformGizmo : MonoBehaviour
         //    {
         //        //DisableRuntimeTransformGameObj();
         //    }
-        //}
+        //}*/
     }
 
     public void DisableRuntimeTransformGameObj()

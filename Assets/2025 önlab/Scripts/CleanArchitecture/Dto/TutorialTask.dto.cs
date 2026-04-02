@@ -42,8 +42,7 @@ public class TutorialTaskDto : IData
             tagName,
             targetNumber,
             detectMode,
-            objectDetectMode,
-            isEdited
+            objectDetectMode
         );
     }
 }

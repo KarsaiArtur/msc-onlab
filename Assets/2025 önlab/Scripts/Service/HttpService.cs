@@ -3,8 +3,12 @@ using System.Collections.Generic;
 using System.IO;
 using System.IO.Compression;
 using System.Linq;
+using System.Security.Cryptography;
+using System.Text;
+using System.Threading.Tasks;
 using Newtonsoft.Json;
 using UnityEngine;
+using UnityEngine.Networking;
 
 public class HttpService
 {
@@ -16,6 +20,38 @@ public class HttpService
             instance ??= new HttpService();
             return instance;
         }
+    }
+    private static string apiUrl = "http://localhost:3000/app/tutorial";
+
+    public async static Task<bool> SaveTutorial(UpdateTutorialRequest request)
+    {
+        byte[] zipBytes = ZipBuilder.BuildZip(request);
+
+        List<IMultipartFormSection> form = new List<IMultipartFormSection>
+        {
+            new MultipartFormFileSection(
+                "file",
+                zipBytes,
+                "tutorial_update.zip",
+                "application/zip"
+            )
+        };
+
+        using UnityWebRequest req = UnityWebRequest.Post(apiUrl + "/update", form);
+
+        var operation = req.SendWebRequest();
+        while (!operation.isDone)
+            await Task.Yield();
+
+        if (req.result != UnityWebRequest.Result.Success)
+        {
+            Debug.LogError($"Upload failed: {req.error}");
+            Debug.LogError(req.downloadHandler.text);
+            return false;
+        }
+
+        Debug.Log("Tutorial ZIP upload successful");
+        return true;
     }
 
     ///BUILT APK

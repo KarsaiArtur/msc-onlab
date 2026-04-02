@@ -43,8 +43,7 @@ public class TargetAreaDto: IData
             scale.ToVector3(),
             taskId,
             tagName,
-            isLocked,
-            isEdited
+            isLocked
         );
     }
 }

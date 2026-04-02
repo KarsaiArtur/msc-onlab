@@ -19,19 +19,17 @@ public class IHTask : IHViewElement
     
     public TutorialTaskDto ToData()
     {
-        return new TutorialTaskData
+        return new TutorialTaskDto
         (
             id,
             objectId,
-
             title,
             description,
-            imagePath,
-            targetAreas,
             tagName,
             targetNumber,
             detectMode,
-            objectDetectMode
+            objectDetectMode,
+            false
         );
     }
 
@@ -41,7 +39,6 @@ public class IHTask : IHViewElement
         objectId = taskData.objectId;
         title = taskData.title;
         description = taskData.description;
-        imagePath = taskData.imagePath;
         tagName = taskData.tagName;
         targetNumber = taskData.targetNumber;
         detectMode = taskData.detectMode;

@@ -2,10 +2,9 @@ using System;
 using UnityEngine;
 
 [Serializable]
-public class TutorialObjectData : IData
+public class TutorialObjectData
 {
-    public string id { get; set; }
-    public bool isEdited { get; set; }
+    public string _id { get; set; }
     public string name;
     public Vector3Data position;
     public Vector3Data rotation;
@@ -17,9 +16,9 @@ public class TutorialObjectData : IData
     public bool holdableByPlayer;
     public bool phaseThrough;
 
-    public TutorialObjectData(string id, string name, Vector3 position, Vector3 rotation, Vector3 scale, string taskID, string tagName, bool isLocked, bool useGravity, bool holdableByPlayer, bool phaseThrough, bool isEdited = false)
+    public TutorialObjectData(string id, string name, Vector3 position, Vector3 rotation, Vector3 scale, string taskID, string tagName, bool isLocked, bool useGravity, bool holdableByPlayer, bool phaseThrough)
     {
-        this.id = id;
+        this._id = id;
         this.name = name;
         this.position = new Vector3Data(position);
         this.rotation = new Vector3Data(rotation);
@@ -30,6 +29,5 @@ public class TutorialObjectData : IData
         this.useGravity = useGravity;
         this.holdableByPlayer = holdableByPlayer;
         this.phaseThrough = phaseThrough;
-        this.isEdited = isEdited;
     }
 }

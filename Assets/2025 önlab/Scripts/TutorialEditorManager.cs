@@ -26,9 +26,18 @@ public class TutorialEditorManager : MonoBehaviour
         }
     }
 
+    public TutorialPresenter Presenter
+    {
+        get
+        {
+            return AppInit.Instance.TutorialPresenter;
+        }
+    }
+
     public void LoadTutorial(IHTutorial tutorial)
     {
         currentTutorial = tutorial;
+        Presenter.SetTutorial(tutorial.ToTutorialData());
         isInTutorialEditor = true;
         SceneManager.LoadScene("TutorialEditor");
         SpawnPointManager.Instance.SetPositions(Camera.main.transform.localPosition, currentTutorial.spawnPosition);

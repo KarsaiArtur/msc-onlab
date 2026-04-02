@@ -7,6 +7,7 @@ public class AppInit : MonoBehaviour
     public TutorialObjectPresenter TutorialObjectPresenter { get; private set; }
     public TargetAreaPresenter TargetAreaPresenter { get; private set; }
     public TutorialTaskPresenter TutorialTaskPresenter { get; private set; }
+    public TutorialPresenter TutorialPresenter { get; private set; }
 
     void Awake()
     {
@@ -31,13 +32,21 @@ public class AppInit : MonoBehaviour
         var deletedTutorialObjectRepository = new Repository<TutorialObjectDto>();
         var deletedTargetAreaRepository = new Repository<TargetAreaDto>();
         var deletedTutorialTaskRepository = new Repository<TutorialTaskDto>();
-        var tutorialRepository = new Repository<TutorialData>();
+        var tutorialRepository = new Repository<TutorialDto>();
 
         //Services
         var newTutorialObjectService = new TutorialObjectService(tutorialObjectRepository, deletedTutorialObjectRepository);
         var newTutorialTaskService = new TutorialTaskService(tutorialTaskRepository, deletedTutorialTaskRepository);
         var newInteractiveObjectService = new InteractiveObjectService(tutorialObjectRepository, targetAreaRepository);
         var newTargetAreaService = new TargetAreaService(targetAreaRepository, deletedTargetAreaRepository);
+        var newTutorialService = new TutorialService(
+            tutorialTaskRepository,
+            deletedTutorialTaskRepository,
+            tutorialObjectRepository,
+            deletedTutorialObjectRepository,
+            targetAreaRepository,
+            deletedTargetAreaRepository
+        );
 
         //Usecases
         var newToggleGravityUsecase = new ToggleGravityUsecase(newTutorialObjectService);
@@ -73,6 +82,8 @@ public class AppInit : MonoBehaviour
         var newSetTutorialTaskNameUsecase = new SetTutorialTaskNameUsecase(newTutorialTaskService);
         var newSetTutorialTaskTagUsecase = new SetTutorialTaskTagUsecase(newTutorialTaskService);
         var newSetTutorialTaskDescriptionUsecase = new SetTutorialTaskDescriptionUsecase(newTutorialTaskService);
+        var newSaveTutorialUsecase = new SaveTutorialUsecase(newTutorialService);
+        var newSetTutorialUsecase = new SetTutorialUsecase(newTutorialService);
 
         //Presenters
         GameObject tutorialObjectPresenterObj = new GameObject("TutorialObjectPresenter");
@@ -121,6 +132,12 @@ public class AppInit : MonoBehaviour
             newSetTutorialTaskNameUsecase,
             newSetTutorialTaskTagUsecase,
             newSetTutorialTaskDescriptionUsecase
+        );
+        GameObject tutorialPresenterObj = new GameObject("TutorialPresenter");
+        TutorialPresenter = tutorialPresenterObj.AddComponent<TutorialPresenter>();
+        TutorialPresenter.SetUsecases(
+            newSaveTutorialUsecase,
+            newSetTutorialUsecase
         );
     }
 }

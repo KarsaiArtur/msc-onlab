@@ -174,7 +174,7 @@ public class TutorialObject : InteractiveObject
 
         ObjectManager.Instance.CreateTargetAreaFromData(new TargetAreaDto
         (
-            Guid.NewGuid().ToString(),
+            MongoIdGenerator.Generate(),
             new Vector3(transform.position.x + 0.5f, transform.position.y, transform.position.z),
             Quaternion.identity.eulerAngles,
             Vector3.one,
@@ -207,7 +207,7 @@ public class TutorialObject : InteractiveObject
 
     public void CreateTask()
     {
-        var newtaskId = Guid.NewGuid().ToString();
+        var newtaskId = MongoIdGenerator.Generate();
         TutorialObjectPresenter.SetTaskId(newtaskId);
         AppInit.Instance.TutorialTaskPresenter.CreateTutorialTask(newtaskId, id);
     }

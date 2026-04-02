@@ -25,6 +25,14 @@ public class IHTutorialDetailView : InfoHubView
     private IHTutorial selectedTutorial;
     private DateTime? serverLastModifiedAt;
 
+    public TutorialPresenter tutorialPresenter 
+    {
+        get
+        {
+            return AppInit.Instance.TutorialPresenter;
+        }
+    }
+
     void Awake()
     {
         tutorialNameField.onValueChanged.AddListener((value) =>
@@ -35,7 +43,10 @@ public class IHTutorialDetailView : InfoHubView
         createButton.onClick.AddListener(Save);
         versionWidget.SetUploadAction(UploadTutorial);
         versionWidget.SetUpdateAction(UpdateTutorial);
-        saveButton.onClick.AddListener(Save);
+        saveButton.onClick.AddListener(() =>
+        {
+            tutorialPresenter.SaveTutorial();
+        });
         exitButton.onClick.AddListener(Exit);
         saveAndExitButton.onClick.AddListener(SaveAndExit);
 

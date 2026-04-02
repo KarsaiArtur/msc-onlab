@@ -17,4 +17,16 @@ public class IHTutorial : IHViewElement
         this.description = description;
         this.tasks = tasks;
     }
+
+    public TutorialDto ToTutorialData()
+    {
+        return new TutorialDto
+        (
+            title,
+            description,
+            id,
+            lastModifiedAt,
+            spawnPosition
+        );
+    }
 }

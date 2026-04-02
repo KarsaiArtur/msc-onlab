@@ -38,7 +38,7 @@ public class ObjectManager : MonoBehaviour
 
         var objData = new TutorialObjectDto
         (
-            Guid.NewGuid().ToString(),
+            MongoIdGenerator.Generate(),
             tutorialObject.name,
             new Vector3(pos.x, camPos.y - 0.5f, pos.z),
             Quaternion.identity.eulerAngles,

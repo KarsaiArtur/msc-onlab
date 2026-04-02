@@ -2,10 +2,9 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class TargetAreaData: IData
+public class TargetAreaData
 {
-    public string id { get; }
-    public bool isEdited { get; set; }
+    public string _id { get; }
     public Vector3Data position;
     public Vector3Data rotation;
     public Vector3Data scale;
@@ -14,15 +13,14 @@ public class TargetAreaData: IData
     public bool isLocked;
     public DetectMode detectMode = DetectMode.DETECT_OBJECTS;
 
-    public TargetAreaData(string id, Vector3 position, Vector3 rotation, Vector3 scale, string taskID, string tagName, bool isLocked, bool isEdited = false)
+    public TargetAreaData(string id, Vector3 position, Vector3 rotation, Vector3 scale, string taskID, string tagName, bool isLocked)
     {
-        this.id = id;
+        this._id = id;
         this.position = new Vector3Data(position);
         this.rotation = new Vector3Data(rotation);
         this.scale = new Vector3Data(scale);
         this.taskId = taskID;
         this.tagName = tagName;
         this.isLocked = isLocked;
-        this.isEdited = isEdited;
     }
 }

@@ -51,8 +51,7 @@ public class TutorialObjectDto : IData
             isLocked,
             useGravity,
             holdableByPlayer,
-            phaseThrough,
-            isEdited
+            phaseThrough
         );
     }
 }

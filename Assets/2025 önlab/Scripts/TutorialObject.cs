@@ -217,6 +217,27 @@ public class TutorialObject : InteractiveObject
         EnableButtons(TutorialObjectPresenter.GetTutorialObjectById(id));
     }
 
+    public void DuplicateTutorialObject()
+    {
+        var tutorialObjectData = TutorialObjectPresenter.GetTutorialObjectById(id);
+        ObjectManager.Instance.CreateTutorialObjectFromData(new TutorialObjectDto
+        (
+            MongoIdGenerator.Generate(),
+            name + "_Copy",
+            transform.position + new Vector3(0.5f, 0, 0),
+            transform.rotation.eulerAngles,
+            transform.localScale,
+            null,
+            null,
+            tutorialObjectData.isLocked,
+            tutorialObjectData.useGravity,
+            tutorialObjectData.holdableByPlayer,
+            tutorialObjectData.phaseThrough,
+            true,
+            true
+        ));
+    }
+
     void EnableButtons(TutorialObjectDto tutorialObjectData)
     {
         createTaskButton.interactable = string.IsNullOrEmpty(tutorialObjectData.taskId);
@@ -226,6 +247,7 @@ public class TutorialObject : InteractiveObject
 
     private void SetGrabInteractableOptions(TutorialObjectDto tutorialObjectData)
     {
+        grabInteractable.isLocked = tutorialObjectData.isLocked;
         grabInteractable.useGravity = tutorialObjectData.useGravity;
         grabInteractable.phaseThrough = tutorialObjectData.phaseThrough;
         grabInteractable.holdableByPlayer = tutorialObjectData.holdableByPlayer;

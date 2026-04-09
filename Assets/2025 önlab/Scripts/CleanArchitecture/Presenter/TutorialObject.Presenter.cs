@@ -76,7 +76,10 @@ public class TutorialObjectPresenter : MonoBehaviour
     public void RemoveTutorialObject(string objectId)
     {
         string taskId = _getTutorialObjectUsecase.GetTutorialObjectById(objectId).taskId;
-        AppInit.Instance.TutorialTaskPresenter.RemoveTutorialTask(taskId);
+        if (taskId != null)
+        {
+            AppInit.Instance.TutorialTaskPresenter.RemoveTutorialTask(taskId);
+        }
         _removeTutorialObjectUsecase.RemoveTutorialObject(objectId);
     }
 

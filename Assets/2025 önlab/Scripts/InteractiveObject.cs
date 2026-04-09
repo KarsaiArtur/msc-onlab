@@ -57,6 +57,8 @@ public abstract class InteractiveObject : MonoBehaviour
 
             ui.transform.localPosition = new Vector3(0, 0.35f / transform.localScale.y, 0);
 
+            //ui.transform.localRotation = Quaternion.Euler(transform.rotation.eulerAngles.x, -transform.rotation.eulerAngles.y, -transform.rotation.eulerAngles.z);
+
             //ui.transform.rotation = Quaternion.LookRotation(ui.transform.position - Camera.main.transform.position);
         }
     }

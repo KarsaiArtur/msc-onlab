@@ -687,7 +687,7 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -1509,13 +1509,8 @@ MonoBehaviour:
   id: 
   color: {r: 0.11764707, g: 0.69803923, b: 0.7568628, a: 1}
   ui: {fileID: 2711521180814959889}
-  taskID: 
-  tagName: 
   grabInteractable: {fileID: 0}
-  isLocked: 0
   toggleLockImage: {fileID: 6129672864989991446}
-  objectsInside: 0
-  startingObjectsInside: 0
 --- !u!1 &8246621961101900549
 GameObject:
   m_ObjectHideFlags: 0

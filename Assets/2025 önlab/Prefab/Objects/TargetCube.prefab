@@ -1511,6 +1511,7 @@ MonoBehaviour:
   ui: {fileID: 2711521180814959889}
   grabInteractable: {fileID: 0}
   toggleLockImage: {fileID: 6129672864989991446}
+  childGameObject: {fileID: 4845419839928131366}
 --- !u!1 &8246621961101900549
 GameObject:
   m_ObjectHideFlags: 0

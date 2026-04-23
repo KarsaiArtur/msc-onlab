@@ -3855,6 +3855,7 @@ MonoBehaviour:
   ui: {fileID: 2711521180814959889}
   grabInteractable: {fileID: 0}
   toggleLockImage: {fileID: 7759889294348891230}
+  childGameObject: {fileID: 4845419839928131366}
   createTaskButton: {fileID: 1060360706104293534}
   createTargetAreaButton: {fileID: 2628286410301280459}
   toggleTargetAreasButton: {fileID: 2746680519990164871}

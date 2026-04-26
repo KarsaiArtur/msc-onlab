@@ -4,6 +4,7 @@ using System.Collections.Generic;
 public class TutorialTaskDto : IData
 {
     public string id { get; set; }
+    public string tutorialId { get; set; }
     public bool isEdited { get; set; }
     public bool isNew = false;
     public string objectId { get; set; }
@@ -17,9 +18,10 @@ public class TutorialTaskDto : IData
     public int startingObjectsInside { get; set; } = 0;
     public bool isCompleted { get; set; } = false;
 
-    public TutorialTaskDto(string id, string objectId, string title, string description, string tagName, int targetNumber, DetectMode detectMode, ObjectDetectMode objectDetectMode, bool isEdited = false, bool isNew = false)
+    public TutorialTaskDto(string id, string tutorialId, string objectId, string title, string description, string tagName, int targetNumber, DetectMode detectMode, ObjectDetectMode objectDetectMode, bool isEdited = false, bool isNew = false)
     {
         this.id = id;
+        this.tutorialId = tutorialId;
         this.objectId = objectId;
         this.title = title;
         this.description = description;
@@ -36,6 +38,7 @@ public class TutorialTaskDto : IData
         return new TutorialTaskData
         (
             id,
+            tutorialId,
             objectId,
             title,
             description,
@@ -43,6 +46,22 @@ public class TutorialTaskDto : IData
             targetNumber,
             detectMode,
             objectDetectMode
+        );
+    }
+
+    public static TutorialTaskDto FromData(TutorialTaskData data)
+    {
+        return new TutorialTaskDto
+        (
+            data._id,
+            data.tutorialId,
+            data.objectId,
+            data.title,
+            data.description,
+            data.tagName,
+            data.targetNumber,
+            data.detectMode,
+            data.objectDetectMode
         );
     }
 }

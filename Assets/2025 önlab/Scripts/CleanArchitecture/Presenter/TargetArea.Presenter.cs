@@ -107,6 +107,11 @@ public class TargetAreaPresenter : MonoBehaviour
         return _getTargetAreaUsecase.GetEditedTargetAreas();
     }
 
+    public void ClearTargetAreas()
+    {
+        _removeTargetAreaUsecase.ClearTargetAreas();
+    }
+
     //Add Listeners
     public void AddListenerOnSelectedChanged(Action<SelectedChangedEventArgs> listener)
     {

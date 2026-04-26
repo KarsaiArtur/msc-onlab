@@ -8,6 +8,7 @@ using UnityEngine.SceneManagement;
 
 public class TutorialPlayModeManager : MonoBehaviour
 {
+    private IHTutorial loadedTutorial = null;
     static private TutorialPlayModeManager instance;
     static public TutorialPlayModeManager Instance
     {
@@ -31,6 +32,15 @@ public class TutorialPlayModeManager : MonoBehaviour
             return AppInit.Instance.TargetAreaPresenter;
         }
     }
+    public TutorialPresenter Presenter
+    {
+        get
+        {
+            return AppInit.Instance.TutorialPresenter;
+        }
+    }
+
+    public bool IsInTutorialPlayMode => loadedTutorial != null;
     
     void Start()
     {
@@ -69,39 +79,52 @@ public class TutorialPlayModeManager : MonoBehaviour
         TutorialTaskPresenter.SetActiveTask();
     }
 
-    //********************************************************************************
-
-    public IHTutorial currentTutorial;
-    public bool isInPlayMode = false;
-    //public List<IHTask> incompletedTasks;
-    //public ObservableValue<bool> isCurrentTaskCompleted = new ObservableValue<bool>(false);
-    //public ObservableValue<bool> isTutorialCompleted = new ObservableValue<bool>(false);
-
-    public void LoadTutorial(IHTutorial tutorial)
+    public void StartTutorialPlayMode(IHTutorial tutorial)
     {
-        currentTutorial = tutorial;
-        //incompletedTasks = new List<IHTask>(currentTutorial.tasks);
-        isInPlayMode = true;
-        SceneManager.LoadScene("TutorialPlayMode");
-        SpawnPointManager.Instance.SetPositions(Camera.main.transform.localPosition, currentTutorial.spawnPosition);
+        SetLoadedTutorial(tutorial);
 
-        foreach (var task in currentTutorial.tasks)
+        SceneManager.sceneLoaded += OnTutorialPlayModeLoaded;
+        SceneManager.LoadScene("TutorialPlayMode");
+    }
+    
+    public void OnTutorialPlayModeLoaded(Scene scene, LoadSceneMode mode)
+    {
+        if (scene.name == "TutorialPlayMode")
         {
-            TutorialTaskPresenter.AddTutorialTask(task.ToData());
+            SpawnPointManager.Instance.SetPositions(Camera.main.transform.localPosition, loadedTutorial.spawnPosition);
+
+            foreach (var task in loadedTutorial.tasks)
+            {
+                TutorialTaskPresenter.AddTutorialTask(task.ToData());
+            }
+            
+            TutorialTaskPresenter.SetActiveTask();
+            Presenter.LoadTutorial(loadedTutorial.id);
         }
-        
-        TutorialTaskPresenter.SetActiveTask();
+    }
+
+    public void SetLoadedTutorial(IHTutorial tutorial)
+    {
+        loadedTutorial = tutorial;
     }
 
     public void ExitTutorial()
     {
-        isInPlayMode = false;
-        currentTutorial = null;
+        SetLoadedTutorial(null);
+        //currentTutorial = null;
         SceneManager.LoadScene("TutorialMakerHub");
         SpawnPointManager.Instance.SetPositions(Camera.main.transform.localPosition, new Vector3Data(Vector3.zero));
 
         TutorialTaskPresenter.ClearTutorialTasks();
+        ObjectManager.Instance.ClearAllObjects();
     }
+
+    //********************************************************************************
+
+    //public IHTutorial currentTutorial;
+    //public List<IHTask> incompletedTasks;
+    //public ObservableValue<bool> isCurrentTaskCompleted = new ObservableValue<bool>(false);
+    //public ObservableValue<bool> isTutorialCompleted = new ObservableValue<bool>(false);
 
     /*public void TaskDone()
     {

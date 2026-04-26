@@ -14,8 +14,8 @@ public class TutorialEditorManager : MonoBehaviour
             return instance;
         }
     }
-    public IHTutorial currentTutorial;
-    public bool isInTutorialEditor = false;
+    //public IHTutorial currentTutorial;
+    private IHTutorial loadedTutorial = null;
     private ObservableList<IHTask> tutorialTasks;
     public ObservableList<IHTask> TutorialTasks
     {
@@ -33,39 +33,69 @@ public class TutorialEditorManager : MonoBehaviour
             return AppInit.Instance.TutorialPresenter;
         }
     }
-
-    public void LoadTutorial(IHTutorial tutorial)
+    public TutorialTaskPresenter TutorialTaskPresenter
     {
-        currentTutorial = tutorial;
-        Presenter.SetTutorial(tutorial.ToTutorialData());
-        isInTutorialEditor = true;
-        SceneManager.LoadScene("TutorialEditor");
-        SpawnPointManager.Instance.SetPositions(Camera.main.transform.localPosition, currentTutorial.spawnPosition);
-
-        tutorialTasks = new ObservableList<IHTask>();
-        foreach (var task in currentTutorial.tasks ?? new List<IHTask>())
+        get
         {
-            tutorialTasks.Add(task);
+            return AppInit.Instance.TutorialTaskPresenter;
         }
+    }
+
+    public bool IsInTutorialEditor => loadedTutorial != null;
+
+    public void StartTutorialEditor(IHTutorial tutorial)
+    {
+        SetLoadedTutorial(tutorial);
+
+        SceneManager.sceneLoaded += OnTutorialEditorLoaded;
+        SceneManager.LoadScene("TutorialEditor");
+    }
+    
+    public void OnTutorialEditorLoaded(Scene scene, LoadSceneMode mode)
+    {
+        if (scene.name == "TutorialEditor")
+        {
+            SceneManager.sceneLoaded -= OnTutorialEditorLoaded;
+
+            SpawnPointManager.Instance.SetPositions(
+                Camera.main.transform.localPosition,
+                loadedTutorial.spawnPosition
+            );
+
+            foreach (var task in loadedTutorial.tasks)
+            {
+                TutorialTaskPresenter.AddTutorialTask(task.ToData());
+            }
+
+            Presenter.LoadTutorial(loadedTutorial.id);
+        }
+    }
+
+    public void SetLoadedTutorial(IHTutorial tutorial)
+    {
+        loadedTutorial = tutorial;
     }
 
     public void ExitTutorial()
     {
-        isInTutorialEditor = false;
-        currentTutorial = null;
+        SetLoadedTutorial(null);
+        //currentTutorial = null;
         SceneManager.LoadScene("TutorialMakerHub");
         SpawnPointManager.Instance.SetPositions(Camera.main.transform.localPosition, new Vector3Data(Vector3.zero));
+
+        TutorialTaskPresenter.ClearTutorialTasks();
+        ObjectManager.Instance.ClearAllObjects();
     }
 
-    public List<IHTask> GetAllTutorialTasks()
+    /*public List<IHTask> GetAllTutorialTasks()
     {
         return TutorialTasks;
-    }
+    }*/
 
-    public IHTutorial SaveTutorial()
+    /*public IHTutorial SaveTutorial()
     {
         currentTutorial.tutorialObjects = new List<TutorialObjectDto>();
-        /*foreach (var tutorialObject in ObjectManager.Instance.GetAllPlacedObjects())
+        foreach (var tutorialObject in ObjectManager.Instance.GetAllPlacedObjects())
         {
             currentTutorial.tutorialObjects.Add(tutorialObject.tutorialObject.ToData());
         }
@@ -84,14 +114,14 @@ public class TutorialEditorManager : MonoBehaviour
             }
         }
 
-        currentTutorial.tasks = tutorialTasks;*/
+        currentTutorial.tasks = tutorialTasks;
         return currentTutorial;
-    }
+    }*/
 
     public void SetSpawnPoint()
     {
         var position = Camera.main.transform.localPosition + GameObject.FindGameObjectWithTag("XRRig").transform.position;
-        currentTutorial.spawnPosition = new Vector3Data(position);
+        Presenter.GetTutorial().spawnPosition = new Vector3Data(position);
         ObjectManager.Instance.SetSpawnPointCube(position);
     }
 
@@ -102,8 +132,8 @@ public class TutorialEditorManager : MonoBehaviour
 
     public void AddTutorialTasksChangedAction(UnityAction action)
     {
-        TutorialTasks.RemoveAllListeners();
-        TutorialTasks.Changed += action;
+        //TutorialTasks.RemoveAllListeners();
+        //TutorialTasks.Changed += action;
     }
 
     /*public void MoveTaskUp(string taskID)

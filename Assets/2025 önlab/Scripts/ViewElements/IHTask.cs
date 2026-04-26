@@ -7,6 +7,7 @@ public class IHTask : IHViewElement
 {
     //public List<IHTaskStep> steps { get; set; } = new List<IHTaskStep>();
     public string id { get; set; }
+    public string tutorialId { get; set; }
     public string objectId { get; set; }
     public string title { get; set; }
     public string description { get; set; }
@@ -22,6 +23,7 @@ public class IHTask : IHViewElement
         return new TutorialTaskDto
         (
             id,
+            tutorialId,
             objectId,
             title,
             description,
@@ -33,15 +35,17 @@ public class IHTask : IHViewElement
         );
     }
 
-    public void FromData(TutorialTaskDto taskData)
+    public static IHTask FromData(TutorialTaskDto data)
     {
-        id = taskData.id;
-        objectId = taskData.objectId;
-        title = taskData.title;
-        description = taskData.description;
-        tagName = taskData.tagName;
-        targetNumber = taskData.targetNumber;
-        detectMode = taskData.detectMode;
-        objectDetectMode = taskData.objectDetectMode;
+        var tutorial = new IHTask();
+        tutorial.tutorialId = data.tutorialId;
+        tutorial.objectId = data.objectId;
+        tutorial.title = data.title;
+        tutorial.description = data.description;
+        tutorial.tagName = data.tagName;
+        tutorial.targetNumber = data.targetNumber;
+        tutorial.detectMode = data.detectMode;
+        tutorial.objectDetectMode = data.objectDetectMode;
+        return tutorial;
     }
 }

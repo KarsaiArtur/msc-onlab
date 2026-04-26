@@ -162,4 +162,15 @@ public class TutorialObjectService : ITutorialObjectService
     {
         return _repository.GetItemsByFilter(item => item.isEdited);
     }
+
+    public void ClearTutorialObjects()
+    {
+        _repository.ClearItems();
+    }
+
+    public void SetTutorialObjects(List<TutorialObjectDto> tutorialObjects)
+    {
+        _repository.ClearItems();
+        _repository.AddItems(tutorialObjects);
+    }
 }

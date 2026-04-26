@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -21,7 +22,7 @@ public class IHTutorialObjectPrefabRow : IHListViewRow
         }
     }
 
-    public override List<IHViewElement> GetElements()
+    public async override Task<List<IHViewElement>> GetElements()
     {
         return ObjectManager.Instance.GetAllTutorialObjects().ConvertAll(obj => obj as IHViewElement);
     }

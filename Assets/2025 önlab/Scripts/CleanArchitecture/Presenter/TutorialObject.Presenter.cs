@@ -143,6 +143,11 @@ public class TutorialObjectPresenter : MonoBehaviour
         return _getTutorialObjectUsecase.GetEditedTutorialObjects();
     }
 
+    public void ClearTutorialObjects()
+    {
+        _removeTutorialObjectUsecase.ClearTutorialObjects();
+    }
+
     //Add Listeners
     public void AddListenerOnGravityChanged(Action<GravityChangedEventArgs> listener)
     {

@@ -5,6 +5,7 @@ using UnityEngine;
 public class TutorialObjectData
 {
     public string _id { get; set; }
+    public string tutorialId { get; set; }
     public string name;
     public Vector3Data position;
     public Vector3Data rotation;
@@ -16,9 +17,10 @@ public class TutorialObjectData
     public bool holdableByPlayer;
     public bool phaseThrough;
 
-    public TutorialObjectData(string id, string name, Vector3 position, Vector3 rotation, Vector3 scale, string taskID, string tagName, bool isLocked, bool useGravity, bool holdableByPlayer, bool phaseThrough)
+    public TutorialObjectData(string id, string tutorialId, string name, Vector3 position, Vector3 rotation, Vector3 scale, string taskID, string tagName, bool isLocked, bool useGravity, bool holdableByPlayer, bool phaseThrough)
     {
         this._id = id;
+        this.tutorialId = tutorialId;
         this.name = name;
         this.position = new Vector3Data(position);
         this.rotation = new Vector3Data(rotation);

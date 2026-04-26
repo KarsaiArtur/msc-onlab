@@ -23,10 +23,8 @@ public class HttpService
     }
     private static string apiUrl = "http://localhost:3000/app/tutorial";
 
-    public async static Task<bool> SaveTutorial(UpdateTutorialRequest request)
+    public async static Task<bool> UploadTutorialZip(byte[] zipBytes)
     {
-        byte[] zipBytes = ZipBuilder.BuildZip(request);
-
         List<IMultipartFormSection> form = new List<IMultipartFormSection>
         {
             new MultipartFormFileSection(
@@ -54,16 +52,148 @@ public class HttpService
         return true;
     }
 
-    ///BUILT APK
-    String applicationPath = Application.persistentDataPath;
-    ///BUILT APK
-    //String applicationPath = Application.dataPath;
-        
+    public async static Task<List<TutorialData>> GetUploadedTutorials()
+    {
+        using UnityWebRequest req = UnityWebRequest.Get(apiUrl + "/get-tutorials");
 
-    /// <summary>
-    /// Backend API
-    /// </summary>
-    public List<IHTutorialList> LoadTutorialTitlesFromJson()
+        var operation = req.SendWebRequest();
+        while (!operation.isDone)
+            await Task.Yield();
+
+        if (req.result != UnityWebRequest.Result.Success)
+        {
+            Debug.LogError($"Download failed: {req.error}");
+            Debug.LogError(req.downloadHandler.text);
+            return null;
+        }
+
+        string json = req.downloadHandler.text;
+
+        return JsonConvert.DeserializeObject<List<TutorialData>>(json);
+    }
+
+    public async static Task<byte[]> DownloadTutorialZip(string tutorialId)
+    {
+        using UnityWebRequest req = UnityWebRequest.Get(apiUrl + $"/load/{tutorialId}");
+
+        var operation = req.SendWebRequest();
+        while (!operation.isDone)
+            await Task.Yield();
+
+        if (req.result != UnityWebRequest.Result.Success)
+        {
+            Debug.LogError($"Download failed: {req.error}");
+            Debug.LogError(req.downloadHandler.text);
+            return null;
+        }
+
+        return req.downloadHandler.data;
+    }
+
+    public static string SaveZipLocally(byte[] zipBytes, string tutorialId)
+    {
+        if (zipBytes == null || zipBytes.Length == 0)
+        {
+            Debug.LogError("ZIP is empty");
+            return null;
+        }
+
+        var fileName = tutorialId + ".zip";
+
+        var savesPath = Path.Combine(applicationPath, "saves");
+
+        if (!Directory.Exists(savesPath))
+            Directory.CreateDirectory(savesPath);
+
+        string fullPath = Path.Combine(savesPath, fileName);
+
+        File.WriteAllBytes(fullPath, zipBytes);
+
+        Debug.Log($"ZIP saved to: {fullPath}");
+
+        return fullPath;
+    }
+
+    public List<TutorialData> GetAllLocalSavedTutorials()
+    {
+        string savesPath = Path.Combine(applicationPath, "saves");
+
+        List<TutorialData> tutorials = new List<TutorialData>();
+
+        if (!Directory.Exists(savesPath))
+            return tutorials;
+
+        foreach (string zipFilePath in Directory.GetFiles(savesPath, "*.zip"))
+        {
+            try
+            {
+                using (FileStream zipStream = new FileStream(zipFilePath, FileMode.Open))
+                using (ZipArchive archive = new ZipArchive(zipStream, ZipArchiveMode.Read))
+                {
+                    ZipArchiveEntry jsonEntry = archive.Entries
+                        .FirstOrDefault(e => Path.GetFileName(e.FullName).Equals("tutorial.json", StringComparison.OrdinalIgnoreCase));
+
+                    if (jsonEntry == null)
+                        continue;
+
+                    using (StreamReader reader = new StreamReader(jsonEntry.Open()))
+                    {
+                        string json = reader.ReadToEnd();
+
+                        TutorialData tutorial = JsonConvert.DeserializeObject<TutorialData>(json);
+
+                        if (tutorial != null)
+                            tutorials.Add(tutorial);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Debug.LogError($"Nem sikerült beolvasni a ZIP-et: {zipFilePath}\n{ex}");
+            }
+        }
+
+        return tutorials;
+    }
+
+    public static LocalTutorialBundleDto LoadLocalTutorialZip(string tutorialId)
+    {
+        string savesPath = Path.Combine(applicationPath, "saves");
+        string zipPath = Path.Combine(savesPath, $"{tutorialId}.zip");
+
+        if (!File.Exists(zipPath))
+        {
+            Debug.LogError($"ZIP nem található: {zipPath}");
+            return null;
+        }
+
+        try
+        {
+            byte[] zipBytes = File.ReadAllBytes(zipPath);
+
+            var parsed = ZipService.ParseZip(zipBytes);
+
+            return new LocalTutorialBundleDto
+            {
+                tutorial = parsed.tutorial as TutorialData,
+                tutorialObjects = parsed.tutorialObjects as List<TutorialObjectData> ?? new List<TutorialObjectData>(),
+                tutorialTasks = parsed.tutorialTasks as List<TutorialTaskData> ?? new List<TutorialTaskData>(),
+                targetAreas = parsed.targetAreas as List<TargetAreaData> ?? new List<TargetAreaData>()
+            };
+        }
+        catch (Exception ex)
+        {
+            Debug.LogError($"Hiba a ZIP beolvasásakor: {zipPath}\n{ex}");
+            return null;
+        }
+    }
+
+    static String applicationPath = Application.persistentDataPath;
+    //String applicationPath = Application.dataPath;
+
+    //*******************************************************
+    ///RÉGI
+    /*public List<IHTutorialList> LoadTutorialTitlesFromJson()
     {
         string path = Path.Combine(applicationPath, $"JSON/tutorials.json");
 
@@ -82,10 +212,7 @@ public class HttpService
             return new();
         }
     }
-
-    /// <summary>
-    /// Backend API
-    /// </summary>
+   
     public void SaveTutorialsToJson(List<IHTutorialList> tutorials)
     {
         string path = Path.Combine(applicationPath, $"JSON/tutorials.json");
@@ -104,9 +231,9 @@ public class HttpService
         string json = JsonConvert.SerializeObject(getTutorials, Formatting.Indented);
 
         File.WriteAllText(path, json);
-    }
+    } */
 
-    public List<IHTutorialList> LoadTutorials()
+    /*public List<IHTutorialList> LoadTutorials()
     {
         var tutorials = LoadTutorialTitlesFromJson();
 
@@ -134,7 +261,7 @@ public class HttpService
         }
 
         return tutorials;
-    }
+    }*/
 
     /// <summary>
     /// Backend API
@@ -158,7 +285,7 @@ public class HttpService
         }
     }
 
-    public void SaveTutorial(IHTutorial tutorial)
+    /*public void SaveTutorial(IHTutorial tutorial)
     {
         var tutorials = LoadTutorialTitlesFromJson();
 
@@ -187,7 +314,7 @@ public class HttpService
         SaveTutorialsToJson(tutorials);
 
         return tutorial;
-    }
+    } */
 
     /// <summary>
     /// Backend API
@@ -234,7 +361,7 @@ public class HttpService
 
         if (string.IsNullOrWhiteSpace(tutorial.id) || tutorial.id.Length != 24)
         {
-            tutorial.id = GenerateObjectId();
+            //tutorial.id = GenerateObjectId();
         }
 
         if (!Directory.Exists(savesPath))
@@ -263,7 +390,7 @@ public class HttpService
         return tutorial;
     }
 
-    public List<IHTutorial> GetAllLocalSavedTutorials()
+    /*public List<IHTutorial> GetAllLocalSavedTutorials()
     {
         string savesPath = Path.Combine(applicationPath, "saves");
 
@@ -303,12 +430,5 @@ public class HttpService
         }
 
         return tutorials;
-    }
-
-    private string GenerateObjectId()
-    {
-        byte[] bytes = new byte[12];
-        System.Security.Cryptography.RandomNumberGenerator.Fill(bytes);
-        return BitConverter.ToString(bytes).Replace("-", "").ToLower();
-    }
+    }*/
 }

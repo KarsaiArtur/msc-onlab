@@ -279,55 +279,6 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 15280145}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &331177254
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 331177256}
-  - component: {fileID: 331177255}
-  m_Layer: 0
-  m_Name: ObjectManager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &331177255
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 331177254}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f56a177049f1f204c863e6c85b9e1ea0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  tutorialObjectPrefabs:
-  - {fileID: 1230596069859661697, guid: 63e134dee1671e84fb93dc907ed658a4, type: 3}
-  targetAreaPrefab: {fileID: 4385401737501480899, guid: f8d6e867be0c5594bb158a9981985185,
-    type: 3}
-  spawnPointCube: {fileID: 1287381651}
---- !u!4 &331177256
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 331177254}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.7582308, y: 0.662179, z: 0.38372877}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &393717914 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 785704527295595674, guid: a0df80050f8442e45b2d47e74c66f156,
@@ -1216,7 +1167,7 @@ GameObject:
   - component: {fileID: 1287381652}
   m_Layer: 0
   m_Name: Spawn Point Cube
-  m_TagString: Untagged
+  m_TagString: SpawnPointCube
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1936,5 +1887,4 @@ SceneRoots:
   - {fileID: 1641947388}
   - {fileID: 1031720657}
   - {fileID: 565003976}
-  - {fileID: 331177256}
   - {fileID: 1287381655}

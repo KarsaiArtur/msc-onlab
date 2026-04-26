@@ -22,4 +22,6 @@ public interface ITutorialObjectService
     GetSelectedTutorialObjectDto GetSelectedTutorialObject();
     void SetTutorialObjectTransform(string objectId, Vector3 position, Vector3 rotation, Vector3 scale);
     List<TutorialObjectDto> GetEditedTutorialObjects();
+    void ClearTutorialObjects();
+    void SetTutorialObjects(List<TutorialObjectDto> tutorialObjects);
 }

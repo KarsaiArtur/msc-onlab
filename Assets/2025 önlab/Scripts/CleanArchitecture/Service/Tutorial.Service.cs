@@ -1,5 +1,7 @@
 
+using System.Collections.Generic;
 using System.Linq;
+using UnityEngine;
 
 public class TutorialService : ITutorialService
 {
@@ -11,7 +13,8 @@ public class TutorialService : ITutorialService
     private Repository<TargetAreaDto> _targetAreasRepository;
     private Repository<TargetAreaDto> _deletedTargetAreasRepository;
 
-    public TutorialService(
+    public TutorialService
+    (
         Repository<TutorialTaskDto> tutorialTaskRepository,
         Repository<TutorialTaskDto> deletedTutorialTasksRepository,
         Repository<TutorialObjectDto> tutorialObjectsRepository,
@@ -33,7 +36,34 @@ public class TutorialService : ITutorialService
         this.tutorial = tutorial;
     }
 
-    public async void SaveTutorial()
+    public async void SaveTutorial(List<TutorialObjectDto> tutorialObjects, List<TutorialTaskDto> tutorialTasks, List<TargetAreaDto> targetAreas)
+    {
+        var tutorialObjectDatas = tutorialObjects.Select(obj => obj.ToData()).ToList();
+        var targetAreaDatas = targetAreas.Select(obj => obj.ToData()).ToList();
+        var tutorialTaskDatas = tutorialTasks.Select(obj => obj.ToData()).ToList();
+        var tutorial = this.tutorial;
+
+        var tutorialZip = ZipService.BuildZip(new ZipService.BuildZipRequest
+        {
+            tutorial = tutorial.ToData(),
+            tutorialObjects = tutorialObjectDatas,
+            targetAreas = targetAreaDatas,
+            tutorialTasks = tutorialTaskDatas
+        });
+
+        HttpService.SaveZipLocally(tutorialZip, tutorial.id);
+    }
+
+    public LocalTutorialBundleDto LoadTutorial(string tutorialId)
+    {
+        var result = HttpService.LoadLocalTutorialZip(tutorialId);
+        
+        tutorial = TutorialDto.FromData(result.tutorial);
+
+        return result;
+    }
+
+    /*public async void UploadTutorial()
     {
         var tutorialObjects = _tutorialObjectsRepository.GetItems().Select(obj => obj.ToData()).ToList();
         var targetAreas = _targetAreasRepository.GetItems().Select(obj => obj.ToData()).ToList();
@@ -59,12 +89,19 @@ public class TutorialService : ITutorialService
             removedTutorialTasks = deletedTutorialTasks
         };
 
-        await HttpService.SaveTutorial(new UpdateTutorialRequest
+        var tutorialZip = ZipService.BuildZip(new UpdateTutorialRequest
         {
             tutorial = tutorial.ToData(),
             tutorialObjects = updatedTutorialObjectsDto,
             targetAreas = updatedTargetAreasDto,
             tutorialTasks = updatedTutorialTasksDto
         });
+
+        HttpService.SaveZipLocally(tutorialZip, tutorial.id);
+    }*/
+
+    public TutorialDto GetTutorial()
+    {
+        return tutorial;
     }
 }

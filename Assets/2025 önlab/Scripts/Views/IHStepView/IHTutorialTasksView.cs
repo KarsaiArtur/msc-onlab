@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Rendering.Universal.Internal;
@@ -193,8 +194,9 @@ public class IHTutorialTasksView : IHStepView
         }
     }*/
     
-    public override List<IHViewElement> GetElements()
+    public override async Task<List<IHViewElement>> GetElements()
     {
-        return TutorialPlayModeManager.Instance.currentTutorial.tasks.Cast<IHViewElement>().ToList();
+        //return TutorialPlayModeManager.Instance.currentTutorial.tasks.Cast<IHViewElement>().ToList();
+        return TutorialTaskPresenter.GetAllTutorialTasks().Cast<IHViewElement>().ToList();
     }
 }

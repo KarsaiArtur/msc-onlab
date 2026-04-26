@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -38,7 +39,7 @@ public class IHTutorialTaskRow : IHListViewRow
         }
     }
 
-    public override List<IHViewElement> GetElements()
+    public async override Task<List<IHViewElement>> GetElements()
     {
         var tasks = Presenter.GetAllTutorialTasks();
         return tasks.Select((obj, index) => IHTutorialTaskList.fromData(obj, index == tasks.Count - 1, index == 0) as IHViewElement).ToList();

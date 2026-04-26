@@ -5,6 +5,7 @@ using UnityEngine;
 public class TutorialObjectDto : IData
 {
     public string id { get; set; }
+    public string tutorialId;
     public bool isEdited { get; set; }
     public bool isNew = false;
     public string name;
@@ -20,9 +21,10 @@ public class TutorialObjectDto : IData
     public bool isSelected;
     public bool showTargetAreas;
 
-    public TutorialObjectDto(string id, string name, Vector3 position, Vector3 rotation, Vector3 scale, string taskID, string tagName, bool isLocked, bool useGravity, bool holdableByPlayer, bool phaseThrough, bool isEdited = false, bool isNew = false)
+    public TutorialObjectDto(string id, string tutorialId, string name, Vector3 position, Vector3 rotation, Vector3 scale, string taskID, string tagName, bool isLocked, bool useGravity, bool holdableByPlayer, bool phaseThrough, bool isEdited = false, bool isNew = false)
     {
         this.id = id;
+        this.tutorialId = tutorialId;
         this.name = name;
         this.position = new Vector3Data(position);
         this.rotation = new Vector3Data(rotation);
@@ -42,6 +44,7 @@ public class TutorialObjectDto : IData
         return new TutorialObjectData
         (
             id,
+            tutorialId,
             name,
             position.ToVector3(),
             rotation.ToVector3(),
@@ -52,6 +55,25 @@ public class TutorialObjectDto : IData
             useGravity,
             holdableByPlayer,
             phaseThrough
+        );
+    }
+
+    public static TutorialObjectDto FromData(TutorialObjectData data)
+    {
+        return new TutorialObjectDto
+        (
+            data._id,
+            data.tutorialId,
+            data.name,
+            data.position.ToVector3(),
+            data.rotation.ToVector3(),
+            data.scale.ToVector3(),
+            data.taskId,
+            data.tagName,
+            data.isLocked,
+            data.useGravity,
+            data.holdableByPlayer,
+            data.phaseThrough
         );
     }
 }

@@ -101,6 +101,11 @@ public class TargetAreaService : ITargetAreaService
         return _repository.GetItemById(id);
     }
 
+    public List<TargetAreaDto> GetAllTargetAreas()
+    {
+        return _repository.GetItems();
+    }
+
     public void SetStartingObjectsInside(string objectId)
     {
         var targetArea = _repository.GetItemById(objectId);
@@ -138,5 +143,16 @@ public class TargetAreaService : ITargetAreaService
     {
         var editedTargetAreas = _repository.GetItemsByFilter(item => item.isEdited == true).ToArray();
         return new List<TargetAreaDto>(editedTargetAreas);
+    }
+
+    public void ClearTargetAreas()
+    {
+        _repository.ClearItems();
+    }
+
+    public void SetTargetAreas(List<TargetAreaDto> targetAreas)
+    {
+        _repository.ClearItems();
+        _repository.AddItems(targetAreas);
     }
 }

@@ -53,11 +53,12 @@ public class TutorialTaskPresenter : MonoBehaviour
         _setTutorialTaskDescriptionUsecase = setTutorialTaskDescriptionUsecase;
     }
 
-    public void CreateTutorialTask(string taskId, string objectId)
+    public void CreateTutorialTask(string taskId, string objectId, string tutorialId)
     {
         var tutorialTask = new TutorialTaskDto
         (
             taskId,
+            tutorialId,
             objectId,
             DateTime.Now.ToString(),
             "Task Description",

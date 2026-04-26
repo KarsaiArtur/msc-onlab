@@ -1205,11 +1205,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 775a2d34d4980f041a76e4699f0d2b1f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  currentTutorial:
-    spawnPosition:
-      x: 0
-      y: 0
-      z: 0
   isInTutorialEditor: 0
 --- !u!4 &1045716655
 Transform:
@@ -1218,6 +1213,68 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1045716653}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 1.7582308, y: 0.662179, z: 0.38372877}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1276635385
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1276635388}
+  - component: {fileID: 1276635387}
+  - component: {fileID: 1276635386}
+  m_Layer: 0
+  m_Name: ObjectManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1276635386
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1276635385}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d84adc1622094a29b4ac495436769e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: glTFast::GLTFast.DontDestroyOnLoad
+--- !u!114 &1276635387
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1276635385}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f56a177049f1f204c863e6c85b9e1ea0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  tutorialObjectPrefabs:
+  - {fileID: 1230596069859661697, guid: 63e134dee1671e84fb93dc907ed658a4, type: 3}
+  targetAreaPrefab: {fileID: 4385401737501480899, guid: f8d6e867be0c5594bb158a9981985185,
+    type: 3}
+  spawnPointCube: {fileID: 0}
+--- !u!4 &1276635388
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1276635385}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 1.7582308, y: 0.662179, z: 0.38372877}
@@ -1830,11 +1887,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b948fa26b480e64f9adf99336f10478, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  currentTutorial:
-    spawnPosition:
-      x: 0
-      y: 0
-      z: 0
   isInPlayMode: 0
 --- !u!4 &1868216030
 Transform:
@@ -2443,3 +2495,4 @@ SceneRoots:
   - {fileID: 7714827641154427037}
   - {fileID: 525335778}
   - {fileID: 953446300}
+  - {fileID: 1276635388}

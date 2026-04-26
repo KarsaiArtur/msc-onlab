@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
@@ -69,9 +70,9 @@ public class IHListView : InfoHubView
         }
     }
     
-    public override List<IHViewElement> GetElements()
+    public override async Task<List<IHViewElement>> GetElements()
     {
-        return rowPrefab.GetElements();
+        return await rowPrefab.GetElements();
     }
 
     public void ScrollToElement(int index)

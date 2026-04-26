@@ -4,6 +4,7 @@ using System.Collections.Generic;
 public class TutorialTaskData
 {
     public string _id { get; set; }
+    public string tutorialId { get; set; }
     public string objectId { get; set; }
     public string title { get; set; }
     public string description { get; set; }
@@ -12,9 +13,10 @@ public class TutorialTaskData
     public DetectMode detectMode { get; set; } = DetectMode.DETECT_OBJECTS;
     public ObjectDetectMode objectDetectMode { get; set; } = ObjectDetectMode.PUT_IN_OBJECTS;
 
-    public TutorialTaskData(string id, string objectId, string title, string description, string tagName, int targetNumber, DetectMode detectMode, ObjectDetectMode objectDetectMode)
+    public TutorialTaskData(string id, string tutorialId, string objectId, string title, string description, string tagName, int targetNumber, DetectMode detectMode, ObjectDetectMode objectDetectMode)
     {
         this._id = id;
+        this.tutorialId = tutorialId;
         this.objectId = objectId;
         this.title = title;
         this.description = description;

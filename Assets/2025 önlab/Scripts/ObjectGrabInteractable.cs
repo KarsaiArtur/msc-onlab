@@ -98,7 +98,7 @@ public class ObjectGrabInteractable : UnityEngine.XR.Interaction.Toolkit.Interac
 
 
 
-        if (TutorialPlayModeManager.Instance.isInPlayMode && !isLocked)
+        if (TutorialPlayModeManager.Instance.IsInTutorialPlayMode && !isLocked)
         {
             interactionLayers = holdableByPlayer ? InteractionLayerMask.GetMask("InteractiveObject") : InteractionLayerMask.GetMask("Nothing");
         }
@@ -132,7 +132,7 @@ public class ObjectGrabInteractable : UnityEngine.XR.Interaction.Toolkit.Interac
             }
             yRotation = transform.rotation.eulerAngles.y;
 
-            if (TutorialEditorManager.Instance.isInTutorialEditor)
+            if (TutorialEditorManager.Instance.IsInTutorialEditor)
             {
                 tutorialObject.OnGrab();
                 GameObject.FindGameObjectWithTag("SelectTransformGizmo").GetComponent<SelectTransformGizmo>().DisableRuntimeTransformGameObj();

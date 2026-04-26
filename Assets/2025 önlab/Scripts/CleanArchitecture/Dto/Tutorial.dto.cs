@@ -17,6 +17,18 @@ public class TutorialDto : IData
         this.lastModifiedAt = lastModifiedAt;
         this.spawnPosition = spawnPosition;
     }
+
+    public static TutorialDto FromData(TutorialData data)
+    {
+        return new TutorialDto
+        (
+            data.title,
+            data.description,
+            data._id,
+            data.lastModifiedAt,
+            data.spawnPosition
+        );
+    }
     
     public TutorialData ToData()
     {

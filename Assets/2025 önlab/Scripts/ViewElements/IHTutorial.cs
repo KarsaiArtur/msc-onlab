@@ -29,4 +29,13 @@ public class IHTutorial : IHViewElement
             spawnPosition
         );
     }
+
+    public static IHTutorial FromData(TutorialDto data)
+    {
+        var tutorial = new IHTutorial(data.title, data.description, new List<IHTask>());
+        tutorial.id = data.id;
+        tutorial.lastModifiedAt = data.lastModifiedAt;
+        tutorial.spawnPosition = data.spawnPosition;
+        return tutorial;
+    }
 }

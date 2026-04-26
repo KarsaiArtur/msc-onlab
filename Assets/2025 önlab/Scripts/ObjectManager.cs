@@ -1,37 +1,84 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class ObjectManager : MonoBehaviour
 {
     TutorialObjectPresenter tutorialObjectPresenter;
     TargetAreaPresenter targetAreaPresenter;
+    TutorialPresenter tutorialPresenter;
+    TutorialTaskPresenter tutorialTaskPresenter;
 
-    private void Start()
+    private void Awake()
     {
         instance = this;
 
         tutorialObjectPresenter = AppInit.Instance.TutorialObjectPresenter;
         targetAreaPresenter = AppInit.Instance.TargetAreaPresenter;
-        //tutorialObjectPresenter.AddListenerOnTargetAreaCreated(CreateNewTargetArea);
+        tutorialPresenter = AppInit.Instance.TutorialPresenter;
+        tutorialTaskPresenter = AppInit.Instance.TutorialTaskPresenter;
 
         IHTutorialObjects = tutorialObjectPrefabs.ConvertAll(t => new IHTutorialObject { tutorialObject = t });
 
+        tutorialPresenter.AddListenerOnTutorialLoaded(OnTutorialLoaded);
+        
+        //tutorialObjectPresenter.AddListenerOnTargetAreaCreated(CreateNewTargetArea);
+
+        /*IHTutorial currentTutorial = IHTutorial.FromData(tutorialPresenter.GetTutorial());
+        var tutorialTasks = tutorialTaskPresenter.GetAllTutorialTasks();
+        var iHTasks = tutorialTasks.ConvertAll(t => IHTask.FromData(t));
+
         if (TutorialEditorManager.Instance.isInTutorialEditor)
         {
-            SpawnObjects(TutorialEditorManager.Instance.currentTutorial, TutorialEditorManager.Instance.GetAllTutorialTasks());
-            var spawnPosition = TutorialEditorManager.Instance.currentTutorial.spawnPosition;
+            //SpawnObjects(TutorialEditorManager.Instance.currentTutorial, TutorialEditorManager.Instance.GetAllTutorialTasks());
+            SpawnObjects(currentTutorial, iHTasks);
+            var spawnPosition = currentTutorial.spawnPosition;
             SetSpawnPointCube(new Vector3(spawnPosition.x, spawnPointCube.transform.position.y, spawnPosition.z));
         }
         else if (TutorialPlayModeManager.Instance.isInPlayMode)
         {
-            SpawnObjects(TutorialPlayModeManager.Instance.currentTutorial, TutorialPlayModeManager.Instance.currentTutorial.tasks);
+            SpawnObjects(currentTutorial, iHTasks);
             //TutorialPlayModeManager.Instance.SubscribeToTargetAreaEvents();
+        }*/
+    }
+
+    public void OnTutorialLoaded(TutorialLoadedEventArgs args)
+    {
+        //spawnPointCube = GameObject.FindWithTag("SpawnPointCube");
+        var tutorialObjects = args.tutorialObjects;
+        var targetAreas = args.targetAreas;
+        //var tutorialTasks = args.tutorialTasks.ConvertAll(t => IHTask.FromData(t));
+        var tutorial = IHTutorial.FromData(args.tutorial);
+
+        if (TutorialEditorManager.Instance.IsInTutorialEditor)
+        {
+            SpawnObjects(tutorialObjects, targetAreas);
+
+            var spawnPosition = tutorial.spawnPosition;
+            //SetSpawnPointCube(new Vector3(spawnPosition.x, spawnPointCube.transform.position.y, spawnPosition.z));
+        }
+        else if (TutorialPlayModeManager.Instance.IsInTutorialPlayMode)
+        {
+            SpawnObjects(tutorialObjects, targetAreas);
+        }
+    }
+
+    public void SpawnObjects(List<TutorialObjectDto> tutorialObjects, List<TargetAreaDto> targetAreas)
+    {
+        foreach (var obj in tutorialObjects)
+        {
+            CreateTutorialObjectFromData(obj);
+        }
+        foreach (var obj in targetAreas)
+        {
+            CreateTargetAreaFromData(obj);
         }
     }
 
     public void CreateNewObject(TutorialObject tutorialObject)
     {
+        var tutorialId = tutorialPresenter.GetTutorial().id;
         Vector3 camPos = Camera.main.transform.position;
         var camDir = Camera.main.transform.forward;
         var pos = camPos + camDir;
@@ -39,6 +86,7 @@ public class ObjectManager : MonoBehaviour
         var objData = new TutorialObjectDto
         (
             MongoIdGenerator.Generate(),
+            tutorialId,
             tutorialObject.name,
             new Vector3(pos.x, camPos.y - 0.5f, pos.z),
             Quaternion.identity.eulerAngles,
@@ -90,6 +138,12 @@ public class ObjectManager : MonoBehaviour
         targetArea.SetStartingObjectsInside();
     }
 
+    public void ClearAllObjects()
+    {
+        tutorialObjectPresenter.ClearTutorialObjects();
+        targetAreaPresenter.ClearTargetAreas();
+    }
+
     //********************************************************************************
     [SerializeField] List<TutorialObject> tutorialObjectPrefabs;
     [SerializeField] public TargetArea targetAreaPrefab;
@@ -119,7 +173,7 @@ public class ObjectManager : MonoBehaviour
         spawnPointCube.transform.position = new Vector3(position.x, spawnPointCube.transform.position.y, position.z);
     }
 
-    private void SpawnObjects(IHTutorial currentTutorial, List<IHTask> tasks)
+    /*private void SpawnObjects(IHTutorial currentTutorial, List<IHTask> tasks)
     {
         if (currentTutorial.tutorialObjects != null)
         {
@@ -138,5 +192,5 @@ public class ObjectManager : MonoBehaviour
                 }
             }
         }
-    }
+    }*/
 }

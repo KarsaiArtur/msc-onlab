@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -36,7 +37,7 @@ public class IHPlacedTutorialObjectRow : IHListViewRow
         }
     }
 
-    public override List<IHViewElement> GetElements()
+    public async override Task<List<IHViewElement>> GetElements()
     {
         return Presenter.GetAllTutorialObjects().ConvertAll(obj => IHTutorialObjectList.fromData(obj) as IHViewElement);
     }
@@ -70,10 +71,10 @@ public class IHPlacedTutorialObjectRow : IHListViewRow
         SetSelectedFrame(selectedId);
     }
 
-    private void RebuildView(EventArgs args)
+    private async void RebuildView(EventArgs args)
     {
         var infoHub = GetComponentInParent<InfoHub>();
-        infoHub?.ReBuildView();
+        await infoHub?.ReBuildView();
     }
 
     private void ScrollToElement(int selectedIndex)

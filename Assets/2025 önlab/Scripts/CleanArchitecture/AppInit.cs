@@ -32,7 +32,8 @@ public class AppInit : MonoBehaviour
         var deletedTutorialObjectRepository = new Repository<TutorialObjectDto>();
         var deletedTargetAreaRepository = new Repository<TargetAreaDto>();
         var deletedTutorialTaskRepository = new Repository<TutorialTaskDto>();
-        var tutorialRepository = new Repository<TutorialDto>();
+        var tutorialLocalRepository = new Repository<TutorialDto>();
+        var tutorialUploadedRepository = new Repository<TutorialDto>();
 
         //Services
         var newTutorialObjectService = new TutorialObjectService(tutorialObjectRepository, deletedTutorialObjectRepository);
@@ -47,6 +48,7 @@ public class AppInit : MonoBehaviour
             targetAreaRepository,
             deletedTargetAreaRepository
         );
+        var newTutorialListService = new TutorialListService(tutorialLocalRepository, tutorialUploadedRepository);
 
         //Usecases
         var newToggleGravityUsecase = new ToggleGravityUsecase(newTutorialObjectService);
@@ -82,13 +84,16 @@ public class AppInit : MonoBehaviour
         var newSetTutorialTaskNameUsecase = new SetTutorialTaskNameUsecase(newTutorialTaskService);
         var newSetTutorialTaskTagUsecase = new SetTutorialTaskTagUsecase(newTutorialTaskService);
         var newSetTutorialTaskDescriptionUsecase = new SetTutorialTaskDescriptionUsecase(newTutorialTaskService);
-        var newSaveTutorialUsecase = new SaveTutorialUsecase(newTutorialService);
+        var newSaveTutorialUsecase = new SaveTutorialUsecase(newTutorialService, newTutorialTaskService, newTutorialObjectService, newTargetAreaService);
+        var newLoadTutorialUsecase = new LoadTutorialUsecase(newTutorialService, newTutorialTaskService, newTutorialObjectService, newTargetAreaService);
         var newSetTutorialUsecase = new SetTutorialUsecase(newTutorialService);
+        var newGetTutorialUsecase = new GetTutorialUsecase(newTutorialService, newTutorialListService);
 
         //Presenters
         GameObject tutorialObjectPresenterObj = new GameObject("TutorialObjectPresenter");
         TutorialObjectPresenter = tutorialObjectPresenterObj.AddComponent<TutorialObjectPresenter>();
-        TutorialObjectPresenter.SetUsecases(
+        TutorialObjectPresenter.SetUsecases
+        (
             newToggleGravityUsecase,
             newPhaseThroughUsecase,
             newSelectInteractiveObjectUsecase,
@@ -105,7 +110,8 @@ public class AppInit : MonoBehaviour
         );
         GameObject targetAreaPresenterObj = new GameObject("TargetAreaPresenter");
         TargetAreaPresenter = targetAreaPresenterObj.AddComponent<TargetAreaPresenter>();
-        TargetAreaPresenter.SetUsecases(
+        TargetAreaPresenter.SetUsecases
+        (
             newSelectInteractiveObjectUsecase,
             newAddTargetAreaUsecase,
             newRemoveTargetAreaUsecase,
@@ -118,7 +124,8 @@ public class AppInit : MonoBehaviour
         );
         GameObject tutorialTaskPresenterObj = new GameObject("TutorialTaskPresenter");
         TutorialTaskPresenter = tutorialTaskPresenterObj.AddComponent<TutorialTaskPresenter>();
-        TutorialTaskPresenter.SetUsecases(
+        TutorialTaskPresenter.SetUsecases
+        (
             newAddTutorialTaskUsecase,
             newRemoveTutorialTaskUsecase,
             newMoveTutorialTaskUsecase,
@@ -135,9 +142,12 @@ public class AppInit : MonoBehaviour
         );
         GameObject tutorialPresenterObj = new GameObject("TutorialPresenter");
         TutorialPresenter = tutorialPresenterObj.AddComponent<TutorialPresenter>();
-        TutorialPresenter.SetUsecases(
+        TutorialPresenter.SetUsecases
+        (
             newSaveTutorialUsecase,
-            newSetTutorialUsecase
+            newSetTutorialUsecase,
+            newGetTutorialUsecase,
+            newLoadTutorialUsecase
         );
     }
 }

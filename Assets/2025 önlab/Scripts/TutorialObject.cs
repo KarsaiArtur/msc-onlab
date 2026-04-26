@@ -19,6 +19,13 @@ public class TutorialObject : InteractiveObject
             return AppInit.Instance.TutorialTaskPresenter;
         }
     }
+    public TutorialPresenter TutorialPresenter
+    {
+        get
+        {
+            return AppInit.Instance.TutorialPresenter;
+        }
+    }
     [SerializeField] Button createTaskButton;
     [SerializeField] Button createTargetAreaButton;
     [SerializeField] Button toggleTargetAreasButton;
@@ -171,10 +178,12 @@ public class TutorialObject : InteractiveObject
     public void CreateTargetArea()
     {
         var tutorialObjectData = TutorialObjectPresenter.GetTutorialObjectById(id);
+        var tutorialId = TutorialPresenter.GetTutorial().id;
 
         ObjectManager.Instance.CreateTargetAreaFromData(new TargetAreaDto
         (
             MongoIdGenerator.Generate(),
+            tutorialId,
             new Vector3(transform.position.x + 0.5f, transform.position.y, transform.position.z),
             Quaternion.identity.eulerAngles,
             Vector3.one,
@@ -207,9 +216,10 @@ public class TutorialObject : InteractiveObject
 
     public void CreateTask()
     {
+        var tutorialId = TutorialPresenter.GetTutorial().id;
         var newtaskId = MongoIdGenerator.Generate();
         TutorialObjectPresenter.SetTaskId(newtaskId);
-        AppInit.Instance.TutorialTaskPresenter.CreateTutorialTask(newtaskId, id);
+        AppInit.Instance.TutorialTaskPresenter.CreateTutorialTask(newtaskId, id, tutorialId);
     }
 
     public void OnTaskAdded(EventArgs args)
@@ -220,9 +230,11 @@ public class TutorialObject : InteractiveObject
     public void DuplicateTutorialObject()
     {
         var tutorialObjectData = TutorialObjectPresenter.GetTutorialObjectById(id);
+        var tutorialId = TutorialPresenter.GetTutorial().id;
         ObjectManager.Instance.CreateTutorialObjectFromData(new TutorialObjectDto
         (
             MongoIdGenerator.Generate(),
+            tutorialId,
             name + "_Copy",
             transform.position + new Vector3(0.5f, 0, 0),
             transform.rotation.eulerAngles,

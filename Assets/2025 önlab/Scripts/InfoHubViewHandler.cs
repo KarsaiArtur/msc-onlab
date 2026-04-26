@@ -1,5 +1,6 @@
 
 using System.Collections.Generic;
+using System.Threading.Tasks;
 using UnityEngine;
 
 public class InfoHubViewHandler : MonoBehaviour 
@@ -21,7 +22,7 @@ public class InfoHubViewHandler : MonoBehaviour
         }
     }
     
-    public void SetView(InfoHubView view, List<IHViewElement> paramElements)
+    public async Task SetView(InfoHubView view, List<IHViewElement> paramElements)
     {
         previousViewPrefab = currentViewPrefab;
         currentViewPrefab = view;
@@ -34,24 +35,24 @@ public class InfoHubViewHandler : MonoBehaviour
         Utilities.ResetTransformFromCopy(currentView.transform, transformCopy);
         
         //view.InitListeners(infoHub);
-        var elements = view.GetElements();
+        var elements = await view.GetElements();
         currentView.BuildView(paramElements ?? elements);
         currentView.InitListeners(infoHub);
     }
 
-    public void GoBackView()
+    public async Task GoBackView()
     {
         if (previousViewPrefab != null)
         {
-            SetView(previousViewPrefab, null);
+            await SetView(previousViewPrefab, null);
         }
     }
 
-    public void RebuildCurrentView()
+    public async Task RebuildCurrentView()
     {
         if (currentView != null)
         {
-            var elements = currentView.GetElements();
+            var elements = await currentView.GetElements();
             currentView.ReBuildView(elements);
         }
     }

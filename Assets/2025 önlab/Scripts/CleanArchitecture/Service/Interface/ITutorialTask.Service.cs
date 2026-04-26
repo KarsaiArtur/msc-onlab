@@ -21,4 +21,5 @@ public interface ITutorialTaskService
     string GetActiveTaskId();
     string GetAdjacentTaskId(string id, int step);
     List<TutorialTaskDto> GetEditedTutorialTasks();
+    void SetTutorialTasks(List<TutorialTaskDto> tutorialTasks);
 }

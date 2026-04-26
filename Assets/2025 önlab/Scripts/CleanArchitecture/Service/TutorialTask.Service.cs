@@ -148,6 +148,12 @@ public class TutorialTaskService : ITutorialTaskService
         _repository.ClearItems();
     }
 
+    public void SetTutorialTasks(List<TutorialTaskDto> tutorialTasks)
+    {
+        _repository.ClearItems();
+        _repository.AddItems(tutorialTasks);
+    }
+
     public DetectModeChangedEventArgs ToggleDetectMode(string taskId)
     {
         var tutorialTask = _repository.GetItemById(taskId);

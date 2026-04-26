@@ -29,7 +29,7 @@ public class TargetArea : InteractiveObject
 
         Init();
 
-        if (TutorialPlayModeManager.Instance.isInPlayMode)
+        if (TutorialPlayModeManager.Instance.IsInTutorialPlayMode)
         {
             ShowCollider(false);
             _renderer.enabled = false;

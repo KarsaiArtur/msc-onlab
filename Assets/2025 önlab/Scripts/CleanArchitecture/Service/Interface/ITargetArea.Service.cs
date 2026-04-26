@@ -10,7 +10,10 @@ public interface ITargetAreaService
     ObjectsInsideChangedEventArgs ChangeObjectsInside(string objectId, int number, string objectTag, TutorialObjectDto tutorialObjectData);
     void SetTargetAreaTransform(string objectId, Vector3 position, Vector3 rotation, Vector3 scale);
     TargetAreaDto GetTargetAreaById(string id);
+    List<TargetAreaDto> GetAllTargetAreas();
     void SetStartingObjectsInside(string objectId);
     int SetActiveTargetAreas(string taskId, DetectMode detectMode);
     List<TargetAreaDto> GetEditedTargetAreas();
+    void ClearTargetAreas();
+    void SetTargetAreas(List<TargetAreaDto> targetAreas);
 }

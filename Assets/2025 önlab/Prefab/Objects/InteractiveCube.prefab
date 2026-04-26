@@ -259,19 +259,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 6851159276325791770}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 1230596069859661697}
-        m_TargetAssemblyTypeName: TutorialObject, Assembly-CSharp
-        m_MethodName: ToggleGravity
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
 --- !u!1 &327123960306594943
 GameObject:
   m_ObjectHideFlags: 0
@@ -431,7 +419,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1230596069859661697}
         m_TargetAssemblyTypeName: TutorialObject, Assembly-CSharp
-        m_MethodName: ToggleIsLocked
+        m_MethodName: ToggleLocked
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -1269,7 +1257,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1230596069859661697}
         m_TargetAssemblyTypeName: TutorialObject, Assembly-CSharp
-        m_MethodName: Deselect
+        m_MethodName: DuplicateTutorialObject
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -1426,6 +1414,7 @@ GameObject:
   - component: {fileID: 8435311167903316424}
   - component: {fileID: 1273864653646183335}
   - component: {fileID: 2481375393874127800}
+  - component: {fileID: 461173882203709056}
   m_Layer: 5
   m_Name: Item UI
   m_TagString: ui
@@ -1550,12 +1539,25 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
   m_Size: {x: 5, y: 2.25, z: 0.01}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &461173882203709056
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2711521180814959889}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 06e3bc03bacfc0949bcc76bf19b9624a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ItemUiView
+  gravityButton: {fileID: 1421411040895248316}
 --- !u!1 &3025328324719118022
 GameObject:
   m_ObjectHideFlags: 0
@@ -4097,14 +4099,9 @@ MonoBehaviour:
   id: 
   color: {r: 0.11764706, g: 0.69803923, b: 0.75686276, a: 1}
   ui: {fileID: 2711521180814959889}
-  taskID: 
-  tagName: 
-  isLocked: 0
-  proportionalScale: 0
+  grabInteractable: {fileID: 0}
   toggleLockImage: {fileID: 7759889294348891230}
-  toggleProportionalScaleImage: {fileID: 3116449954440913454}
-  phaseThrough: 0
-  showTargetAreas: 0
+  childGameObject: {fileID: 4845419839928131366}
   createTaskButton: {fileID: 1060360706104293534}
   createTargetAreaButton: {fileID: 2628286410301280459}
   toggleTargetAreasButton: {fileID: 2746680519990164871}

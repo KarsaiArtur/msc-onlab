@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit;
 using System.Linq;
+using System.Threading.Tasks;
 
 public class InfoHub : MonoBehaviour
 {
@@ -36,19 +37,19 @@ public class InfoHub : MonoBehaviour
         xRGrabInteractable = GetComponentInParent<UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable>();
     }
 
-    public void ChangeView(InfoHubView view, List<IHViewElement> paramElements)
+    public async Task ChangeView(InfoHubView view, List<IHViewElement> paramElements)
     {
-        viewHandler.SetView(view, paramElements);
+        await viewHandler.SetView(view, paramElements);
     }
 
-    public void GoBackView()
+    public async Task GoBackView()
     {
-        viewHandler.GoBackView();
+        await viewHandler.GoBackView();
     }
 
-    public void ReBuildView()
+    public async Task ReBuildView()
     {
-        viewHandler.RebuildCurrentView();
+        await viewHandler.RebuildCurrentView();
     }
 
     public void SetCurrentKeyboard(GameObject keyboard)

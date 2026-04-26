@@ -1,0 +1,32 @@
+using System;
+
+public class RemoveTutorialObjectUsecase
+{
+    public event Action<TutorialObjectDeletedEventArgs> OnDeletedChanged;
+    private readonly ITutorialObjectService _service;
+    public RemoveTutorialObjectUsecase(ITutorialObjectService service)
+    {
+        _service = service;
+    }
+
+    public void RemoveTutorialObject(string id)
+    {
+        _service.RemoveTutorialObject(id);
+        OnDeletedChanged?.Invoke(new TutorialObjectDeletedEventArgs(id));
+    }
+
+    public void ClearTutorialObjects()
+    {
+        _service.ClearTutorialObjects();
+    }
+    
+    public void OnChange(Action<TutorialObjectDeletedEventArgs> listener)
+    {
+        OnDeletedChanged += listener;
+    }
+
+    public void RemoveListener(Action<TutorialObjectDeletedEventArgs> listener)
+    {
+        OnDeletedChanged -= listener;
+    }
+}

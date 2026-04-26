@@ -49,6 +49,7 @@ MonoBehaviour:
   m_InteractionManager: {fileID: 0}
   m_InteractionLayers:
     m_Bits: 2147483648
+    m_Bits: 512
   m_Handedness: 0
   m_AttachTransform: {fileID: 0}
   m_KeepSelectedTargetValid: 0
@@ -77,7 +78,7 @@ MonoBehaviour:
       m_Name: Select
       m_Type: 1
       m_ExpectedControlType: 
-      m_Id: 2cd5e004-79ff-4150-821e-f2d3ccb134f6
+      m_Id: 90160fca-6053-494d-8890-78599ca87b64
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings: []
@@ -86,7 +87,7 @@ MonoBehaviour:
       m_Name: Select Value
       m_Type: 0
       m_ExpectedControlType: Axis
-      m_Id: 43d22305-99a9-4b75-a082-330a1a1d92b9
+      m_Id: a165953e-33c7-4cb4-855b-2189519fef71
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings: []
@@ -107,7 +108,7 @@ MonoBehaviour:
       m_Name: Activate
       m_Type: 1
       m_ExpectedControlType: 
-      m_Id: 1a301162-8ec4-417e-ad4c-f5258da0870c
+      m_Id: 3ec2da69-8b7d-4b6f-91bf-557fb7e852c9
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings: []
@@ -116,7 +117,7 @@ MonoBehaviour:
       m_Name: Activate Value
       m_Type: 0
       m_ExpectedControlType: Axis
-      m_Id: 7e3edb09-196e-40dd-9381-c12dd4825f8e
+      m_Id: a76cb844-a2d1-4901-b35e-a8586f3be5f0
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings: []
@@ -188,10 +189,10 @@ MonoBehaviour:
   m_LiveConeCastDebugVisuals: 0
   m_RaycastMask:
     serializedVersion: 2
-    m_Bits: 1
-  m_RaycastTriggerInteraction: 1
+    m_Bits: 33
+  m_RaycastTriggerInteraction: 2
   m_RaycastSnapVolumeInteraction: 1
-  m_HitClosestOnly: 0
+  m_HitClosestOnly: 1
   m_HoverToSelect: 0
   m_HoverTimeToSelect: 0.5
   m_AutoDeselect: 0
@@ -221,7 +222,7 @@ MonoBehaviour:
       m_Name: UI Press
       m_Type: 1
       m_ExpectedControlType: 
-      m_Id: fcb58538-85c4-46e7-bd63-0fbeee52fd50
+      m_Id: 49da8199-ad9e-4a39-93d2-a4bd24506892
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings: []
@@ -230,7 +231,7 @@ MonoBehaviour:
       m_Name: UI Press Value
       m_Type: 0
       m_ExpectedControlType: Axis
-      m_Id: 8bd2339b-3a02-422a-b217-e0f1607fb9c0
+      m_Id: 06385ede-be50-4e38-be6b-c6d3c5555c12
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings: []
@@ -251,7 +252,7 @@ MonoBehaviour:
       m_Name: UI Scroll
       m_Type: 0
       m_ExpectedControlType: Vector2
-      m_Id: a2d2a6b3-eeb9-468f-8895-9e522de79d1c
+      m_Id: 8b5260ba-1512-4212-9a95-f8a363570192
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings: []
@@ -265,7 +266,7 @@ MonoBehaviour:
       m_Name: Translate Manipulation
       m_Type: 0
       m_ExpectedControlType: Vector2
-      m_Id: f81d3fbb-066b-438d-9ec9-da99d801f6b1
+      m_Id: 9b349aaf-a2c3-4303-9c2b-b4d4d4489a58
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings: []
@@ -279,7 +280,7 @@ MonoBehaviour:
       m_Name: Rotate Manipulation
       m_Type: 0
       m_ExpectedControlType: Vector2
-      m_Id: d8b73803-960d-4f6e-9849-32da3f6909b8
+      m_Id: d36bf724-3b5a-47f8-917e-6bdf19870a4b
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings: []
@@ -293,7 +294,7 @@ MonoBehaviour:
       m_Name: Directional Manipulation
       m_Type: 0
       m_ExpectedControlType: Vector2
-      m_Id: c58b8792-6a3f-46dd-9440-19bb8d319ef6
+      m_Id: 9836429d-7303-440b-80f8-7dead42ba818
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings: []
@@ -307,7 +308,7 @@ MonoBehaviour:
       m_Name: Scale Toggle
       m_Type: 1
       m_ExpectedControlType: 
-      m_Id: 2f4df7f8-0a2e-45d1-be47-68bd39957d87
+      m_Id: a00c2e38-9f79-4c64-b1ee-cd3ba19bab57
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings: []
@@ -316,7 +317,7 @@ MonoBehaviour:
       m_Name: Scale Toggle Value
       m_Type: 0
       m_ExpectedControlType: Axis
-      m_Id: a274917b-71ec-4e4f-bfc1-e93c5a72fcd8
+      m_Id: b1af704a-3f13-4533-ae23-1b060a4d6977
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings: []
@@ -337,7 +338,7 @@ MonoBehaviour:
       m_Name: Scale Over Time
       m_Type: 0
       m_ExpectedControlType: Vector2
-      m_Id: 82e53ac3-272e-4238-a803-53cec77f6433
+      m_Id: 8f2c6143-b975-45ea-9593-068a6acac204
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings: []
@@ -351,7 +352,7 @@ MonoBehaviour:
       m_Name: Scale Distance Delta
       m_Type: 0
       m_ExpectedControlType: Axis
-      m_Id: c43618f5-bf80-4d91-950b-04d52cfe8ef5
+      m_Id: 9d141be0-acb9-4da6-b577-5ac85fcf5bbc
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings: []
@@ -491,7 +492,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_LineWidth: 0.01
-  m_OverrideInteractorLineLength: 0
+  m_OverrideInteractorLineLength: 1
   m_LineLength: 10
   m_AutoAdjustLineLength: 0
   m_MinLineLength: 0.5

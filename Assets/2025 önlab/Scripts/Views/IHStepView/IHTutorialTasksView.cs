@@ -8,18 +8,27 @@ using UnityEngine.UI;
 
 public class IHTutorialTasksView : IHStepView
 {
-    int currentTaskIndex = 0;
+    string currentTaskId;
+    public TutorialTaskPresenter TutorialTaskPresenter
+    {
+        get
+        {
+            return AppInit.Instance.TutorialTaskPresenter;
+        }
+    }
+
+    //int currentTaskIndex = 0;
     [SerializeField] Image targetImage;
     [SerializeField] Color disabledButtonColor;
     [SerializeField] Color disabledTextColor;
     [SerializeField] Color enabledButtonColor;
     [SerializeField] Image tutorialCompletedIcon;
-    int lastTaskIndex = 0;
-    IHTask currentElement;
+    //int lastTaskIndex = 0;
+    //IHTask currentElement;
 
     void Awake()
     {
-        doneButton.onClick.AddListener(() => TutorialDone());
+        doneButton.onClick.AddListener(() => TaskDone());
         backwardButton.onClick.AddListener(() => Step(-1));
         forwardButton.onClick.AddListener(() => Step(1));
 
@@ -29,15 +38,19 @@ public class IHTutorialTasksView : IHStepView
 
     public override void BuildView(List<IHViewElement> elements)
     {
-        lastTaskIndex = elements.Count - 1;
+        var lastTaskIndex = elements.Count - 1;
         
         if (elements.Count > 0 && elements.All(e => e is IHTask))
         {
             this.elements = elements;
             allStepText.text = (lastTaskIndex + 1).ToString();
 
-            currentTaskIndex = TutorialPlayModeManager.Instance.CurrentTaskIndex();
-            currentTaskIndex = currentTaskIndex < 0 ? lastTaskIndex : currentTaskIndex;
+            //currentTaskIndex = TutorialPlayModeManager.Instance.CurrentTaskIndex();
+            //currentTaskIndex = currentTaskIndex < 0 ? lastTaskIndex : currentTaskIndex;
+
+            currentTaskId = TutorialTaskPresenter.GetActiveTaskId();
+
+            tutorialCompletedIcon.gameObject.SetActive(false);
             
             BuildStep();
         }
@@ -50,7 +63,11 @@ public class IHTutorialTasksView : IHStepView
     public override void InitListeners(InfoHub infoHub)
     {
         base.InitListeners(infoHub);
-        TutorialPlayModeManager.Instance.AddCurrentTaskCompletedChangedAction((bool isCompleted) =>
+
+        TutorialTaskPresenter.AddListenerOnTaskCompletionChanged(OnTaskCompletionChanged);
+        TutorialTaskPresenter.AddListenerOnActiveTaskChanged(OnActiveTaskChanged);
+
+        /*TutorialPlayModeManager.Instance.AddCurrentTaskCompletedChangedAction((bool isCompleted) =>
         {
             infoHub?.ReBuildView();
         });
@@ -58,23 +75,68 @@ public class IHTutorialTasksView : IHStepView
         TutorialPlayModeManager.Instance.AddTutorialCompletedChangedAction((bool isCompleted) =>
         {
             infoHub?.ReBuildView();
-        });
+        });*/
+    }
+
+    public void OnTaskCompletionChanged(TaskCompletionChangedEventArgs args)
+    {
+        if (args.isCompleted)
+        {
+            BuildStep();
+        }
+    }
+
+    public void OnActiveTaskChanged(ActiveTaskChangedEventArgs args)
+    {
+        if (args.taskId != null)
+        {
+            currentTaskId = args.taskId;
+        }
+        else
+        {
+            tutorialCompletedIcon.gameObject.SetActive(true);
+        }
+
+        BuildStep();
     }
 
     void Step(int stepCount)
     {
-        currentTaskIndex += stepCount;
+        currentTaskId = TutorialTaskPresenter.GetAdjacentTaskId(currentTaskId, stepCount);
+
+        //currentTaskIndex += stepCount;
         BuildStep();
     }
 
-    void TutorialDone()
+    void TaskDone()
     {
         TutorialPlayModeManager.Instance.TaskDone();
     }
 
+    private void DisableButton(Button button, bool enabled)
+    {
+        button.enabled = enabled;
+        button.GetComponent<Image>().color = enabled ? enabledButtonColor : disabledButtonColor;
+        button.transform.GetChild(0).GetComponent<TextMeshProUGUI>().color = enabled ? Color.white : disabledTextColor;
+    }
+    
     void BuildStep()
     {
-        currentElement = elements[currentTaskIndex] as IHTask;
+        var currentTask = TutorialTaskPresenter.GetTutorialTaskAndIndex(currentTaskId);
+
+        titleText.text = currentTask.title;
+        descriptionText.text = currentTask.description;
+        currentStepText.text = (currentTask.index + 1).ToString();
+
+        backwardButton.gameObject.SetActive(currentTask.index > 0);
+        forwardButton.gameObject.SetActive(currentTask.index < currentTask.count - 1);
+        doneButton.gameObject.SetActive(!currentTask.isCompleted && currentTask.isActive);
+        completedIcon.gameObject.SetActive(currentTask.isCompleted);
+        DisableButton(doneButton, currentTask.isCompleted);
+
+
+
+        /*currentElement = elements[currentTaskIndex] as IHTask;
         titleText.text = currentElement.title;
         descriptionText.text = currentElement.description;
         currentStepText.text = (currentTaskIndex + 1).ToString();
@@ -95,22 +157,15 @@ public class IHTutorialTasksView : IHStepView
         
         var isCurrentTaskCompleted = TutorialPlayModeManager.Instance.isCurrentTaskCompleted.Value;
         DisableButton(doneButton, isCurrentTaskCompleted);
-        //extraButton.interactable = currentElement.imagePath != null;
+        //extraButton.interactable = currentElement.imagePath != null;*/
 
-        tutorialCompletedIcon.gameObject.SetActive(TutorialPlayModeManager.Instance.isTutorialCompleted.Value);
+        //tutorialCompletedIcon.gameObject.SetActive(TutorialPlayModeManager.Instance.isTutorialCompleted.Value);
     }
 
-    private void DisableButton(Button button, bool enabled)
-    {
-        button.enabled = enabled;
-        button.GetComponent<Image>().color = enabled ? enabledButtonColor : disabledButtonColor;
-        button.transform.GetChild(0).GetComponent<TextMeshProUGUI>().color = enabled ? Color.white : disabledTextColor;
-    }
-    
-    bool isLastElement()
+    /*bool isLastElement()
     {
         return currentTaskIndex == lastTaskIndex;
-    }
+    }*/
 
     /*void LoadImage()
     {
@@ -139,8 +194,13 @@ public class IHTutorialTasksView : IHStepView
         }
     }*/
     
-    public override Task<List<IHViewElement>> GetElements()
+    /*public override Task<List<IHViewElement>> GetElements()
     {
         return Task.FromResult(TutorialPlayModeManager.Instance.currentTutorial.tasks.Cast<IHViewElement>().ToList());
+    }*/
+    public override async Task<List<IHViewElement>> GetElements()
+    {
+        //return TutorialPlayModeManager.Instance.currentTutorial.tasks.Cast<IHViewElement>().ToList();
+        return TutorialTaskPresenter.GetAllTutorialTasks().Cast<IHViewElement>().ToList();
     }
 }

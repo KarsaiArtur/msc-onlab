@@ -22,7 +22,7 @@ public class IHTaskRow : IHListViewRow
         }
     }
 
-    public override Task<List<IHViewElement>> GetElements()
+    public async override Task<List<IHViewElement>> GetElements()
     {
         var tutorial = HttpService.Instance.LoadTutorialFromJsonById("id");
         return Task.FromResult(tutorial.tasks.Select((step) => step as IHViewElement).ToList());

@@ -8,10 +8,34 @@ using outline = OutlineFx;
 
 public abstract class InteractiveObject : MonoBehaviour
 {
+    public void OnSelectedChanged(SelectedChangedEventArgs args)
+    {
+        var isObjectSelected = args.objectId == id;
+        ui.SetActive(isObjectSelected);
+        foreach (var renderer in renderers)
+        {
+            renderer.GetComponent<outline.OutlineFx>().enabled = isObjectSelected;
+        }
+
+        if (isObjectSelected) {
+            SelectTransformGizmo.Instance.DisableRuntimeTransformGameObj();
+        }
+    }
+
+    public void OnLockedChanged(LockedChangedEventArgs args)
+    {
+        if (args.objectId == id) {
+            grabInteractable.isLocked = args.isLocked;
+            toggleLockImage.color = args.isLocked ? Color.green : Color.red;
+        }
+    }
+
+    //********************************************************************************
     public string id;
     protected List<Renderer> renderers;
     [SerializeField] protected Color color;
     [SerializeField] protected GameObject ui;
+/*
     public string taskID;
     public string tagName;
     protected ObjectGrabInteractable grabInteractable;
@@ -21,15 +45,23 @@ public abstract class InteractiveObject : MonoBehaviour
     [SerializeField] Image toggleProportionalScaleImage;
     protected Vector3 rotationEuler = Vector3.zero;
     public float uiYPosition = 0.35f;
+*/
+    public ObjectGrabInteractable grabInteractable;
+    [SerializeField] protected Image toggleLockImage;
+    protected Vector3 rotationEuler = Vector3.zero;
+    [SerializeField] GameObject childGameObject;
+    Vector3 startScale;
+    BoxCollider boxCollider;
 
     protected void Start()
     {
         Init();
 
-        toggleLockImage.color = isLocked ? Color.green : Color.red;
-
         grabInteractable.yRotation = rotationEuler.y;
         transform.rotation = Quaternion.Euler(rotationEuler.x, rotationEuler.y, rotationEuler.z);
+
+        startScale = transform.localScale;
+        boxCollider = GetComponent<BoxCollider>();
     }
 
     public void Update()
@@ -42,7 +74,9 @@ public abstract class InteractiveObject : MonoBehaviour
 
             ui.transform.localPosition = new Vector3(0, uiYPosition / transform.localScale.y, 0);
 
-            //ui.transform.rotation = Quaternion.LookRotation(ui.transform.position - Camera.main.transform.position);
+            //ui.transform.localRotation = Quaternion.Euler(transform.rotation.eulerAngles.x, -transform.rotation.eulerAngles.y, -transform.rotation.eulerAngles.z);
+
+            ui.transform.rotation = Quaternion.LookRotation(ui.transform.position - Camera.main.transform.position);
         }
     }
 
@@ -72,31 +106,15 @@ public abstract class InteractiveObject : MonoBehaviour
 
     public virtual void DeleteObject()
     {
-        ObjectManager.Instance.SetActiveObject(null);
         GameObject.FindGameObjectWithTag("SelectTransformGizmo").GetComponent<SelectTransformGizmo>().DisableRuntimeTransformGameObj();
-    }
-
-    public void Deselect()
-    {
-        foreach (var renderer in renderers)
-        {
-            renderer.GetComponent<outline.OutlineFx>().enabled = false;
-        }
-
-        GameObject.FindGameObjectWithTag("SelectTransformGizmo").GetComponent<SelectTransformGizmo>().DisableRuntimeTransformGameObj();
-        ui.SetActive(false);
     }
 
     public virtual void Select()
     {
-        ObjectManager.Instance.SetActiveObject(this);
-
-        foreach (var renderer in renderers)
-        {
-            renderer.GetComponent<outline.OutlineFx>().enabled = true;
-        }
-
-        ui.SetActive(true);
+    }
+    public virtual void Deselect()
+    {
+        SetTransform();
     }
 
     public virtual void OnGrab()
@@ -106,11 +124,12 @@ public abstract class InteractiveObject : MonoBehaviour
 
     public virtual void OnRelease()
     {
-
+        SetTransform();
     }
 
-    public void ToggleTransformGizmo()
+    public virtual void SetTransform()
     {
+/*
         var gizmo = GameObject.FindGameObjectWithTag("SelectTransformGizmo").GetComponent<SelectTransformGizmo>();
         gizmo.EnableRuntimeTransformGameObj(this.gameObject);
         gizmo.SetProportionalScale(proportionalScale);
@@ -121,17 +140,26 @@ public abstract class InteractiveObject : MonoBehaviour
         proportionalScale = !proportionalScale;
         GameObject.FindGameObjectWithTag("SelectTransformGizmo").GetComponent<SelectTransformGizmo>().SetProportionalScale(proportionalScale);
         toggleProportionalScaleImage.color = proportionalScale ? Color.green : Color.red;
+*/
     }
 
-    public void ToggleIsLocked()
+    public virtual void ToggleTransformGizmo()
     {
-        isLocked = !isLocked;
-        grabInteractable.isLocked = isLocked;
-        toggleLockImage.color = isLocked ? Color.green : Color.red;
-    }
+        Debug.Log("startScale: " + startScale + " transform.localScale: " + transform.localScale + " gameObject: " + childGameObject.transform.localScale);
+        childGameObject.transform.localScale += new Vector3(
+            (transform.localScale.x - startScale.x) * childGameObject.transform.localScale.x / startScale.x,
+            (transform.localScale.y - startScale.y) * childGameObject.transform.localScale.y / startScale.y,
+            (transform.localScale.z - startScale.z) * childGameObject.transform.localScale.z / startScale.z);
 
-    public void SetTagName(string newTagName)
-    {
-        tagName = newTagName;
+        boxCollider.size = new Vector3(
+            boxCollider.size.x * transform.localScale.x / startScale.x,
+            boxCollider.size.y * transform.localScale.y / startScale.y,
+            boxCollider.size.z * transform.localScale.z / startScale.z);
+
+        transform.localScale = startScale;
+        Debug.Log("startScale: " + startScale + " transform.localScale: " + transform.localScale + " gameObject: " + childGameObject.transform.localScale);
+
+        //GameObject.FindGameObjectWithTag("SelectTransformGizmo").GetComponent<SelectTransformGizmo>().EnableRuntimeTransformGameObj(this.gameObject);
+        SetTransform();
     }
 }

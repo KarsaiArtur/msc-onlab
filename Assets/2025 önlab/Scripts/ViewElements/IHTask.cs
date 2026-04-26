@@ -7,24 +7,45 @@ public class IHTask : IHViewElement
 {
     //public List<IHTaskStep> steps { get; set; } = new List<IHTaskStep>();
     public string id { get; set; }
+    public string tutorialId { get; set; }
+    public string objectId { get; set; }
     public string title { get; set; }
     public string description { get; set; }
     public string imagePath { get; set; }
-    public List<TargetAreaData> targetAreas { get; set; } = new List<TargetAreaData>();
+    public List<TargetAreaDto> targetAreas { get; set; } = new List<TargetAreaDto>();
     public string tagName { get; set; }
     public int targetNumber { get; set; } = 0;
     public DetectMode detectMode { get; set; } = DetectMode.DETECT_OBJECTS;
     public ObjectDetectMode objectDetectMode { get; set; } = ObjectDetectMode.PUT_IN_OBJECTS;
-}
+    
+    public TutorialTaskDto ToData()
+    {
+        return new TutorialTaskDto
+        (
+            id,
+            tutorialId,
+            objectId,
+            title,
+            description,
+            tagName,
+            targetNumber,
+            detectMode,
+            objectDetectMode,
+            false
+        );
+    }
 
-public enum DetectMode
-{
-    DETECT_OBJECTS,
-    DETECT_PLAYERS,
-}
-
-public enum ObjectDetectMode
-{
-    TAKE_AWAY_OBJECTS,
-    PUT_IN_OBJECTS,
+    public static IHTask FromData(TutorialTaskDto data)
+    {
+        var tutorial = new IHTask();
+        tutorial.tutorialId = data.tutorialId;
+        tutorial.objectId = data.objectId;
+        tutorial.title = data.title;
+        tutorial.description = data.description;
+        tutorial.tagName = data.tagName;
+        tutorial.targetNumber = data.targetNumber;
+        tutorial.detectMode = data.detectMode;
+        tutorial.objectDetectMode = data.objectDetectMode;
+        return tutorial;
+    }
 }

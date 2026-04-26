@@ -28,7 +28,7 @@ public class IHStepView : InfoHubView
 
     }
 
-    public override Task<List<IHViewElement>> GetElements()
+    public override async Task<List<IHViewElement>> GetElements()
     {
         throw new System.NotImplementedException();
     }

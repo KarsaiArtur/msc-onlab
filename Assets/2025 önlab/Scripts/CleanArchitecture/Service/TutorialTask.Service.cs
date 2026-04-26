@@ -1,0 +1,222 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using UnityEngine;
+
+public class TutorialTaskService : ITutorialTaskService
+{
+    private Repository<TutorialTaskDto> _repository;
+    private Repository<TutorialTaskDto> _repositoryDeleted;
+
+    public TutorialTaskService(Repository<TutorialTaskDto> repository, Repository<TutorialTaskDto> repositoryDeleted)
+    {
+        _repository = repository;
+        _repositoryDeleted = repositoryDeleted;
+    }
+
+    public TutorialTaskAddedEventArgs AddTutorialTask(TutorialTaskDto tutorialTaskData)
+    {
+        _repository.AddItem(tutorialTaskData);
+        var isFirst = _repository.GetItems().Count == 1;
+        return new TutorialTaskAddedEventArgs(tutorialTaskData, isFirst);
+    }
+
+    public TutorialTaskRemovedEventArgs RemoveTutorialTask(string id)
+    {
+        var tutorialTask = _repository.GetItemById(id);
+        _repository.DeleteItemById(id);
+        if (tutorialTask.isNew == false)
+        {
+            _repositoryDeleted.AddItem(tutorialTask);
+        }
+
+        var tutorialTasks = _repository.GetItems();
+        string firstTaskID = tutorialTasks.Count > 0 ? tutorialTasks[0].id : null;
+        string lastTaskID = tutorialTasks.Count > 0 ? tutorialTasks[tutorialTasks.Count - 1].id : null;
+        return new TutorialTaskRemovedEventArgs(id, tutorialTask.objectId, firstTaskID, lastTaskID);
+    }
+
+    public TutorialTaskMovedEventArgs MoveTutorialTask(string id, bool isUp)
+    {
+        ///TODO with order attribute
+        var tutorialTasks = _repository.GetItems();
+
+        TutorialTaskDto task1 = null;
+        TutorialTaskDto task2 = null;
+
+        for(int i = 0; i < tutorialTasks.Count; i++)
+        {
+            if (tutorialTasks[i].id == id)
+            {
+                if (isUp && i == 0 || !isUp && i == tutorialTasks.Count - 1) return new TutorialTaskMovedEventArgs(null, null, null, null);
+
+                var targetIndex = isUp ? i - 1 : i + 1;
+                task1 = tutorialTasks[targetIndex];
+                task2 = tutorialTasks[i];
+                tutorialTasks[targetIndex] = task2;
+                tutorialTasks[i] = task1;
+                break;
+            }
+        }
+        string firstTaskID = tutorialTasks.Count > 0 ? tutorialTasks[0].id : null;
+        string lastTaskID = tutorialTasks.Count > 0 ? tutorialTasks[tutorialTasks.Count - 1].id : null;
+
+        return new TutorialTaskMovedEventArgs(task1, task2, firstTaskID, lastTaskID);
+    }
+
+    public List<TutorialTaskDto> GetAllTutorialTasks()
+    {
+        return _repository.GetItems();
+    }
+
+    public TutorialTaskDto GetTutorialTaskById(string id)
+    {
+        return _repository.GetItemById(id);
+    }
+
+    public GetTutorialTaskAndIndexDto GetTutorialTaskAndIndex(string id)
+    {
+        var activeTask = _repository.GetItemById(id);
+
+        return new GetTutorialTaskAndIndexDto
+        (
+            _repository.GetItems().FindIndex(item => item.id == id),
+            _repository.GetItems().Count,
+            activeTask.isActive,
+            activeTask.isCompleted,
+            activeTask.title,
+            activeTask.description
+        );
+    }
+
+    public string GetActiveTaskId()
+    {
+        return _repository.GetItems().FirstOrDefault(item => item.isActive).id;
+    }
+
+    public string GetAdjacentTaskId(string id, int step)
+    {
+        var index = _repository.GetItems().FindIndex(item => item.id == id);
+        return _repository.GetItems().ElementAtOrDefault(index + step)?.id;
+    }
+
+    public ActiveTaskChangedEventArgs SetActiveTask()
+    {
+        foreach (var task in _repository.GetItems())
+        {
+            if (task.isCompleted)
+            {
+                task.isActive = false;
+            }
+            else
+            {
+                task.isActive = true;
+                return new ActiveTaskChangedEventArgs(task.id, task.detectMode);
+            }
+        }
+        return new ActiveTaskChangedEventArgs(null, DetectMode.DETECT_OBJECTS);
+    }
+
+    public void SetStartingObjectsInside(int objectsInside)
+    {
+        _repository.UpdateByFilter(item =>
+        {
+            if (item.isActive)
+            {
+                item.startingObjectsInside = objectsInside;
+            }
+            return item;
+        });
+    }
+
+    public TaskCompletionChangedEventArgs CheckTaskCompletion(int objectsInside)
+    {
+        var task = _repository.GetItems().FirstOrDefault(item => item.isActive);
+
+        int currentnumber = objectsInside;
+        
+        if (task.objectDetectMode == ObjectDetectMode.TAKE_AWAY_OBJECTS && task.detectMode == DetectMode.DETECT_OBJECTS)
+        {
+            currentnumber = task.startingObjectsInside - objectsInside;
+        }
+
+        return new TaskCompletionChangedEventArgs(currentnumber == task.targetNumber);
+    }
+
+    public void ClearTutorialTasks()
+    {
+        _repository.ClearItems();
+    }
+
+    public void SetTutorialTasks(List<TutorialTaskDto> tutorialTasks)
+    {
+        _repository.ClearItems();
+        _repository.AddItems(tutorialTasks);
+    }
+
+    public DetectModeChangedEventArgs ToggleDetectMode(string taskId)
+    {
+        var tutorialTask = _repository.GetItemById(taskId);
+        tutorialTask.isEdited = true;
+        tutorialTask.detectMode = tutorialTask.detectMode == DetectMode.DETECT_OBJECTS ? DetectMode.DETECT_PLAYERS : DetectMode.DETECT_OBJECTS;
+        var _detectMode = tutorialTask.detectMode;
+        _repository.UpdateItem(tutorialTask);
+        return new DetectModeChangedEventArgs(_detectMode, tutorialTask.id);
+    }
+
+    public ObjectDetectModeChangedEventArgs ToggleObjectDetectMode(string taskId)
+    {
+        var tutorialTask = _repository.GetItemById(taskId);
+        tutorialTask.isEdited = true;
+        tutorialTask.objectDetectMode = tutorialTask.objectDetectMode == ObjectDetectMode.PUT_IN_OBJECTS ? ObjectDetectMode.TAKE_AWAY_OBJECTS : ObjectDetectMode.PUT_IN_OBJECTS;
+        var _objectDetectMode = tutorialTask.objectDetectMode;
+        _repository.UpdateItem(tutorialTask);
+        return new ObjectDetectModeChangedEventArgs(_objectDetectMode, tutorialTask.id);
+    }
+
+    public TargetNumberChangedEventArgs ChangeTargetNumber(string taskId, bool increment)
+    {
+        var tutorialTask = _repository.GetItemById(taskId);
+        tutorialTask.isEdited = true;
+        tutorialTask.targetNumber = increment ? tutorialTask.targetNumber + 1 : Math.Max(0, tutorialTask.targetNumber - 1);
+        var _targetNumber = tutorialTask.targetNumber;
+        _repository.UpdateItem(tutorialTask);
+        return new TargetNumberChangedEventArgs(_targetNumber, tutorialTask.id);
+    }
+
+    public TutorialTaskNameChangedEventArgs SetTutorialTaskName(string taskId, string name)
+    {
+        var tutorialTask = _repository.GetItemById(taskId);
+        tutorialTask.isEdited = true;
+        tutorialTask.title = name;
+        var _newName = tutorialTask.title;
+        _repository.UpdateItem(tutorialTask);
+        return new TutorialTaskNameChangedEventArgs(tutorialTask.id, _newName);
+    }
+
+    public TutorialTaskTagChangedEventArgs SetTutorialTaskTag(string taskId, string tagName)
+    {
+        var tutorialTask = _repository.GetItemById(taskId);
+        tutorialTask.tagName = tagName;
+        tutorialTask.isEdited = true;
+        var _newTag = tutorialTask.tagName;
+        _repository.UpdateItem(tutorialTask);
+        return new TutorialTaskTagChangedEventArgs(tutorialTask.id, _newTag);
+    }
+
+    public TutorialTaskDescriptionChangedEventArgs SetTutorialTaskDescription(string taskId, string description)
+    {
+        var tutorialTask = _repository.GetItemById(taskId);
+        tutorialTask.description = description;
+        tutorialTask.isEdited = true;
+        var _newDescription = tutorialTask.description;
+        _repository.UpdateItem(tutorialTask);
+        return new TutorialTaskDescriptionChangedEventArgs(tutorialTask.id, _newDescription);
+    }
+
+    public List<TutorialTaskDto> GetEditedTutorialTasks()
+    {
+        var editedTutorialTasks = _repository.GetItemsByFilter(item => item.isEdited == true).ToArray();
+        return new List<TutorialTaskDto>(editedTutorialTasks);
+    }
+}

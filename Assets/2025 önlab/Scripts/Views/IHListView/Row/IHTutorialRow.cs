@@ -13,6 +13,13 @@ public class IHTutorialRow : IHListViewRow
     [SerializeField] SwitchViewButton openDetailButton;
     [SerializeField] Image localOnlyTutorialIcon;
     string id;
+    public TutorialPresenter Presenter
+    {
+        get
+        {
+            return AppInit.Instance.TutorialPresenter;
+        }
+    }
 
     void Awake()
     {
@@ -21,7 +28,7 @@ public class IHTutorialRow : IHListViewRow
 
     public override void BuildRow(IHViewElement element)
     {
-        if (element is IHTutorialList tutorial)
+        if (element is IHTutorial tutorial)
         {
             BuildRow(tutorial);
         }
@@ -31,26 +38,26 @@ public class IHTutorialRow : IHListViewRow
         }
     }
 
-    public override Task<List<IHViewElement>> GetElements()
+    public async override Task<List<IHViewElement>> GetElements()
     {
-        var tutorials = HttpService.Instance.LoadTutorials();
-        return Task.FromResult(tutorials.Select((step) => step as IHViewElement).ToList());
+        var tutorials = Presenter.GetLocalTutorials();
+        return tutorials.Select((obj, index) => IHTutorial.FromData(obj) as IHViewElement).ToList();
     }
 
-    private void BuildRow(IHTutorialList tutorial)
+    private void BuildRow(IHTutorial tutorial)
     {
         title.text = tutorial.title;
         id = tutorial.id;
-        downloadButton.gameObject.SetActive(!tutorial.isDownloaded);
-        openDetailButton.gameObject.SetActive(tutorial.isDownloaded);
-        localOnlyTutorialIcon.gameObject.SetActive(tutorial.isLocalOnly);
+        downloadButton.gameObject.SetActive(false);
+        openDetailButton.gameObject.SetActive(true);
+        localOnlyTutorialIcon.gameObject.SetActive(false);
 
         openDetailButton.SetparamElements(new List<IHViewElement>(){ tutorial });
     }
 
     private void DownloadTutorial()
     {
-        var tutorial = HttpService.Instance.LoadTutorialFromJsonById(id);
+        /*var tutorial = HttpService.Instance.LoadTutorialFromJsonById(id);
         HttpService.Instance.SaveTutorialLocal(tutorial);
 
         var downloadedTutorial = new IHTutorialList();
@@ -60,6 +67,6 @@ public class IHTutorialRow : IHListViewRow
         downloadedTutorial.isDownloaded = true;
         downloadedTutorial.downloadedTutorial = tutorial;
 
-        BuildRow(downloadedTutorial);
+        BuildRow(downloadedTutorial);*/
     }
 }

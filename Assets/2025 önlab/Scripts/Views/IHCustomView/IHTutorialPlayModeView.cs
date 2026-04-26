@@ -12,6 +12,13 @@ public class IHTutorialPlayModeView : InfoHubView
     [SerializeField] TextMeshProUGUI lastModifiedText;
     [SerializeField] Button exitButton;
     private IHTutorial selectedTutorial;
+    public TutorialPresenter tutorialPresenter 
+    {
+        get
+        {
+            return AppInit.Instance.TutorialPresenter;
+        }
+    }
 
     void Awake()
     {
@@ -20,7 +27,8 @@ public class IHTutorialPlayModeView : InfoHubView
 
     public override void BuildView(List<IHViewElement> elements)
     {
-        selectedTutorial = TutorialPlayModeManager.Instance.currentTutorial;
+        //selectedTutorial = TutorialPlayModeManager.Instance.currentTutorial;
+        selectedTutorial = IHTutorial.FromData(tutorialPresenter.GetTutorial());
 
         titleText.text = selectedTutorial.title;
         descriptionText.text = selectedTutorial.description;

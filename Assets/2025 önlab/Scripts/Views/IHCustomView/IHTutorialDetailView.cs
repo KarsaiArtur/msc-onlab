@@ -25,6 +25,21 @@ public class IHTutorialDetailView : InfoHubView
     private IHTutorial selectedTutorial;
     private DateTime? serverLastModifiedAt;
 
+    public TutorialPresenter tutorialPresenter 
+    {
+        get
+        {
+            return AppInit.Instance.TutorialPresenter;
+        }
+    }
+    public TutorialTaskPresenter tutorialTaskPresenter 
+    {
+        get
+        {
+            return AppInit.Instance.TutorialTaskPresenter;
+        }
+    }
+
     void Awake()
     {
         tutorialNameField.onValueChanged.AddListener((value) =>
@@ -32,10 +47,13 @@ public class IHTutorialDetailView : InfoHubView
             DisableButton(createButton, tutorialNameField.text.Length > 0);
         });
 
-        createButton.onClick.AddListener(Save);
+        createButton.onClick.AddListener(Create);
         versionWidget.SetUploadAction(UploadTutorial);
         versionWidget.SetUpdateAction(UpdateTutorial);
-        saveButton.onClick.AddListener(Save);
+        saveButton.onClick.AddListener(() =>
+        {
+            tutorialPresenter.SaveTutorial();
+        });
         exitButton.onClick.AddListener(Exit);
         saveAndExitButton.onClick.AddListener(SaveAndExit);
 
@@ -60,15 +78,16 @@ public class IHTutorialDetailView : InfoHubView
     public override void InitListeners(InfoHub infoHub)
     {
         base.InitListeners(infoHub);
-        TutorialEditorManager.Instance.AddTutorialTasksChangedAction(() =>
+        TutorialEditorManager.Instance.AddTutorialTasksChangedAction(async ()  =>
         {
-            infoHub?.ReBuildView();
+            await infoHub?.ReBuildView();
         });
     }
 
     private void BuildEditorView()
     {
-        selectedTutorial = TutorialEditorManager.Instance.currentTutorial;
+        //selectedTutorial = TutorialEditorManager.Instance.currentTutorial;
+        selectedTutorial = IHTutorial.FromData(tutorialPresenter.GetTutorial());
         tutorialNameField.text = selectedTutorial.title;
         tutorialDescriptionField.text = selectedTutorial.description;
 
@@ -83,19 +102,19 @@ public class IHTutorialDetailView : InfoHubView
         setSpawnPanel.SetActive(true);
 
         DisableButton(saveButton, tutorialNameField.text.Length > 0);
-        DisableButton(startTutorialButton, TutorialEditorManager.Instance.GetAllTutorialTasks().Count != 0);
+        DisableButton(startTutorialButton, tutorialTaskPresenter.GetAllTutorialTasks().Count != 0);
 
         titleText.text = "Edit tutorial";
     }
 
     private void BuildMainMenuView(List<IHViewElement> elements)
     {
-        if (elements.All(e => e is IHTutorialList))
+        if (elements.All(e => e is IHTutorial))
         {
             if (elements.Count != 0)
             {
-                selectedTutorial = (elements[0] as IHTutorialList).downloadedTutorial;
-                serverLastModifiedAt = (elements[0] as IHTutorialList)?.lastModifiedAt;
+                selectedTutorial = elements[0] as IHTutorial;
+                serverLastModifiedAt = selectedTutorial?.lastModifiedAt;
             }
         }
         else
@@ -150,26 +169,34 @@ public class IHTutorialDetailView : InfoHubView
 
     private void UploadTutorial()
     {
-        var savedTutorial = HttpService.Instance.UploadTutorial(selectedTutorial);
+        /*var savedTutorial = HttpService.Instance.UploadTutorial(selectedTutorial);
         var updatedTutorial = new IHTutorialList();
         updatedTutorial.downloadedTutorial = savedTutorial;
         updatedTutorial.lastModifiedAt = savedTutorial.lastModifiedAt;
-        ReBuildView(new List<IHViewElement>(){ updatedTutorial });
+        ReBuildView(new List<IHViewElement>(){ updatedTutorial });*/
     }
 
     private void UpdateTutorial()
     {
-        var updatedTutorial = HttpService.Instance.LoadTutorialFromJsonById(selectedTutorial.id);
+        /*var updatedTutorial = HttpService.Instance.LoadTutorialFromJsonById(selectedTutorial.id);
         HttpService.Instance.SaveTutorialLocal(updatedTutorial);
         var updatedTutorialList = new IHTutorialList();
         updatedTutorialList.downloadedTutorial = updatedTutorial;
         updatedTutorialList.lastModifiedAt = updatedTutorial.lastModifiedAt;
-        ReBuildView(new List<IHViewElement>(){ updatedTutorialList });
+        ReBuildView(new List<IHViewElement>(){ updatedTutorialList });*/
+    }
+
+    private void Create()
+    {
+        var tutorial = new TutorialDto(tutorialNameField.text, tutorialDescriptionField.text, MongoIdGenerator.Generate(), DateTime.Now,  new Vector3Data(new Vector3(0, 0, 0)));
+
+        tutorialPresenter.SetTutorial(tutorial);
+        tutorialPresenter.SaveTutorial();
     }
 
     private void Save()
     {
-        if (IsInTutorialEditor())
+        /*if (IsInTutorialEditor())
         {
             selectedTutorial = TutorialEditorManager.Instance.SaveTutorial();
         }
@@ -182,7 +209,7 @@ public class IHTutorialDetailView : InfoHubView
         var savedTutorial = HttpService.Instance.SaveTutorialLocal(selectedTutorial);
         var updatedTutorial = new IHTutorialList();
         updatedTutorial.downloadedTutorial = savedTutorial;
-        ReBuildView(new List<IHViewElement>(){ updatedTutorial });
+        ReBuildView(new List<IHViewElement>(){ updatedTutorial });*/
     }
 
     private void Exit()
@@ -199,24 +226,25 @@ public class IHTutorialDetailView : InfoHubView
     private void StartEditor()
     {
         Save();
-        TutorialEditorManager.Instance.LoadTutorial(selectedTutorial);
+        TutorialEditorManager.Instance.StartTutorialEditor(selectedTutorial);
     }
 
     private void StartPlayMode()
     {
         Save();
-        TutorialEditorManager.Instance.isInTutorialEditor = false;
-        TutorialPlayModeManager.Instance.LoadTutorial(selectedTutorial);
+        TutorialEditorManager.Instance.SetLoadedTutorial(null);
+        TutorialPlayModeManager.Instance.StartTutorialPlayMode(selectedTutorial);
     }
 
     public bool IsInTutorialEditor()
     {
-        return TutorialEditorManager.Instance.isInTutorialEditor;
+        var a = TutorialEditorManager.Instance.IsInTutorialEditor;
+        return a;
     }
 
     public bool IsInPlayMode()
     {
-        return TutorialPlayModeManager.Instance.isInPlayMode;
+        return TutorialPlayModeManager.Instance.IsInTutorialPlayMode;
     }
 
     public void SetSpawnPoint()

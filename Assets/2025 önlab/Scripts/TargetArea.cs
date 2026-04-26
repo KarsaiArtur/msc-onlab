@@ -1,22 +1,26 @@
 using System;
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.XR.Interaction.Toolkit;
 
 public class TargetArea : InteractiveObject
 {
-    Renderer r;
-    BoxCollider bc;
-    Material mat;
-    Color c;
-    public int objectsInside = 0;
-    public event EventHandler TargetNumberChanged;
-    public int startingObjectsInside = 0;
-
-    public void RemoveListeners()
+    Renderer _renderer;
+    BoxCollider _collider;
+    Material _material;
+    Color _colour;
+    public TargetAreaPresenter Presenter
     {
-        TargetNumberChanged = null;
+        get
+        {
+            return AppInit.Instance.TargetAreaPresenter;
+        }
+    }
+    public TutorialObjectPresenter tutorialObjectPresenter
+    {
+        get
+        {
+            return AppInit.Instance.TutorialObjectPresenter;
+        }
     }
 
     void Start()
@@ -25,90 +29,186 @@ public class TargetArea : InteractiveObject
 
         Init();
 
-        if (TutorialPlayModeManager.Instance.isInPlayMode)
+        if (TutorialPlayModeManager.Instance.IsInTutorialPlayMode)
         {
             ShowCollider(false);
-            r.enabled = false;
+            _renderer.enabled = false;
         }
     }
 
-    protected override void Init()
+    public void SetPresenter()
     {
-        base.Init();
+        Presenter.AddListenerOnDeleted(OnDeleted);
+        Presenter.AddListenerOnSelectedChanged(OnSelectedChanged);
+        Presenter.AddListenerOnLockedChanged(OnLockedChanged);
+        Presenter.AddListenerOnTargetAreasToggled(OnToggleCollider);
+    }
 
-        r = GetComponentInChildren<Renderer>();
-        bc = GetComponent<BoxCollider>();
-        mat = r.material;
-        c = mat.color;
+    public override void Select()
+    {
+        base.Select();
+        Presenter.SelectTargetArea(id);
+    }
+
+    public override void Deselect()
+    {
+        base.Deselect();
+        Presenter.SelectTargetArea(null);
+    }
+
+    public override void SetTransform()
+    {
+        Presenter.SetTargetAreaTransform(id, transform.position, transform.rotation.eulerAngles, transform.localScale);
     }
 
     public override void DeleteObject()
     {
         base.DeleteObject();
+        Presenter.RemoveTargetArea(id);
+    }
 
-        ObjectManager.Instance.DestroyTargetArea(this);
+    public void ToggleLocked()
+    {
+        Presenter.ToggleTargetAreaLocked();
+    }
+
+    public void OnDeleted(TargetAreaDeletedEventArgs args)
+    {
+        if (args.objectId == id) {
+            RemoveListeners();
+            
+            Destroy(gameObject);
+        }
+    }
+
+    private void RemoveListeners()
+    {
+        if (Presenter == null) return;
+        
+        Presenter.RemoveListenerOnDeleted(OnDeleted);
+        Presenter.RemoveListenerOnSelectedChanged(OnSelectedChanged);
+        Presenter.RemoveListenerOnLockedChanged(OnLockedChanged);
+        Presenter.RemoveListenerOnTargetAreasToggled(OnToggleCollider);
+    }
+    
+    public void OnToggleCollider(TargetAreaColliderChangedEventArgs args)
+    {
+        if (Presenter.GetTargetAreasByTaskId(args.taskId).Contains(id))
+        {
+            ShowCollider(args.ColliderEnabled);
+        }
     }
 
     public void ShowCollider(bool active)
     {
-        if (mat == null || r == null || bc == null)
+        if (_material == null || _renderer == null || _collider == null)
         {
             Init();
         }
 
-        c.a = active ? 0.5f : 0f;
-        mat.color = c;
+        _colour.a = active ? 0.5f : 0f;
+        _material.color = _colour;
+        _collider.isTrigger = !active;
+    }
+    
+    void OnTriggerEnter(Collider other)
+    {
+        var tutorialObject = other.GetComponent<TutorialObject>();
+        Presenter.ChangeObjectsInside(id, 1, other.tag, tutorialObjectPresenter.GetTutorialObjectById(tutorialObject?.id));
+    }
 
-        bc.isTrigger = !active;
+    private void OnTriggerExit(Collider other)
+    {
+        var tutorialObject = other.GetComponent<TutorialObject>();
+        Presenter.ChangeObjectsInside(id, -1, other.tag, tutorialObjectPresenter.GetTutorialObjectById(tutorialObject?.id));
+    }
 
-        Deselect();
+    public override void ToggleTransformGizmo()
+    {
+        base.ToggleTransformGizmo();
+        Presenter.ToggleTransformGizmo(transform);
+    }
+
+    protected override void Init()
+    {
+        base.Init();
+        var targetAreaData = Presenter.GetTargetAreaById(id);
+
+        toggleLockImage.color = targetAreaData.isLocked == true ? Color.green : Color.red;
+
+        _renderer = GetComponentInChildren<Renderer>();
+        _collider = GetComponent<BoxCollider>();
+        _material = _renderer.material;
+        _colour = _material.color;
     }
 
     public override void OnGrab()
     {
         base.OnGrab();
-        bc.isTrigger = true;
+        _collider.isTrigger = true;
     }
 
     public override void OnRelease()
     {
         base.OnRelease();
-        bc.isTrigger = false;
+        _collider.isTrigger = false;
     }
 
-    void OnTriggerEnter(Collider other)
+    public void SetStartingObjectsInside()
     {
-        if (TutorialPlayModeManager.Instance.isInPlayMode && TutorialPlayModeManager.Instance.GetTaskByID(taskID).detectMode == DetectMode.DETECT_OBJECTS && other.CompareTag("InteractiveObject"))
+        StartCoroutine(SetStartingObjectsInsideDelay());
+    }
+
+    public IEnumerator SetStartingObjectsInsideDelay()
+    {
+        yield return new WaitForSeconds(1f);
+        Presenter.SetStartingObjectsInside(id);
+    }
+    
+    //********************************************************************************
+
+    /*public void ResetTargetNumber()
+    {
+        TargetNumberChanged = null;
+    }*/
+
+    /*void OnTriggerEnter(Collider other)
+    {
+        if (TutorialPlayModeManager.Instance.isInPlayMode && TutorialPlayModeManager.Instance.GetTaskByID(taskId).detectMode == DetectMode.DETECT_OBJECTS && other.CompareTag("InteractiveObject"))
         {
             var tutorialObject = other.GetComponent<TutorialObject>();
             if (tutorialObject != null && tutorialObject.tagName != null && tagName != null && tutorialObject.tagName == tagName)
             {
-                ObjectsInsideChanged(1);
+                Presenter.ChangeObjectsInside(id, 1, other.tag, tutorialObject);
+                //ObjectsInsideChanged(1);
             }
         }
-        if (TutorialPlayModeManager.Instance.isInPlayMode && TutorialPlayModeManager.Instance.GetTaskByID(taskID).detectMode == DetectMode.DETECT_PLAYERS && other.CompareTag("MainCamera"))
+        if (TutorialPlayModeManager.Instance.isInPlayMode && TutorialPlayModeManager.Instance.GetTaskByID(taskId).detectMode == DetectMode.DETECT_PLAYERS && other.CompareTag("MainCamera"))
         {
-            ObjectsInsideChanged(1);
+            Presenter.ChangeObjectsInside(id, 1);
+            //ObjectsInsideChanged(1);
         }
     }
 
     private void OnTriggerExit(Collider other)
     {
-        if (TutorialPlayModeManager.Instance.isInPlayMode && TutorialPlayModeManager.Instance.GetTaskByID(taskID).detectMode == DetectMode.DETECT_OBJECTS && other.CompareTag("InteractiveObject"))
+        if (TutorialPlayModeManager.Instance.isInPlayMode && TutorialPlayModeManager.Instance.GetTaskByID(taskId).detectMode == DetectMode.DETECT_OBJECTS && other.CompareTag("InteractiveObject"))
         {
             var tutorialObject = other.GetComponent<TutorialObject>();
             if (tutorialObject != null && tutorialObject.tagName != null && tagName != null && tutorialObject.tagName == tagName)
             {
-                ObjectsInsideChanged(-1);
+                Presenter.ChangeObjectsInside(id, -1);
+                //ObjectsInsideChanged(-1);
             }
         }
-        if (TutorialPlayModeManager.Instance.isInPlayMode && TutorialPlayModeManager.Instance.GetTaskByID(taskID).detectMode == DetectMode.DETECT_PLAYERS && other.CompareTag("MainCamera"))
+        if (TutorialPlayModeManager.Instance.isInPlayMode && TutorialPlayModeManager.Instance.GetTaskByID(taskId).detectMode == DetectMode.DETECT_PLAYERS && other.CompareTag("MainCamera"))
         {
-            ObjectsInsideChanged(-1);
+            Presenter.ChangeObjectsInside(id, -1);
+            //ObjectsInsideChanged(-1);
         }
-    }
+    }*/
 
-    void ObjectsInsideChanged(int number)
+    /*void ObjectsInsideChanged(int number)
     {
         objectsInside += number;
         RaiseChange();
@@ -117,29 +217,12 @@ public class TargetArea : InteractiveObject
     public void RaiseChange()
     {
         TargetNumberChanged?.Invoke(this, EventArgs.Empty);
-    }
+    }*/
 
-    public TargetAreaData ToData()
-    {
-        return new TargetAreaData
-        (
-            id,
-            transform.position,
-            transform.rotation.eulerAngles,
-            transform.localScale,
-            taskID,
-            tagName,
-            isLocked
-        );
-    }
-
-    public void FromData(TargetAreaData objData)
+    public void FromData(TargetAreaDto objData)
     {
         id = objData.id;
         rotationEuler = new Vector3(objData.rotation.x, objData.rotation.y, objData.rotation.z);
         transform.localScale = new Vector3(objData.scale.x, objData.scale.y, objData.scale.z);
-        taskID = objData.taskID;
-        tagName = objData.tagName;
-        isLocked = objData.isLocked;
     }
 }

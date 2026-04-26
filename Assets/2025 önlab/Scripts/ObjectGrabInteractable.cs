@@ -13,7 +13,7 @@ public class ObjectGrabInteractable : UnityEngine.XR.Interaction.Toolkit.Interac
     public float yRotation = 0;
     public InputActionProperty leftThumbstickAction;
     public InputActionProperty rightThumbstickAction;
-    Rigidbody rb;
+    Rigidbody _rigidbody;
     [SerializeField] float rotationSpeed = 1f;
     [SerializeField] InteractiveObject tutorialObject;
     public bool isLocked = false;
@@ -25,6 +25,7 @@ public class ObjectGrabInteractable : UnityEngine.XR.Interaction.Toolkit.Interac
     {
         leftThumbstickAction.action.Enable();
         rightThumbstickAction.action.Enable();
+/*<<<<<<< HEAD
         
         rb = GetComponent<Rigidbody>();
 
@@ -34,6 +35,9 @@ public class ObjectGrabInteractable : UnityEngine.XR.Interaction.Toolkit.Interac
             colliders.Add(col);
         }
 
+=======*/
+        _rigidbody = GetComponent<Rigidbody>();
+//>>>>>>> clean-architecture
         ResetObject();
     }
 
@@ -87,7 +91,7 @@ public class ObjectGrabInteractable : UnityEngine.XR.Interaction.Toolkit.Interac
 
     public void ResetObject()
     {
-        if (!useGravity || TutorialEditorManager.Instance.isInTutorialEditor)
+        /*if (!useGravity || TutorialEditorManager.Instance.isInTutorialEditor)
         {
             rb.isKinematic = true;
             rb.linearVelocity = Vector3.zero;
@@ -99,24 +103,39 @@ public class ObjectGrabInteractable : UnityEngine.XR.Interaction.Toolkit.Interac
         {
             rb.isKinematic = !useGravity;
             rb.constraints = RigidbodyConstraints.None;
+        }*/
+        
+        if (!useGravity)
+        {
+            _rigidbody.isKinematic = true;
+            _rigidbody.linearVelocity = Vector3.zero;
+            _rigidbody.angularVelocity = Vector3.zero;
+            _rigidbody.constraints = RigidbodyConstraints.FreezeAll;
+            transform.rotation = Quaternion.Euler(transform.rotation.eulerAngles.x, yRotation, transform.rotation.eulerAngles.z);
+        }
+        else if (useGravity)
+        {
+            _rigidbody.isKinematic = !useGravity;
+            _rigidbody.constraints = RigidbodyConstraints.None;
         }
 
-        if (TutorialPlayModeManager.Instance.isInPlayMode && !isLocked)
+
+
+        if (TutorialPlayModeManager.Instance.IsInTutorialPlayMode && !isLocked)
         {
             interactionLayers = holdableByPlayer ? InteractionLayerMask.GetMask("InteractiveObject") : InteractionLayerMask.GetMask("Nothing");
         }
 
-        rb.useGravity = useGravity;
+        _rigidbody.useGravity = useGravity;
         movementType = phaseThrough ? MovementType.Kinematic : MovementType.VelocityTracking;
-        rb.interpolation = phaseThrough ? RigidbodyInterpolation.None : RigidbodyInterpolation.Interpolate;
-
+        _rigidbody.interpolation = phaseThrough ? RigidbodyInterpolation.None : RigidbodyInterpolation.Interpolate;
     }
 
     protected override void OnSelectExited(SelectExitEventArgs args)
     {
         base.OnSelectExited(args);
 
-        if (!args.isCanceled && rb != null)
+        if (!args.isCanceled && _rigidbody != null)
         {
             tutorialObject.OnRelease();
             ResetObject();
@@ -127,16 +146,16 @@ public class ObjectGrabInteractable : UnityEngine.XR.Interaction.Toolkit.Interac
     {
         base.OnSelectEntered(args);
 
-        if (rb != null)
+        if (_rigidbody != null)
         {
             if (!isLocked)
             {
-                rb.isKinematic = false;
-                rb.constraints = RigidbodyConstraints.FreezeRotation;
+                _rigidbody.isKinematic = false;
+                _rigidbody.constraints = RigidbodyConstraints.FreezeRotation;
             }
             yRotation = transform.rotation.eulerAngles.y;
 
-            if (TutorialEditorManager.Instance.isInTutorialEditor)
+            if (TutorialEditorManager.Instance.IsInTutorialEditor)
             {
                 tutorialObject.OnGrab();
                 GameObject.FindGameObjectWithTag("SelectTransformGizmo").GetComponent<SelectTransformGizmo>().DisableRuntimeTransformGameObj();

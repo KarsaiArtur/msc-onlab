@@ -135,12 +135,6 @@ public class IHPlacedTutorialObjectRow : IHListViewRow
         Presenter.RemoveListenerOnSelectedChanged(OnSelectedChangedListenerRow);
     }
 
-    public override void DisposeListeners()
-    {
-        base.DisposeListeners();
-        ObjectManager.Instance.ResetInteractiveObjectChangedAction();
-    }
-
     public override void InitListeners()
     {
         base.InitListeners();

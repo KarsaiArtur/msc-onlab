@@ -44,8 +44,8 @@ public abstract class InteractiveObject : MonoBehaviour
     [SerializeField] Image toggleLockImage;
     [SerializeField] Image toggleProportionalScaleImage;
     protected Vector3 rotationEuler = Vector3.zero;
-    public float uiYPosition = 0.35f;
 */
+    public float uiYPosition = 0.35f;
     public ObjectGrabInteractable grabInteractable;
     [SerializeField] protected Image toggleLockImage;
     protected Vector3 rotationEuler = Vector3.zero;

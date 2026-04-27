@@ -65,6 +65,11 @@ public class ObjectManager : MonoBehaviour
         }
     }
 
+    bool isScaleEmpty(Scale scale)
+    {
+        return scale.x == 0 && scale.y == 0 && scale.z == 0;
+    }
+
     public void SpawnObjects(List<TutorialObjectDto> tutorialObjects, List<TargetAreaDto> targetAreas)
     {
         foreach (var obj in tutorialObjects)
@@ -145,13 +150,97 @@ public class ObjectManager : MonoBehaviour
         targetAreaPresenter.ClearTargetAreas();
     }
 
+    //******************************CUSTOM  OBJECT
+
+
+    ObservableList<TutorialObject> tutorialObjects;
+    [SerializeField] TutorialObject tutorialObjectPrefab;
+
+    public async Task CreateCustomObject(IHCustomObject customObject)
+    {
+        Vector3 camPos = Camera.main.transform.position;
+        var camDir = Camera.main.transform.forward;
+        var pos = camPos + camDir;
+        var customobject = await LoadCustomObject(customObject);
+        var objectTop = GetObjectTop(customobject);
+
+        customObject.id = Guid.NewGuid().ToString();
+
+        var tutorialObject = Instantiate(tutorialObjectPrefab, new Vector3(pos.x, camPos.y - 0.5f, pos.z), Quaternion.identity);
+        tutorialObject.id = Guid.NewGuid().ToString();
+        tutorialObject.name = customObject.name;
+        customobject.transform.SetParent(tutorialObject.transform);
+        customobject.transform.localPosition = Vector3.zero;
+
+        var objectGrabInteractable = tutorialObject.GetComponent<ObjectGrabInteractable>();
+        if (objectGrabInteractable != null)
+        {
+            objectGrabInteractable.ReAddColliders();
+            objectGrabInteractable.enabled = false;
+            objectGrabInteractable.enabled = true;
+        }
+
+        AddObject(tutorialObject);
+
+        tutorialObject.uiYPosition = objectTop + 0.25f;
+    }
+
+    public void AddObject(TutorialObject tutorialObject)
+    {
+        tutorialObjects ??= new ObservableList<TutorialObject>();
+        tutorialObjects.Add(tutorialObject);
+    }
+
+    public async Task<GameObject> LoadCustomObject(IHCustomObject customObject)
+    {
+        var glbData = await HttpService.Instance.LoadGlb(customObject.id);
+        var spawnedCustomObject = await HttpService.Instance.LoadCustomObject(glbData);
+
+        var meshRenderers = spawnedCustomObject.transform.GetComponentsInChildren<MeshRenderer>();
+        spawnedCustomObject.gameObject.tag = "InteractiveObject";
+        foreach (var renderer in meshRenderers)
+        {
+            var collider = renderer.gameObject.AddComponent<MeshCollider>();
+            collider.convex = true;
+        }
+
+        SetScale(spawnedCustomObject, customObject);
+        return spawnedCustomObject;
+    }
+
+    float GetObjectTop(GameObject obj)
+    {
+        Renderer[] renderers = obj.GetComponentsInChildren<Renderer>();
+
+        Bounds bounds = renderers[0].bounds;
+
+        foreach (Renderer r in renderers)
+        {
+            bounds.Encapsulate(r.bounds);
+        }
+
+        return bounds.max.y;
+    }
+
+    private void SetScale(GameObject spawnedCustomObject, IHCustomObject currentCustomObject)
+    {
+        if (!isScaleEmpty(currentCustomObject.scale))
+        {
+            spawnedCustomObject.transform.localScale = new Vector3(currentCustomObject.scale.x, currentCustomObject.scale.y, currentCustomObject.scale.z);
+        }
+    }
+
+    public void ResetInteractiveObjectChangedAction()
+    {
+        tutorialObjects.RemoveAllListeners();
+    }
+
     //********************************************************************************
     [SerializeField] List<TutorialObject> tutorialObjectPrefabs;
     [SerializeField] public TargetArea targetAreaPrefab;
     List<IHTutorialObject> IHTutorialObjects;
     static private ObjectManager instance;
     [SerializeField] GameObject spawnPointCube;
-    [SerializeField] TutorialObject tutorialObjectPrefab;
     static public ObjectManager Instance
     {
         get

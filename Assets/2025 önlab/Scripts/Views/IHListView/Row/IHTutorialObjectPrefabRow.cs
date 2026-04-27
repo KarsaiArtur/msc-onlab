@@ -24,7 +24,7 @@ public class IHTutorialObjectPrefabRow : IHListViewRow
 
     public async override Task<List<IHViewElement>> GetElements()
     {
-        return Task.FromResult(ObjectManager.Instance.GetAllTutorialObjects().ConvertAll(obj => obj as IHViewElement));
+        return ObjectManager.Instance.GetAllTutorialObjects().ConvertAll(obj => obj as IHViewElement);
     }
 
     private void BuildRow(IHTutorialObject tutorialObject)

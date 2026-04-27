@@ -35,7 +35,7 @@ public class CustomObjectEditorManager : MonoBehaviour
     private void SetGizmo()
     {
         var gizmo = GameObject.FindGameObjectWithTag("SelectTransformGizmo").GetComponent<SelectTransformGizmo>();
-        gizmo.EnableRuntimeTransformGameObj(spawnedCustomObject);
+        gizmo.EnableRuntimeTransformGameObj(spawnedCustomObject.transform);
         ProportionalScale = false;
         gizmo.SetProportionalScale(ProportionalScale);
     }

@@ -48,7 +48,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_InteractionManager: {fileID: 0}
   m_InteractionLayers:
-    m_Bits: 2147483648
     m_Bits: 512
   m_Handedness: 0
   m_AttachTransform: {fileID: 0}

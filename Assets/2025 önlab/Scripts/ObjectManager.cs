@@ -3,15 +3,30 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UIElements;
 
 public class ObjectManager : MonoBehaviour
 {
+    [SerializeField] List<TutorialObject> tutorialObjectPrefabs;
+    [SerializeField] public TargetArea targetAreaPrefab;
+    List<IHTutorialObject> IHTutorialObjects;
+    static private ObjectManager instance;
+    [SerializeField] GameObject spawnPointCubePrefab;
+    GameObject spawnPointCube;
+    static public ObjectManager Instance
+    {
+        get
+        {
+            return instance;
+        }
+    }
+
     TutorialObjectPresenter tutorialObjectPresenter;
     TargetAreaPresenter targetAreaPresenter;
     TutorialPresenter tutorialPresenter;
     TutorialTaskPresenter tutorialTaskPresenter;
 
-    private void Awake()
+    private void Start()
     {
         instance = this;
 
@@ -57,12 +72,16 @@ public class ObjectManager : MonoBehaviour
             SpawnObjects(tutorialObjects, targetAreas);
 
             var spawnPosition = tutorial.spawnPosition;
-            //SetSpawnPointCube(new Vector3(spawnPosition.x, spawnPointCube.transform.position.y, spawnPosition.z));
+            spawnPointCube = Instantiate(spawnPointCubePrefab, new Vector3(spawnPosition.x, -0.25f, spawnPosition.z), Quaternion.identity);
         }
         else if (TutorialPlayModeManager.Instance.IsInTutorialPlayMode)
         {
             SpawnObjects(tutorialObjects, targetAreas);
         }
+    }
+    public void SetSpawnPointCube(Vector3 position)
+    {
+        spawnPointCube.transform.position = new Vector3(position.x, -0.25f, position.z);
     }
 
     bool isScaleEmpty(Scale scale)
@@ -148,6 +167,11 @@ public class ObjectManager : MonoBehaviour
     {
         tutorialObjectPresenter.ClearTutorialObjects();
         targetAreaPresenter.ClearTargetAreas();
+    }
+
+    public List<IHTutorialObject> GetAllTutorialObjects()
+    {
+        return IHTutorialObjects;
     }
 
     //******************************CUSTOM  OBJECT
@@ -236,18 +260,6 @@ public class ObjectManager : MonoBehaviour
     }
 
     //********************************************************************************
-    [SerializeField] List<TutorialObject> tutorialObjectPrefabs;
-    [SerializeField] public TargetArea targetAreaPrefab;
-    List<IHTutorialObject> IHTutorialObjects;
-    static private ObjectManager instance;
-    [SerializeField] GameObject spawnPointCube;
-    static public ObjectManager Instance
-    {
-        get
-        {
-            return instance;
-        }
-    }
 
     /*public List<TargetArea> GetAllTargetAreas()
     {
@@ -390,16 +402,6 @@ public class ObjectManager : MonoBehaviour
     }
         return new List<TargetArea>();
     }*/
-
-    public List<IHTutorialObject> GetAllTutorialObjects()
-    {
-        return IHTutorialObjects;
-    }
-
-    public void SetSpawnPointCube(Vector3 position)
-    {
-        spawnPointCube.transform.position = new Vector3(position.x, spawnPointCube.transform.position.y, position.z);
-    }
 
     /*private void SpawnObjects(IHTutorial currentTutorial, List<IHTask> tasks)
     {

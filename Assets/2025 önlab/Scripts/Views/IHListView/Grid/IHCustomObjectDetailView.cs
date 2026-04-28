@@ -48,10 +48,10 @@ public class IHCustomObjectDetailView : InfoHubView
     public override void InitListeners(InfoHub infoHub)
     {
         base.InitListeners(infoHub);
-        TutorialEditorManager.Instance.AddTutorialTasksChangedAction(() =>
+        /*TutorialEditorManager.Instance.AddTutorialTasksChangedAction(() =>
         {
             infoHub?.ReBuildView();
-        });
+        });*/
     }
 
     public void ToggleProportionalScale()

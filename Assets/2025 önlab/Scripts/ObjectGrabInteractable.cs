@@ -25,19 +25,13 @@ public class ObjectGrabInteractable : UnityEngine.XR.Interaction.Toolkit.Interac
     {
         leftThumbstickAction.action.Enable();
         rightThumbstickAction.action.Enable();
-/*<<<<<<< HEAD
-        
-        rb = GetComponent<Rigidbody>();
 
         colliders.Clear();
         foreach (var col in GetComponentsInChildren<Collider>())
         {
             colliders.Add(col);
         }
-
-=======*/
         _rigidbody = GetComponent<Rigidbody>();
-//>>>>>>> clean-architecture
         ResetObject();
     }
 

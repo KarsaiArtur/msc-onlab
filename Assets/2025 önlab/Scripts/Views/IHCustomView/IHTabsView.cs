@@ -14,12 +14,14 @@ public class IHTabsView : InfoHubView
     [SerializeField] RectTransform tabsPanel;
     InfoHub infoHub;
     InfoHubView currentView;
+    List<Button> tabButtons;
 
     public async override void BuildView(List<IHViewElement> elements)
     {
         var panelWidth = tabsPanel.rect.width;
 
         var buttonWidth = panelWidth / tabViews.Count;
+        tabButtons = new List<Button>();
         for (var i = 0; i < tabViews.Count; i++)
         {
             var tabView = tabViews[i];
@@ -30,9 +32,10 @@ public class IHTabsView : InfoHubView
 
             tabButton.onClick.AddListener(() => SelectTab(tabButton, tabView));
             tabButton.GetComponent<RectTransform>().SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, buttonWidth);
+            tabButtons.Add(tabButton);
         }
 
-        BuildEmbededView(tabViews[0]);
+        await BuildEmbededView(tabViews[0]);
 
         tabBackground.GetComponent<RectTransform>().SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, buttonWidth);
         tabBackground.transform.localPosition = new Vector3(buttonWidth / 2, 0, 0);
@@ -42,6 +45,7 @@ public class IHTabsView : InfoHubView
 
     async Task BuildEmbededView(InfoHubView view)
     {
+        EnableTabButtons(false);
         if (currentView != null)
         {
             Destroy(currentView.gameObject);
@@ -50,9 +54,11 @@ public class IHTabsView : InfoHubView
         Utilities.ResetTransform(currentView.transform, transform);
         currentView.transform.localScale *= 0.88f;
 
-        currentView.InitListeners(infoHub);
+        //currentView.InitListeners(infoHub);
         var elements = await view.GetElements();
+        await Task.Delay(3000);
         currentView.BuildView(elements);
+        EnableTabButtons(true);
     }
 
     public override void ReBuildView(List<IHViewElement> elements)
@@ -60,10 +66,15 @@ public class IHTabsView : InfoHubView
         BuildView(elements);
     }
 
-    private void SelectTab(Button tab, InfoHubView view){
+    private async void SelectTab(Button tab, InfoHubView view){
         var pos = tab.transform.localPosition.x;
         tabBackground.transform.DOLocalMoveX(pos, 0.2f);
 
-        BuildEmbededView(view);
+        await BuildEmbededView(view);
+    }
+
+    private void EnableTabButtons(bool enable)
+    {
+        tabButtons.ForEach(b => b.interactable = enable);
     }
 }

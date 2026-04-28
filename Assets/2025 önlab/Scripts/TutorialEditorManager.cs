@@ -130,16 +130,11 @@ public class TutorialEditorManager : MonoBehaviour
         instance = this;
     }
 
-    public void AddTutorialTasksChangedAction(UnityAction action)
+    /*public void AddTutorialTasksChangedAction(UnityAction action)
     {
         //TutorialTasks.RemoveAllListeners();
         //TutorialTasks.Changed += action;
-    }
-
-    public void ResetTutorialTasksChangedAction()
-    {
-        TutorialTasks.RemoveAllListeners();
-    }
+    }*/
 
     /*public void MoveTaskUp(string taskID)
     {

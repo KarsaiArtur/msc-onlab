@@ -50,7 +50,6 @@ public class InfoHubViewHandler : MonoBehaviour
 
     public async Task RebuildCurrentView()
     {
-        Debug.Log("REBUILD");
         if (currentView != null)
         {
             var elements = await currentView.GetElements();

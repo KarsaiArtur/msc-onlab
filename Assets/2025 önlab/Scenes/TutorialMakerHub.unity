@@ -1351,13 +1351,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f56a177049f1f204c863e6c85b9e1ea0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  tutorialObjectPrefab: {fileID: 1230596069859661697, guid: 63e134dee1671e84fb93dc907ed658a4,
+    type: 3}
   tutorialObjectPrefabs:
   - {fileID: 1230596069859661697, guid: 6a62f009fe4b1fd4fa7298f99df46590, type: 3}
   targetAreaPrefab: {fileID: 4385401737501480899, guid: f8d6e867be0c5594bb158a9981985185,
     type: 3}
   spawnPointCubePrefab: {fileID: 8401919612046125868, guid: 25453eb9b668c704ab23e656f7637c83,
-    type: 3}
-  tutorialObjectPrefab: {fileID: 1230596069859661697, guid: 63e134dee1671e84fb93dc907ed658a4,
     type: 3}
 --- !u!4 &860939342
 Transform:

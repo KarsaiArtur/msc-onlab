@@ -78,10 +78,10 @@ public class IHTutorialDetailView : InfoHubView
     public override void InitListeners(InfoHub infoHub)
     {
         base.InitListeners(infoHub);
-        TutorialEditorManager.Instance.AddTutorialTasksChangedAction(async ()  =>
+        /*TutorialEditorManager.Instance.AddTutorialTasksChangedAction(async ()  =>
         {
             await infoHub?.ReBuildView();
-        });
+        });*/
     }
 
     private void BuildEditorView()

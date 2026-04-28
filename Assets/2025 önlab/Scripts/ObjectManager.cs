@@ -35,6 +35,7 @@ public class ObjectManager : MonoBehaviour
         tutorialPresenter = AppInit.Instance.TutorialPresenter;
         tutorialTaskPresenter = AppInit.Instance.TutorialTaskPresenter;
 
+        Debug.Log("tutorialObjectPrefabs: " + tutorialObjectPrefabs?.Count);
         IHTutorialObjects = tutorialObjectPrefabs.ConvertAll(t => new IHTutorialObject { tutorialObject = t });
 
         tutorialPresenter.AddListenerOnTutorialLoaded(OnTutorialLoaded);

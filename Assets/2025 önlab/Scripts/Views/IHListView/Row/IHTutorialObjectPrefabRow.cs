@@ -24,6 +24,7 @@ public class IHTutorialObjectPrefabRow : IHListViewRow
 
     public async override Task<List<IHViewElement>> GetElements()
     {
+        Debug.Log("IHTutorialObjectPrefabRow GetElements called");
         return ObjectManager.Instance.GetAllTutorialObjects().ConvertAll(obj => obj as IHViewElement);
     }
 

@@ -266,7 +266,7 @@ MonoBehaviour:
   buttonIcon: {fileID: 0}
   buttonName: 
   tabViews:
-  - {fileID: 9219244874675295830, guid: 2cac3559052ede146ac94b988e558fe4, type: 3}
+  - {fileID: 9219244874675295830, guid: 6172f3ff49a337c42a9ee9b3286cad4f, type: 3}
   - {fileID: 2532557307938836271, guid: bda22bc308b94c54bb385d2052755867, type: 3}
   tabButtonPrefab: {fileID: 6502960525390498254, guid: b95f2e70ab78a4e42898430e2f6f5052,
     type: 3}

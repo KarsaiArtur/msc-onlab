@@ -1,5 +1,8 @@
 using Mirror;
+using Unity.XR.CoreUtils;
 using UnityEngine;
+using UnityEngine.InputSystem.XR;
+using UnityEngine.XR.Interaction.Toolkit;
 using UnityEngine.XR.Interaction.Toolkit.Inputs.Simulation;
 
 public class VRPlayer : NetworkBehaviour
@@ -9,7 +12,40 @@ public class VRPlayer : NetworkBehaviour
     public GameObject leftTeleportInteractor;
     public GameObject rightRayInteractor;
     public GameObject rightTeleportInteractor;
+    public XROrigin xrOrigin;
+    public ActionBasedController leftController;
+    public ActionBasedController rightController;
+
     void Start()
+    {
+        var mainCamera = GameObject.FindWithTag("MainCamera");
+        if (mainCamera != null)
+        {
+            mainCamera.gameObject.SetActive(false);
+        }
+        if (isLocalPlayer)
+        {
+            var simulatorObject = GameObject.FindWithTag("DeviceSimulator");
+            if (simulatorObject != null)
+            {
+                var simulator = simulatorObject.GetComponent<XRDeviceSimulator>();
+                simulator.cameraTransform = playerCamera.transform;
+            }
+        }
+
+        if (!isLocalPlayer)
+        {
+            playerCamera.gameObject.SetActive(false);
+
+            leftRayInteractor.SetActive(false);
+            leftTeleportInteractor.SetActive(false);
+            rightRayInteractor.SetActive(false);
+            rightTeleportInteractor.SetActive(false);
+
+            //xrOrigin.gameObject.SetActive(false);
+        }
+    }
+    /*void Start()
     {
         var mainCamera = GameObject.FindWithTag("MainCamera");
         if (mainCamera != null)
@@ -24,6 +60,9 @@ public class VRPlayer : NetworkBehaviour
             leftTeleportInteractor.gameObject.SetActive(false);
             rightRayInteractor.gameObject.SetActive(false);
             rightTeleportInteractor.gameObject.SetActive(false);
+            xrOrigin.enabled = false;
+            leftController.enabled = false;
+            rightController.enabled = false;
         }
     }
 
@@ -33,7 +72,7 @@ public class VRPlayer : NetworkBehaviour
         var simulatorObject = GameObject.FindWithTag("DeviceSimulator");
         var simulator = simulatorObject.GetComponent<XRDeviceSimulator>();
         simulator.cameraTransform = playerCamera.transform;
-    }
+    }*/
     /*public Camera playerCamera;
     public Transform head;
     public Transform leftHand;

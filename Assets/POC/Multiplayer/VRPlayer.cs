@@ -8,9 +8,9 @@ public class VRPlayer : NetworkBehaviour
         var mainCamera = GameObject.FindWithTag("MainCamera");
         mainCamera.gameObject.SetActive(false);
 
-        if (isLocalPlayer)
+        if (!isLocalPlayer)
         {
-            gameObject.SetActive(true);
+            gameObject.SetActive(false);
         }
     }
     /*public Camera playerCamera;

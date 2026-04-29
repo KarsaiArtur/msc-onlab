@@ -33,7 +33,7 @@ public class VRPlayer : NetworkBehaviour
             }
         }
 
-        if (!isLocalPlayer)
+        /*if (!isLocalPlayer)
         {
             playerCamera.gameObject.SetActive(false);
 
@@ -43,7 +43,7 @@ public class VRPlayer : NetworkBehaviour
             rightTeleportInteractor.SetActive(false);
 
             //xrOrigin.gameObject.SetActive(false);
-        }
+        }*/
     }
     /*void Start()
     {

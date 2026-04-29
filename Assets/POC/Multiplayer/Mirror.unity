@@ -254,12 +254,14 @@ MonoBehaviour:
   disconnectInactiveConnections: 0
   disconnectInactiveTimeout: 60
   authenticator: {fileID: 0}
-  playerPrefab: {fileID: 0}
+  playerPrefab: {fileID: 8281478256483289034, guid: 3c5d96c4248eac3439518768d5e7c99f,
+    type: 3}
   autoCreatePlayer: 1
   playerSpawnMethod: 0
   spawnPrefabs:
   - {fileID: 8016972773828644733, guid: b51f2c166bc479743b6d465e501a040f, type: 3}
   - {fileID: 2467213427915679865, guid: d49a1abe628a6a94a96c0427f0a95eae, type: 3}
+  - {fileID: 8281478256483289034, guid: 3c5d96c4248eac3439518768d5e7c99f, type: 3}
   - {fileID: 8623865397407397626, guid: 8a0475453e9f99041adb716f6960a483, type: 3}
   exceptionsDisconnect: 1
   snapshotSettings:
@@ -643,7 +645,12 @@ PrefabInstance:
     - target: {fileID: 674229272558113381, guid: ac2a58d13465fb04eb5c9ca53875904c,
         type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2974547180090082973, guid: ac2a58d13465fb04eb5c9ca53875904c,
+        type: 3}
+      propertyPath: m_Enabled
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8253709106691393460, guid: ac2a58d13465fb04eb5c9ca53875904c,
         type: 3}

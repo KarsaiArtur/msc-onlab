@@ -37,7 +37,7 @@ public class SocketRespawner : MonoBehaviour
         if (objectPrefab != null)
         {
             spawnedObject = Instantiate(objectPrefab, transform.position, transform.rotation);
-            NetworkServer.Spawn(spawnedObject);
+            //NetworkServer.Spawn(spawnedObject);
             var grabbable = spawnedObject.GetComponent<UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable>();
 
             if (grabbable != null)

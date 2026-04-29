@@ -9,13 +9,15 @@ public class TestPlayer : NetworkBehaviour
 
     [Header("Local XR Transforms")]
     public Transform xrHead;
-    //public Transform xrLeftHand;
-    //public Transform xrRightHand;
 
     [Header("Remote Visual Transforms")]
     public Transform head;
-    //public Transform leftHand;
-    //public Transform rightHand;
+
+    // --- SYNCVARS ---
+    [SyncVar] private Vector3 syncedHeadPos;
+    [SyncVar] private Quaternion syncedHeadRot;
+    private static int counter = 0;
+    private int count;
 
     void Start()
     {
@@ -29,49 +31,46 @@ public class TestPlayer : NetworkBehaviour
             localRig.SetActive(false);
             remoteRig.SetActive(true);
         }
+        counter++;
+        count = counter;
     }
 
     void Update()
     {
-        if (!isLocalPlayer) return;
-
-        // Lokális XR mozgás elküldése a szervernek
-        CmdUpdateTransforms(
-            xrHead.position, xrHead.rotation//,
-            //xrLeftHand.position, xrLeftHand.rotation,
-            //xrRightHand.position, xrRightHand.rotation
-        );
+        if (isLocalPlayer)
+        {
+            if (isServer)
+            {
+                // HOST
+                syncedHeadPos = xrHead.position;
+                syncedHeadRot = xrHead.rotation;
+            }
+            else
+            {
+                // CLIENT
+                CmdUpdateHead(xrHead.position, xrHead.rotation);
+            }
+        }
+        else
+        {
+            if (count == 1) 
+            {
+                Debug.Log(head.gameObject.name);
+            }
+            // REMOTE PLAYER → itt frissítjük vizuálisan!
+            head.position = syncedHeadPos;
+            head.rotation = syncedHeadRot;
+            if (count == 1) 
+            {
+                Debug.Log(head.position);
+            }
+        }
     }
 
     [Command]
-    void CmdUpdateTransforms(
-        Vector3 headPos, Quaternion headRot/*,
-        //Vector3 leftPos, Quaternion leftRot,
-        //Vector3 rightPos, Quaternion rightRot*/)
+    void CmdUpdateHead(Vector3 pos, Quaternion rot)
     {
-        // szerveren beállítjuk
-        RpcUpdateTransforms(
-            headPos, headRot//,
-            //leftPos, leftRot,
-            //rightPos, rightRot
-        );
-    }
-
-    [ClientRpc]
-    void RpcUpdateTransforms(
-        Vector3 headPos, Quaternion headRot/*,
-        //Vector3 leftPos, Quaternion leftRot,
-        //Vector3 rightPos, Quaternion rightRot*/)
-    {
-        if (isLocalPlayer) return;
-
-        head.position = headPos;
-        head.rotation = headRot;
-
-        //leftHand.position = leftPos;
-        //leftHand.rotation = leftRot;
-
-        //rightHand.position = rightPos;
-        //rightHand.rotation = rightRot;
+        syncedHeadPos = pos;
+        syncedHeadRot = rot;
     }
 }

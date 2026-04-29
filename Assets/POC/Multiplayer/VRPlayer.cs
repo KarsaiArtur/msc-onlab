@@ -1,17 +1,28 @@
 using Mirror;
 using UnityEngine;
+using UnityEngine.XR.Interaction.Toolkit.Inputs.Simulation;
 
 public class VRPlayer : NetworkBehaviour
 {
+    public Camera playerCamera;
     void Start()
     {
         var mainCamera = GameObject.FindWithTag("MainCamera");
         mainCamera.gameObject.SetActive(false);
 
+        Debug.Log("VRPlayer Start: " + isLocalPlayer + " - " + gameObject.name);
         if (!isLocalPlayer)
         {
             gameObject.SetActive(false);
         }
+    }
+
+    void Update()
+    {
+        if (!isLocalPlayer) return;
+        var simulatorObject = GameObject.FindWithTag("MainCamera");
+        var simulator =simulatorObject.GetComponent<XRDeviceSimulator>();
+        simulator.cameraTransform = playerCamera.transform;
     }
     /*public Camera playerCamera;
     public Transform head;

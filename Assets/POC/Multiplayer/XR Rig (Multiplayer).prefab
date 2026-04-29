@@ -381,6 +381,11 @@ PrefabInstance:
       propertyPath: 'm_StartingInteractionOverridesMap.Array.data[0].overrideGroupMembers.Array.data[0]'
       value: 
       objectReference: {fileID: 4303801911137382164}
+    - target: {fileID: 3493142619056713435, guid: 5b7698e6170dfe244ab97475db401738,
+        type: 3}
+      propertyPath: m_TagString
+      value: Untagged
+      objectReference: {fileID: 0}
     - target: {fileID: 4061401126897746671, guid: 5b7698e6170dfe244ab97475db401738,
         type: 3}
       propertyPath: m_Name
@@ -495,6 +500,12 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 918378719149947077}
   m_SourcePrefab: {fileID: 100100000, guid: 5b7698e6170dfe244ab97475db401738, type: 3}
+--- !u!20 &3068465531633606557 stripped
+Camera:
+  m_CorrespondingSourceObject: {fileID: 7306949696622275464, guid: 5b7698e6170dfe244ab97475db401738,
+    type: 3}
+  m_PrefabInstance: {fileID: 5760914459977364501}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &5391492485154054917 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 369450150429923088, guid: 5b7698e6170dfe244ab97475db401738,
@@ -551,6 +562,7 @@ MonoBehaviour:
   syncDirection: 0
   syncMode: 0
   syncInterval: 0
+  playerCamera: {fileID: 3068465531633606557}
 --- !u!114 &6420744692205286229
 MonoBehaviour:
   m_ObjectHideFlags: 0

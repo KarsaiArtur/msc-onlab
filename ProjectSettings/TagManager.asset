@@ -16,6 +16,9 @@ TagManager:
   - SelectTransformGizmo
   - InfoPopup
   - InteractiveObjectChild
+  - Animal
+  - Dropping
+  - DeviceSimulator
   layers:
   - Default
   - TransparentFX

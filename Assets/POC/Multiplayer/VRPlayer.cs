@@ -5,23 +5,33 @@ using UnityEngine.XR.Interaction.Toolkit.Inputs.Simulation;
 public class VRPlayer : NetworkBehaviour
 {
     public Camera playerCamera;
+    public GameObject leftRayInteractor;
+    public GameObject leftTeleportInteractor;
+    public GameObject rightRayInteractor;
+    public GameObject rightTeleportInteractor;
     void Start()
     {
         var mainCamera = GameObject.FindWithTag("MainCamera");
-        mainCamera.gameObject.SetActive(false);
+        if (mainCamera != null)
+        {
+            mainCamera.gameObject.SetActive(false);
+        }
 
-        Debug.Log("VRPlayer Start: " + isLocalPlayer + " - " + gameObject.name);
         if (!isLocalPlayer)
         {
-            gameObject.SetActive(false);
+            playerCamera.gameObject.SetActive(false);
+            leftRayInteractor.gameObject.SetActive(false);
+            leftTeleportInteractor.gameObject.SetActive(false);
+            rightRayInteractor.gameObject.SetActive(false);
+            rightTeleportInteractor.gameObject.SetActive(false);
         }
     }
 
     void Update()
     {
         if (!isLocalPlayer) return;
-        var simulatorObject = GameObject.FindWithTag("MainCamera");
-        var simulator =simulatorObject.GetComponent<XRDeviceSimulator>();
+        var simulatorObject = GameObject.FindWithTag("DeviceSimulator");
+        var simulator = simulatorObject.GetComponent<XRDeviceSimulator>();
         simulator.cameraTransform = playerCamera.transform;
     }
     /*public Camera playerCamera;

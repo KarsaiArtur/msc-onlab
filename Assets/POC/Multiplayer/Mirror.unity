@@ -258,7 +258,9 @@ MonoBehaviour:
     type: 3}
   autoCreatePlayer: 1
   playerSpawnMethod: 0
-  spawnPrefabs: []
+  spawnPrefabs:
+  - {fileID: 8016972773828644733, guid: b51f2c166bc479743b6d465e501a040f, type: 3}
+  - {fileID: 2467213427915679865, guid: d49a1abe628a6a94a96c0427f0a95eae, type: 3}
   exceptionsDisconnect: 1
   snapshotSettings:
     bufferTimeMultiplier: 2
@@ -637,6 +639,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: Info Hub Spawner
+      objectReference: {fileID: 0}
+    - target: {fileID: 674229272558113381, guid: ac2a58d13465fb04eb5c9ca53875904c,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8253709106691393460, guid: ac2a58d13465fb04eb5c9ca53875904c,
         type: 3}

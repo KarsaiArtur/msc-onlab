@@ -13,7 +13,6 @@ public class TestPlayer : NetworkBehaviour
     [Header("Remote Visual Transforms")]
     public Transform head;
 
-    // --- SYNCVARS ---
     [SyncVar] private Vector3 syncedHeadPos;
     [SyncVar] private Quaternion syncedHeadRot;
     private static int counter = 0;
@@ -35,35 +34,24 @@ public class TestPlayer : NetworkBehaviour
         count = counter;
     }
 
-    void Update()
+    void LateUpdate()
     {
         if (isLocalPlayer)
         {
             if (isServer)
             {
-                // HOST
                 syncedHeadPos = xrHead.position;
                 syncedHeadRot = xrHead.rotation;
             }
             else
             {
-                // CLIENT
                 CmdUpdateHead(xrHead.position, xrHead.rotation);
             }
         }
         else
         {
-            if (count == 1) 
-            {
-                Debug.Log(head.gameObject.name);
-            }
-            // REMOTE PLAYER → itt frissítjük vizuálisan!
             head.position = syncedHeadPos;
             head.rotation = syncedHeadRot;
-            if (count == 1) 
-            {
-                Debug.Log(head.position);
-            }
         }
     }
 

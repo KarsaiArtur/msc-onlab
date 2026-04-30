@@ -43,6 +43,10 @@ public class SelectTransformGizmo : MonoBehaviour
     { 
         get
         { 
+            if (GameObject.FindGameObjectWithTag("LeftController") == null)
+            {
+                return null;
+            }
             return xrRayInteractorLeft ?? GameObject.FindGameObjectWithTag("LeftController").GetComponent<CustomXRRayInteractor>();
         }
     }
@@ -50,6 +54,10 @@ public class SelectTransformGizmo : MonoBehaviour
     {
         get
         {
+            if (GameObject.FindGameObjectWithTag("RightController") == null)
+            {
+                return null;
+            }
             return xrRayInteractorRight ?? GameObject.FindGameObjectWithTag("RightController").GetComponent<CustomXRRayInteractor>();
         }
     }
@@ -118,6 +126,9 @@ public class SelectTransformGizmo : MonoBehaviour
     {
         //if (runtimeTransformGameObj.activeSelf)
         {
+            if (XrRayInteractorLeft == null || XrRayInteractorRight == null)
+                return;
+
             Ray rayLeft = XrRayInteractorLeft.GetRay();
             Ray rayRight = XrRayInteractorRight.GetRay();
 

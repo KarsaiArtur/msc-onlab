@@ -68,7 +68,12 @@ public abstract class InteractiveObject : MonoBehaviour
     {
         if (ui.activeSelf)
         {
-            var tempV3 = Vector3.one * Vector3.Distance(Camera.main.transform.position, ui.transform.position) * 0.2f;
+            var camera = GameObject.FindAnyObjectByType<Camera>();
+            if (camera == null)
+            {
+                return;
+            }
+            var tempV3 = Vector3.one * Vector3.Distance(camera.transform.position, ui.transform.position) * 0.2f;
             tempV3 = new Vector3(Mathf.Clamp(tempV3.x, 0.1f, 0.3f), Mathf.Clamp(tempV3.y, 0.1f, 0.3f), 0.1f);
             ui.transform.localScale = new Vector3(tempV3.x * 0.5f / transform.localScale.x, tempV3.y * 0.5f / transform.localScale.y, 0.1f);
 
@@ -76,7 +81,7 @@ public abstract class InteractiveObject : MonoBehaviour
 
             //ui.transform.localRotation = Quaternion.Euler(transform.rotation.eulerAngles.x, -transform.rotation.eulerAngles.y, -transform.rotation.eulerAngles.z);
 
-            ui.transform.rotation = Quaternion.LookRotation(ui.transform.position - Camera.main.transform.position);
+            ui.transform.rotation = Quaternion.LookRotation(ui.transform.position - camera.transform.position);
         }
     }
 

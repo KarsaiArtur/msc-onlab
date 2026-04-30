@@ -19,6 +19,7 @@ TagManager:
   - Animal
   - Dropping
   - DeviceSimulator
+  - NetworkManager
   layers:
   - Default
   - TransparentFX

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Mirror;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.SceneManagement;
@@ -57,10 +58,10 @@ public class TutorialEditorManager : MonoBehaviour
         {
             SceneManager.sceneLoaded -= OnTutorialEditorLoaded;
 
-            SpawnPointManager.Instance.SetPositions(
+            /*SpawnPointManager.Instance.SetPositions(
                 Camera.main.transform.localPosition,
                 loadedTutorial.spawnPosition
-            );
+            );*/
 
             foreach (var task in loadedTutorial.tasks)
             {
@@ -68,6 +69,9 @@ public class TutorialEditorManager : MonoBehaviour
             }
 
             Presenter.LoadTutorial(loadedTutorial.id);
+
+            var manager = GameObject.FindWithTag("NetworkManager").GetComponent<NetworkManager>();
+            manager.StartHost();
         }
     }
 

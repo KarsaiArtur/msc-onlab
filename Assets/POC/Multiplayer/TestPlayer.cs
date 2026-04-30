@@ -51,7 +51,7 @@ public class TestPlayer : NetworkBehaviour
         else
         {
             head.position = syncedHeadPos;
-            head.rotation = syncedHeadRot;
+            head.rotation = Quaternion.Euler(head.rotation.eulerAngles.x, syncedHeadRot.eulerAngles.y, head.rotation.eulerAngles.z);
         }
     }
 

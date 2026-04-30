@@ -36,6 +36,10 @@ public class SpawnPointManager : MonoBehaviour
     void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
         var xRRig = GameObject.FindGameObjectWithTag("XRRig");
+        if (xRRig == null)
+        {
+            return;
+        }
         var newPos = Vector3.zero - mainCameraPos + desiredPosition;
         xRRig.transform.position = new Vector3(newPos.x, 0, newPos.z);
     }

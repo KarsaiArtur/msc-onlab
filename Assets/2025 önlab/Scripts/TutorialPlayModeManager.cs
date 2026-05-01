@@ -2,7 +2,6 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
-using Mirror;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.SceneManagement;
@@ -82,12 +81,10 @@ public class TutorialPlayModeManager : MonoBehaviour
 
     public void StartTutorialPlayMode(IHTutorial tutorial)
     {
-        var manager = GameObject.FindWithTag("NetworkManager").GetComponent<NetworkManager>();
-        manager.StartClient();
-        /*SetLoadedTutorial(tutorial);
+        SetLoadedTutorial(tutorial);
 
         SceneManager.sceneLoaded += OnTutorialPlayModeLoaded;
-        SceneManager.LoadScene("TutorialPlayMode");*/
+        SceneManager.LoadScene("TutorialPlayMode");
     }
     
     public void OnTutorialPlayModeLoaded(Scene scene, LoadSceneMode mode)

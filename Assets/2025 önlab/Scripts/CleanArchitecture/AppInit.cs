@@ -8,6 +8,8 @@ public class AppInit : MonoBehaviour
     public TargetAreaPresenter TargetAreaPresenter { get; private set; }
     public TutorialTaskPresenter TutorialTaskPresenter { get; private set; }
     public TutorialPresenter TutorialPresenter { get; private set; }
+    public PartyPresenter PartyPresenter { get; private set; }
+    public PlayerPresenter PlayerPresenter { get; private set; }
 
     void Awake()
     {
@@ -34,6 +36,7 @@ public class AppInit : MonoBehaviour
         var deletedTutorialTaskRepository = new Repository<TutorialTaskDto>();
         var tutorialLocalRepository = new Repository<TutorialDto>();
         var tutorialUploadedRepository = new Repository<TutorialDto>();
+        var partyRepository = new Repository<PlayerDto>();
 
         //Services
         var newTutorialObjectService = new TutorialObjectService(tutorialObjectRepository, deletedTutorialObjectRepository);
@@ -49,6 +52,8 @@ public class AppInit : MonoBehaviour
             deletedTargetAreaRepository
         );
         var newTutorialListService = new TutorialListService(tutorialLocalRepository, tutorialUploadedRepository);
+        var newPartyService = new PartyService(partyRepository);
+        var newPlayerService = new PlayerService();
 
         //Usecases
         var newToggleGravityUsecase = new ToggleGravityUsecase(newTutorialObjectService);
@@ -88,6 +93,13 @@ public class AppInit : MonoBehaviour
         var newLoadTutorialUsecase = new LoadTutorialUsecase(newTutorialService, newTutorialTaskService, newTutorialObjectService, newTargetAreaService);
         var newSetTutorialUsecase = new SetTutorialUsecase(newTutorialService);
         var newGetTutorialUsecase = new GetTutorialUsecase(newTutorialService, newTutorialListService);
+        var newCreateNewPartyUsecase = new CreateNewPartyUsecase(newPartyService, newPlayerService);
+        var newAddPlayerUsecase = new AddPlayerUsecase(newPartyService, newPlayerService);
+        var newRemovePlayerUsecase = new RemovePlayerUsecase(newPartyService);
+        var newGetPartyDataUsecase = new GetPartyDataUsecase(newPartyService);
+        var newLoginUsecase = new LoginUsecase(newPlayerService);
+        var newChangeNameUsecase = new ChangeNameUsecase(newPlayerService);
+        var newGetCurrentPlayerUsecase = new GetCurrentPlayerUsecase(newPlayerService);
 
         //Presenters
         GameObject tutorialObjectPresenterObj = new GameObject("TutorialObjectPresenter");
@@ -149,5 +161,24 @@ public class AppInit : MonoBehaviour
             newGetTutorialUsecase,
             newLoadTutorialUsecase
         );
+        GameObject partyPresenterObj = new GameObject("PartyPresenter");
+        PartyPresenter = partyPresenterObj.AddComponent<PartyPresenter>();
+        PartyPresenter.SetUsecases
+        (
+            newCreateNewPartyUsecase,
+            newRemovePlayerUsecase,
+            newAddPlayerUsecase,
+            newGetPartyDataUsecase
+        );
+        GameObject playerPresenterObj = new GameObject("PlayerPresenter");
+        PlayerPresenter = playerPresenterObj.AddComponent<PlayerPresenter>();
+        PlayerPresenter.SetUsecases
+        (
+            newLoginUsecase,
+            newChangeNameUsecase,
+            newGetCurrentPlayerUsecase
+        );
+
+        PlayerPresenter.Login("Player1", "password");
     }
 }

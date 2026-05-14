@@ -819,6 +819,7 @@ GameObject:
   - component: {fileID: 515750727}
   - component: {fileID: 515750726}
   - component: {fileID: 515750725}
+  - component: {fileID: 515750732}
   m_Layer: 0
   m_Name: Network Manager
   m_TagString: NetworkManager
@@ -991,6 +992,21 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &515750732
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 515750724}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b452ab30d5f01d44e9e8f8f51b242514, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TutorialObjectNetworkSync
+  syncDirection: 0
+  syncMode: 0
+  syncInterval: 0
 --- !u!1 &525335775
 GameObject:
   m_ObjectHideFlags: 0

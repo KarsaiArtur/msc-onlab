@@ -62,7 +62,7 @@ public class HttpService
         return req.downloadHandler.data;
     }
 
-    private static string apiUrl = "http://localhost:3000/app";
+    private static string apiUrl = "http://" + Variables.BackendUrl + ":" + Variables.BackendPort + "/app";
 
     public async Task<List<IHCustomObject>> ListCustomObjects()
     {
@@ -201,6 +201,7 @@ public class HttpService
         };
 
         string json = JsonUtility.ToJson(credentials);
+        Debug.Log(apiUrl + "/user/auth/login");
 
         using UnityWebRequest req =
             new UnityWebRequest(

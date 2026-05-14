@@ -41,6 +41,19 @@ public class PlayerService : IPlayerService
         currentPlayer = new PlayerDto(loggedInUser._id, loggedInUser.userName);
         return true;
     }
+
+    public void Logout()
+    {
+        if (string.IsNullOrEmpty(authenticationToken))
+        {
+            Debug.LogWarning("No user is currently logged in.");
+            return;
+        }
+
+        authenticationToken = null;
+        currentPlayer = null;
+        PlayerPrefs.DeleteKey("authenticationToken");
+    }
     
     public bool IsAuthenticated()
     {

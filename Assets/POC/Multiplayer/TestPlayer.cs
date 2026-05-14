@@ -106,6 +106,7 @@ public class TestPlayer : NetworkBehaviour
             partyPresenter.CreateNewParty();
         }
 
+        LocalPlayer = this;
     }
 
     [Command]
@@ -223,11 +224,6 @@ public class TestPlayer : NetworkBehaviour
     }
 
     public static TestPlayer LocalPlayer;
-
-    public override void OnStartLocalPlayer()
-    {
-        LocalPlayer = this;
-    }
 
     public void CreateObject(string prefabName)
     {

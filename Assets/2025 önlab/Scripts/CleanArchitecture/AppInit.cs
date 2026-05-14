@@ -102,6 +102,7 @@ public class AppInit : MonoBehaviour
         var newGetCurrentPlayerUsecase = new GetCurrentPlayerUsecase(newPlayerService);
         var newSetRoleUsecase = new SetRoleUsecase(newPartyService);
         var newIsAuthenticatedUsecase = new IsAuthenticatedUsecase(newPlayerService);
+        var newLogoutUsecase = new LogoutUsecase(newPlayerService);
 
         //Presenters
         GameObject tutorialObjectPresenterObj = new GameObject("TutorialObjectPresenter");
@@ -180,7 +181,8 @@ public class AppInit : MonoBehaviour
             newLoginUsecase,
             newChangeNameUsecase,
             newGetCurrentPlayerUsecase,
-            newIsAuthenticatedUsecase
+            newIsAuthenticatedUsecase,
+            newLogoutUsecase
         );
         PlayerPresenter.AutoLogin();
     }

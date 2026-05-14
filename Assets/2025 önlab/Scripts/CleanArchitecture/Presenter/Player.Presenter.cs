@@ -14,18 +14,21 @@ public class PlayerPresenter : MonoBehaviour
     private ChangeNameUsecase _changeNameUsecase;
     private GetCurrentPlayerUsecase _getCurrentPlayerUsecase;
     private IsAuthenticatedUsecase _isAuthenticatedUsecase;
+    private LogoutUsecase _logoutUsecase;
 
     public void SetUsecases(
         LoginUsecase loginUsecase,
         ChangeNameUsecase changeNameUsecase,
         GetCurrentPlayerUsecase getCurrentPlayerUsecase,
-        IsAuthenticatedUsecase isAuthenticatedUsecase
+        IsAuthenticatedUsecase isAuthenticatedUsecase,
+        LogoutUsecase logoutUsecase
     )
     {
         _loginUsecase = loginUsecase;
         _changeNameUsecase = changeNameUsecase;
         _getCurrentPlayerUsecase = getCurrentPlayerUsecase;
         _isAuthenticatedUsecase = isAuthenticatedUsecase;
+        _logoutUsecase = logoutUsecase;
     }
 
     public async Task Init()
@@ -41,6 +44,11 @@ public class PlayerPresenter : MonoBehaviour
     public async Task AutoLogin()
     {
         await _loginUsecase.AutoLogin();
+    }
+
+    public void Logout()
+    {
+        _logoutUsecase.Logout();
     }
 
     public bool IsAuthenticated()

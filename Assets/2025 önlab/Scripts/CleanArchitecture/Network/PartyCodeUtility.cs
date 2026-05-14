@@ -1,31 +1,34 @@
 using System;
 using System.IO;
+using System.Linq;
+using System.Net;
 using System.Security.Cryptography;
 using System.Text;
 
 public static class PartyCodeUtility
 {
     static readonly byte[] Key =
-        Encoding.UTF8.GetBytes("12345678901234567890123456789012");
+    {
+        91, 23, 177, 44,
+        12, 99, 201, 5
+    };
 
     public static string Encode(string ip)
     {
-        using Aes aes = Aes.Create();
+        byte[] ipBytes = IPAddress.Parse(ip).GetAddressBytes();
 
-        aes.Key = Key;
-        aes.GenerateIV();
+        byte[] random = new byte[4];
+        RandomNumberGenerator.Fill(random);
 
-        using var ms = new MemoryStream();
+        byte[] data = new byte[8];
 
-        ms.Write(aes.IV, 0, aes.IV.Length);
+        Array.Copy(random, 0, data, 0, 4);
+        Array.Copy(ipBytes, 0, data, 4, 4);
 
-        using (var cs = new CryptoStream(ms, aes.CreateEncryptor(), CryptoStreamMode.Write))
-        {
-            byte[] data = Encoding.UTF8.GetBytes(ip);
-            cs.Write(data, 0, data.Length);
-        }
+        for (int i = 0; i < data.Length; i++)
+            data[i] ^= Key[i];
 
-        return Convert.ToBase64String(ms.ToArray())
+        return Convert.ToBase64String(data)
             .TrimEnd('=')
             .Replace('+', '-')
             .Replace('/', '_');
@@ -40,21 +43,13 @@ public static class PartyCodeUtility
         while (code.Length % 4 != 0)
             code += "=";
 
-        byte[] full = Convert.FromBase64String(code);
+        byte[] data = Convert.FromBase64String(code);
 
-        using Aes aes = Aes.Create();
+        for (int i = 0; i < data.Length; i++)
+            data[i] ^= Key[i];
 
-        aes.Key = Key;
+        byte[] ipBytes = data.Skip(4).Take(4).ToArray();
 
-        byte[] iv = new byte[16];
-        Array.Copy(full, 0, iv, 0, 16);
-
-        aes.IV = iv;
-
-        using var ms = new MemoryStream(full, 16, full.Length - 16);
-        using var cs = new CryptoStream(ms, aes.CreateDecryptor(), CryptoStreamMode.Read);
-        using var sr = new StreamReader(cs);
-
-        return sr.ReadToEnd();
+        return string.Join(".", ipBytes.Select(b => b.ToString()));
     }
 }

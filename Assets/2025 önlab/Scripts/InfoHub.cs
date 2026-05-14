@@ -11,6 +11,7 @@ public class InfoHub : MonoBehaviour
     public UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable xRGrabInteractable;
     [SerializeField] InfoHubViewHandler viewHandler;
     public static (InfoHub, string) currentlyGrabbedInfoHub;
+    public static bool wasInfoHubGrabbed;
 
     public void OnGrab(SelectEnterEventArgs args)
     {
@@ -18,6 +19,7 @@ public class InfoHub : MonoBehaviour
         {
             if (xRGrabInteractable.interactorsSelecting[0].transform.CompareTag("LeftController"))
             {
+                Debug.Log("Left Controller Grabbed InfoHub");
                 currentlyGrabbedInfoHub = (this, "LeftController");
                 if (background.localPosition.x < 0)
                 {
@@ -26,6 +28,7 @@ public class InfoHub : MonoBehaviour
             }
             else if (xRGrabInteractable.interactorsSelecting[0].transform.CompareTag("RightController"))
             {
+                Debug.Log("Right Controller Grabbed InfoHub");
                 currentlyGrabbedInfoHub = (this, "RightController");
                 if (background.localPosition.x > 0)
                 {
@@ -33,11 +36,6 @@ public class InfoHub : MonoBehaviour
                 }
             }
         }
-    }
-
-    public void OnRelease(SelectExitEventArgs args)
-    {
-        currentlyGrabbedInfoHub = (null, null);
     }
 
     void Awake()

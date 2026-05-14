@@ -31,11 +31,6 @@ public class PlayerPresenter : MonoBehaviour
         _logoutUsecase = logoutUsecase;
     }
 
-    public async Task Init()
-    {
-        await AutoLogin();
-    }
-
     public async Task Login(string name, string password)
     {
         await _loginUsecase.Login(name, password);

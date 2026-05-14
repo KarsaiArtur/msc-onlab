@@ -1,9 +1,9 @@
 using Mirror;
 using UnityEngine;
 
-public class NetworkSync : NetworkBehaviour
+public class PartyNetworkSync : NetworkBehaviour
 {
-    public static NetworkSync Instance;
+    public static PartyNetworkSync Instance;
     PartyPresenter presenter;
     public static bool suppressNetworkEvents = false;
 

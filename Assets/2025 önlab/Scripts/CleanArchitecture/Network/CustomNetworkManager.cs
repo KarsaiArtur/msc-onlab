@@ -13,12 +13,9 @@ public class MyNetworkManager : NetworkManager
 
             Debug.Log("Disconnect player: " + playerId);
 
-            AppInit.Instance
-                .PartyPresenter
-                .RemovePlayer(playerId);
+            AppInit.Instance.PartyPresenter.RemovePlayer(playerId);
 
-            NetworkSync.Instance
-                .RpcRemovePlayer(playerId);
+            PartyNetworkSync.Instance.RpcRemovePlayer(playerId);
         }
 
         base.OnServerDisconnect(conn);

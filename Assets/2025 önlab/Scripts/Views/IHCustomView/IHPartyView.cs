@@ -107,6 +107,7 @@ public class IHPartyView : InfoHubView
         var ip = PartyCodeUtility.Decode(partyCode);
 
         manager.networkAddress = ip;
+        InfoHub.wasInfoHubGrabbed = true;
         manager.StartClient();
     }
 

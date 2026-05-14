@@ -56,7 +56,7 @@ public class IHPartyMemberRow : IHListViewRow
 
     private void SetRole(PartyRole role)
     {
-        NetworkSync.Instance.CmdSetPartyMemberRole(playerId, role);
+        PartyNetworkSync.Instance.CmdSetPartyMemberRole(playerId, role);
     }
 
     public async override Task<List<IHViewElement>> GetElements()

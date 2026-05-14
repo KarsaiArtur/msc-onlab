@@ -48,6 +48,7 @@ public class TestPlayer : NetworkBehaviour
 
         transform.position = Vector3.zero;
         
+        Debug.Log("LobbyRig: " + lobbyRig);
         if (lobbyRig != null)
         {
             var lobbyRigHead = lobbyRig.transform.GetComponentInChildren<Camera>().transform;
@@ -100,6 +101,8 @@ public class TestPlayer : NetworkBehaviour
             var currentlyGrabbedInfoHub = InfoHub.currentlyGrabbedInfoHub;
             var selectedInfoHub = currentlyGrabbedInfoHub.Item1;
             var selectedHand = currentlyGrabbedInfoHub.Item2;
+            Debug.Log("Selected Hand: " + selectedInfoHub);
+            Debug.Log("Selected Hand: " + selectedHand);
 
             if (selectedHand.CompareTo("RightController") == 0 && selectedInfoHub != null)
             {
@@ -116,6 +119,8 @@ public class TestPlayer : NetworkBehaviour
                     (IXRSelectInteractable)selectedInfoHub.xRGrabInteractable
                 );
             }
+
+            InfoHub.wasInfoHubGrabbed = false;
         }
     }
 

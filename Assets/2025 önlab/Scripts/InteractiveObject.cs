@@ -148,8 +148,8 @@ public abstract class InteractiveObject : NetworkBehaviour
 
     public void OnTransformChanged(TransformChangedEventArgs args)
     {
-        Debug.Log("OnTransformChanged: " + args.objectId + " id: " + id);
-        Debug.Log("interactive scale: " + transform.localScale + " child: " + args.childScale);
+        //Debug.Log("OnTransformChanged: " + args.objectId + " id: " + id);
+        //Debug.Log("interactive scale: " + transform.localScale + " child: " + args.childScale);
         if (args.objectId != id)
             return;
 

@@ -33,6 +33,13 @@ public class TutorialObject : InteractiveObject
             return TutorialObjectNetworkSync.Instance;
         }
     }
+    public TargetAreaNetworkSync TargetAreaNetworkSync
+    {
+        get
+        {
+            return TargetAreaNetworkSync.Instance;
+        }
+    }
     [SerializeField] Button createTaskButton;
     [SerializeField] Button createTargetAreaButton;
     [SerializeField] Button toggleTargetAreasButton;
@@ -201,7 +208,7 @@ public class TutorialObject : InteractiveObject
         var tutorialObjectData = TutorialObjectPresenter.GetTutorialObjectById(id);
         var tutorialId = TutorialPresenter.GetTutorial().id;
 
-        TutorialObjectNetworkSync.CmdCreateTargetArea(id, MongoIdGenerator.Generate(), tutorialId, transform.position, tutorialObjectData.taskId);
+        TargetAreaNetworkSync.CmdCreateTargetArea(id, MongoIdGenerator.Generate(), tutorialId, transform.position, tutorialObjectData.taskId);
 
         if (!tutorialObjectData.showTargetAreas)
         {

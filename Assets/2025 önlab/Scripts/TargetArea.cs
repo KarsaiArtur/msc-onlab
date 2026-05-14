@@ -30,6 +30,13 @@ public class TargetArea : InteractiveObject
             return TutorialObjectNetworkSync.Instance;
         }
     }
+    public TargetAreaNetworkSync TargetAreaNetworkSync
+    {
+        get
+        {
+            return TargetAreaNetworkSync.Instance;
+        }
+    }
 
     void Start()
     {
@@ -80,13 +87,13 @@ public class TargetArea : InteractiveObject
     {
         Debug.Log("targetArea scale: " + transform.localScale + " child: " + childScale);
         //Presenter.SetTargetAreaTransform(id, transform.position, transform.rotation.eulerAngles, transform.localScale, childScale);
-        TutorialObjectNetworkSync.CmdSetTargetAreaTransform(id, transform.position, transform.rotation.eulerAngles, transform.localScale, childScale);
+        TargetAreaNetworkSync.CmdSetTargetAreaTransform(id, transform.position, transform.rotation.eulerAngles, transform.localScale, childScale);
     }
 
     public override void DeleteObject()
     {
         base.DeleteObject();
-        TutorialObjectNetworkSync.CmdDeleteTargetArea(id);
+        TargetAreaNetworkSync.CmdDeleteTargetArea(id);
         //Presenter.RemoveTargetArea(id);
     }
 
@@ -106,7 +113,7 @@ public class TargetArea : InteractiveObject
     public void ToggleLocked()
     {
         //Presenter.ToggleTargetAreaLocked();
-        TutorialObjectNetworkSync.CmdToggleTargetAreaLocked(id);
+        TargetAreaNetworkSync.CmdToggleTargetAreaLocked(id);
     }
 
     public void OnToggleCollider(TargetAreaColliderChangedEventArgs args)

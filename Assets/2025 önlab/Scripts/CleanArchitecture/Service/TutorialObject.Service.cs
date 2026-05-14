@@ -143,6 +143,13 @@ public class TutorialObjectService : ITutorialObjectService
 
     public TutorialObjectDto GetTutorialObjectById(string id)
     {
+        Debug.Log("object service");
+        Debug.Log(id);
+        Debug.Log(_repository.GetItems().Count);
+        foreach (var item in _repository.GetItems())
+        {
+            Debug.Log(item.id);
+        }
         return _repository.GetItemById(id);
     }
 

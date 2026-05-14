@@ -184,6 +184,6 @@ public class AppInit : MonoBehaviour
             newIsAuthenticatedUsecase,
             newLogoutUsecase
         );
-        PlayerPresenter.AutoLogin();
+        //PlayerPresenter.AutoLogin();
     }
 }

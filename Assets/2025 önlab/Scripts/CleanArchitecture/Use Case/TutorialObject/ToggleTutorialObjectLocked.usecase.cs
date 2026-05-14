@@ -1,4 +1,5 @@
 using System;
+using UnityEngine;
 
 public class ToggleTutorialObjectLockedUsecase
 {
@@ -9,9 +10,15 @@ public class ToggleTutorialObjectLockedUsecase
         _service = service;
     }
 
-    public void ToggleLocked()
+    public void ToggleLocked(string objectId)
     {
-        var newValue = _service.ToggleLocked();
+        var newValue = _service.ToggleLocked(objectId);
+        OnLockedChanged?.Invoke(newValue);
+    }
+    
+    public void SetLocked(string objectId, bool isLocked)
+    {
+        var newValue = _service.SetLocked(objectId, isLocked);
         OnLockedChanged?.Invoke(newValue);
     }
     

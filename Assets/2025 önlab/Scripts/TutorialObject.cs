@@ -1,6 +1,6 @@
+using Mirror;
 using System;
 using UnityEngine;
-using UnityEngine.Events;
 using UnityEngine.UI;
 
 public class TutorialObject : InteractiveObject
@@ -24,6 +24,13 @@ public class TutorialObject : InteractiveObject
         get
         {
             return AppInit.Instance.TutorialPresenter;
+        }
+    }
+    public TutorialObjectNetworkSync TutorialObjectNetworkSync
+    {
+        get
+        {
+            return TutorialObjectNetworkSync.Instance;
         }
     }
     [SerializeField] Button createTaskButton;
@@ -50,6 +57,7 @@ public class TutorialObject : InteractiveObject
         TutorialObjectPresenter.AddListenerOnDeleted(OnDeleted);
         TutorialObjectPresenter.AddListenerOnHoldableChanged(OnHoldableChanged);
         TutorialObjectPresenter.AddListenerOnTargetAreaToggled(OnTargetAreaToggled);
+        TutorialObjectPresenter.AddListenerOnTransformChanged(OnTransformChanged);
         TutorialTaskPresenter.AddListenerOnRemoved(OnTutorialTaskRemoved);
         AppInit.Instance.TutorialTaskPresenter.AddListenerOnAdded(OnTaskAdded);
     }
@@ -65,6 +73,8 @@ public class TutorialObject : InteractiveObject
         TutorialObjectPresenter.RemoveListenerOnPhaseThroughChanged(OnPhaseTroughChanged);
         TutorialObjectPresenter.RemoveListenerOnHoldableChanged(OnHoldableChanged);
         TutorialObjectPresenter.RemoveListenerOnTargetAreaToggled(OnTargetAreaToggled);
+        TutorialObjectPresenter.RemoveListenerOnTransformChanged(OnTransformChanged);
+        TutorialTaskPresenter.RemoveListenerOnRemoved(OnTutorialTaskRemoved);
         AppInit.Instance.TutorialTaskPresenter.RemoveListenerOnAdded(OnTaskAdded);
     }
 
@@ -86,7 +96,7 @@ public class TutorialObject : InteractiveObject
     {
         if (args.tutorialObjectId == id)
         {
-            TutorialObjectPresenter.SetTaskId("");
+            TutorialObjectPresenter.SetTaskId("", id);
             var tutorialObjectData = TutorialObjectPresenter.GetTutorialObjectById(id);
             EnableButtons(tutorialObjectData);
             toggleTargetAreasImage.color = Color.red;
@@ -95,7 +105,8 @@ public class TutorialObject : InteractiveObject
 
     public void ToggleGravity()
     {
-        TutorialObjectPresenter.ToggleGravity();
+        //TutorialObjectPresenter.ToggleGravity();
+        TutorialObjectNetworkSync.CmdToggleGravity(id);
     }
 
     private void OnGravityChanged(GravityChangedEventArgs args)
@@ -109,7 +120,8 @@ public class TutorialObject : InteractiveObject
 
     public void TogglePhaseThrough()
     {
-        TutorialObjectPresenter.TogglePhaseThrough();
+        //TutorialObjectPresenter.TogglePhaseThrough();
+        TutorialObjectNetworkSync.CmdTogglePhaseThrough(id);
     }
 
     private void OnPhaseTroughChanged(PhaseThroughChangedEventArgs args)
@@ -135,30 +147,44 @@ public class TutorialObject : InteractiveObject
         TutorialObjectPresenter.SelectTutorialObject(null);
     }
 
-    public override void SetTransform()
+    public override void SetTransform(Vector3 childScale)
     {
-        TutorialObjectPresenter.SetTutorialObjectTransform(id, transform.position, transform.rotation.eulerAngles, transform.localScale);
+        //TutorialObjectPresenter.SetTutorialObjectTransform(id, transform.position, transform.rotation.eulerAngles, transform.localScale);
+        TutorialObjectNetworkSync.CmdSetTutorialObjectTransform(id, transform.position, transform.rotation.eulerAngles, transform.localScale, childScale);
     }
 
     public void ToggleLocked()
     {
-        TutorialObjectPresenter.ToggleTutorialObjectLocked();
+        //TutorialObjectPresenter.ToggleTutorialObjectLocked();
+        TutorialObjectNetworkSync.CmdToggleTutorialObjectLocked(id);
     }
 
     public override void DeleteObject()
     {
         base.DeleteObject();
 
-        TutorialObjectPresenter.RemoveTutorialObject(id);
+        TutorialObjectNetworkSync.CmdDeleteTutorialObject(id);
+
+        //TutorialObjectPresenter.RemoveTutorialObject(id);
     }
 
     public void OnDeleted(TutorialObjectDeletedEventArgs args)
     {
-        if (args.objectId == id)
+        if (args.objectId != id)
+            return;
+
+        RemoveListeners();
+
+        if (isServer)
         {
-            RemoveListeners();
-            Destroy(gameObject);
+            NetworkServer.Destroy(gameObject);
         }
+    }
+
+    public void ToggleHoldableByPlayer()
+    {
+        //TutorialObjectPresenter.ToggleHoldableByPlayer();
+        TutorialObjectNetworkSync.CmdToggleHoldableByPlayer(id);
     }
 
     public void OnHoldableChanged(HoldableChangedEventArgs args)
@@ -170,30 +196,12 @@ public class TutorialObject : InteractiveObject
         }
     }
 
-    public void ToggleHoldableByPlayer()
-    {
-        TutorialObjectPresenter.ToggleHoldableByPlayer();
-    }
-
     public void CreateTargetArea()
     {
         var tutorialObjectData = TutorialObjectPresenter.GetTutorialObjectById(id);
         var tutorialId = TutorialPresenter.GetTutorial().id;
 
-        ObjectManager.Instance.CreateTargetAreaFromData(new TargetAreaDto
-        (
-            MongoIdGenerator.Generate(),
-            tutorialId,
-            new Vector3(transform.position.x + 0.5f, transform.position.y, transform.position.z),
-            Quaternion.identity.eulerAngles,
-            Vector3.one,
-            tutorialObjectData.taskId,
-            "",
-            false,
-            false,
-            true,
-            true
-        ));
+        TutorialObjectNetworkSync.CmdCreateTargetArea(id, MongoIdGenerator.Generate(), tutorialId, transform.position, tutorialObjectData.taskId);
 
         if (!tutorialObjectData.showTargetAreas)
         {
@@ -218,8 +226,11 @@ public class TutorialObject : InteractiveObject
     {
         var tutorialId = TutorialPresenter.GetTutorial().id;
         var newtaskId = MongoIdGenerator.Generate();
-        TutorialObjectPresenter.SetTaskId(newtaskId);
-        AppInit.Instance.TutorialTaskPresenter.CreateTutorialTask(newtaskId, id, tutorialId);
+
+        TutorialObjectNetworkSync.CmdCreateTask(newtaskId, id, tutorialId);
+
+        //TutorialObjectPresenter.SetTaskId(newtaskId);
+        //AppInit.Instance.TutorialTaskPresenter.CreateTutorialTask(newtaskId, id, tutorialId);
     }
 
     public void OnTaskAdded(EventArgs args)
@@ -231,23 +242,20 @@ public class TutorialObject : InteractiveObject
     {
         var tutorialObjectData = TutorialObjectPresenter.GetTutorialObjectById(id);
         var tutorialId = TutorialPresenter.GetTutorial().id;
-        ObjectManager.Instance.CreateTutorialObjectFromData(new TutorialObjectDto
+
+        TutorialObjectNetworkSync.CmdCreateObject
         (
-            MongoIdGenerator.Generate(),
-            tutorialId,
-            name + "_Copy",
+            prefabName,
             transform.position + new Vector3(0.5f, 0, 0),
             transform.rotation.eulerAngles,
             transform.localScale,
-            null,
-            null,
+            childGameObject.transform.localScale,
+            name + "_Copy",
             tutorialObjectData.isLocked,
             tutorialObjectData.useGravity,
             tutorialObjectData.holdableByPlayer,
-            tutorialObjectData.phaseThrough,
-            true,
-            true
-        ));
+            tutorialObjectData.phaseThrough
+        );
     }
 
     void EnableButtons(TutorialObjectDto tutorialObjectData)
@@ -273,11 +281,31 @@ public class TutorialObject : InteractiveObject
         TutorialObjectPresenter.ToggleTransformGizmo(transform);
     }
 
+    public override void OnStartClient()
+    {
+        base.OnStartClient();
+
+        SetPresenter();
+    }
+
+    /*[SyncVar]
+    public TutorialObjectDto dto;
+
+    public override void OnStartClient()
+    {
+        Debug.Log(dto + " " + dto.id);
+        SetPresenter();
+        TutorialObjectPresenter.AddObject(dto);
+    }*/
+
     public void FromData(TutorialObjectDto objData)
     {
+        //dto = objData;
         id = objData.id;
         name = objData.name;
         rotationEuler = new Vector3(objData.rotation.x, objData.rotation.y, objData.rotation.z);
         transform.localScale = new Vector3(objData.scale.x, objData.scale.y, objData.scale.z);
+        if (objData.childScale.ToVector3() != Vector3.zero)
+            childGameObject.transform.localScale = objData.childScale.ToVector3();
     }
 }

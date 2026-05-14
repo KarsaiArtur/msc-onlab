@@ -87,18 +87,18 @@ public class ObjectGrabInteractable : UnityEngine.XR.Interaction.Toolkit.Interac
     {
         /*if (!useGravity || TutorialEditorManager.Instance.isInTutorialEditor)
         {
-            rb.isKinematic = true;
-            rb.linearVelocity = Vector3.zero;
-            rb.angularVelocity = Vector3.zero;
-            rb.constraints = RigidbodyConstraints.FreezeAll;
+            _rigidbody.isKinematic = true;
+            _rigidbody.linearVelocity = Vector3.zero;
+            _rigidbody.angularVelocity = Vector3.zero;
+            _rigidbody.constraints = RigidbodyConstraints.FreezeAll;
             transform.rotation = Quaternion.Euler(transform.rotation.eulerAngles.x, yRotation, transform.rotation.eulerAngles.z);
         }
-        else if (useGravity && TutorialPlayModeManager.Instance.isInPlayMode)
+        else if (useGravity && !isLocked && TutorialPlayModeManager.Instance.isInPlayMode)
         {
-            rb.isKinematic = !useGravity;
-            rb.constraints = RigidbodyConstraints.None;
+            _rigidbody.isKinematic = !useGravity;
+            _rigidbody.constraints = RigidbodyConstraints.None;
         }*/
-        
+
         if (!useGravity)
         {
             _rigidbody.isKinematic = true;
@@ -107,7 +107,7 @@ public class ObjectGrabInteractable : UnityEngine.XR.Interaction.Toolkit.Interac
             _rigidbody.constraints = RigidbodyConstraints.FreezeAll;
             transform.rotation = Quaternion.Euler(transform.rotation.eulerAngles.x, yRotation, transform.rotation.eulerAngles.z);
         }
-        else if (useGravity)
+        else if (useGravity && !isLocked)
         {
             _rigidbody.isKinematic = !useGravity;
             _rigidbody.constraints = RigidbodyConstraints.None;

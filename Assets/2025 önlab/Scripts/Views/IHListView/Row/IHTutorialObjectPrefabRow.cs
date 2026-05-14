@@ -35,6 +35,11 @@ public class IHTutorialObjectPrefabRow : IHListViewRow
 
     private void PlaceObject(IHTutorialObject tutorialObject)
     {
-        ObjectManager.Instance.CreateNewObject(tutorialObject.tutorialObject);
+        TestPlayer.LocalPlayer.CreateObject(tutorialObject.tutorialObject.name);
     }
+
+    /*private void PlaceObject(IHTutorialObject tutorialObject)
+    {
+        ObjectManager.Instance.CreateNewObject(tutorialObject.tutorialObject);
+    }*/
 }

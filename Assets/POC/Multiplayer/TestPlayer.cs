@@ -1,5 +1,6 @@
-using UnityEngine;
 using Mirror;
+using UnityEngine;
+using UnityEngine.UIElements;
 using UnityEngine.XR.Interaction.Toolkit.Interactors;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
 using System.Linq;
@@ -219,6 +220,34 @@ public class TestPlayer : NetworkBehaviour
     {
         Debug.Log("RPC Remove Player: " + playerId);
         partyPresenter.RemovePlayer(playerId);
+    }
+
+    public static TestPlayer LocalPlayer;
+
+    public override void OnStartLocalPlayer()
+    {
+        LocalPlayer = this;
+    }
+
+    public void CreateObject(string prefabName)
+    {
+        Vector3 camPos = gameObject.GetComponentInChildren<Camera>().transform.position;
+        Vector3 camDir = gameObject.GetComponentInChildren<Camera>().transform.forward;
+        Vector3 pos = camPos + camDir;
+
+        TutorialObjectNetworkSync.Instance.CmdCreateObject
+        (
+            prefabName,
+            pos + new Vector3(0, -0.5f, 0),
+            Quaternion.identity.eulerAngles,
+            Vector3.one,
+            Vector3.zero,
+            prefabName,
+            false,
+            false,
+            false,
+            false
+        );
     }
 
     void Start()

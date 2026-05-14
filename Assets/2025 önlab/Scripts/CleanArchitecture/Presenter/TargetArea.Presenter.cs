@@ -52,9 +52,14 @@ public class TargetAreaPresenter : MonoBehaviour
         _addTargetAreaUsecase.AddTargetArea(targetArea);
     }
 
-    public void ToggleTargetAreaLocked()
+    public void ToggleTargetAreaLocked(string objectId)
     {
-        _toggleTargetAreaLockedUsecase.ToggleLocked();
+        _toggleTargetAreaLockedUsecase.ToggleLocked(objectId);
+    }
+
+    public void SetTargetAreaLocked(string objectId, bool isLocked)
+    {
+        _toggleTargetAreaLockedUsecase.SetLocked(objectId, isLocked);
     }
 
     public void RemoveTargetArea(string objectId)
@@ -82,9 +87,10 @@ public class TargetAreaPresenter : MonoBehaviour
         _changeObjectsInsideUsecase.ChangeObjectsInside(objectId, number, objectTag, tutorialObjectData);
     }
 
-    public void SetTargetAreaTransform(string objectId, Vector3 position, Vector3 rotation, Vector3 scale)
+    public void SetTargetAreaTransform(string objectId, Vector3 position, Vector3 rotation, Vector3 scale, Vector3 childScale)
     {
-        _setTargetAreaTransformUsecase.SetTargetAreaTransform(objectId, position, rotation, scale);
+        Debug.Log("presenter scale: " + transform.localScale + " child: " + childScale);
+        _setTargetAreaTransformUsecase.SetTargetAreaTransform(objectId, position, rotation, scale, childScale);
     }
 
     public void ToggleTransformGizmo(Transform transform)
@@ -143,6 +149,11 @@ public class TargetAreaPresenter : MonoBehaviour
         _setActiveTargetAreasUsecase.OnChange(listener);
     }
 
+    public void AddListenerOnTransformChanged(Action<TransformChangedEventArgs> listener)
+    {
+        _setTargetAreaTransformUsecase.OnChange(listener);
+    }
+
     //Remove Listeners
     public void RemoveListenerOnSelectedChanged(Action<SelectedChangedEventArgs> listener)
     {
@@ -172,5 +183,10 @@ public class TargetAreaPresenter : MonoBehaviour
     public void RemoveListenerOnActiveTargetAreasChanged(Action<ActiveTargetAreasChangedEventArgs> listener)
     {
         _setActiveTargetAreasUsecase.RemoveListener(listener);
+    }
+
+    public void RemoveListenerOnTransformChanged(Action<TransformChangedEventArgs> listener)
+    {
+        _setTargetAreaTransformUsecase.RemoveListener(listener);
     }
 }

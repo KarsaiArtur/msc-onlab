@@ -12,7 +12,7 @@ public class ItemUiView : MonoBehaviour
         gravityPresenter = AppInit.Instance.TutorialObjectPresenter;
         gravityButton.onClick.AddListener(() =>
         {
-            gravityPresenter.ToggleGravity();
+            //gravityPresenter.ToggleGravity();
         }
         );
     }

@@ -10,6 +10,7 @@ public class TutorialObjectData
     public Vector3Data position;
     public Vector3Data rotation;
     public Vector3Data scale;
+    public Vector3Data childScale;
     public string taskId;
     public string tagName;
     public bool isLocked;
@@ -17,7 +18,7 @@ public class TutorialObjectData
     public bool holdableByPlayer;
     public bool phaseThrough;
 
-    public TutorialObjectData(string id, string tutorialId, string name, Vector3 position, Vector3 rotation, Vector3 scale, string taskID, string tagName, bool isLocked, bool useGravity, bool holdableByPlayer, bool phaseThrough)
+    public TutorialObjectData(string id, string tutorialId, string name, Vector3 position, Vector3 rotation, Vector3 scale, Vector3 childScale, string taskID, string tagName, bool isLocked, bool useGravity, bool holdableByPlayer, bool phaseThrough)
     {
         this._id = id;
         this.tutorialId = tutorialId;
@@ -25,6 +26,7 @@ public class TutorialObjectData
         this.position = new Vector3Data(position);
         this.rotation = new Vector3Data(rotation);
         this.scale = new Vector3Data(scale);
+        this.childScale = new Vector3Data(childScale);
         this.taskId = taskID;
         this.tagName = tagName;
         this.isLocked = isLocked;

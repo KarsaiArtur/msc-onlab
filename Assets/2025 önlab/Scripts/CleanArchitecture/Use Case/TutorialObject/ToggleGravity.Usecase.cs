@@ -9,9 +9,15 @@ public class ToggleGravityUsecase
         _service = service;
     }
 
-    public void ToggleGravity()
+    public void ToggleGravity(string objectId)
     {
-        var newValue = _service.ToggleGravity();
+        var newValue = _service.ToggleGravity(objectId);
+        OnGravityChanged?.Invoke(newValue);
+    }
+    
+    public void SetGravity(string objectId, bool useGravity)
+    {
+        var newValue = _service.SetGravity(objectId, useGravity);
         OnGravityChanged?.Invoke(newValue);
     }
     

@@ -11,6 +11,7 @@ public class TargetAreaDto: IData
     public Vector3Data position;
     public Vector3Data rotation;
     public Vector3Data scale;
+    public Vector3Data childScale;
     public string taskId;
     public string tagName;
     public bool isLocked;
@@ -20,14 +21,15 @@ public class TargetAreaDto: IData
     public bool isActive = false;
     public DetectMode detectMode = DetectMode.DETECT_OBJECTS;
 
-    public TargetAreaDto(string id, string tutorialId, Vector3 position, Vector3 rotation, Vector3 scale, string taskID, string tagName, bool isLocked, bool isSelected, bool isEdited = false, bool isNew = false)
+    public TargetAreaDto(string id, string tutorialId, Vector3 position, Vector3 rotation, Vector3 scale, Vector3 childScale, string taskId, string tagName, bool isLocked, bool isSelected, bool isEdited = false, bool isNew = false)
     {
         this.id = id;
         this.tutorialId = tutorialId;
         this.position = new Vector3Data(position);
         this.rotation = new Vector3Data(rotation);
         this.scale = new Vector3Data(scale);
-        this.taskId = taskID;
+        this.childScale = new Vector3Data(childScale);
+        this.taskId = taskId;
         this.tagName = tagName;
         this.isLocked = isLocked;
         this.isSelected = isSelected;
@@ -44,6 +46,7 @@ public class TargetAreaDto: IData
             position.ToVector3(),
             rotation.ToVector3(),
             scale.ToVector3(),
+            childScale.ToVector3(),
             taskId,
             tagName,
             isLocked
@@ -59,6 +62,7 @@ public class TargetAreaDto: IData
             data.position.ToVector3(),
             data.rotation.ToVector3(),
             data.scale.ToVector3(),
+            data.childScale.ToVector3(),
             data.taskId,
             data.tagName,
             data.isLocked,

@@ -43,6 +43,7 @@ public class TutorialEditorManager : MonoBehaviour
     }
 
     public bool IsInTutorialEditor => loadedTutorial != null;
+    public bool isHost = true;
 
     public void StartTutorialEditor(IHTutorial tutorial)
     {
@@ -69,6 +70,13 @@ public class TutorialEditorManager : MonoBehaviour
             }
 
             Presenter.LoadTutorial(loadedTutorial.id);
+
+            var manager = GameObject.FindWithTag("NetworkManager").GetComponent<NetworkManager>();
+            //manager.StartClient();
+            if (isHost)
+                manager.StartHost();
+            else
+                manager.StartClient();
         }
     }
 

@@ -1,3 +1,4 @@
+using Mirror;
 using System;
 using System.Collections;
 using UnityEngine;
@@ -22,6 +23,13 @@ public class TargetArea : InteractiveObject
             return AppInit.Instance.TutorialObjectPresenter;
         }
     }
+    public TutorialObjectNetworkSync TutorialObjectNetworkSync
+    {
+        get
+        {
+            return TutorialObjectNetworkSync.Instance;
+        }
+    }
 
     void Start()
     {
@@ -42,6 +50,18 @@ public class TargetArea : InteractiveObject
         Presenter.AddListenerOnSelectedChanged(OnSelectedChanged);
         Presenter.AddListenerOnLockedChanged(OnLockedChanged);
         Presenter.AddListenerOnTargetAreasToggled(OnToggleCollider);
+        Presenter.AddListenerOnTransformChanged(OnTransformChanged);
+    }
+
+    private void RemoveListeners()
+    {
+        if (Presenter == null) return;
+
+        Presenter.RemoveListenerOnDeleted(OnDeleted);
+        Presenter.RemoveListenerOnSelectedChanged(OnSelectedChanged);
+        Presenter.RemoveListenerOnLockedChanged(OnLockedChanged);
+        Presenter.RemoveListenerOnTargetAreasToggled(OnToggleCollider);
+        Presenter.RemoveListenerOnTransformChanged(OnTransformChanged);
     }
 
     public override void Select()
@@ -56,41 +76,39 @@ public class TargetArea : InteractiveObject
         Presenter.SelectTargetArea(null);
     }
 
-    public override void SetTransform()
+    public override void SetTransform(Vector3 childScale)
     {
-        Presenter.SetTargetAreaTransform(id, transform.position, transform.rotation.eulerAngles, transform.localScale);
+        Debug.Log("targetArea scale: " + transform.localScale + " child: " + childScale);
+        //Presenter.SetTargetAreaTransform(id, transform.position, transform.rotation.eulerAngles, transform.localScale, childScale);
+        TutorialObjectNetworkSync.CmdSetTargetAreaTransform(id, transform.position, transform.rotation.eulerAngles, transform.localScale, childScale);
     }
 
     public override void DeleteObject()
     {
         base.DeleteObject();
-        Presenter.RemoveTargetArea(id);
-    }
-
-    public void ToggleLocked()
-    {
-        Presenter.ToggleTargetAreaLocked();
+        TutorialObjectNetworkSync.CmdDeleteTargetArea(id);
+        //Presenter.RemoveTargetArea(id);
     }
 
     public void OnDeleted(TargetAreaDeletedEventArgs args)
     {
-        if (args.objectId == id) {
-            RemoveListeners();
-            
-            Destroy(gameObject);
+        if (args.objectId != id)
+            return;
+
+        RemoveListeners();
+
+        if (isServer)
+        {
+            NetworkServer.Destroy(gameObject);
         }
     }
 
-    private void RemoveListeners()
+    public void ToggleLocked()
     {
-        if (Presenter == null) return;
-        
-        Presenter.RemoveListenerOnDeleted(OnDeleted);
-        Presenter.RemoveListenerOnSelectedChanged(OnSelectedChanged);
-        Presenter.RemoveListenerOnLockedChanged(OnLockedChanged);
-        Presenter.RemoveListenerOnTargetAreasToggled(OnToggleCollider);
+        //Presenter.ToggleTargetAreaLocked();
+        TutorialObjectNetworkSync.CmdToggleTargetAreaLocked(id);
     }
-    
+
     public void OnToggleCollider(TargetAreaColliderChangedEventArgs args)
     {
         if (Presenter.GetTargetAreasByTaskId(args.taskId).Contains(id))
@@ -105,7 +123,7 @@ public class TargetArea : InteractiveObject
         {
             Init();
         }
-
+        Debug.Log(" active: " + active);
         _colour.a = active ? 0.5f : 0f;
         _material.color = _colour;
         _collider.isTrigger = !active;
@@ -113,12 +131,14 @@ public class TargetArea : InteractiveObject
     
     void OnTriggerEnter(Collider other)
     {
+        Debug.Log("Trigger entered by: " + other.name);
         var tutorialObject = other.GetComponent<TutorialObject>();
         Presenter.ChangeObjectsInside(id, 1, other.tag, tutorialObjectPresenter.GetTutorialObjectById(tutorialObject?.id));
     }
 
     private void OnTriggerExit(Collider other)
     {
+        Debug.Log("Trigger exited by: " + other.name);
         var tutorialObject = other.GetComponent<TutorialObject>();
         Presenter.ChangeObjectsInside(id, -1, other.tag, tutorialObjectPresenter.GetTutorialObjectById(tutorialObject?.id));
     }
@@ -137,7 +157,7 @@ public class TargetArea : InteractiveObject
         toggleLockImage.color = targetAreaData.isLocked == true ? Color.green : Color.red;
 
         _renderer = GetComponentInChildren<Renderer>();
-        _collider = GetComponent<BoxCollider>();
+        _collider = GetComponentInChildren<BoxCollider>();
         _material = _renderer.material;
         _colour = _material.color;
     }
@@ -164,7 +184,14 @@ public class TargetArea : InteractiveObject
         yield return new WaitForSeconds(1f);
         Presenter.SetStartingObjectsInside(id);
     }
-    
+
+    public override void OnStartClient()
+    {
+        base.OnStartClient();
+
+        SetPresenter();
+    }
+
     //********************************************************************************
 
     /*public void ResetTargetNumber()
@@ -224,5 +251,7 @@ public class TargetArea : InteractiveObject
         id = objData.id;
         rotationEuler = new Vector3(objData.rotation.x, objData.rotation.y, objData.rotation.z);
         transform.localScale = new Vector3(objData.scale.x, objData.scale.y, objData.scale.z);
+        if (objData.childScale.ToVector3() != Vector3.zero)
+            childGameObject.transform.localScale = objData.childScale.ToVector3();
     }
 }

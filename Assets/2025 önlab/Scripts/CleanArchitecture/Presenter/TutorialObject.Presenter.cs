@@ -23,7 +23,8 @@ public class TutorialObjectPresenter : MonoBehaviour
     private SetTutorialObjectTransformUsecase _setTutorialObjectTransformUsecase;
     private SetTutorialObjectTagUsecase _setTutorialObjectTagUsecase;
 
-    public void SetUsecases(
+    public void SetUsecases
+    (
         ToggleGravityUsecase toggleGravityUsecase,
         TogglePhaseThroughUsecase phaseThroughUsecase,
         SelectInteractiveObjectUsecase selectUsecase,
@@ -37,7 +38,8 @@ public class TutorialObjectPresenter : MonoBehaviour
         SetTutorialObjectTagUsecase setTutorialObjectTagUsecase,
         SetTaskIdUsecase setTaskIdUsecase,
         SetTutorialObjectTransformUsecase setTutorialObjectTransformUsecase
-    ) {
+    )
+    {
         _toggleGravityUsecase = toggleGravityUsecase;
         _togglePhaseTroughUsecase = phaseThroughUsecase;
         _selectTutorialObjectUsecase = selectUsecase;
@@ -53,14 +55,24 @@ public class TutorialObjectPresenter : MonoBehaviour
         _setTutorialObjectTagUsecase = setTutorialObjectTagUsecase;
     }
 
-    public void ToggleGravity()
+    public void ToggleGravity(string objectId)
     {
-        _toggleGravityUsecase.ToggleGravity();
+        _toggleGravityUsecase.ToggleGravity(objectId);
     }
 
-    public void TogglePhaseThrough()
+    public void SetGravity(string objectId, bool useGravity)
     {
-        _togglePhaseTroughUsecase.TogglePhaseThrough();
+        _toggleGravityUsecase.SetGravity(objectId, useGravity);
+    }
+
+    public void TogglePhaseThrough(string objectId)
+    {
+        _togglePhaseTroughUsecase.TogglePhaseThrough(objectId);
+    }
+
+    public void SetPhaseThrough(string objectId, bool phaseThrough)
+    {
+        _togglePhaseTroughUsecase.SetPhaseThrough(objectId, phaseThrough);
     }
 
     public void SelectTutorialObject(string objectId)
@@ -83,14 +95,24 @@ public class TutorialObjectPresenter : MonoBehaviour
         _removeTutorialObjectUsecase.RemoveTutorialObject(objectId);
     }
 
-    public void ToggleTutorialObjectLocked()
+    public void ToggleTutorialObjectLocked(string objectId)
     {
-        _toggleTutorialObjectLockedUsecase.ToggleLocked();
+        _toggleTutorialObjectLockedUsecase.ToggleLocked(objectId);
     }
 
-    public void ToggleHoldableByPlayer()
+    public void SetTutorialObjectLocked(string objectId, bool isLocked)
     {
-        _toggleHoldableByUserUsecase.ToggleHoldableByPlayer();
+        _toggleTutorialObjectLockedUsecase.SetLocked(objectId, isLocked);
+    }
+
+    public void ToggleHoldableByPlayer(string objectId)
+    {
+        _toggleHoldableByUserUsecase.ToggleHoldableByPlayer(objectId);
+    }
+
+    public void SetHoldableByPlayer(string objectId, bool holdableByPlayer)
+    {
+        _toggleHoldableByUserUsecase.SetHoldableByPlayer(objectId, holdableByPlayer);
     }
 
     public List<TutorialObjectDto> GetAllTutorialObjects()
@@ -108,6 +130,11 @@ public class TutorialObjectPresenter : MonoBehaviour
         _toggleTargetAreaUsecase.ToggleTargetAreas();
     }
 
+    public void SetTargetAreas(string objectId, bool showTargetAreas)
+    {
+        _toggleTargetAreaUsecase.SetTargetAreas(objectId, showTargetAreas);
+    }
+
     public void SetTutorialObjectName(string name)
     {
         _setTutorialObjectNameUsecase.SetTutorialObjectName(name);
@@ -118,9 +145,9 @@ public class TutorialObjectPresenter : MonoBehaviour
         _setTutorialObjectTagUsecase.SetTutorialObjectTag(tag);
     }
 
-    public void SetTaskId(string taskId)
+    public void SetTaskId(string taskId, string objectId)
     {
-        _setTaskIdUsecase.SetTaskId(taskId);
+        _setTaskIdUsecase.SetTaskId(taskId, objectId);
     }
 
     public GetSelectedTutorialObjectDto GetSelectedTutorialObject()
@@ -128,9 +155,9 @@ public class TutorialObjectPresenter : MonoBehaviour
         return _getTutorialObjectUsecase.GetSelectedTutorialObject();
     }
 
-    public void SetTutorialObjectTransform(string objectId, Vector3 position, Vector3 rotation, Vector3 scale)
+    public void SetTutorialObjectTransform(string objectId, Vector3 position, Vector3 rotation, Vector3 scale, Vector3 childScale)
     {
-        _setTutorialObjectTransformUsecase.SetTutorialObjectTransform(objectId, position, rotation, scale);
+        _setTutorialObjectTransformUsecase.SetTutorialObjectTransform(objectId, position, rotation, scale, childScale);
     }
 
     public void ToggleTransformGizmo(Transform transform)
@@ -199,6 +226,11 @@ public class TutorialObjectPresenter : MonoBehaviour
         _setTutorialObjectTagUsecase.OnChange(listener);
     }
 
+    public void AddListenerOnTransformChanged(Action<TransformChangedEventArgs> listener)
+    {
+        _setTutorialObjectTransformUsecase.OnChange(listener);
+    }
+
     //Remove Listeners
     public void RemoveListenerOnGravityChanged(Action<GravityChangedEventArgs> listener)
     {
@@ -248,5 +280,10 @@ public class TutorialObjectPresenter : MonoBehaviour
     public void RemoveListenerOnTutorialObjectTagChanged(Action<TutorialObjectTagChangedEventArgs> listener)
     {
         _setTutorialObjectTagUsecase.RemoveListener(listener);
+    }
+
+    public void RemoveListenerOnTransformChanged(Action<TransformChangedEventArgs> listener)
+    {
+        _setTutorialObjectTransformUsecase.RemoveListener(listener);
     }
 }

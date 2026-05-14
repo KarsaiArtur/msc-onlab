@@ -28,10 +28,21 @@ public class TargetAreaService : ITargetAreaService
         }
     }
 
-    public LockedChangedEventArgs ToggleLocked()
+    public LockedChangedEventArgs ToggleLocked(string objectId)
     {
-        var targetArea = _repository.GetItemsByFilter(item => item.isSelected).FirstOrDefault();
+        //var targetArea = _repository.GetItemsByFilter(item => item.isSelected).FirstOrDefault();
+        var targetArea = _repository.GetItemById(objectId);
         targetArea.isLocked = !targetArea.isLocked;
+        targetArea.isEdited = true;
+        var _isLocked = targetArea.isLocked;
+        _repository.UpdateItem(targetArea);
+        return new LockedChangedEventArgs(_isLocked, targetArea.id);
+    }
+
+    public LockedChangedEventArgs SetLocked(string objectId, bool isLocked)
+    {
+        var targetArea = _repository.GetItemById(objectId);
+        targetArea.isLocked = isLocked;
         targetArea.isEdited = true;
         var _isLocked = targetArea.isLocked;
         _repository.UpdateItem(targetArea);
@@ -86,14 +97,16 @@ public class TargetAreaService : ITargetAreaService
         return new ObjectsInsideChangedEventArgs(targetArea.id, allObjectsInside, activeChanged);
     }
 
-    public void SetTargetAreaTransform(string objectId, Vector3 position, Vector3 rotation, Vector3 scale)
+    public TransformChangedEventArgs SetTargetAreaTransform(string objectId, Vector3 position, Vector3 rotation, Vector3 scale, Vector3 childScale)
     {
         var targetArea = _repository.GetItemById(objectId);
-        targetArea.isEdited = true;
         targetArea.position = new Vector3Data(position);
         targetArea.rotation = new Vector3Data(rotation);
         targetArea.scale = new Vector3Data(scale);
+        targetArea.childScale = new Vector3Data(childScale);
+        targetArea.isEdited = true;
         _repository.UpdateItem(targetArea);
+        return new TransformChangedEventArgs(childScale, objectId);
     }
 
     public TargetAreaDto GetTargetAreaById(string id)

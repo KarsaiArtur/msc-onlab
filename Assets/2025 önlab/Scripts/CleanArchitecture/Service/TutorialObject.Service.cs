@@ -1,4 +1,3 @@
-
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -14,10 +13,21 @@ public class TutorialObjectService : ITutorialObjectService
         _repositoryDeleted = repositoryDeleted;
     }
 
-    public GravityChangedEventArgs ToggleGravity()
+    public GravityChangedEventArgs ToggleGravity(string objectId)
     {
-        var tutorialObject = _repository.GetItemsByFilter(item => item.isSelected).FirstOrDefault();
+        //var tutorialObject = _repository.GetItemsByFilter(item => item.isSelected).FirstOrDefault();
+        var tutorialObject = _repository.GetItemById(objectId);
         tutorialObject.useGravity = !tutorialObject.useGravity;
+        tutorialObject.isEdited = true;
+        var _useGravity = tutorialObject.useGravity;
+        _repository.UpdateItem(tutorialObject);
+        return new GravityChangedEventArgs(_useGravity, tutorialObject.id);
+    }
+
+    public GravityChangedEventArgs SetGravity(string objectId, bool useGravity)
+    {
+        var tutorialObject = _repository.GetItemById(objectId);
+        tutorialObject.useGravity = useGravity;
         tutorialObject.isEdited = true;
         var _useGravity = tutorialObject.useGravity;
         _repository.UpdateItem(tutorialObject);
@@ -30,10 +40,21 @@ public class TutorialObjectService : ITutorialObjectService
         return tutorialObject.useGravity;
     }
 
-    public PhaseThroughChangedEventArgs TogglePhaseThrough()
+    public PhaseThroughChangedEventArgs TogglePhaseThrough(string objectId)
     {
-        var tutorialObject = _repository.GetItemsByFilter(item => item.isSelected).FirstOrDefault();
+        //var tutorialObject = _repository.GetItemsByFilter(item => item.isSelected).FirstOrDefault();
+        var tutorialObject = _repository.GetItemById(objectId);
         tutorialObject.phaseThrough = !tutorialObject.phaseThrough;
+        tutorialObject.isEdited = true;
+        var _usePhaseTrough = tutorialObject.phaseThrough;
+        _repository.UpdateItem(tutorialObject);
+        return new PhaseThroughChangedEventArgs(_usePhaseTrough, tutorialObject.id);
+    }
+
+    public PhaseThroughChangedEventArgs SetPhaseThrough(string objectId, bool phaseThrough)
+    {
+        var tutorialObject = _repository.GetItemById(objectId);
+        tutorialObject.phaseThrough = phaseThrough;
         tutorialObject.isEdited = true;
         var _usePhaseTrough = tutorialObject.phaseThrough;
         _repository.UpdateItem(tutorialObject);
@@ -51,20 +72,31 @@ public class TutorialObjectService : ITutorialObjectService
         _repository.AddItem(tutorialObjectData);
     }
 
-    public void RemoveTutorialObject(string id)
+    public void RemoveTutorialObject(string objectId)
     {
-        var tutorialObject = _repository.GetItemById(id);
-        _repository.DeleteItemById(id);
+        var tutorialObject = _repository.GetItemById(objectId);
+        _repository.DeleteItemById(objectId);
         if (tutorialObject.isNew == false)
         {
             _repositoryDeleted.AddItem(tutorialObject);
         }
     }
 
-    public LockedChangedEventArgs ToggleLocked()
+    public LockedChangedEventArgs ToggleLocked(string objectId)
     {
-        var tutorialObject = _repository.GetItemsByFilter(item => item.isSelected).FirstOrDefault();
+        //var tutorialObject = _repository.GetItemsByFilter(item => item.isSelected).FirstOrDefault();
+        var tutorialObject = _repository.GetItemById(objectId);
         tutorialObject.isLocked = !tutorialObject.isLocked;
+        tutorialObject.isEdited = true;
+        var _isLocked = tutorialObject.isLocked;
+        _repository.UpdateItem(tutorialObject);
+        return new LockedChangedEventArgs(_isLocked, tutorialObject.id);
+    }
+
+    public LockedChangedEventArgs SetLocked(string objectId, bool isLocked)
+    {
+        var tutorialObject = _repository.GetItemById(objectId);
+        tutorialObject.isLocked = isLocked;
         tutorialObject.isEdited = true;
         var _isLocked = tutorialObject.isLocked;
         _repository.UpdateItem(tutorialObject);
@@ -77,10 +109,21 @@ public class TutorialObjectService : ITutorialObjectService
         return tutorialObject.isLocked;
     }
 
-    public HoldableChangedEventArgs ToggleHoldableByPlayer()
+    public HoldableChangedEventArgs ToggleHoldableByPlayer(string objectId)
     {
-        var tutorialObject = _repository.GetItemsByFilter(item => item.isSelected).FirstOrDefault();
+        //var tutorialObject = _repository.GetItemsByFilter(item => item.isSelected).FirstOrDefault();
+        var tutorialObject = _repository.GetItemById(objectId);
         tutorialObject.holdableByPlayer = !tutorialObject.holdableByPlayer;
+        tutorialObject.isEdited = true;
+        var _holdableByPlayer = tutorialObject.holdableByPlayer;
+        _repository.UpdateItem(tutorialObject);
+        return new HoldableChangedEventArgs(_holdableByPlayer, tutorialObject.id);
+    }
+
+    public HoldableChangedEventArgs SetHoldableByPlayer(string objectId, bool holdableByPlayer)
+    {
+        var tutorialObject = _repository.GetItemById(objectId);
+        tutorialObject.holdableByPlayer = holdableByPlayer;
         tutorialObject.isEdited = true;
         var _holdableByPlayer = tutorialObject.holdableByPlayer;
         _repository.UpdateItem(tutorialObject);
@@ -112,6 +155,15 @@ public class TutorialObjectService : ITutorialObjectService
         return new TargetAreaColliderChangedEventArgs(_showTargetAreas, tutorialObject.taskId, tutorialObject.id);
     }
 
+    public TargetAreaColliderChangedEventArgs SetTargetAreas(string objectId, bool showTargetAreas)
+    {
+        var tutorialObject = _repository.GetItemById(objectId);
+        tutorialObject.showTargetAreas = showTargetAreas;
+        var _showTargetAreas = tutorialObject.showTargetAreas;
+        _repository.UpdateItem(tutorialObject);
+        return new TargetAreaColliderChangedEventArgs(_showTargetAreas, tutorialObject.taskId, tutorialObject.id);
+    }
+
     public TutorialObjectNameChangedEventArgs SetTutorialObjectName(string name)
     {
         var tutorialObject = _repository.GetItemsByFilter(item => item.isSelected).FirstOrDefault();
@@ -132,9 +184,10 @@ public class TutorialObjectService : ITutorialObjectService
         return new TutorialObjectTagChangedEventArgs(tutorialObject.id, _newTag);
     }
 
-    public void SetTaskId(string taskId)
+    public void SetTaskId(string taskId, string objectId)
     {
-        var tutorialObject = _repository.GetItemsByFilter(item => item.isSelected).FirstOrDefault();
+        //var tutorialObject = _repository.GetItemsByFilter(item => item.isSelected).FirstOrDefault();
+        var tutorialObject = _repository.GetItemById(objectId);
         tutorialObject.taskId = taskId;
         tutorialObject.isEdited = true;
         _repository.UpdateItem(tutorialObject);
@@ -148,14 +201,16 @@ public class TutorialObjectService : ITutorialObjectService
         return new GetSelectedTutorialObjectDto(index, objectId);
     }
 
-    public void SetTutorialObjectTransform(string objectId, Vector3 position, Vector3 rotation, Vector3 scale)
+    public TransformChangedEventArgs SetTutorialObjectTransform(string objectId, Vector3 position, Vector3 rotation, Vector3 scale, Vector3 childScale)
     {
         var tutorialObject = _repository.GetItemById(objectId);
         tutorialObject.position = new Vector3Data(position);
         tutorialObject.rotation = new Vector3Data(rotation);
         tutorialObject.scale = new Vector3Data(scale);
+        tutorialObject.childScale = new Vector3Data(childScale);
         tutorialObject.isEdited = true;
         _repository.UpdateItem(tutorialObject);
+        return new TransformChangedEventArgs(childScale, objectId);
     }
 
     public List<TutorialObjectDto> GetEditedTutorialObjects()

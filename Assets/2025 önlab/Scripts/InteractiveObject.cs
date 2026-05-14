@@ -1,12 +1,11 @@
-using System.Collections;
+using Mirror;
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
-using UnityEngine.XR.Interaction.Toolkit;
 using outline = OutlineFx;
 
-public abstract class InteractiveObject : MonoBehaviour
+public abstract class InteractiveObject : NetworkBehaviour
 {
     public void OnSelectedChanged(SelectedChangedEventArgs args)
     {
@@ -31,27 +30,28 @@ public abstract class InteractiveObject : MonoBehaviour
     }
 
     //********************************************************************************
-    public string id;
+    [SyncVar] public string id;
+    [SyncVar] public string prefabName;
     protected List<Renderer> renderers;
     [SerializeField] protected Color color;
     [SerializeField] protected GameObject ui;
-/*
-    public string taskID;
-    public string tagName;
-    protected ObjectGrabInteractable grabInteractable;
-    public bool isLocked = false;
     public bool proportionalScale = false;
-    [SerializeField] Image toggleLockImage;
     [SerializeField] Image toggleProportionalScaleImage;
-    protected Vector3 rotationEuler = Vector3.zero;
-*/
+    /*
+        public string taskID;
+        public string tagName;
+        protected ObjectGrabInteractable grabInteractable;
+        public bool isLocked = false;
+        [SerializeField] Image toggleLockImage;
+        protected Vector3 rotationEuler = Vector3.zero;
+    */
     public float uiYPosition = 0.35f;
     public ObjectGrabInteractable grabInteractable;
     [SerializeField] protected Image toggleLockImage;
     protected Vector3 rotationEuler = Vector3.zero;
-    [SerializeField] GameObject childGameObject;
+    [SerializeField] public GameObject childGameObject;
     Vector3 startScale;
-    BoxCollider boxCollider;
+    //BoxCollider boxCollider;
 
     protected void Start()
     {
@@ -61,7 +61,7 @@ public abstract class InteractiveObject : MonoBehaviour
         transform.rotation = Quaternion.Euler(rotationEuler.x, rotationEuler.y, rotationEuler.z);
 
         startScale = transform.localScale;
-        boxCollider = GetComponent<BoxCollider>();
+        //boxCollider = GetComponent<BoxCollider>();
     }
 
     public void Update()
@@ -119,7 +119,7 @@ public abstract class InteractiveObject : MonoBehaviour
     }
     public virtual void Deselect()
     {
-        SetTransform();
+        SetTransform(childGameObject.transform.localScale);
     }
 
     public virtual void OnGrab()
@@ -129,15 +129,14 @@ public abstract class InteractiveObject : MonoBehaviour
 
     public virtual void OnRelease()
     {
-        SetTransform();
+        SetTransform(childGameObject.transform.localScale);
     }
 
-    public virtual void SetTransform()
+    public virtual void SetTransform(Vector3 childScale)
     {
-/*
-        var gizmo = GameObject.FindGameObjectWithTag("SelectTransformGizmo").GetComponent<SelectTransformGizmo>();
-        gizmo.EnableRuntimeTransformGameObj(this.gameObject);
-        gizmo.SetProportionalScale(proportionalScale);
+        //var gizmo = GameObject.FindGameObjectWithTag("SelectTransformGizmo").GetComponent<SelectTransformGizmo>();
+        //gizmo.EnableRuntimeTransformGameObj(this.gameObject);
+        //gizmo.SetProportionalScale(proportionalScale);
     }
 
     public void ToggleTransformGizmoProportionalScale()
@@ -145,26 +144,49 @@ public abstract class InteractiveObject : MonoBehaviour
         proportionalScale = !proportionalScale;
         GameObject.FindGameObjectWithTag("SelectTransformGizmo").GetComponent<SelectTransformGizmo>().SetProportionalScale(proportionalScale);
         toggleProportionalScaleImage.color = proportionalScale ? Color.green : Color.red;
-*/
+    }
+
+    public void OnTransformChanged(TransformChangedEventArgs args)
+    {
+        Debug.Log("OnTransformChanged: " + args.objectId + " id: " + id);
+        Debug.Log("interactive scale: " + transform.localScale + " child: " + args.childScale);
+        if (args.objectId != id)
+            return;
+
+        //Debug.Log("4444444444444startScale: " + startScale + " transform.localScale: " + transform.localScale + " gameObject: " + childGameObject.transform.localScale);
+        childGameObject.transform.localScale = args.childScale;
+        //Debug.Log("5555555555555startScale: " + startScale + " transform.localScale: " + transform.localScale + " gameObject: " + childGameObject.transform.localScale);
+        /*childGameObject.transform.localScale += new Vector3
+        (
+            (transform.localScale.x - startScale.x) * childGameObject.transform.localScale.x / startScale.x,
+            (transform.localScale.y - startScale.y) * childGameObject.transform.localScale.y / startScale.y,
+            (transform.localScale.z - startScale.z) * childGameObject.transform.localScale.z / startScale.z
+        );*/
+
+        /*boxCollider.size = new Vector3
+        (
+            boxCollider.size.x * transform.localScale.x / startScale.x,
+            boxCollider.size.y * transform.localScale.y / startScale.y,
+            boxCollider.size.z * transform.localScale.z / startScale.z
+        );*/
+
+        //transform.localScale = startScale;
     }
 
     public virtual void ToggleTransformGizmo()
     {
-        Debug.Log("startScale: " + startScale + " transform.localScale: " + transform.localScale + " gameObject: " + childGameObject.transform.localScale);
-        childGameObject.transform.localScale += new Vector3(
+        //Debug.Log("11111111startScale: " + startScale + " transform.localScale: " + transform.localScale + " gameObject: " + childGameObject.transform.localScale);
+        //GameObject.FindGameObjectWithTag("SelectTransformGizmo").GetComponent<SelectTransformGizmo>().EnableRuntimeTransformGameObj(this.gameObject);
+        var childScale = childGameObject.transform.localScale;
+        childScale += new Vector3
+        (
             (transform.localScale.x - startScale.x) * childGameObject.transform.localScale.x / startScale.x,
             (transform.localScale.y - startScale.y) * childGameObject.transform.localScale.y / startScale.y,
-            (transform.localScale.z - startScale.z) * childGameObject.transform.localScale.z / startScale.z);
-
-        boxCollider.size = new Vector3(
-            boxCollider.size.x * transform.localScale.x / startScale.x,
-            boxCollider.size.y * transform.localScale.y / startScale.y,
-            boxCollider.size.z * transform.localScale.z / startScale.z);
-
+            (transform.localScale.z - startScale.z) * childGameObject.transform.localScale.z / startScale.z
+        );
+        //Debug.Log("22222222222startScale: " + startScale + " transform.localScale: " + transform.localScale + " gameObject: " + childGameObject.transform.localScale + " childScale: " + childScale);
         transform.localScale = startScale;
-        Debug.Log("startScale: " + startScale + " transform.localScale: " + transform.localScale + " gameObject: " + childGameObject.transform.localScale);
-
-        //GameObject.FindGameObjectWithTag("SelectTransformGizmo").GetComponent<SelectTransformGizmo>().EnableRuntimeTransformGameObj(this.gameObject);
-        SetTransform();
+        //Debug.Log("333333333startScale: " + startScale + " transform.localScale: " + transform.localScale + " gameObject: " + childGameObject.transform.localScale + " childScale: " + childScale);
+        SetTransform(childScale);
     }
 }

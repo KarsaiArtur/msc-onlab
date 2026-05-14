@@ -82,6 +82,9 @@ public class TutorialPlayModeManager : MonoBehaviour
     public void StartTutorialPlayMode(IHTutorial tutorial)
     {
         SetLoadedTutorial(tutorial);
+        //var manager = GameObject.FindWithTag("NetworkManager").GetComponent<NetworkManager>();
+        //manager.StartClient();
+        //SetLoadedTutorial(tutorial);
 
         SceneManager.sceneLoaded += OnTutorialPlayModeLoaded;
         SceneManager.LoadScene("TutorialPlayMode");

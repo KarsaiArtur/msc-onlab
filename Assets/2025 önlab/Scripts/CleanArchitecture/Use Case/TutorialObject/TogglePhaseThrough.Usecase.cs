@@ -9,9 +9,15 @@ public class TogglePhaseThroughUsecase
         _service = service;
     }
 
-    public void TogglePhaseThrough()
+    public void TogglePhaseThrough(string objectId)
     {
-        var newValue = _service.TogglePhaseThrough();
+        var newValue = _service.TogglePhaseThrough(objectId);
+        OnPhaseTroughChanged?.Invoke(newValue);
+    }
+    
+    public void SetPhaseThrough(string objectId, bool phaseThrough)
+    {
+        var newValue = _service.SetPhaseThrough(objectId, phaseThrough);
         OnPhaseTroughChanged?.Invoke(newValue);
     }
     

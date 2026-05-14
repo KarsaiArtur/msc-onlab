@@ -306,6 +306,21 @@ PrefabInstance:
       propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4303801911137382164, guid: 8a0475453e9f99041adb716f6960a483,
+        type: 3}
+      propertyPath: m_RaycastMask.m_Bits
+      value: 4294967295
+      objectReference: {fileID: 0}
+    - target: {fileID: 4303801911137382164, guid: 8a0475453e9f99041adb716f6960a483,
+        type: 3}
+      propertyPath: m_EnableUIInteraction
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4303801911137382164, guid: 8a0475453e9f99041adb716f6960a483,
+        type: 3}
+      propertyPath: m_InteractionLayers.m_Bits
+      value: 239
+      objectReference: {fileID: 0}
     - target: {fileID: 5919971841279635922, guid: 8a0475453e9f99041adb716f6960a483,
         type: 3}
       propertyPath: m_LocalPosition.x

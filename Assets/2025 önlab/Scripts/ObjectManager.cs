@@ -1,3 +1,4 @@
+using Mirror;
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
@@ -5,7 +6,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
 
-public class ObjectManager : MonoBehaviour
+public class ObjectManager : NetworkBehaviour
 {
     [SerializeField] List<TutorialObject> tutorialObjectPrefabs;
     [SerializeField] public TargetArea targetAreaPrefab;
@@ -101,19 +102,22 @@ public class ObjectManager : MonoBehaviour
         }
     }
 
-    public void CreateNewObject(TutorialObject tutorialObject)
+    //public void CreateNewObject(TutorialObject tutorialObject)
+    public void CreateNewObject(string prefabName, TutorialObjectDto objData)
     {
-        var tutorialId = tutorialPresenter.GetTutorial().id;
-        Vector3 camPos = Camera.main.transform.position;
-        var camDir = Camera.main.transform.forward;
-        var pos = camPos + camDir;
+        var tutorialObject = tutorialObjectPrefabs.Find(p => p.name == prefabName);
 
-        var objData = new TutorialObjectDto
+        if (tutorialObject == null)
+            return;
+
+        objData.tutorialId = tutorialPresenter.GetTutorial().id;
+
+        /*var objData = new TutorialObjectDto
         (
             MongoIdGenerator.Generate(),
             tutorialId,
             tutorialObject.name,
-            new Vector3(pos.x, camPos.y - 0.5f, pos.z),
+            new Vector3(position.x, position.y - 0.5f, position.z),
             Quaternion.identity.eulerAngles,
             Vector3.one,
             null,
@@ -124,7 +128,7 @@ public class ObjectManager : MonoBehaviour
             false,
             true,
             true
-        );
+        );*/
 
         CreateTutorialObject(objData, tutorialObject);
     }
@@ -133,34 +137,159 @@ public class ObjectManager : MonoBehaviour
     {
         CreateTutorialObject(objData, tutorialObjectPrefabs[0]);
     }
-    
+
+    [Server]
     public void CreateTutorialObject(TutorialObjectDto objData, TutorialObject tutorialObjectPrefab)
     {
-        var tutorialObject = Instantiate(
+        var tutorialObject = Instantiate
+        (
             tutorialObjectPrefab,
             objData.position.ToVector3(),
             Quaternion.Euler(objData.rotation.x, objData.rotation.y, objData.rotation.z)
         );
+        tutorialObject.prefabName = tutorialObjectPrefab.name;
         tutorialObject.FromData(objData);
-        
-        tutorialObject.SetPresenter();
+        NetworkServer.Spawn(tutorialObject.gameObject);
+
         tutorialObjectPresenter.AddObject(objData);
+        if (objData.childScale.ToVector3() != Vector3.zero)
+        {
+            tutorialObjectPresenter.SetTutorialObjectTransform(objData.id, objData.position.ToVector3(), objData.rotation.ToVector3(), objData.scale.ToVector3(), objData.childScale.ToVector3());
+        }
+        tutorialObject.SetPresenter();
+
+        RpcTutorialObjectCreated
+        (
+            objData.id,
+            objData.tutorialId,
+            objData.name,
+            objData.position.ToVector3(),
+            objData.rotation.ToVector3(),
+            objData.scale.ToVector3(),
+            objData.childScale.ToVector3(),
+            objData.isLocked,
+            objData.useGravity,
+            objData.holdableByPlayer,
+            objData.phaseThrough
+        );
     }
-    
+
+    [Server]
     public void CreateTargetAreaFromData(TargetAreaDto objData)
     {
-        var targetArea = Instantiate(
+        var targetArea = Instantiate
+        (
             targetAreaPrefab,
             new Vector3(objData.position.x, objData.position.y, objData.position.z),
             Quaternion.Euler(objData.rotation.x, objData.rotation.y, objData.rotation.z)
         );
-
         targetArea.FromData(objData);
+        NetworkServer.Spawn(targetArea.gameObject);
 
-        targetArea.SetPresenter();
         targetAreaPresenter.AddTargetArea(objData);
-
+        if (objData.childScale.ToVector3() != Vector3.zero)
+            targetAreaPresenter.SetTargetAreaTransform(objData.id, objData.position.ToVector3(), objData.rotation.ToVector3(), objData.scale.ToVector3(), objData.childScale.ToVector3());
+        
+        targetArea.SetPresenter();
         targetArea.SetStartingObjectsInside();
+
+        RpcTargetAreaCreated
+        (
+            objData.id,
+            objData.tutorialId,
+            objData.position.ToVector3(),
+            objData.rotation.ToVector3(),
+            objData.scale.ToVector3(),
+            objData.childScale.ToVector3(),
+            objData.taskId,
+            objData.tagName,
+            objData.isLocked,
+            objData.isSelected,
+            objData.isEdited,
+            objData.isNew
+        );
+    }
+
+    [ClientRpc]
+    void RpcTutorialObjectCreated
+    (
+        string id,
+        string tutorialId,
+        string objectName,
+        Vector3 position,
+        Vector3 rotation,
+        Vector3 scale,
+        Vector3 childScale,
+        bool isLocked,
+        bool useGravity,
+        bool holdableByPlayer,
+        bool phaseThrough
+    )
+    {
+        if (isServer)
+            return;
+
+        var dto = new TutorialObjectDto
+        (
+            id,
+            tutorialId,
+            objectName,
+            position,
+            rotation,
+            scale,
+            childScale,
+            null,
+            null,
+            isLocked,
+            useGravity,
+            holdableByPlayer,
+            phaseThrough
+        );
+
+        tutorialObjectPresenter.AddObject(dto);
+        if (childScale != Vector3.zero)
+            tutorialObjectPresenter.SetTutorialObjectTransform(id, position, rotation, scale, childScale);
+    }
+
+    [ClientRpc]
+    void RpcTargetAreaCreated
+    (
+        string id,
+        string tutorialId,
+        Vector3 position,
+        Vector3 rotation,
+        Vector3 scale,
+        Vector3 childScale,
+        string taskId,
+        string tagName,
+        bool isLocked,
+        bool isSelected,
+        bool isEdited,
+        bool isNew
+    )
+    {
+        if (isServer)
+            return;
+
+        var dto = new TargetAreaDto
+        (
+            id,
+            tutorialId,
+            position,
+            rotation,
+            scale,
+            childScale,
+            taskId,
+            tagName,
+            isLocked,
+            isSelected,
+            isEdited,
+            isNew
+        );
+
+        targetAreaPresenter.AddTargetArea(dto);
+        if (childScale != Vector3.zero)
+            targetAreaPresenter.SetTargetAreaTransform(id, position, rotation, scale, childScale);
     }
 
     public void ClearAllObjects()

@@ -19,7 +19,7 @@ public class IHInteractiveObjectDetailView : InfoHubView
 
     public void ToggleHoldableByPlayer()
     {
-        Presenter.ToggleHoldableByPlayer();
+        Presenter.ToggleHoldableByPlayer(tutorialObjectId);
     }
 
     private void OnHoldableChanged(HoldableChangedEventArgs args)
@@ -29,7 +29,7 @@ public class IHInteractiveObjectDetailView : InfoHubView
 
     public void ToggleGravity()
     {
-        Presenter.ToggleGravity();
+        Presenter.ToggleGravity(tutorialObjectId);
     }
 
     public void OnGravityChanged(GravityChangedEventArgs args)

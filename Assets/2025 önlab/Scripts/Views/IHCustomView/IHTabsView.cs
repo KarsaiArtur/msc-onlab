@@ -56,7 +56,6 @@ public class IHTabsView : InfoHubView
 
         //currentView.InitListeners(infoHub);
         var elements = await view.GetElements();
-        await Task.Delay(3000);
         currentView.BuildView(elements);
         EnableTabButtons(true);
     }

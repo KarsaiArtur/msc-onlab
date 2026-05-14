@@ -3,24 +3,29 @@ using UnityEngine;
 
 public interface ITutorialObjectService
 {
-    GravityChangedEventArgs ToggleGravity();
+    GravityChangedEventArgs ToggleGravity(string objectId);
+    GravityChangedEventArgs SetGravity(string objectId, bool useGravity);
     bool GetGravity(string objectId);
-    PhaseThroughChangedEventArgs TogglePhaseThrough();
+    PhaseThroughChangedEventArgs TogglePhaseThrough(string objectId);
+    PhaseThroughChangedEventArgs SetPhaseThrough(string objectId, bool phaseThrough);
     bool GetTogglePhaseTrough(string objectId);
     void AddTutorialObject(TutorialObjectDto tutorialObjectData);
     void RemoveTutorialObject(string objectId);
-    LockedChangedEventArgs ToggleLocked();
+    LockedChangedEventArgs ToggleLocked(string objectId);
+    LockedChangedEventArgs SetLocked(string objectId, bool isLocked);
     bool GetLocked(string objectId);
-    HoldableChangedEventArgs ToggleHoldableByPlayer();
+    HoldableChangedEventArgs ToggleHoldableByPlayer(string objectId);
+    HoldableChangedEventArgs SetHoldableByPlayer(string objectId, bool holdableByPlayer);
     bool GetHoldableByPlayer(string objectId);
     List<TutorialObjectDto> GetAllTutorialObjects();
     TutorialObjectDto GetTutorialObjectById(string id);
     TargetAreaColliderChangedEventArgs ToggleTargetAreas();
+    TargetAreaColliderChangedEventArgs SetTargetAreas(string objectId, bool showTargetAreas);
     TutorialObjectNameChangedEventArgs SetTutorialObjectName(string name);
     TutorialObjectTagChangedEventArgs SetTutorialObjectTag(string tag);
-    void SetTaskId(string taskId);
+    void SetTaskId(string taskId, string objectId);
     GetSelectedTutorialObjectDto GetSelectedTutorialObject();
-    void SetTutorialObjectTransform(string objectId, Vector3 position, Vector3 rotation, Vector3 scale);
+    TransformChangedEventArgs SetTutorialObjectTransform(string objectId, Vector3 position, Vector3 rotation, Vector3 scale, Vector3 childScale);
     List<TutorialObjectDto> GetEditedTutorialObjects();
     void ClearTutorialObjects();
     void SetTutorialObjects(List<TutorialObjectDto> tutorialObjects);

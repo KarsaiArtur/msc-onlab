@@ -5,10 +5,11 @@ public interface ITargetAreaService
 {
     void AddTargetArea(TargetAreaDto targetAreaData);
     void RemoveTargetArea(string id);
-    LockedChangedEventArgs ToggleLocked();
+    LockedChangedEventArgs ToggleLocked(string objectId);
+    LockedChangedEventArgs SetLocked(string objectId, bool isLocked);
     List<string> GetTargetAreasByTaskId(string taskId);
     ObjectsInsideChangedEventArgs ChangeObjectsInside(string objectId, int number, string objectTag, TutorialObjectDto tutorialObjectData);
-    void SetTargetAreaTransform(string objectId, Vector3 position, Vector3 rotation, Vector3 scale);
+    TransformChangedEventArgs SetTargetAreaTransform(string objectId, Vector3 position, Vector3 rotation, Vector3 scale, Vector3 childScale);
     TargetAreaDto GetTargetAreaById(string id);
     List<TargetAreaDto> GetAllTargetAreas();
     void SetStartingObjectsInside(string objectId);

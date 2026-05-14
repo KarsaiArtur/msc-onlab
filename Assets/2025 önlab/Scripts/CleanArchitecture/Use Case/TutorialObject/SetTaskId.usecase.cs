@@ -8,8 +8,8 @@ public class SetTaskIdUsecase
         _service = service;
     }
 
-    public void SetTaskId(string taskId)
+    public void SetTaskId(string taskId, string objectId)
     {
-        _service.SetTaskId(taskId);
+        _service.SetTaskId(taskId, objectId);
     }
 }

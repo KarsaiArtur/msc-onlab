@@ -9,9 +9,15 @@ public class ToggleHoldableByUserUsecase
         _service = service;
     }
 
-    public void ToggleHoldableByPlayer()
+    public void ToggleHoldableByPlayer(string objectId)
     {
-        var newValue = _service.ToggleHoldableByPlayer();
+        var newValue = _service.ToggleHoldableByPlayer(objectId);
+        OnHoldableChanged?.Invoke(newValue);
+    }
+
+    public void SetHoldableByPlayer(string objectId, bool holdableByPlayer)
+    {
+        var newValue = _service.SetHoldableByPlayer(objectId, holdableByPlayer);
         OnHoldableChanged?.Invoke(newValue);
     }
     

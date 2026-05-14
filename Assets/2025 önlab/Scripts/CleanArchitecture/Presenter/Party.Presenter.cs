@@ -13,18 +13,21 @@ public class PartyPresenter : MonoBehaviour
     private RemovePlayerUsecase _removePlayerUsecase;
     private AddPlayerUsecase _addPlayerUsecase;
     private GetPartyDataUsecase _getPartyDataUsecase;
+    private SetRoleUsecase _setRoleUsecase;
 
     public void SetUsecases(
         CreateNewPartyUsecase createNewPartyUsecase,
         RemovePlayerUsecase removePlayerUsecase,
         AddPlayerUsecase addPlayerUsecase,
-        GetPartyDataUsecase getPartyDataUsecase
+        GetPartyDataUsecase getPartyDataUsecase,
+        SetRoleUsecase setRoleUsecase
     )
     {
         _createNewPartyUsecase = createNewPartyUsecase;
         _removePlayerUsecase = removePlayerUsecase;
         _addPlayerUsecase = addPlayerUsecase;
         _getPartyDataUsecase = getPartyDataUsecase;
+        _setRoleUsecase = setRoleUsecase;
     }
 
     public void CreateNewParty()
@@ -34,7 +37,12 @@ public class PartyPresenter : MonoBehaviour
 
     public void AddCurrentPlayer()
     {
-        _addPlayerUsecase.AddPlayer();
+        _addPlayerUsecase.AddCurrentPlayer();
+    }
+
+    public void AddPlayer(PartyMemberDto playerData)
+    {
+        _addPlayerUsecase.AddPlayer(playerData);
     }
 
     public void RemovePlayer(string playerId)
@@ -42,7 +50,7 @@ public class PartyPresenter : MonoBehaviour
         _removePlayerUsecase.RemovePlayer(playerId);
     }
 
-    public List<PlayerDto> GetPartyMembers()
+    public List<PartyMemberDto> GetPartyMembers()
     {
         return _getPartyDataUsecase.GetPartyMembers();
     }
@@ -57,15 +65,81 @@ public class PartyPresenter : MonoBehaviour
         return _getPartyDataUsecase.IsPartyActive();
     }
 
-    //Add Listeners
-    /*public void AddListenerOnSelectedChanged(Action<SelectedChangedEventArgs> listener)
+    public string GetPartyLeader()
     {
-        _selectInteractiveObjectUsecase.OnChange(listener);
-    }*
+        return _getPartyDataUsecase.GetPartyLeader();
+    }
+
+    public void SetPartyLeader(string playerId)
+    {
+        _getPartyDataUsecase.SetPartyLeader(playerId);
+    }
+
+    public void LeaveParty()
+    {
+        _removePlayerUsecase.LeaveParty();
+    }
+
+    public void DisbandParty()
+    {
+        _removePlayerUsecase.DisbandParty();
+    }
+
+    public void SetRole(string playerId, PartyRole role)
+    {
+        _setRoleUsecase.SetRole(playerId, role);
+    }
+
+
+    //Add Listeners
+    public void AddListenerOnPartyMemberAdded(Action<EventArgs> listener)
+    {
+        _addPlayerUsecase.OnChange(listener);
+    }
+
+    public void AddListenerOnRoleChanged(Action<PartyMemberRoleChangedEventArgs> listener)
+    {
+        _setRoleUsecase.OnChange(listener);
+    }
+
+    public void AddListenerOnPartyCreated(Action<EventArgs> listener)
+    {
+        _createNewPartyUsecase.OnChange(listener);
+    }
+
+    public void AddListenerOnPartyMemberRemoved(Action<EventArgs> listener)
+    {
+        _removePlayerUsecase.OnChange(listener);
+    }
+
+    public void AddListenerOnPartyMemberRoleChanged(Action<PartyMemberRoleChangedEventArgs> listener)
+    {
+        _setRoleUsecase.OnChange(listener);
+    }
 
     //Remove Listeners
-    /*public void RemoveListenerOnSelectedChanged(Action<SelectedChangedEventArgs> listener)
+    public void RemoveListenerOnPartyMemberAdded(Action<EventArgs> listener)
     {
-        _selectInteractiveObjectUsecase.RemoveListener(listener);
-    }*/
+        _addPlayerUsecase.RemoveListener(listener);
+    }
+
+    public void RemoveListenerOnRoleChanged(Action<PartyMemberRoleChangedEventArgs> listener)
+    {
+        _setRoleUsecase.RemoveListener(listener);
+    }
+
+    public void RemoveListenerOnPartyCreated(Action<EventArgs> listener)
+    {
+        _createNewPartyUsecase.RemoveListener(listener);
+    }
+
+    public void RemoveListenerOnPartyMemberRemoved(Action<EventArgs> listener)
+    {
+        _removePlayerUsecase.RemoveListener(listener);
+    }
+
+    public void RemoveListenerOnPartyMemberRoleChanged(Action<PartyMemberRoleChangedEventArgs> listener)
+    {
+        _setRoleUsecase.RemoveListener(listener);
+    }
 }

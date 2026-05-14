@@ -2,7 +2,7 @@ using System;
 
 public class RemovePlayerUsecase
 {
-    //public event Action<TaskCompletionChangedEventArgs> OnTaskCompletionChanged;
+    public event Action<EventArgs> OnPartyMemberRemoved;
     private readonly IPartyService _service;
     public RemovePlayerUsecase(IPartyService service)
     {
@@ -12,16 +12,29 @@ public class RemovePlayerUsecase
     public void RemovePlayer(string playerId)
     {
         _service.RemovePlayer(playerId);
-        //OnTaskCompletionChanged?.Invoke(newValue);
+        OnPartyMemberRemoved?.Invoke(EventArgs.Empty);
     }
 
-    /*public void OnChange(Action<TaskCompletionChangedEventArgs> listener)
+    public void LeaveParty()
     {
-        OnTaskCompletionChanged += listener;
+        var currentPlayer = AppInit.Instance.PlayerPresenter.GetCurrentPlayer();
+        _service.RemovePlayer(currentPlayer.id);
+        OnPartyMemberRemoved?.Invoke(EventArgs.Empty);
     }
 
-    public void RemoveListener(Action<TaskCompletionChangedEventArgs> listener)
+    public void DisbandParty()
     {
-        OnTaskCompletionChanged -= listener;
-    }*/
+        _service.DisbandParty();
+        OnPartyMemberRemoved?.Invoke(EventArgs.Empty);
+    }
+
+    public void OnChange(Action<EventArgs> listener)
+    {
+        OnPartyMemberRemoved += listener;
+    }
+
+    public void RemoveListener(Action<EventArgs> listener)
+    {
+        OnPartyMemberRemoved -= listener;
+    }
 }

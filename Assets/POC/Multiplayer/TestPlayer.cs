@@ -1,5 +1,9 @@
 using UnityEngine;
 using Mirror;
+using UnityEngine.XR.Interaction.Toolkit.Interactors;
+using UnityEngine.XR.Interaction.Toolkit.Interactables;
+using System.Linq;
+using System.Threading.Tasks;
 
 public class TestPlayer : NetworkBehaviour
 {
@@ -24,22 +28,197 @@ public class TestPlayer : NetworkBehaviour
             return AppInit.Instance.PlayerPresenter;
         }
     }
+    public PartyPresenter partyPresenter 
+    {
+        get
+        {
+            return AppInit.Instance.PartyPresenter;
+        }
+    }
+
+    static Vector3 defaultSpawnPoint = Vector3.zero;
+    static GameObject lobbyRig;
+    [SyncVar]
+    public string playerId;
 
     void Awake()
     {
-        var xrRig = GameObject.FindWithTag("LobbyRig");
-        var xrRigHead = xrRig.transform.GetComponentInChildren<Camera>().transform;
-
-        syncedHeadPos = xrRigHead.position;
-        syncedHeadRot = xrRigHead.rotation;
+        lobbyRig ??= GameObject.FindWithTag("LobbyRig");
 
         transform.position = Vector3.zero;
         
-        if (xrRig != null)
+        if (lobbyRig != null)
         {
-            //TODO: grab infohub from code and set it to the rig, then set the rig active
-            //xrRig.SetActive(false);
+            var lobbyRigHead = lobbyRig.transform.GetComponentInChildren<Camera>().transform;
+
+            syncedHeadPos = lobbyRigHead.position;
+            syncedHeadRot = lobbyRigHead.rotation;
+
+            var oldHands = lobbyRig.GetComponentsInChildren<CustomXRRayInteractor>();
+            
+            var rightHand = oldHands.FirstOrDefault(hand => hand.tag == "RightController");
+            var leftHand = oldHands.FirstOrDefault(hand => hand.tag == "LeftController");
+
+            XRGrabInteractable rightGrabbed =
+                rightHand.firstInteractableSelected as XRGrabInteractable;
+            XRGrabInteractable leftGrabbed =
+                leftHand.firstInteractableSelected as XRGrabInteractable;
+
+            var newHands = transform.GetComponentsInChildren<CustomXRRayInteractor>();
+            
+            var newRightHand = newHands.FirstOrDefault(hand => hand.tag == "RightController");
+            var newLeftHand = newHands.FirstOrDefault(hand => hand.tag == "LeftController");
+
+            if (rightGrabbed != null)
+            {
+                newRightHand.interactionManager.SelectEnter(
+                    (IXRSelectInteractor)newRightHand,
+                    (IXRSelectInteractable)rightGrabbed
+                );
+            }
+
+            if (leftGrabbed != null)
+            {
+                newLeftHand.interactionManager.SelectEnter(
+                    (IXRSelectInteractor)newLeftHand,
+                    (IXRSelectInteractable)leftGrabbed
+                );
+            }
+
+            lobbyRig.SetActive(false);
+        } else
+        {
+            syncedHeadPos = defaultSpawnPoint;
+            syncedHeadRot = Quaternion.identity;
         }
+    }
+
+    public override void OnStartLocalPlayer()
+    {
+        if (!isServer)
+        {
+            var player = playerPresenter.GetCurrentPlayer();
+
+            CmdRegisterPlayer(player);
+        } else
+        {
+            partyPresenter.CreateNewParty();
+        }
+
+    }
+
+    [Command]
+    void CmdRegisterPlayer(PlayerDto player)
+    {
+        var dto = PartyMemberDto.CreateFromPlayerDto(player, PartyRole.Student);
+        playerId = player.id;
+
+        var players = partyPresenter.GetPartyMembers();
+        var partyLeader = partyPresenter.GetPartyLeader();
+
+        foreach (var p in players)
+        {
+            TargetAddPlayer(connectionToClient, p, p.id == partyLeader);
+        }
+
+        RpcAddPlayer(dto);
+    }
+
+    [TargetRpc]
+    void TargetAddPlayer(NetworkConnection target, PartyMemberDto player, bool isLeader)
+    {
+        partyPresenter.AddPlayer(player);
+
+        if (isLeader)
+        {
+            partyPresenter.SetPartyLeader(player.id);
+        }
+    }
+
+    [ClientRpc]
+    void RpcAddPlayer(PartyMemberDto player)
+    {
+        partyPresenter.AddPlayer(player);
+    }
+
+    public override void OnStopClient()
+    {
+        base.OnStopClient();
+
+        if (!isLocalPlayer)
+            return;
+
+        partyPresenter.DisbandParty();
+
+        if (lobbyRig != null)
+        {
+            lobbyRig.SetActive(true);
+
+            var lobbyRigHead = lobbyRig.transform.GetComponentInChildren<Camera>().transform;
+
+            syncedHeadPos = lobbyRigHead.position;
+            syncedHeadRot = lobbyRigHead.rotation;
+
+            var oldHands = transform.GetComponentsInChildren<CustomXRRayInteractor>();
+            
+            var rightHand = oldHands.FirstOrDefault(hand => hand.tag == "RightController");
+            var leftHand = oldHands.FirstOrDefault(hand => hand.tag == "LeftController");
+
+            XRGrabInteractable rightGrabbed =
+                rightHand.firstInteractableSelected as XRGrabInteractable;
+            XRGrabInteractable leftGrabbed =
+                leftHand.firstInteractableSelected as XRGrabInteractable;
+
+            var newHands = lobbyRig.GetComponentsInChildren<CustomXRRayInteractor>();
+            
+            var newRightHand = newHands.FirstOrDefault(hand => hand.tag == "RightController");
+            var newLeftHand = newHands.FirstOrDefault(hand => hand.tag == "LeftController");
+
+            if (rightGrabbed != null)
+            {
+                newRightHand.interactionManager.SelectEnter(
+                    (IXRSelectInteractor)newRightHand,
+                    (IXRSelectInteractable)rightGrabbed
+                );
+            }
+
+            if (leftGrabbed != null)
+            {
+                newLeftHand.interactionManager.SelectEnter(
+                    (IXRSelectInteractor)newLeftHand,
+                    (IXRSelectInteractable)leftGrabbed
+                );
+            }
+        }
+    }
+
+    [Command]
+    public async void CmdRemovePlayer(string targetPlayerId)
+    {
+        var players = FindObjectsOfType<TestPlayer>();
+
+        foreach (var player in players)
+        {
+            if (player.playerId == targetPlayerId)
+            {
+                partyPresenter.RemovePlayer(targetPlayerId);
+
+                RpcRemovePlayer(targetPlayerId);
+
+                await Task.Delay(100);
+
+                player.connectionToClient?.Disconnect();
+
+                break;
+            }
+        }
+    }
+
+    [ClientRpc]
+    void RpcRemovePlayer(string playerId)
+    {
+        Debug.Log("RPC Remove Player: " + playerId);
+        partyPresenter.RemovePlayer(playerId);
     }
 
     void Start()
@@ -71,10 +250,6 @@ public class TestPlayer : NetworkBehaviour
             {
                 CmdUpdateHead(xrHead.position, xrHead.rotation);
             }
-
-            var player = playerPresenter.GetCurrentPlayer();
-
-            //Debug.Log(player.name + " " + player.id);
         }
         else
         {

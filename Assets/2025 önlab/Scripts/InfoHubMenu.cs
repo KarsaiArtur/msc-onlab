@@ -9,10 +9,18 @@ public class InfoHubMenu : MonoBehaviour
     [SerializeField] InfoHub infoHub;
     [SerializeField] SwitchViewButton menuButtonPrefab;
     private List<SwitchViewButton> menubuttons;
+    public PlayerPresenter playerPresenter 
+    {
+        get
+        {
+            return AppInit.Instance.PlayerPresenter;
+        }
+    }
 
 
     void Start()
     {
+        InitListeners();
         menubuttons = new();
         foreach (var view in views)
         {
@@ -30,5 +38,30 @@ public class InfoHubMenu : MonoBehaviour
         {
             menubuttons[0].SetSelected(true);
         }
+        
+
+        var isAuthenticated = playerPresenter.IsAuthenticated();
+        if (!isAuthenticated)
+        {
+            this.gameObject.SetActive(false);
+        }
+    }
+
+    public void OnUserLoggedin(UserLoggedinEventArgs args)
+    {
+        if (args.success)
+        {
+            this.gameObject.SetActive(true);
+        }
+    }
+
+    void InitListeners()
+    {
+        playerPresenter.AddListenerOnUserLoggedin(OnUserLoggedin);
+    }
+
+    void OnDestroy()
+    {
+        playerPresenter.RemoveListenerOnUserLoggedin(OnUserLoggedin);
     }
 }

@@ -1,8 +1,9 @@
 using System;
+using UnityEngine;
 
 public class CreateNewPartyUsecase
 {
-    //public event Action<TaskCompletionChangedEventArgs> OnTaskCompletionChanged;
+    public event Action<EventArgs> OnPartyCreated;
     private readonly IPartyService _partyService;
     private readonly IPlayerService _playerService;
     public CreateNewPartyUsecase(IPartyService service, IPlayerService playerService)
@@ -14,17 +15,18 @@ public class CreateNewPartyUsecase
     public void CreateNewParty()
     {
         var player = _playerService.GetCurrentPlayer();
-        _partyService.CreateNewParty(player);
-        //OnTaskCompletionChanged?.Invoke(newValue);
+        var partyMember = PartyMemberDto.CreateFromPlayerDto(player, PartyRole.Student);
+        _partyService.CreateNewParty(partyMember);
+        OnPartyCreated?.Invoke(new EventArgs());
+    }
+    
+    public void OnChange(Action<EventArgs> listener)
+    {
+        OnPartyCreated += listener;
     }
 
-    /*public void OnChange(Action<TaskCompletionChangedEventArgs> listener)
+    public void RemoveListener(Action<EventArgs> listener)
     {
-        OnTaskCompletionChanged += listener;
+        OnPartyCreated -= listener;
     }
-
-    public void RemoveListener(Action<TaskCompletionChangedEventArgs> listener)
-    {
-        OnTaskCompletionChanged -= listener;
-    }*/
 }

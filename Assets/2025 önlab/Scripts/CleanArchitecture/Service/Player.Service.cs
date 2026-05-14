@@ -1,13 +1,50 @@
+using System.Threading.Tasks;
+using Mirror;
 using UnityEngine;
 
 public class PlayerService : IPlayerService
 {
     PlayerDto currentPlayer;
+    string authenticationToken;
 
-    public void Login(string name, string password)
+    public async Task<string> Login(string name, string password)
     {
-        var id = MongoIdGenerator.Generate();
-        currentPlayer = new PlayerDto(id, name);
+        authenticationToken = await HttpService.Login(name, password);
+        if (string.IsNullOrEmpty(authenticationToken))
+        {
+            return "Login failed. Please check your credentials and try again.";
+        }
+
+        var loggedInUser = await HttpService.GetLoggedInUser(authenticationToken);
+        PlayerPrefs.SetString("authenticationToken", authenticationToken);
+        
+        currentPlayer = new PlayerDto(loggedInUser._id, loggedInUser.userName);
+        return null;
+    }
+
+    public async Task<bool> AutoLogin()
+    {
+        var savedToken = PlayerPrefs.GetString("authenticationToken", null);
+        if (string.IsNullOrEmpty(savedToken))
+        {
+            return false;
+        }
+
+        authenticationToken = savedToken;
+        var loggedInUser = await HttpService.GetLoggedInUser(authenticationToken);
+        if (loggedInUser == null)
+        {
+            PlayerPrefs.DeleteKey("authenticationToken");
+            return false;
+        }
+
+        currentPlayer = new PlayerDto(loggedInUser._id, loggedInUser.userName);
+        return true;
+    }
+    
+    public bool IsAuthenticated()
+    {
+        return !string.IsNullOrEmpty(authenticationToken);
     }
 
     public void ChangeName(string newName)

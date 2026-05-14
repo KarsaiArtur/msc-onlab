@@ -788,6 +788,8 @@ MonoBehaviour:
   background: {fileID: 8892610922392810643}
   defaultView: {fileID: 6265655703955629044, guid: 86cb652448e1e434d811352ce5a06e5f,
     type: 3}
+  authenticationView: {fileID: 5834037364630029000, guid: 5416821dbc3568443b35dcc09dbb2b20,
+    type: 3}
 --- !u!1 &9205464738211315599
 GameObject:
   m_ObjectHideFlags: 0

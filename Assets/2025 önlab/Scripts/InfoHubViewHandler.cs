@@ -12,13 +12,27 @@ public class InfoHubViewHandler : MonoBehaviour
     [SerializeField] InfoHubView defaultView;
     private InfoHub infoHub;
     private GameObject currentKeyboard;
+    [SerializeField] InfoHubView authenticationView;
+    public PlayerPresenter playerPresenter 
+    {
+        get
+        {
+            return AppInit.Instance.PlayerPresenter;
+        }
+    }
     
     private void Start()
     {
         infoHub = transform.GetComponentInParent<InfoHub>();
-        if (defaultView != null)
+        InitListeners();
+
+        var isAuthenticated = playerPresenter.IsAuthenticated();
+        if (defaultView != null && isAuthenticated)
         {
             SetView(defaultView, null);
+        } else if (authenticationView != null && !isAuthenticated)
+        {
+            SetView(authenticationView, null);
         }
     }
     
@@ -66,5 +80,23 @@ public class InfoHubViewHandler : MonoBehaviour
         currentKeyboard = keyboard;
 
         currentKeyboard.SetActive(true);
+    }
+
+    public void OnUserLoggedin(UserLoggedinEventArgs args)
+    {
+        if (args.success)
+        {
+            SetView(defaultView, null);
+        }
+    }
+
+    void InitListeners()
+    {
+        playerPresenter.AddListenerOnUserLoggedin(OnUserLoggedin);
+    }
+
+    void OnDestroy()
+    {
+        playerPresenter.RemoveListenerOnUserLoggedin(OnUserLoggedin);
     }
 }

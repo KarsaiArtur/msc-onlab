@@ -36,7 +36,7 @@ public class AppInit : MonoBehaviour
         var deletedTutorialTaskRepository = new Repository<TutorialTaskDto>();
         var tutorialLocalRepository = new Repository<TutorialDto>();
         var tutorialUploadedRepository = new Repository<TutorialDto>();
-        var partyRepository = new Repository<PlayerDto>();
+        var partyRepository = new Repository<PartyMemberDto>();
 
         //Services
         var newTutorialObjectService = new TutorialObjectService(tutorialObjectRepository, deletedTutorialObjectRepository);
@@ -96,10 +96,12 @@ public class AppInit : MonoBehaviour
         var newCreateNewPartyUsecase = new CreateNewPartyUsecase(newPartyService, newPlayerService);
         var newAddPlayerUsecase = new AddPlayerUsecase(newPartyService, newPlayerService);
         var newRemovePlayerUsecase = new RemovePlayerUsecase(newPartyService);
-        var newGetPartyDataUsecase = new GetPartyDataUsecase(newPartyService);
+        var newGetPartyDataUsecase = new GetPartyDataUsecase(newPartyService, newPlayerService);
         var newLoginUsecase = new LoginUsecase(newPlayerService);
         var newChangeNameUsecase = new ChangeNameUsecase(newPlayerService);
         var newGetCurrentPlayerUsecase = new GetCurrentPlayerUsecase(newPlayerService);
+        var newSetRoleUsecase = new SetRoleUsecase(newPartyService);
+        var newIsAuthenticatedUsecase = new IsAuthenticatedUsecase(newPlayerService);
 
         //Presenters
         GameObject tutorialObjectPresenterObj = new GameObject("TutorialObjectPresenter");
@@ -168,7 +170,8 @@ public class AppInit : MonoBehaviour
             newCreateNewPartyUsecase,
             newRemovePlayerUsecase,
             newAddPlayerUsecase,
-            newGetPartyDataUsecase
+            newGetPartyDataUsecase,
+            newSetRoleUsecase
         );
         GameObject playerPresenterObj = new GameObject("PlayerPresenter");
         PlayerPresenter = playerPresenterObj.AddComponent<PlayerPresenter>();
@@ -176,9 +179,9 @@ public class AppInit : MonoBehaviour
         (
             newLoginUsecase,
             newChangeNameUsecase,
-            newGetCurrentPlayerUsecase
+            newGetCurrentPlayerUsecase,
+            newIsAuthenticatedUsecase
         );
-
-        PlayerPresenter.Login("Player1", "password");
+        PlayerPresenter.AutoLogin();
     }
 }

@@ -49,7 +49,7 @@ public class TutorialEditorManager : MonoBehaviour
         SetLoadedTutorial(tutorial);
 
         SceneManager.sceneLoaded += OnTutorialEditorLoaded;
-        SceneManager.LoadScene("TutorialEditor");
+        NetworkManager.singleton.ServerChangeScene("TutorialEditor");
     }
     
     public void OnTutorialEditorLoaded(Scene scene, LoadSceneMode mode)
@@ -69,9 +69,6 @@ public class TutorialEditorManager : MonoBehaviour
             }
 
             Presenter.LoadTutorial(loadedTutorial.id);
-
-            var manager = GameObject.FindWithTag("NetworkManager").GetComponent<NetworkManager>();
-            manager.StartHost();
         }
     }
 

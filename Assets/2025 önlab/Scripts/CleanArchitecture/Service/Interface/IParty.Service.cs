@@ -2,10 +2,14 @@ using System.Collections.Generic;
 
 public interface IPartyService
 {
-    void CreateNewParty(PlayerDto playerData);
-    void AddPlayer(PlayerDto playerData);
+    void CreateNewParty(PartyMemberDto playerData);
+    void AddPlayer(PartyMemberDto playerData);
+    void DisbandParty();
     void RemovePlayer(string playerId);
-    List<PlayerDto> GetPartyMembers();
+    List<PartyMemberDto> GetPartyMembers();
     bool IsPartyLeader(string playerId);
     bool IsPartyActive();
+    void SetPartyLeader(string playerId);
+    string GetPartyLeader();
+    void SetRole(string playerId, PartyRole role);
 }

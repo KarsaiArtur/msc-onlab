@@ -1,14 +1,16 @@
-using System;
-using System.Collections.Generic;
-
+[System.Serializable]
 public class PlayerDto : IData
 {
-    public string id { get; set; }
-    public string name { get; set; }
+    public string _id;
+    public string name;
+
+    public string id => _id;
 
     public PlayerDto(string id, string name)
     {
-        this.id = id;
+        _id = id;
         this.name = name;
     }
+
+    public PlayerDto() { }
 }

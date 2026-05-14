@@ -2,7 +2,7 @@ using System;
 
 public class AddPlayerUsecase
 {
-    //public event Action<TargetNumberChangedEventArgs> OnTargetNumberChanged;
+    public event Action<EventArgs> OnPartyMemberAdded;
     private readonly IPartyService _service;
     private readonly IPlayerService _playerService;
     public AddPlayerUsecase(IPartyService service, IPlayerService playerService)
@@ -11,20 +11,27 @@ public class AddPlayerUsecase
         _playerService = playerService;
     }
 
-    public void AddPlayer()
+    public void AddCurrentPlayer()
     {
         var currentPlayer = _playerService.GetCurrentPlayer();
-        _service.AddPlayer(currentPlayer);
-        //OnTargetNumberChanged?.Invoke(newValue);
-    }
-    
-    /*public void OnChange(Action<TargetNumberChangedEventArgs> listener)
-    {
-        OnTargetNumberChanged += listener;
+        var partyMember = PartyMemberDto.CreateFromPlayerDto(currentPlayer, PartyRole.Student);
+        _service.AddPlayer(partyMember);
+        OnPartyMemberAdded?.Invoke(new EventArgs());
     }
 
-    public void RemoveListener(Action<TargetNumberChangedEventArgs> listener)
+    public void AddPlayer(PartyMemberDto playerData)
     {
-        OnTargetNumberChanged -= listener;
-    }*/
+        _service.AddPlayer(playerData);
+        OnPartyMemberAdded?.Invoke(new EventArgs());
+    }
+    
+    public void OnChange(Action<EventArgs> listener)
+    {
+        OnPartyMemberAdded += listener;
+    }
+
+    public void RemoveListener(Action<EventArgs> listener)
+    {
+        OnPartyMemberAdded -= listener;
+    }
 }

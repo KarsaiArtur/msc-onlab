@@ -20,6 +20,11 @@ public class IHListView : InfoHubView
     {
         elementList ??= new List<IHViewElement>();
         rowInstances ??= new List<IHListViewRow>();
+        foreach (var row in rowInstances)
+        {
+            row.DestroyRow();
+        }
+        rowInstances.Clear();
 
         foreach (var element in elementList)
         {
@@ -48,11 +53,6 @@ public class IHListView : InfoHubView
 
     public override void ReBuildView(List<IHViewElement> elementList)
     {
-        foreach (var row in rowInstances)
-        {
-            row.DestroyRow();
-        }
-        rowInstances.Clear();
         BuildView(elementList);
     }
 

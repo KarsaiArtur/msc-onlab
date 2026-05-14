@@ -1,17 +1,18 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class PartyService : IPartyService
 {
-    private Repository<PlayerDto> _partyMembersRepository;
+    private Repository<PartyMemberDto> _partyMembersRepository;
     private string _partyLeaderId;
 
-    public PartyService(Repository<PlayerDto> repository)
+    public PartyService(Repository<PartyMemberDto> repository)
     {
         _partyMembersRepository = repository;
     }
 
-    public void CreateNewParty(PlayerDto playerData)
+    public void CreateNewParty(PartyMemberDto playerData)
     {
         _partyLeaderId = playerData.id;
         _partyMembersRepository.AddItem(playerData);
@@ -22,12 +23,22 @@ public class PartyService : IPartyService
         _partyMembersRepository.DeleteItemById(playerId);
     }
 
-    public void AddPlayer(PlayerDto playerData)
+    public void DisbandParty()
     {
-        _partyMembersRepository.AddItem(playerData);
+        _partyLeaderId = null;
+        _partyMembersRepository.ClearItems();
     }
 
-    public List<PlayerDto> GetPartyMembers()
+    public void AddPlayer(PartyMemberDto playerData)
+    {
+        var playerExists = _partyMembersRepository.GetItems().Any(x => x.id == playerData.id);
+        if(!playerExists)
+        {
+            _partyMembersRepository.AddItem(playerData);
+        }
+    }
+
+    public List<PartyMemberDto> GetPartyMembers()
     {
         return _partyMembersRepository.GetItems();
     }
@@ -40,5 +51,25 @@ public class PartyService : IPartyService
     public bool IsPartyActive()
     {
         return !string.IsNullOrEmpty(_partyLeaderId);
+    }
+
+    public void SetPartyLeader(string playerId)
+    {
+        _partyLeaderId = playerId;
+    }
+
+    public string GetPartyLeader()
+    {
+        return _partyLeaderId;
+    }
+
+    public void SetRole(string playerId, PartyRole role)
+    {
+        var player = _partyMembersRepository.GetItems().FirstOrDefault(x => x.id == playerId);
+        if (player != null)
+        {
+            player.role = role;
+            _partyMembersRepository.UpdateItem(player);
+        }
     }
 }

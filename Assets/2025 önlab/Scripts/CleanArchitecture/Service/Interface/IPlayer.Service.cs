@@ -1,8 +1,11 @@
 using System.Collections.Generic;
+using System.Threading.Tasks;
 
 public interface IPlayerService
 {
-    void Login(string name, string password);
+    Task<string> Login(string name, string password);
+    Task<bool> AutoLogin();
+    bool IsAuthenticated();
     void ChangeName(string newName);
     PlayerDto GetCurrentPlayer();
 }

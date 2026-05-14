@@ -62,14 +62,14 @@ public class HttpService
         return req.downloadHandler.data;
     }
 
-    private static string apiUrl = "http://localhost:3000/app/model";
+    private static string apiUrl = "http://localhost:3000/app";
 
     public async Task<List<IHCustomObject>> ListCustomObjects()
     {
         int page = 1;
         var body = new PageRequest{ page = page };
 
-        byte[] zipData = await Download(apiUrl + "/list/custom-objects", "POST", body);
+        byte[] zipData = await Download(apiUrl + "/model/list/custom-objects", "POST", body);
 
         if (zipData == null)
             return new ();
@@ -128,7 +128,7 @@ public class HttpService
     
     async public Task<byte[]> LoadGlb(string customObjectId)
     {
-        byte[] glbData = await Download(apiUrl + "/get-glb/" + customObjectId, "GET", null);
+        byte[] glbData = await Download(apiUrl + "/model/get-glb/" + customObjectId, "GET", null);
         return glbData;
     }
 
@@ -148,7 +148,7 @@ public class HttpService
     async public Task<IHCustomObject> EditScale(string customObjectId, Scale editScale)
     {
         byte[] data = await Download(
-            apiUrl + "/edit-scale/" + customObjectId,
+            apiUrl + "/model/edit-scale/" + customObjectId,
             "POST",
             editScale
         );
@@ -174,7 +174,7 @@ public class HttpService
             )
         };
 
-        using UnityWebRequest req = UnityWebRequest.Post(apiUrl + "/update", form);
+        using UnityWebRequest req = UnityWebRequest.Post(apiUrl + "/model/update", form);
 
         var operation = req.SendWebRequest();
         while (!operation.isDone)
@@ -191,9 +191,76 @@ public class HttpService
         return true;
     }
 
+    public async static Task<string> Login(string username, string password)
+    {
+        Debug.Log($"Attempting login for user: {username}");
+        var credentials = new LoginRequest
+        {
+            userName = username,
+            password = password
+        };
+
+        string json = JsonUtility.ToJson(credentials);
+
+        using UnityWebRequest req =
+            new UnityWebRequest(
+                apiUrl + "/user/auth/login",
+                "POST"
+            );
+
+        byte[] bodyRaw = Encoding.UTF8.GetBytes(json);
+        req.uploadHandler = new UploadHandlerRaw(bodyRaw);
+        req.downloadHandler = new DownloadHandlerBuffer();
+        req.SetRequestHeader("Content-Type", "application/json");
+        var operation = req.SendWebRequest();
+
+        while (!operation.isDone)
+            await Task.Yield();
+
+        if (req.result != UnityWebRequest.Result.Success)
+        {
+            Debug.LogError($"Login failed: {req.error}");
+            return null;
+        }
+
+        string responseJson = req.downloadHandler.text;
+        var response = JsonUtility.FromJson<LoginResponse>(responseJson);
+
+        return response.accessToken;
+    }
+
+    public async static Task<GetLoggedInUserResponse> GetLoggedInUser(string bearerToken)
+    {
+        Debug.Log($"Attempting to get logged-in user information");
+        using UnityWebRequest req = new UnityWebRequest(apiUrl + "/user", "GET");
+
+        req.downloadHandler = new DownloadHandlerBuffer();
+
+        if (!string.IsNullOrEmpty(bearerToken))
+        {
+            req.SetRequestHeader("Authorization", $"Bearer {bearerToken}");
+        }
+
+        var operation = req.SendWebRequest();
+
+        while (!operation.isDone)
+            await Task.Yield();
+
+        if (req.result != UnityWebRequest.Result.Success)
+        {
+            Debug.LogError($"GetLoggedInUser failed: {req.error}");
+            return null;
+        }
+
+        string responseJson = req.downloadHandler.text;
+        var response = JsonUtility.FromJson<GetLoggedInUserResponse>(responseJson);
+
+        return response;
+    }
+
     public async static Task<List<TutorialData>> GetUploadedTutorials()
     {
-        using UnityWebRequest req = UnityWebRequest.Get(apiUrl + "/get-tutorials");
+        using UnityWebRequest req = UnityWebRequest.Get(apiUrl + "/model/get-tutorials");
 
         var operation = req.SendWebRequest();
         while (!operation.isDone)
@@ -213,7 +280,7 @@ public class HttpService
 
     public async static Task<byte[]> DownloadTutorialZip(string tutorialId)
     {
-        using UnityWebRequest req = UnityWebRequest.Get(apiUrl + $"/load/{tutorialId}");
+        using UnityWebRequest req = UnityWebRequest.Get(apiUrl + $"/model/load/{tutorialId}");
 
         var operation = req.SendWebRequest();
         while (!operation.isDone)

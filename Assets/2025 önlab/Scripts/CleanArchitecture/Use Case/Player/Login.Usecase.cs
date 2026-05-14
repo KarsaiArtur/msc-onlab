@@ -1,27 +1,34 @@
 using System;
+using System.Threading.Tasks;
 
 public class LoginUsecase
 {
-    //public event Action<TargetNumberChangedEventArgs> OnTargetNumberChanged;
+    public event Action<UserLoggedinEventArgs> OnUserLoggedin;
     private readonly IPlayerService _service;
     public LoginUsecase(IPlayerService service)
     {
         _service = service;
     }
 
-    public void Login(string name, string password)
+    public async Task Login(string name, string password)
     {
-        _service.Login(name, password);
-        //OnTargetNumberChanged?.Invoke(newValue);
-    }
-    
-    /*public void OnChange(Action<TargetNumberChangedEventArgs> listener)
-    {
-        OnTargetNumberChanged += listener;
+        var errorMessage = await _service.Login(name, password);
+        OnUserLoggedin?.Invoke(new UserLoggedinEventArgs(string.IsNullOrEmpty(errorMessage), errorMessage));
     }
 
-    public void RemoveListener(Action<TargetNumberChangedEventArgs> listener)
+    public async Task AutoLogin()
     {
-        OnTargetNumberChanged -= listener;
-    }*/
+        var success = await _service.AutoLogin();
+        OnUserLoggedin?.Invoke(new UserLoggedinEventArgs(success, ""));
+    }
+    
+    public void OnChange(Action<UserLoggedinEventArgs> listener)
+    {
+        OnUserLoggedin += listener;
+    }
+
+    public void RemoveListener(Action<UserLoggedinEventArgs> listener)
+    {
+        OnUserLoggedin -= listener;
+    }
 }

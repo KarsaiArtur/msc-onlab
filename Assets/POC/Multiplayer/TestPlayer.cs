@@ -91,6 +91,31 @@ public class TestPlayer : NetworkBehaviour
         {
             syncedHeadPos = defaultSpawnPoint;
             syncedHeadRot = Quaternion.identity;
+
+            var newHands = transform.GetComponentsInChildren<CustomXRRayInteractor>();
+            
+            var newRightHand = newHands.FirstOrDefault(hand => hand.tag == "RightController");
+            var newLeftHand = newHands.FirstOrDefault(hand => hand.tag == "LeftController");
+
+            var currentlyGrabbedInfoHub = InfoHub.currentlyGrabbedInfoHub;
+            var selectedInfoHub = currentlyGrabbedInfoHub.Item1;
+            var selectedHand = currentlyGrabbedInfoHub.Item2;
+
+            if (selectedHand.CompareTo("RightController") == 0 && selectedInfoHub != null)
+            {
+                newRightHand.interactionManager.SelectEnter(
+                    (IXRSelectInteractor)newRightHand,
+                    (IXRSelectInteractable)selectedInfoHub.xRGrabInteractable
+                );
+            }
+
+            if (selectedHand.CompareTo("LeftController") == 0 && selectedInfoHub != null)
+            {
+                newLeftHand.interactionManager.SelectEnter(
+                    (IXRSelectInteractor)newLeftHand,
+                    (IXRSelectInteractable)selectedInfoHub.xRGrabInteractable
+                );
+            }
         }
     }
 

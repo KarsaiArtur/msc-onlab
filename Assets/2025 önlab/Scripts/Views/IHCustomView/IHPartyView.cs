@@ -65,6 +65,7 @@ public class IHPartyView : InfoHubView
 
     private void BuildNoPartyView()
     {
+        if (listView == null) return;
         listView.gameObject.SetActive(false);
         leaveButton.gameObject.SetActive(false);
         disbandButton.gameObject.SetActive(false);
@@ -75,6 +76,7 @@ public class IHPartyView : InfoHubView
 
     private async void BuildActivePartyView()
     {
+        if (listView == null) return;
         var elements = await listView.GetElements();
         listView.gameObject.SetActive(true);
         listView.BuildView(elements);

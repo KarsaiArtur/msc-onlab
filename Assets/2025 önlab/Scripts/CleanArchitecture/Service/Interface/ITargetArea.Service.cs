@@ -4,6 +4,7 @@ using UnityEngine;
 public interface ITargetAreaService
 {
     void AddTargetArea(TargetAreaDto targetAreaData);
+    void AddTargetAreas(List<TargetAreaDto> targetAreas);
     void RemoveTargetArea(string id);
     LockedChangedEventArgs ToggleLocked(string objectId);
     LockedChangedEventArgs SetLocked(string objectId, bool isLocked);

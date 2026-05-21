@@ -21,6 +21,8 @@ public class TargetAreaDto: IData
     public bool isActive = false;
     public DetectMode detectMode = DetectMode.DETECT_OBJECTS;
 
+    public TargetAreaDto() {}
+
     public TargetAreaDto(string id, string tutorialId, Vector3 position, Vector3 rotation, Vector3 scale, Vector3 childScale, string taskId, string tagName, bool isLocked, bool isSelected, bool isEdited = false, bool isNew = false)
     {
         this.id = id;

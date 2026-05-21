@@ -78,6 +78,11 @@ public class TutorialTaskPresenter : MonoBehaviour
         _addTutorialTaskUsecase.AddTutorialTask(tutorialTask);
     }
 
+    public void AddTutorialTasks(List<TutorialTaskDto> tutorialTasks)
+    {
+        _addTutorialTaskUsecase.AddTutorialTasks(tutorialTasks);
+    }
+
     public void RemoveTutorialTask(string taskId)
     {
         AppInit.Instance.TargetAreaPresenter.RemoveTargetAreasByTaskId(taskId);

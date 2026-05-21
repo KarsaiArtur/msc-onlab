@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 
 public class AddTutorialObjectUsecase
 {
@@ -12,6 +13,12 @@ public class AddTutorialObjectUsecase
     public void AddTutorialObject(TutorialObjectDto data)
     {
         _service.AddTutorialObject(data);
+        OnAdded?.Invoke(new EventArgs());
+    }
+
+    public void AddTutorialObjects(List<TutorialObjectDto> data)
+    {
+        _service.AddTutorialObjects(data);
         OnAdded?.Invoke(new EventArgs());
     }
     

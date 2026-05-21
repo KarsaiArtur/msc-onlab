@@ -21,6 +21,17 @@ public class TutorialTaskService : ITutorialTaskService
         return new TutorialTaskAddedEventArgs(tutorialTaskData, isFirst);
     }
 
+    public List<TutorialTaskAddedEventArgs> AddTutorialTasks(List<TutorialTaskDto> tutorialTaskData)
+    {
+        var newValues = new List<TutorialTaskAddedEventArgs>();
+        foreach (var data in tutorialTaskData)
+        {
+            var newValue = AddTutorialTask(data);
+            newValues.Add(newValue);
+        }
+        return newValues;
+    }
+
     public TutorialTaskRemovedEventArgs RemoveTutorialTask(string id)
     {
         var tutorialTask = _repository.GetItemById(id);

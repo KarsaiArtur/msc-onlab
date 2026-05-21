@@ -52,6 +52,11 @@ public class TargetAreaPresenter : MonoBehaviour
         _addTargetAreaUsecase.AddTargetArea(targetArea);
     }
 
+    public void AddTargetAreas(List<TargetAreaDto> targetAreas)
+    {
+        _addTargetAreaUsecase.AddTargetAreas(targetAreas);
+    }
+
     public void ToggleTargetAreaLocked(string objectId)
     {
         _toggleTargetAreaLockedUsecase.ToggleLocked(objectId);

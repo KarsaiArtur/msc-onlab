@@ -72,6 +72,11 @@ public class TutorialObjectService : ITutorialObjectService
         _repository.AddItem(tutorialObjectData);
     }
 
+    public void AddTutorialObjects(List<TutorialObjectDto> tutorialObjects)
+    {
+        _repository.AddItems(tutorialObjects);
+    }
+
     public void RemoveTutorialObject(string objectId)
     {
         var tutorialObject = _repository.GetItemById(objectId);

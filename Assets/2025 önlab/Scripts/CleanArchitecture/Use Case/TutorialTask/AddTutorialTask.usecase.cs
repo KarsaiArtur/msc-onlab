@@ -1,5 +1,5 @@
 using System;
-
+using System.Collections.Generic;
 public class AddTutorialTaskUsecase
 {
     public event Action<TutorialTaskAddedEventArgs> OnAdded;
@@ -13,6 +13,15 @@ public class AddTutorialTaskUsecase
     {
         var newValue = _service.AddTutorialTask(data);
         OnAdded?.Invoke(newValue);
+    }
+
+    public void AddTutorialTasks(List<TutorialTaskDto> data)
+    {
+        var newValues = _service.AddTutorialTasks(data);
+        foreach (var newValue in newValues)
+        {
+            OnAdded?.Invoke(newValue);
+        }
     }
     
     public void OnChange(Action<TutorialTaskAddedEventArgs> listener)

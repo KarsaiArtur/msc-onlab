@@ -18,6 +18,8 @@ public class TutorialTaskDto : IData
     public int startingObjectsInside { get; set; } = 0;
     public bool isCompleted { get; set; } = false;
 
+    public TutorialTaskDto() {}
+
     public TutorialTaskDto(string id, string tutorialId, string objectId, string title, string description, string tagName, int targetNumber, DetectMode detectMode, ObjectDetectMode objectDetectMode, bool isEdited = false, bool isNew = false)
     {
         this.id = id;

@@ -9,6 +9,8 @@ public class TutorialDto : IData
     public DateTime lastModifiedAt { get; set; }
     public Vector3Data spawnPosition;
 
+    public TutorialDto() {}
+
     public TutorialDto(string title, string description, string _id, DateTime lastModifiedAt, Vector3Data spawnPosition)
     {
         this.title = title;

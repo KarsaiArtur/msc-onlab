@@ -41,9 +41,7 @@ public class TutorialObjectDto : IData
         this.isNew = isNew;
     }
 
-    public TutorialObjectDto()
-    {
-    }
+    public TutorialObjectDto() {}
 
     public TutorialObjectData ToData()
     {

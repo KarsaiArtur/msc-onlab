@@ -41,6 +41,13 @@ public class TutorialEditorManager : MonoBehaviour
             return AppInit.Instance.TutorialTaskPresenter;
         }
     }
+    public TutorialNetworkSync TutorialNetworkSync
+    {
+        get
+        {
+            return TutorialNetworkSync.Instance;
+        }
+    }
 
     public bool IsInTutorialEditor => loadedTutorial != null;
 
@@ -68,7 +75,7 @@ public class TutorialEditorManager : MonoBehaviour
                 TutorialTaskPresenter.AddTutorialTask(task.ToData());
             }
 
-            Presenter.LoadTutorial(loadedTutorial.id);
+            TutorialNetworkSync.LoadTutorial(loadedTutorial.id);
         }
     }
 

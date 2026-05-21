@@ -85,6 +85,11 @@ public class TutorialObjectPresenter : MonoBehaviour
         _addTutorialObjectUsecase.AddTutorialObject(tutorialObject);
     }
 
+    public void AddObjects(List<TutorialObjectDto> tutorialObjects)
+    {
+        _addTutorialObjectUsecase.AddTutorialObjects(tutorialObjects);
+    }
+
     public void RemoveTutorialObject(string objectId)
     {
         string taskId = _getTutorialObjectUsecase.GetTutorialObjectById(objectId).taskId;

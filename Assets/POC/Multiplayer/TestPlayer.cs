@@ -42,14 +42,15 @@ public class TestPlayer : NetworkBehaviour
     [SyncVar]
     public string playerId;
 
+    public bool isHost;
+
     void Awake()
     {
         lobbyRig ??= GameObject.FindWithTag("LobbyRig");
 
         transform.position = Vector3.zero;
         
-        Debug.Log("LobbyRig: " + lobbyRig);
-        if (lobbyRig != null)
+        if (lobbyRig.gameObject.active)
         {
             var lobbyRigHead = lobbyRig.transform.GetComponentInChildren<Camera>().transform;
 
@@ -98,30 +99,43 @@ public class TestPlayer : NetworkBehaviour
             var newRightHand = newHands.FirstOrDefault(hand => hand.tag == "RightController");
             var newLeftHand = newHands.FirstOrDefault(hand => hand.tag == "LeftController");
 
-            var currentlyGrabbedInfoHub = InfoHub.currentlyGrabbedInfoHub;
-            var selectedInfoHub = currentlyGrabbedInfoHub.Item1;
-            var selectedHand = currentlyGrabbedInfoHub.Item2;
-            Debug.Log("Selected Hand: " + selectedInfoHub);
-            Debug.Log("Selected Hand: " + selectedHand);
+            XRGrabInteractable rightGrabbed =
+                newRightHand.firstInteractableSelected as XRGrabInteractable;
+            XRGrabInteractable leftGrabbed =
+                newLeftHand.firstInteractableSelected as XRGrabInteractable;
 
-            if (selectedHand.CompareTo("RightController") == 0 && selectedInfoHub != null)
+            if (selectedGrabInteractableLeft != null)
             {
                 newRightHand.interactionManager.SelectEnter(
                     (IXRSelectInteractor)newRightHand,
-                    (IXRSelectInteractable)selectedInfoHub.xRGrabInteractable
+                    selectedGrabInteractableLeft
                 );
             }
 
-            if (selectedHand.CompareTo("LeftController") == 0 && selectedInfoHub != null)
+            if (selectedGrabInteractableRight != null)
             {
                 newLeftHand.interactionManager.SelectEnter(
                     (IXRSelectInteractor)newLeftHand,
-                    (IXRSelectInteractable)selectedInfoHub.xRGrabInteractable
+                    selectedGrabInteractableRight
                 );
             }
 
-            InfoHub.wasInfoHubGrabbed = false;
+            selectedGrabInteractableLeft = null;
+            selectedGrabInteractableRight = null;
         }
+    }
+
+    XRGrabInteractable selectedGrabInteractableLeft;
+    XRGrabInteractable selectedGrabInteractableRight;
+    public void SelectGrabInteractable()
+    {
+        var newHands = transform.GetComponentsInChildren<CustomXRRayInteractor>();
+        
+        var newRightHand = newHands.FirstOrDefault(hand => hand.tag == "RightController");
+        var newLeftHand = newHands.FirstOrDefault(hand => hand.tag == "LeftController");
+        
+        selectedGrabInteractableRight = newRightHand.firstInteractableSelected as XRGrabInteractable;
+        selectedGrabInteractableLeft = newLeftHand.firstInteractableSelected as XRGrabInteractable;
     }
 
     public override void OnStartLocalPlayer()

@@ -18,6 +18,11 @@ public class TargetAreaService : ITargetAreaService
         _repository.AddItem(targetAreaData);
     }
 
+    public void AddTargetAreas(List<TargetAreaDto> targetAreas)
+    {
+        _repository.AddItems(targetAreas);
+    }
+
     public void RemoveTargetArea(string objectId)
     {
         var targetArea = _repository.GetItemById(objectId);

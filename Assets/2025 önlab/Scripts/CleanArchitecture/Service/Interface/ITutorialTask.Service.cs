@@ -3,6 +3,7 @@ using System.Collections.Generic;
 public interface ITutorialTaskService
 {
     TutorialTaskAddedEventArgs AddTutorialTask(TutorialTaskDto tutorialTaskData);
+    List<TutorialTaskAddedEventArgs> AddTutorialTasks(List<TutorialTaskDto> tutorialTaskData);
     TutorialTaskRemovedEventArgs RemoveTutorialTask(string taskId);
     TutorialTaskMovedEventArgs MoveTutorialTask(string id, bool isUp);
     List<TutorialTaskDto> GetAllTutorialTasks();

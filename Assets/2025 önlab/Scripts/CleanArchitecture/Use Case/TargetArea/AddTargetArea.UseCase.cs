@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 
 public class AddTargetAreaUsecase
 {
@@ -11,5 +12,10 @@ public class AddTargetAreaUsecase
     public void AddTargetArea(TargetAreaDto data)
     {
         _service.AddTargetArea(data);
+    }
+
+    public void AddTargetAreas(List<TargetAreaDto> data)
+    {
+        _service.AddTargetAreas(data);
     }
 }

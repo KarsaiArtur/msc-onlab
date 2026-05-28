@@ -261,7 +261,7 @@ public class HttpService
 
     public async static Task<List<TutorialData>> GetUploadedTutorials()
     {
-        using UnityWebRequest req = UnityWebRequest.Get(apiUrl + "/model/get-tutorials");
+        using UnityWebRequest req = UnityWebRequest.Get(apiUrl + "/tutorial/get-tutorials");
 
         var operation = req.SendWebRequest();
         while (!operation.isDone)
@@ -281,7 +281,7 @@ public class HttpService
 
     public async static Task<byte[]> DownloadTutorialZip(string tutorialId)
     {
-        using UnityWebRequest req = UnityWebRequest.Get(apiUrl + $"/model/load/{tutorialId}");
+        using UnityWebRequest req = UnityWebRequest.Get(apiUrl + $"/tutorial/load/{tutorialId}");
 
         var operation = req.SendWebRequest();
         while (!operation.isDone)

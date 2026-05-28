@@ -23,7 +23,7 @@ public class IHTutorialUploadedRow : IHListViewRow
 
     void Awake()
     {
-        downloadButton.onClick.AddListener(DownloadTutorial);
+        downloadButton.onClick.AddListener(async () => await DownloadTutorial());
     }
 
     public override void BuildRow(IHViewElement element)
@@ -48,25 +48,16 @@ public class IHTutorialUploadedRow : IHListViewRow
     {
         title.text = tutorial.title;
         id = tutorial.id;
-        downloadButton.gameObject.SetActive(false);
+        downloadButton.gameObject.SetActive(true);
         openDetailButton.gameObject.SetActive(true);
         localOnlyTutorialIcon.gameObject.SetActive(false);
 
         openDetailButton.SetparamElements(new List<IHViewElement>(){ tutorial });
     }
 
-    private void DownloadTutorial()
+    private async Task DownloadTutorial()
     {
-        /*var tutorial = HttpService.Instance.LoadTutorialFromJsonById(id);
-        HttpService.Instance.SaveTutorialLocal(tutorial);
-
-        var downloadedTutorial = new IHTutorialList();
-        downloadedTutorial.id = tutorial.id;
-        downloadedTutorial.title = tutorial.title;
-        downloadedTutorial.isLocalOnly = false;
-        downloadedTutorial.isDownloaded = true;
-        downloadedTutorial.downloadedTutorial = tutorial;
-
-        BuildRow(downloadedTutorial);*/
+        var tutorial = await HttpService.DownloadTutorialZip(id);
+        HttpService.SaveZipLocally(tutorial, id);
     }
 }

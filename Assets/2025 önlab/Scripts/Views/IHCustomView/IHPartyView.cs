@@ -129,6 +129,12 @@ public class IHPartyView : InfoHubView
     private void StartParty()
     {
         var tutorials = AppInit.Instance.TutorialPresenter.GetLocalTutorials();
+        if (tutorials.Count == 0)
+        {
+            var tutorial = new TutorialDto("test", "test", MongoIdGenerator.Generate(), DateTime.Now, new Vector3Data(new Vector3(0, 0, 0)));
+            AppInit.Instance.TutorialPresenter.SaveTutorial();
+            tutorials = AppInit.Instance.TutorialPresenter.GetLocalTutorials();
+        }
         var ihTutoral = IHTutorial.FromData(tutorials[0]);
         TutorialEditorManager.Instance.StartTutorialEditor(ihTutoral);
     }

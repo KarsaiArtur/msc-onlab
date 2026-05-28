@@ -1,8 +1,22 @@
+using System.Collections.Generic;
 using Mirror;
 using UnityEngine;
 
 public class MyNetworkManager : NetworkManager
 {
+    [SerializeField] List<GameObject> networkSyncPrefabs;
+
+    public override void OnStartServer()
+    {
+        base.OnStartServer();
+
+        foreach (var prefab in networkSyncPrefabs)
+        {
+            GameObject obj = Instantiate(prefab);
+            NetworkServer.Spawn(obj);
+        }
+    }
+    
     public override void OnServerDisconnect(NetworkConnectionToClient conn)
     {
         var player = conn.identity.GetComponent<TestPlayer>();
@@ -10,8 +24,6 @@ public class MyNetworkManager : NetworkManager
         if (player != null)
         {
             string playerId = player.playerId;
-
-            Debug.Log("Disconnect player: " + playerId);
 
             AppInit.Instance.PartyPresenter.RemovePlayer(playerId);
 

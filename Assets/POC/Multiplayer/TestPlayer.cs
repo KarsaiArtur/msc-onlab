@@ -49,7 +49,7 @@ public class TestPlayer : NetworkBehaviour
         lobbyRig ??= GameObject.FindWithTag("LobbyRig");
 
         transform.position = Vector3.zero;
-        
+
         if (lobbyRig != null && lobbyRig.gameObject.active)
         {
             var lobbyRigHead = lobbyRig.transform.GetComponentInChildren<Camera>().transform;
@@ -87,7 +87,6 @@ public class TestPlayer : NetworkBehaviour
                     (IXRSelectInteractable)leftGrabbed
                 );
             }
-
             lobbyRig.SetActive(false);
         } else
         {

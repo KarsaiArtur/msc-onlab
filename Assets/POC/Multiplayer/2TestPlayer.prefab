@@ -276,6 +276,7 @@ MonoBehaviour:
   xrHead: {fileID: 6538861548483979477}
   head: {fileID: 5682582237934415269}
   playerId: 
+  isHost: 0
 --- !u!114 &7683285690017736939
 MonoBehaviour:
   m_ObjectHideFlags: 0

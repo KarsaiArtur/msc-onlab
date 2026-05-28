@@ -85,6 +85,7 @@ public class ObjectGrabInteractable : UnityEngine.XR.Interaction.Toolkit.Interac
 
     public void ResetObject()
     {
+        if (_rigidbody == null) return;
         /*if (!useGravity || TutorialEditorManager.Instance.isInTutorialEditor)
         {
             _rigidbody.isKinematic = true;

@@ -64,14 +64,14 @@ public class TutorialPresenter : MonoBehaviour
 
     public void AddListenerOnTutorialLoaded(Action<TutorialLoadedEventArgs> listener)
     {
-        _loadTutorialTaskUsecase.OnTutorialLoaded += listener;
+        _loadTutorialTaskUsecase.OnChange(listener);
     }
     
     //Remove Listeners
 
     public void RemoveListenerOnTutorialLoaded(Action<TutorialLoadedEventArgs> listener)
     {
-        _loadTutorialTaskUsecase.OnTutorialLoaded -= listener;
+        _loadTutorialTaskUsecase.RemoveListener(listener);
     }
 
 }

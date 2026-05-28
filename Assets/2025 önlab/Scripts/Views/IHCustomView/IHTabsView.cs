@@ -35,12 +35,13 @@ public class IHTabsView : InfoHubView
             tabButtons.Add(tabButton);
         }
 
-        await BuildEmbededView(tabViews[0]);
 
         tabBackground.GetComponent<RectTransform>().SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, buttonWidth);
         tabBackground.transform.localPosition = new Vector3(buttonWidth / 2, 0, 0);
         tabLine.GetComponent<RectTransform>().SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, buttonWidth);
         infoHub = GetComponentInParent<InfoHub>();
+
+        await BuildEmbededView(tabViews[0]);
     }
 
     async Task BuildEmbededView(InfoHubView view)

@@ -55,7 +55,6 @@ public class TargetAreaNetworkSync : NetworkBehaviour
     [Command(requiresAuthority = false)]
     public void CmdSetTargetAreaTransform(string objectId, Vector3 position, Vector3 rotation, Vector3 scale, Vector3 childScale)
     {
-        Debug.Log("cmd scale: " + transform.localScale + " child: " + childScale);
         RpcSetTargetAreaTransform(objectId, position, rotation, scale, childScale);
     }
 
@@ -82,7 +81,6 @@ public class TargetAreaNetworkSync : NetworkBehaviour
     [ClientRpc]
     public void RpcSetTargetAreaTransform(string objectId, Vector3 position, Vector3 rotation, Vector3 scale, Vector3 childScale)
     {
-        Debug.Log("Rpc scale: " + transform.localScale + " child: " + childScale);
         targetAreaPresenter.SetTargetAreaTransform(objectId, position, rotation, scale, childScale);
     }
 

@@ -11,11 +11,6 @@ public class IHCustomObjectGrid : IHListViewRow
     [SerializeField] Image image;
     [SerializeField] SwitchViewButton openDetailButton;
 
-    void Awake()
-    {
-        //openDetailButton.AddListener(() => tutorialObject.tutorialObject.Select());
-    }
-
     public override void BuildRow(IHViewElement element)
     {
         if (element is IHCustomObject customObject)
@@ -39,6 +34,5 @@ public class IHCustomObjectGrid : IHListViewRow
         image.sprite = customObject.imageSprite;
         title.text = customObject.name;
         openDetailButton.SetparamElements(new List<IHViewElement>(){ customObject });
-        openDetailButton.AddListener(() => ObjectManager.Instance.CreateCustomObject(customObject));
     }
 }

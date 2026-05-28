@@ -85,7 +85,6 @@ public class TargetArea : InteractiveObject
 
     public override void SetTransform(Vector3 childScale)
     {
-        Debug.Log("targetArea scale: " + transform.localScale + " child: " + childScale);
         //Presenter.SetTargetAreaTransform(id, transform.position, transform.rotation.eulerAngles, transform.localScale, childScale);
         TargetAreaNetworkSync.CmdSetTargetAreaTransform(id, transform.position, transform.rotation.eulerAngles, transform.localScale, childScale);
     }
@@ -130,7 +129,6 @@ public class TargetArea : InteractiveObject
         {
             Init();
         }
-        Debug.Log(" active: " + active);
         _colour.a = active ? 0.5f : 0f;
         _material.color = _colour;
         _collider.isTrigger = !active;
@@ -138,14 +136,12 @@ public class TargetArea : InteractiveObject
     
     void OnTriggerEnter(Collider other)
     {
-        Debug.Log("Trigger entered by: " + other.name);
         var tutorialObject = other.GetComponent<TutorialObject>();
         Presenter.ChangeObjectsInside(id, 1, other.tag, tutorialObjectPresenter.GetTutorialObjectById(tutorialObject?.id));
     }
 
     private void OnTriggerExit(Collider other)
     {
-        Debug.Log("Trigger exited by: " + other.name);
         var tutorialObject = other.GetComponent<TutorialObject>();
         Presenter.ChangeObjectsInside(id, -1, other.tag, tutorialObjectPresenter.GetTutorialObjectById(tutorialObject?.id));
     }

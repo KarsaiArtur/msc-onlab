@@ -446,6 +446,7 @@ MonoBehaviour:
   rowPrefab: {fileID: 1885577324022802232, guid: 0e4b24e3643204246a886bc80b018d70,
     type: 3}
   listPanel: {fileID: 6547756029228245590}
+  scrollRect: {fileID: 0}
 --- !u!1 &6177849494599330813
 GameObject:
   m_ObjectHideFlags: 0

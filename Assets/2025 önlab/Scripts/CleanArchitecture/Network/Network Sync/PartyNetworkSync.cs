@@ -27,7 +27,6 @@ public class PartyNetworkSync : NetworkBehaviour
     [ClientRpc]
     void RpcSetPartyMemberRole(string playerId, PartyRole role)
     {
-        Debug.Log("RPC Set Role: " + playerId + " to " + role);
 
         presenter.SetRole(playerId, role);
     }
@@ -35,7 +34,6 @@ public class PartyNetworkSync : NetworkBehaviour
     [ClientRpc]
     public void RpcRemovePlayer(string playerId)
     {
-        Debug.Log("RPC Remove Player: " + playerId);
 
         AppInit.Instance
             .PartyPresenter

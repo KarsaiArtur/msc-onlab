@@ -73,7 +73,7 @@ public class ObjectManager : NetworkBehaviour
             SpawnObjects(tutorialObjects, targetAreas);
 
             var spawnPosition = tutorial.spawnPosition;
-            spawnPointCube = Instantiate(spawnPointCubePrefab, new Vector3(spawnPosition.x, -0.25f, spawnPosition.z), Quaternion.identity);
+            spawnPointCube = Instantiate(spawnPointCubePrefab, new Vector3(spawnPosition.x, -0.2f, spawnPosition.z), Quaternion.identity);
         }
         else if (TutorialPlayModeManager.Instance.IsInTutorialPlayMode)
         {
@@ -305,9 +305,6 @@ public class ObjectManager : NetworkBehaviour
     }
 
     //******************************CUSTOM  OBJECT
-
-
-    ObservableList<TutorialObject> tutorialObjects;
     [SerializeField] TutorialObject tutorialObjectPrefab;
 
     public async Task CreateCustomObject(IHCustomObject customObject)
@@ -334,15 +331,53 @@ public class ObjectManager : NetworkBehaviour
             objectGrabInteractable.enabled = true;
         }
 
-        AddObject(tutorialObject);
-
         tutorialObject.uiYPosition = objectTop + 0.25f;
-    }
+        tutorialObject.childGameObject = customobject;
 
-    public void AddObject(TutorialObject tutorialObject)
-    {
-        tutorialObjects ??= new ObservableList<TutorialObject>();
-        tutorialObjects.Add(tutorialObject);
+        
+        tutorialObject.prefabName = tutorialObjectPrefab.name;
+        var objData = new TutorialObjectDto
+        (
+            MongoIdGenerator.Generate(),
+            tutorialPresenter.GetTutorial().id,
+            customObject.name,
+            new Vector3(pos.x, camPos.y - 0.5f, pos.z),
+            Quaternion.identity.eulerAngles,
+            Vector3.one,
+            Vector3.zero,
+            null,
+            null,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true
+        );
+        tutorialObject.FromData(objData);
+        NetworkServer.Spawn(tutorialObject.gameObject);
+
+        tutorialObjectPresenter.AddObject(objData);
+        if (objData.childScale.ToVector3() != Vector3.zero)
+        {
+            tutorialObjectPresenter.SetTutorialObjectTransform(objData.id, objData.position.ToVector3(), objData.rotation.ToVector3(), objData.scale.ToVector3(), objData.childScale.ToVector3());
+        }
+        tutorialObject.SetPresenter();
+
+        RpcTutorialObjectCreated
+        (
+            objData.id,
+            objData.tutorialId,
+            objData.name,
+            objData.position.ToVector3(),
+            objData.rotation.ToVector3(),
+            objData.scale.ToVector3(),
+            objData.childScale.ToVector3(),
+            objData.isLocked,
+            objData.useGravity,
+            objData.holdableByPlayer,
+            objData.phaseThrough
+        );
     }
 
     public async Task<GameObject> LoadCustomObject(IHCustomObject customObject)
@@ -382,11 +417,6 @@ public class ObjectManager : NetworkBehaviour
         {
             spawnedCustomObject.transform.localScale = new Vector3(currentCustomObject.scale.x, currentCustomObject.scale.y, currentCustomObject.scale.z);
         }
-    }
-
-    public void ResetInteractiveObjectChangedAction()
-    {
-        tutorialObjects.RemoveAllListeners();
     }
 
     //********************************************************************************

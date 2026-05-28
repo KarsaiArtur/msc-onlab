@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 using Mirror;
 using UnityEngine;
 using UnityEngine.Events;
@@ -59,7 +60,7 @@ public class TutorialEditorManager : MonoBehaviour
         NetworkManager.singleton.ServerChangeScene("TutorialEditor");
     }
     
-    public void OnTutorialEditorLoaded(Scene scene, LoadSceneMode mode)
+    public async void OnTutorialEditorLoaded(Scene scene, LoadSceneMode mode)
     {
         if (scene.name == "TutorialEditor")
         {
@@ -74,6 +75,9 @@ public class TutorialEditorManager : MonoBehaviour
             {
                 TutorialTaskPresenter.AddTutorialTask(task.ToData());
             }
+
+
+            await Task.Delay(3000);
 
             TutorialNetworkSync.LoadTutorial(loadedTutorial.id);
         }

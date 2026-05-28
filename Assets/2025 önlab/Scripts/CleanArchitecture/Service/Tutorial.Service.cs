@@ -103,7 +103,6 @@ public class TutorialService : ITutorialService
 
     public TutorialDto GetTutorial()
     {
-        Debug.Log(tutorial);
         return tutorial;
     }
 }

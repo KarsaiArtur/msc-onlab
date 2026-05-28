@@ -28,12 +28,13 @@ public class CustomObjectEditorManager : MonoBehaviour
         isInEditor = true;
         SceneManager.LoadScene("CustomObjectEditor");
 
-        await ObjectManager.Instance.LoadCustomObject(customObject);
-        SetGizmo();
+        var loadedObject = await ObjectManager.Instance.LoadCustomObject(customObject);
+        SetGizmo(loadedObject);
     }
     
-    private void SetGizmo()
+    private void SetGizmo(GameObject loadedObject)
     {
+        spawnedCustomObject = loadedObject;
         var gizmo = GameObject.FindGameObjectWithTag("SelectTransformGizmo").GetComponent<SelectTransformGizmo>();
         gizmo.EnableRuntimeTransformGameObj(spawnedCustomObject.transform);
         ProportionalScale = false;

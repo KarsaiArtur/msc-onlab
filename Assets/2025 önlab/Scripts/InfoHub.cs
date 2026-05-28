@@ -17,7 +17,6 @@ public class InfoHub : MonoBehaviour
         {
             if (xRGrabInteractable.interactorsSelecting[0].transform.CompareTag("LeftController"))
             {
-                Debug.Log("Left Controller Grabbed InfoHub");
                 if (background.localPosition.x < 0)
                 {
                     background.localPosition = new Vector3(background.localPosition.x + background.sizeDelta.x, background.localPosition.y, background.localPosition.z);
@@ -25,7 +24,6 @@ public class InfoHub : MonoBehaviour
             }
             else if (xRGrabInteractable.interactorsSelecting[0].transform.CompareTag("RightController"))
             {
-                Debug.Log("Right Controller Grabbed InfoHub");
                 if (background.localPosition.x > 0)
                 {
                     background.localPosition = new Vector3(background.localPosition.x - background.sizeDelta.x, background.localPosition.y, background.localPosition.z);

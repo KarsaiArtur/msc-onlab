@@ -76,11 +76,24 @@ public class TutorialEditorManager : MonoBehaviour
                 TutorialTaskPresenter.AddTutorialTask(task.ToData());
             }
 
-
-            await Task.Delay(3000);
+            await WaitForMirrorReady();
 
             TutorialNetworkSync.LoadTutorial(loadedTutorial.id);
         }
+    }
+
+    private async Task WaitForMirrorReady()
+    {
+        while (
+            !NetworkClient.ready ||
+            NetworkClient.localPlayer == null ||
+            TutorialNetworkSync.Instance == null
+        )
+        {
+            await Task.Yield();
+        }
+
+        await Task.Yield();
     }
 
     public void SetLoadedTutorial(IHTutorial tutorial)

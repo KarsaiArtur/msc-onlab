@@ -307,41 +307,34 @@ public class ObjectManager : NetworkBehaviour
     //******************************CUSTOM  OBJECT
     [SerializeField] TutorialObject tutorialObjectPrefab;
 
-    public async Task CreateCustomObject(IHCustomObject customObject)
+    [Command(requiresAuthority = false)]
+    public async void CmdCreateCustomObject(string customObjectName, Scale customObjectScale, string customObjectId)
+    {
+       await CreateCustomObject(customObjectName, customObjectScale, customObjectId);
+    }
+
+    [Server]
+    public async Task CreateCustomObject(string customObjectName, Scale customObjectScale, string customObjectId)
     {
         Vector3 camPos = Camera.main.transform.position;
-        var camDir = Camera.main.transform.forward;
-        var pos = camPos + camDir;
-        var customobject = await LoadCustomObject(customObject);
-        var objectTop = GetObjectTop(customobject);
+        Vector3 camDir = Camera.main.transform.forward;
+        Vector3 pos = camPos + camDir;
 
-        customObject.id = Guid.NewGuid().ToString();
+        var tutorialObject = Instantiate(
+            tutorialObjectPrefab,
+            new Vector3(pos.x, camPos.y - 0.5f, pos.z),
+            Quaternion.identity
+        );
 
-        var tutorialObject = Instantiate(tutorialObjectPrefab, new Vector3(pos.x, camPos.y - 0.5f, pos.z), Quaternion.identity);
         tutorialObject.id = Guid.NewGuid().ToString();
-        tutorialObject.name = customObject.name;
-        customobject.transform.SetParent(tutorialObject.transform);
-        customobject.transform.localPosition = Vector3.zero;
+        tutorialObject.name = customObjectName;
 
-        var objectGrabInteractable = tutorialObject.GetComponent<ObjectGrabInteractable>();
-        if (objectGrabInteractable != null)
-        {
-            objectGrabInteractable.ReAddColliders();
-            objectGrabInteractable.enabled = false;
-            objectGrabInteractable.enabled = true;
-        }
-
-        tutorialObject.uiYPosition = objectTop + 0.25f;
-        tutorialObject.childGameObject = customobject;
-
-        
-        tutorialObject.prefabName = tutorialObjectPrefab.name;
         var objData = new TutorialObjectDto
         (
             MongoIdGenerator.Generate(),
             tutorialPresenter.GetTutorial().id,
-            customObject.name,
-            new Vector3(pos.x, camPos.y - 0.5f, pos.z),
+            customObjectName,
+            tutorialObject.transform.position,
             Quaternion.identity.eulerAngles,
             Vector3.one,
             Vector3.zero,
@@ -354,15 +347,20 @@ public class ObjectManager : NetworkBehaviour
             true,
             true
         );
+
         tutorialObject.FromData(objData);
+
         NetworkServer.Spawn(tutorialObject.gameObject);
 
         tutorialObjectPresenter.AddObject(objData);
-        if (objData.childScale.ToVector3() != Vector3.zero)
-        {
-            tutorialObjectPresenter.SetTutorialObjectTransform(objData.id, objData.position.ToVector3(), objData.rotation.ToVector3(), objData.scale.ToVector3(), objData.childScale.ToVector3());
-        }
+
         tutorialObject.SetPresenter();
+
+        RpcCreateCustomObject(
+            tutorialObject.netId,
+            customObjectId,
+            customObjectScale
+        );
 
         RpcTutorialObjectCreated
         (
@@ -380,6 +378,55 @@ public class ObjectManager : NetworkBehaviour
         );
     }
 
+    [ClientRpc]
+    async void RpcCreateCustomObject(
+        uint netId,
+        string customObjectId,
+        Scale customObjectScale
+    )
+    {
+        if (!NetworkClient.spawned.TryGetValue(netId, out var identity))
+            return;
+
+        var tutorialObject =
+            identity.GetComponent<TutorialObject>();
+
+        byte[] glbData = await HttpService.Instance.LoadGlb(customObjectId);
+
+        var spawnedCustomObject =  await HttpService.Instance.LoadCustomObject(glbData);
+
+        spawnedCustomObject.transform.SetParent(
+            tutorialObject.transform
+        );
+
+        spawnedCustomObject.transform.localPosition =
+            Vector3.zero;
+
+        tutorialObject.childGameObject =
+            spawnedCustomObject;
+
+        var meshRenderers = spawnedCustomObject.GetComponentsInChildren<MeshRenderer>();
+
+        foreach (var renderer in meshRenderers)
+        {
+            var collider =
+                renderer.gameObject.AddComponent<MeshCollider>();
+
+            collider.convex = true;
+        }
+        SetScale(spawnedCustomObject, customObjectScale);
+
+        var interactable = tutorialObject.GetComponent<ObjectGrabInteractable>();
+
+        if (interactable != null)
+        {
+            interactable.ReAddColliders();
+
+            interactable.enabled = false;
+            interactable.enabled = true;
+        }
+    }
+
     public async Task<GameObject> LoadCustomObject(IHCustomObject customObject)
     {
         var glbData = await HttpService.Instance.LoadGlb(customObject.id);
@@ -393,7 +440,7 @@ public class ObjectManager : NetworkBehaviour
             collider.convex = true;
         }
 
-        SetScale(spawnedCustomObject, customObject);
+        SetScale(spawnedCustomObject, customObject.scale);
         return spawnedCustomObject;
     }
 
@@ -411,11 +458,11 @@ public class ObjectManager : NetworkBehaviour
         return bounds.max.y;
     }
 
-    private void SetScale(GameObject spawnedCustomObject, IHCustomObject currentCustomObject)
+    private void SetScale(GameObject spawnedCustomObject, Scale newScale)
     {
-        if (!isScaleEmpty(currentCustomObject.scale))
+        if (!isScaleEmpty(newScale))
         {
-            spawnedCustomObject.transform.localScale = new Vector3(currentCustomObject.scale.x, currentCustomObject.scale.y, currentCustomObject.scale.z);
+            spawnedCustomObject.transform.localScale = new Vector3(newScale.x, newScale.y, newScale.z);
         }
     }
 

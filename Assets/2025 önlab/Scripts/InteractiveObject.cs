@@ -1,9 +1,8 @@
 using Mirror;
 using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
-using outline = OutlineFx;
+//using outline = OutlineFx;
 
 public abstract class InteractiveObject : NetworkBehaviour
 {
@@ -11,19 +10,21 @@ public abstract class InteractiveObject : NetworkBehaviour
     {
         var isObjectSelected = args.objectId == id;
         ui.SetActive(isObjectSelected);
-        foreach (var renderer in renderers)
+        /*foreach (var renderer in renderers)
         {
             renderer.GetComponent<outline.OutlineFx>().enabled = isObjectSelected;
-        }
+        }*/
 
-        if (isObjectSelected) {
+        if (isObjectSelected)
+        {
             SelectTransformGizmo.Instance.DisableRuntimeTransformGameObj();
         }
     }
 
     public void OnLockedChanged(LockedChangedEventArgs args)
     {
-        if (args.objectId == id) {
+        if (args.objectId == id)
+        {
             grabInteractable.isLocked = args.isLocked;
             toggleLockImage.color = args.isLocked ? Color.green : Color.red;
         }
@@ -32,7 +33,7 @@ public abstract class InteractiveObject : NetworkBehaviour
     //********************************************************************************
     [SyncVar] public string id;
     [SyncVar] public string prefabName;
-    protected List<Renderer> renderers;
+    //protected List<Renderer> renderers;
     [SerializeField] protected Color color;
     [SerializeField] protected GameObject ui;
     public bool proportionalScale = false;
@@ -87,7 +88,7 @@ public abstract class InteractiveObject : NetworkBehaviour
 
     protected virtual void Init()
     {
-        renderers = new List<Renderer>(GetComponentsInChildren<MeshRenderer>());
+        /*renderers = new List<Renderer>(GetComponentsInChildren<MeshRenderer>());
         List<Renderer> renderers2 = new List<Renderer>(GetComponentsInChildren<SkinnedMeshRenderer>());
 
         foreach (var renderer in renderers)
@@ -105,7 +106,7 @@ public abstract class InteractiveObject : NetworkBehaviour
             outline.Color = color;
         }
 
-        renderers2.ForEach(r => renderers.Add(r));
+        renderers2.ForEach(r => renderers.Add(r));*/
         grabInteractable = GetComponent<ObjectGrabInteractable>();
     }
 

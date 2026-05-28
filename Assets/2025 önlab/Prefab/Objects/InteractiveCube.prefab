@@ -3981,7 +3981,7 @@ GameObject:
   - component: {fileID: 1230596069859661697}
   - component: {fileID: 9134413385491304739}
   - component: {fileID: -8526825790153195245}
-  - component: {fileID: 2617699618859711785}
+  - component: {fileID: 3216982128832418509}
   m_Layer: 0
   m_Name: InteractiveCube
   m_TagString: InteractiveObject
@@ -4316,7 +4316,7 @@ MonoBehaviour:
   positionSensitivity: 0.01
   rotationSensitivity: 0.01
   scaleSensitivity: 0.01
---- !u!114 &2617699618859711785
+--- !u!114 &3216982128832418509
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -4325,7 +4325,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 7962733871361365488}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f2f5a25ac4b7cd14da7421542d32cf83, type: 3}
+  m_Script: {fileID: 11500000, guid: 7940abf7ed03637408f3a4e5820bf4bd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NetworkGrabAuthority
   syncDirection: 0

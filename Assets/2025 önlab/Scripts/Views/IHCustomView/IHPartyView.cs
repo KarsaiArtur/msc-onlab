@@ -108,7 +108,7 @@ public class IHPartyView : InfoHubView
 
         manager.networkAddress = ip;
         
-        TestPlayer.SelectGrabInteractable();
+        //TestPlayer.SelectGrabInteractable();
 
         manager.StartClient();
     }

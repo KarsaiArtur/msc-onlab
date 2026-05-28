@@ -248,7 +248,6 @@ public class TutorialObject : InteractiveObject
     public void DuplicateTutorialObject()
     {
         var tutorialObjectData = TutorialObjectPresenter.GetTutorialObjectById(id);
-        var tutorialId = TutorialPresenter.GetTutorial().id;
 
         TutorialObjectNetworkSync.CmdCreateObject
         (

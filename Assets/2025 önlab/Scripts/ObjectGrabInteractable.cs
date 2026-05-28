@@ -149,7 +149,7 @@ public class ObjectGrabInteractable : UnityEngine.XR.Interaction.Toolkit.Interac
             }
             yRotation = transform.rotation.eulerAngles.y;
 
-            if (TutorialEditorManager.Instance.IsInTutorialEditor)
+            if (!TutorialPlayModeManager.Instance.IsInTutorialPlayMode)
             {
                 tutorialObject.OnGrab();
                 GameObject.FindGameObjectWithTag("SelectTransformGizmo").GetComponent<SelectTransformGizmo>().DisableRuntimeTransformGameObj();

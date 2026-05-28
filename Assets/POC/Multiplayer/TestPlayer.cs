@@ -50,7 +50,7 @@ public class TestPlayer : NetworkBehaviour
 
         transform.position = Vector3.zero;
         
-        if (lobbyRig.gameObject.active)
+        if (lobbyRig != null && lobbyRig.gameObject.active)
         {
             var lobbyRigHead = lobbyRig.transform.GetComponentInChildren<Camera>().transform;
 

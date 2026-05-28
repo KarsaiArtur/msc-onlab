@@ -80,6 +80,7 @@ public class ObjectManager : NetworkBehaviour
             SpawnObjects(tutorialObjects, targetAreas);
         }
     }
+
     public void SetSpawnPointCube(Vector3 position)
     {
         spawnPointCube.transform.position = new Vector3(position.x, -0.25f, position.z);

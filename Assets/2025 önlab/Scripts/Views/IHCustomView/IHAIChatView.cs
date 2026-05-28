@@ -93,10 +93,10 @@ public class IHAIChatView : InfoHubView
     {
         question = questionField.text;
         (string[] results, float[] distances) = await rag.Search(question, 3);
-        for(int i = 0; i < results.Length; i++)
+        /*for(int i = 0; i < results.Length; i++)
         {
             Debug.Log($"Result {i}: {results[i]} (distance: {distances[i]})");
-        }
+        }*/
 
         string context = string.Join("\n\n", results);
 
@@ -109,9 +109,9 @@ Document:
 Question:
 {question}";
 
-        Debug.Log(context);
-        Debug.Log(question);
-        Debug.Log(prompt);
+        //Debug.Log(context);
+        //Debug.Log(question);
+        //Debug.Log(prompt);
 
         await llmAgent.Chat(prompt, SetAnswer, AnswerCompleted);
     }
@@ -144,7 +144,7 @@ Question:
         rag.Clear();
         await rag.Add(text);
 
-        Debug.Log("document loaded");
+        //Debug.Log("document loaded");
     }
 
     public override void ReBuildView(List<IHViewElement> elements)

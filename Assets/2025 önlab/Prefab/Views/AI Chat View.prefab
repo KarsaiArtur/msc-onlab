@@ -1265,7 +1265,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 931de4517f0d53e4083fc265db2a8995, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::IHAIChatView
-  buttonIcon: {fileID: 21300000, guid: ef3fa25bd644e604293bd4f46ac84ac4, type: 3}
+  buttonIcon: {fileID: 21300000, guid: 656e8cd5a76c98a428a89dd3b4cf88aa, type: 3}
+  buttonName: 
   questionField: {fileID: 3702440795610152888}
   answerField: {fileID: 8676280242372073110}
   enterButton: {fileID: 1992269759779679317}

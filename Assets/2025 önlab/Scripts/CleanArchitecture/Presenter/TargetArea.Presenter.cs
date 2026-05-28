@@ -94,7 +94,6 @@ public class TargetAreaPresenter : MonoBehaviour
 
     public void SetTargetAreaTransform(string objectId, Vector3 position, Vector3 rotation, Vector3 scale, Vector3 childScale)
     {
-        Debug.Log("presenter scale: " + transform.localScale + " child: " + childScale);
         _setTargetAreaTransformUsecase.SetTargetAreaTransform(objectId, position, rotation, scale, childScale);
     }
 

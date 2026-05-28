@@ -41,7 +41,6 @@ public class TutorialPresenter : MonoBehaviour
 
     public void SetTutorial(TutorialDto tutorial)
     {
-        Debug.Log("presenter " + tutorial.id);
         _setTutorialTaskUsecase.SetTutorial(tutorial);
     }
 

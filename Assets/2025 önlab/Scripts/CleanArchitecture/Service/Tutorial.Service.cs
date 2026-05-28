@@ -33,7 +33,6 @@ public class TutorialService : ITutorialService
 
     public void SetTutorial(TutorialDto tutorial)
     {
-        Debug.Log("service " + tutorial.id);
         this.tutorial = tutorial;
     }
 

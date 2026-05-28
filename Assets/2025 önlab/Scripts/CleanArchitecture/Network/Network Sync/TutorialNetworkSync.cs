@@ -44,13 +44,11 @@ public class TutorialNetworkSync : NetworkBehaviour
     [ClientRpc]
     public void RpcTutorialLoaded(TutorialDto tutorial, List<TutorialObjectDto> tutorialObjects, List<TargetAreaDto> targetAreas, List<TutorialTaskDto> tutorialTasks)
     {
-        Debug.Log("rpc 1 " + tutorial.id);
         if (isServer)
             return;
 
         suppressNetworkEvents = true;
 
-        Debug.Log("rpc 2 " + tutorial.id);
         tutorialPresenter.SetTutorial(tutorial);
         tutorialObjectPresenter.AddObjects(tutorialObjects);
         targetAreaPresenter.AddTargetAreas(targetAreas);
@@ -62,11 +60,9 @@ public class TutorialNetworkSync : NetworkBehaviour
     //Event handlers
     void OnTutorialLoaded(TutorialLoadedEventArgs args)
     {
-        Debug.Log("event 1 " + args.tutorial.id);
         if (suppressNetworkEvents)
             return;
 
-        Debug.Log("event 2 " + args.tutorial.id);
         RpcTutorialLoaded(args.tutorial, args.tutorialObjects, args.targetAreas, args.tutorialTasks);
     }
 }

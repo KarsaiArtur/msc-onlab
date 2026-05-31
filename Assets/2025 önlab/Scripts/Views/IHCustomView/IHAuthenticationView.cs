@@ -38,6 +38,15 @@ public class IHAuthenticationView : InfoHubView
             await LogIn();
         });
         errorText.text = "";
+
+        tmpBackendIpInput.onValueChanged.AddListener((value) =>
+        {
+            Variables.BackendUrl = value;
+        });
+        tmpMultiplayerIpInput.onValueChanged.AddListener((value) =>
+        {
+            Variables.PublicId = value;
+        });
     }
 
     public override void BuildView(List<IHViewElement> elements){}
@@ -79,4 +88,7 @@ public class IHAuthenticationView : InfoHubView
     {
         BuildView(elements);
     }
+
+    [SerializeField] TMP_InputField tmpBackendIpInput;
+    [SerializeField] TMP_InputField tmpMultiplayerIpInput;
 }

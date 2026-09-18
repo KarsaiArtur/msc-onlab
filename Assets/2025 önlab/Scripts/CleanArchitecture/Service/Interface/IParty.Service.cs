@@ -2,7 +2,7 @@ using System.Collections.Generic;
 
 public interface IPartyService
 {
-    void CreateNewParty(PartyMemberDto playerData);
+    void CreateNewParty(PartyMemberDto playerData, string startedTutorialId);
     void AddPlayer(PartyMemberDto playerData);
     void DisbandParty();
     void RemovePlayer(string playerId);
@@ -12,4 +12,6 @@ public interface IPartyService
     void SetPartyLeader(string playerId);
     string GetPartyLeader();
     void SetRole(string playerId, PartyRole role);
+    string GetPartyCode();
+    public string GetStartedTutorialId();
 }

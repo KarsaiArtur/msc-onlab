@@ -14,19 +14,28 @@ public class TutorialPresenter : MonoBehaviour
     private SetTutorialUsecase _setTutorialTaskUsecase;
     private GetTutorialUsecase _getTutorialTaskUsecase;
     private LoadTutorialUsecase _loadTutorialTaskUsecase;
+    private DownloadTutorialUsecase _downloadTutorialUsecase;
+    private SaveTutorialZipLocallyUsecase _saveTutorialZipLocallyUsecase;
+    private DeleteTutorialLocallyUsecase _deleteTutorialLocallyUsecase;
 
     public void SetUsecases
     (
         SaveTutorialUsecase saveUsecase,
         SetTutorialUsecase setTutorialTaskUsecase,
         GetTutorialUsecase getTutorialTaskUsecase,
-        LoadTutorialUsecase loadTutorialTaskUsecase
+        LoadTutorialUsecase loadTutorialTaskUsecase,
+        SaveTutorialZipLocallyUsecase saveTutorialZipLocallyUsecase,
+        DeleteTutorialLocallyUsecase deleteTutorialLocallyUsecase,
+        DownloadTutorialUsecase downloadTutorialUsecase
     )
     {
         _saveTutorialTaskUsecase = saveUsecase;
         _setTutorialTaskUsecase = setTutorialTaskUsecase;
         _getTutorialTaskUsecase = getTutorialTaskUsecase;
         _loadTutorialTaskUsecase = loadTutorialTaskUsecase;
+        _saveTutorialZipLocallyUsecase = saveTutorialZipLocallyUsecase;
+        _deleteTutorialLocallyUsecase = deleteTutorialLocallyUsecase;
+        _downloadTutorialUsecase = downloadTutorialUsecase;
     }
 
     public void SaveTutorial()
@@ -59,11 +68,51 @@ public class TutorialPresenter : MonoBehaviour
         return _getTutorialTaskUsecase.GetUploadedTutorials();
     }
 
+    public async Task DownloadTutorial(string tutorialId)
+    {
+        await _downloadTutorialUsecase.DownloadTutorial(tutorialId);
+    }
+
+    public void SaveTutorialZipLocally(byte[] tutorialData, string tutorialId)
+    {
+        _saveTutorialZipLocallyUsecase.SaveTutorialZipLocally(tutorialData, tutorialId);
+    }
+
+    public void DeleteTutorialLocally(string tutorialId)
+    {
+        _deleteTutorialLocallyUsecase.DeleteTutorialLocally(tutorialId);
+    }
+
+    public void SetSelectedTutorial(string tutorialId)
+    {
+        _getTutorialTaskUsecase.SetSelectedTutorial(tutorialId);
+    }
+
+    public string GetSelectedTutorial()
+    {
+        return _getTutorialTaskUsecase.GetSelectedTutorial();
+    }
+
     //Add Listeners
 
     public void AddListenerOnTutorialLoaded(Action<TutorialLoadedEventArgs> listener)
     {
         _loadTutorialTaskUsecase.OnChange(listener);
+    }
+
+    public void AddListenerOnTutorialDownloaded(Action<TutorialDownloadedEventArgs> listener)
+    {
+        _downloadTutorialUsecase.OnChange(listener);
+    }
+
+    public void AddListenerOnTutorialZipLocallySaved(Action<EventArgs> listener)
+    {
+        _saveTutorialZipLocallyUsecase.OnChange(listener);
+    }
+
+    public void AddListenerOnTutorialZipLocallyDeleted(Action<EventArgs> listener)
+    {
+        _deleteTutorialLocallyUsecase.OnChange(listener);
     }
     
     //Remove Listeners
@@ -73,4 +122,18 @@ public class TutorialPresenter : MonoBehaviour
         _loadTutorialTaskUsecase.RemoveListener(listener);
     }
 
+    public void RemoveListenerOnTutorialDownloaded(Action<TutorialDownloadedEventArgs> listener)
+    {
+        _downloadTutorialUsecase.RemoveListener(listener);
+    }
+
+    public void RemoveListenerOnTutorialZipLocallySaved(Action<EventArgs> listener)
+    {
+        _saveTutorialZipLocallyUsecase.RemoveListener(listener);
+    }
+
+    public void RemoveListenerOnTutorialZipLocallyDeleted(Action<EventArgs> listener)
+    {
+        _deleteTutorialLocallyUsecase.RemoveListener(listener);
+    }
 }

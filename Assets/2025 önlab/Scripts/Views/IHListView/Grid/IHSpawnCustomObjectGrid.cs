@@ -10,6 +10,13 @@ public class IHSpawnCustomObjectGrid : IHListViewRow
     [SerializeField] TextMeshProUGUI title;
     [SerializeField] Image image;
     [SerializeField] Button spawnObjectButton;
+    public CustomObjectPresenter customObjectPresenter
+    {
+        get
+        {
+            return AppInit.Instance.CustomObjectPresenter;
+        }
+    }
 
     public override void BuildRow(IHViewElement element)
     {
@@ -25,7 +32,7 @@ public class IHSpawnCustomObjectGrid : IHListViewRow
 
     public override async Task<List<IHViewElement>> GetElements()
     {
-        var tutorials = await HttpService.Instance.ListCustomObjects();
+        List<IHCustomObject> tutorials = await customObjectPresenter.ListCustomObjects();
         return tutorials.Select((step) => step as IHViewElement).ToList();
     }
 

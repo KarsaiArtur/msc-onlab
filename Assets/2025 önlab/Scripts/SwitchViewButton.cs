@@ -28,11 +28,13 @@ public class SwitchViewButton : MonoBehaviour
         if (linkedView == null) return;
         
         var infoHub = transform.GetComponentInParent<InfoHub>();
+        Debug.Log("Switching to view: " + infoHub);
         await infoHub.ChangeView(linkedView, paramElements);
     }
 
     public void SetIcon(Sprite icon)
     {
+        if (iconImage == null || icon == null) return;
         iconImage.sprite = icon;
     }
 

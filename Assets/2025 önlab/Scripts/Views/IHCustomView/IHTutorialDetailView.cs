@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Mirror;
 using TMPro;
 using UnityEditor;
 using UnityEngine;
@@ -15,6 +16,7 @@ public class IHTutorialDetailView : InfoHubView
     [SerializeField] Button saveButton;
     [SerializeField] Button createButton;
     [SerializeField] SwitchViewButton removeButton;
+    [SerializeField] SwitchViewButton startLobbyButton;
     [SerializeField] Button startEditorButton;
     [SerializeField] Button startTutorialButton;
     [SerializeField] VersionWidget versionWidget;
@@ -57,6 +59,7 @@ public class IHTutorialDetailView : InfoHubView
         exitButton.onClick.AddListener(Exit);
         saveAndExitButton.onClick.AddListener(SaveAndExit);
 
+        startLobbyButton.AddListener(StartLobby);
         startEditorButton.onClick.AddListener(StartEditor);
         startTutorialButton.onClick.AddListener(StartPlayMode);
 
@@ -91,6 +94,7 @@ public class IHTutorialDetailView : InfoHubView
         tutorialNameField.text = selectedTutorial.title;
         tutorialDescriptionField.text = selectedTutorial.description;
 
+        startLobbyButton.gameObject.SetActive(false);
         startEditorButton.gameObject.SetActive(false);
         startTutorialButton.gameObject.SetActive(true);
         saveButton.gameObject.SetActive(true);
@@ -132,8 +136,9 @@ public class IHTutorialDetailView : InfoHubView
 
         exitButton.gameObject.SetActive(false);
         saveAndExitButton.gameObject.SetActive(false);
-        startEditorButton.gameObject.SetActive(!IsInTutorialEditor() && !IsInPlayMode() && selectedTutorial.id != null);
-        startTutorialButton.gameObject.SetActive(!IsInPlayMode() && selectedTutorial.id != null);
+        startLobbyButton.gameObject.SetActive(selectedTutorial.id != null);
+        startEditorButton.gameObject.SetActive(false);
+        startTutorialButton.gameObject.SetActive(false);
         saveButton.gameObject.SetActive(!IsInPlayMode() && selectedTutorial.id != null);
         createButton.gameObject.SetActive(!IsInTutorialEditor() && !IsInPlayMode() && selectedTutorial.id == null);
         removeButton.gameObject.SetActive(!IsInTutorialEditor() && !IsInPlayMode() && selectedTutorial.id != null);
@@ -164,7 +169,7 @@ public class IHTutorialDetailView : InfoHubView
 
     private void Remove()
     {
-        HttpService.Instance.RemoveTutorialFromLocal(selectedTutorial);
+        tutorialPresenter.DeleteTutorialLocally(selectedTutorial.id);
     }
 
     private void UploadTutorial()
@@ -223,17 +228,26 @@ public class IHTutorialDetailView : InfoHubView
         Exit();
     }
 
+    private void StartLobby()
+    {
+        Save();
+
+        var manager = GameObject.FindWithTag("NetworkManager").GetComponent<NetworkManager>();
+        manager.StartHost();
+    }
+
+
     private void StartEditor()
     {
         Save();
-        TutorialEditorManager.Instance.StartTutorialEditor(selectedTutorial);
+        TutorialEditorManager.Instance.StartTutorialEditor(selectedTutorial.id);
     }
 
     private void StartPlayMode()
     {
         Save();
         TutorialEditorManager.Instance.SetLoadedTutorial(null);
-        TutorialPlayModeManager.Instance.StartTutorialPlayMode(selectedTutorial);
+        //TutorialPlayModeManager.Instance.StartTutorialPlayMode(selectedTutorial.id);
     }
 
     public bool IsInTutorialEditor()

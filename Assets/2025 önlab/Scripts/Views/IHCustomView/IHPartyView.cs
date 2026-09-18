@@ -13,10 +13,10 @@ public class IHPartyView : InfoHubView
 {
     [SerializeField] GameObject noPartyPanel;
     [SerializeField] Button joinButton;
-    [SerializeField] Button createButton;
     [SerializeField] Button leaveButton;
     [SerializeField] Button disbandButton;
-    [SerializeField] Button startButton;
+    [SerializeField] Button startEditorButton;
+    [SerializeField] Button startPlayModeButton;
     [SerializeField] TMP_InputField codeInputField;
     [SerializeField] IHListView listView;
     [SerializeField] TextMeshProUGUI partyCodeText;
@@ -37,13 +37,22 @@ public class IHPartyView : InfoHubView
         }
     }
 
+    public TutorialPresenter tutorialPresenter 
+    {
+        get
+        {
+            return AppInit.Instance.TutorialPresenter;
+        }
+    }
+
+
     void Awake()
     {
-        createButton.onClick.AddListener(Create);
         joinButton.onClick.AddListener(Join);
         leaveButton.onClick.AddListener(Leave);
         disbandButton.onClick.AddListener(Disband);
-        startButton.onClick.AddListener(StartParty);
+        startEditorButton.onClick.AddListener(StartPartyEditor);
+        startPlayModeButton.onClick.AddListener(StartPartyPlayMode);
     }
 
     public override async void ReBuildView(List<IHViewElement> elementList)
@@ -69,7 +78,8 @@ public class IHPartyView : InfoHubView
         listView.gameObject.SetActive(false);
         leaveButton.gameObject.SetActive(false);
         disbandButton.gameObject.SetActive(false);
-        startButton.gameObject.SetActive(false);
+        startEditorButton.gameObject.SetActive(false);
+        startPlayModeButton.gameObject.SetActive(false);
 
         noPartyPanel.gameObject.SetActive(true);
     }
@@ -86,17 +96,9 @@ public class IHPartyView : InfoHubView
         var isLeader = partyPresenter.IsPartyLeader();
         leaveButton.gameObject.SetActive(!isLeader);
         disbandButton.gameObject.SetActive(isLeader);
-        startButton.gameObject.SetActive(isLeader);
-    }
-
-    private void Create()
-    {
-        var partyCode = PartyCodeUtility.Encode(Variables.PublicId);
-        Debug.Log("Created party with code: " + partyCode);
-        partyCodeText.text = partyCode;
-
-        var manager = GameObject.FindWithTag("NetworkManager").GetComponent<NetworkManager>();
-        manager.StartHost();
+        startEditorButton.gameObject.SetActive(isLeader);
+        startPlayModeButton.gameObject.SetActive(isLeader);
+        partyCodeText.text = partyPresenter.GetPartyCode();
     }
 
     private void Join()
@@ -126,17 +128,15 @@ public class IHPartyView : InfoHubView
         manager.StopHost();
     }
 
-    private void StartParty()
+    private void StartPartyEditor()
     {
-        var tutorials = AppInit.Instance.TutorialPresenter.GetLocalTutorials();
-        if (tutorials.Count == 0)
-        {
-            var tutorial = new TutorialDto("test", "test", MongoIdGenerator.Generate(), DateTime.Now, new Vector3Data(new Vector3(0, 0, 0)));
-            AppInit.Instance.TutorialPresenter.SaveTutorial();
-            tutorials = AppInit.Instance.TutorialPresenter.GetLocalTutorials();
-        }
-        var ihTutoral = IHTutorial.FromData(tutorials[0]);
-        TutorialEditorManager.Instance.StartTutorialEditor(ihTutoral);
+        var tutorialId = tutorialPresenter.GetSelectedTutorial();
+        TutorialEditorManager.Instance.StartTutorialEditor(tutorialId);
+    }
+
+    private void StartPartyPlayMode()
+    {
+        //TutorialEditorManager.Instance.StartTutorialEditor(ihTutoral);
     }
 
     public override void InitListeners(InfoHub infoHub)

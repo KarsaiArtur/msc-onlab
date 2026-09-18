@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Threading.Tasks;
 
 public interface ITutorialService
 {
@@ -6,4 +7,7 @@ public interface ITutorialService
     LocalTutorialBundleDto LoadTutorial(string tutorialId);
     void SetTutorial(TutorialDto tutorial);
     TutorialDto GetTutorial();
+    Task<byte[]> DownloadTutorialZip(string tutorialId);
+    string SaveTutorialZipLocally(byte[] zipBytes, string tutorialId);
+    void DeleteTutorialLocally(string tutorialId);
 }

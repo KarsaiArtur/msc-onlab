@@ -26,4 +26,14 @@ public class GetTutorialUsecase
     {
         return _tutorialListService.GetUploadedTutorials();
     }
+    
+    public void SetSelectedTutorial(string tutorialId)
+    {
+        _tutorialListService.SetSelectedTutorial(tutorialId);
+    }
+
+    public string GetSelectedTutorial()
+    {
+        return _tutorialListService.GetSelectedTutorial();
+    }
 }

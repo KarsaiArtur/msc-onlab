@@ -6,15 +6,19 @@ public class PartyService : IPartyService
 {
     private Repository<PartyMemberDto> _partyMembersRepository;
     private string _partyLeaderId;
+    private string _partyCode;
+    private string _startedTutorialId;
 
     public PartyService(Repository<PartyMemberDto> repository)
     {
         _partyMembersRepository = repository;
     }
 
-    public void CreateNewParty(PartyMemberDto playerData)
+    public void CreateNewParty(PartyMemberDto playerData, string startedTutorialId)
     {
         _partyLeaderId = playerData.id;
+        _partyCode = PartyCodeUtility.Encode(Variables.PublicId);
+        _startedTutorialId = startedTutorialId;
         _partyMembersRepository.AddItem(playerData);
     }
 
@@ -25,7 +29,9 @@ public class PartyService : IPartyService
 
     public void DisbandParty()
     {
+        _partyCode = null;
         _partyLeaderId = null;
+        _startedTutorialId = null;
         _partyMembersRepository.ClearItems();
     }
 
@@ -71,5 +77,15 @@ public class PartyService : IPartyService
             player.role = role;
             _partyMembersRepository.UpdateItem(player);
         }
+    }
+
+    public string GetPartyCode()
+    {
+        return _partyCode;
+    }
+
+    public string GetStartedTutorialId()
+    {
+        return _startedTutorialId;
     }
 }

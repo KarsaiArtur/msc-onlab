@@ -90,6 +90,15 @@ public class PartyPresenter : MonoBehaviour
         _setRoleUsecase.SetRole(playerId, role);
     }
 
+    public string GetPartyCode()
+    {
+        return _getPartyDataUsecase.GetPartyCode();
+    }
+
+    public string GetStartedTutorialId()
+    {
+        return _getPartyDataUsecase.GetStartedTutorialId();
+    }
 
     //Add Listeners
     public void AddListenerOnPartyMemberAdded(Action<EventArgs> listener)

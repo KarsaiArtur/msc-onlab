@@ -53,6 +53,10 @@ public class IHTutorialRow : IHListViewRow
         localOnlyTutorialIcon.gameObject.SetActive(false);
 
         openDetailButton.SetparamElements(new List<IHViewElement>(){ tutorial });
+        openDetailButton.AddListener(() =>
+        {
+            Presenter.SetSelectedTutorial(tutorial.id);
+        });
     }
 
     private void DownloadTutorial()

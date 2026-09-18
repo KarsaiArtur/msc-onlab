@@ -17,7 +17,7 @@ public class TutorialEditorManager : MonoBehaviour
         }
     }
     //public IHTutorial currentTutorial;
-    private IHTutorial loadedTutorial = null;
+    private string loadedTutorialId = null;
     private ObservableList<IHTask> tutorialTasks;
     public ObservableList<IHTask> TutorialTasks
     {
@@ -50,11 +50,11 @@ public class TutorialEditorManager : MonoBehaviour
         }
     }
 
-    public bool IsInTutorialEditor => loadedTutorial != null;
+    public bool IsInTutorialEditor => loadedTutorialId != null;
 
-    public void StartTutorialEditor(IHTutorial tutorial)
+    public void StartTutorialEditor(string tutorialId)
     {
-        SetLoadedTutorial(tutorial);
+        SetLoadedTutorial(tutorialId);
 
         SceneManager.sceneLoaded += OnTutorialEditorLoaded;
         NetworkManager.singleton.ServerChangeScene("TutorialEditor");
@@ -71,14 +71,9 @@ public class TutorialEditorManager : MonoBehaviour
                 loadedTutorial.spawnPosition
             );*/
 
-            foreach (var task in loadedTutorial.tasks)
-            {
-                TutorialTaskPresenter.AddTutorialTask(task.ToData());
-            }
-
             await WaitForMirrorReady();
 
-            TutorialNetworkSync.LoadTutorial(loadedTutorial.id);
+            TutorialNetworkSync.LoadTutorial(loadedTutorialId);
         }
     }
 
@@ -97,9 +92,9 @@ public class TutorialEditorManager : MonoBehaviour
         await Task.Yield();
     }
 
-    public void SetLoadedTutorial(IHTutorial tutorial)
+    public void SetLoadedTutorial(string tutorialId)
     {
-        loadedTutorial = tutorial;
+        loadedTutorialId = tutorialId;
     }
 
     public void ExitTutorial()

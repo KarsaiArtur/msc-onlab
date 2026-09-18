@@ -46,7 +46,6 @@ public class TargetAreaService : ITargetAreaService
 
     public LockedChangedEventArgs ToggleLocked(string objectId)
     {
-        //var targetArea = _repository.GetItemsByFilter(item => item.isSelected).FirstOrDefault();
         var targetArea = _repository.GetItemById(objectId);
         targetArea.isLocked = !targetArea.isLocked;
         targetArea.isEdited = true;

@@ -1,10 +1,14 @@
 
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using UnityEngine;
+using static ZipBuilderHelper;
 
 public class TutorialService : ITutorialService
 {
+    private readonly ILocalStorageService _localStorageService;
+    private readonly IHttpClientService _httpClientService;
     TutorialDto tutorial;
     private Repository<TutorialTaskDto> _tutorialTaskRepository;
     private Repository<TutorialTaskDto> _deletedTutorialTasksRepository;
@@ -20,7 +24,9 @@ public class TutorialService : ITutorialService
         Repository<TutorialObjectDto> tutorialObjectsRepository,
         Repository<TutorialObjectDto> deletedTutorialObjectsRepository,
         Repository<TargetAreaDto> targetAreasRepository,
-        Repository<TargetAreaDto> deletedTargetAreasRepository
+        Repository<TargetAreaDto> deletedTargetAreasRepository,
+        ILocalStorageService localStorageService,
+        IHttpClientService httpClientService
     )
     {
         _tutorialTaskRepository = tutorialTaskRepository;
@@ -29,6 +35,8 @@ public class TutorialService : ITutorialService
         _deletedTutorialObjectsRepository = deletedTutorialObjectsRepository;
         _targetAreasRepository = targetAreasRepository;
         _deletedTargetAreasRepository = deletedTargetAreasRepository;
+        _localStorageService = localStorageService;
+        _httpClientService = httpClientService;
     }
 
     public void SetTutorial(TutorialDto tutorial)
@@ -43,7 +51,7 @@ public class TutorialService : ITutorialService
         var tutorialTaskDatas = tutorialTasks.Select(obj => obj.ToData()).ToList();
         var tutorial = this.tutorial;
 
-        var tutorialZip = ZipService.BuildZip(new ZipService.BuildZipRequest
+        var tutorialZip = BuildZip(new BuildZipRequest
         {
             tutorial = tutorial.ToData(),
             tutorialObjects = tutorialObjectDatas,
@@ -51,12 +59,12 @@ public class TutorialService : ITutorialService
             tutorialTasks = tutorialTaskDatas
         });
 
-        HttpService.SaveZipLocally(tutorialZip, tutorial.id);
+        _localStorageService.SaveZipLocally(tutorialZip, tutorial.id);
     }
 
     public LocalTutorialBundleDto LoadTutorial(string tutorialId)
     {
-        var result = HttpService.LoadLocalTutorialZip(tutorialId);
+        var result = _localStorageService.LoadLocalTutorialZip(tutorialId);
         
         tutorial = TutorialDto.FromData(result.tutorial);
 
@@ -103,5 +111,20 @@ public class TutorialService : ITutorialService
     public TutorialDto GetTutorial()
     {
         return tutorial;
+    }
+
+    public async Task<byte[]> DownloadTutorialZip(string tutorialId)
+    {
+        return await _httpClientService.DownloadTutorialZip(tutorialId);
+    }
+
+    public string SaveTutorialZipLocally(byte[] zipBytes, string tutorialId)
+    {
+        return _localStorageService.SaveZipLocally(zipBytes, tutorialId);
+    }
+
+    public void DeleteTutorialLocally(string tutorialId)
+    {
+        _localStorageService.RemoveTutorialFromLocal(tutorialId);
     }
 }

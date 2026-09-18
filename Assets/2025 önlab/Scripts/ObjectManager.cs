@@ -26,6 +26,7 @@ public class ObjectManager : NetworkBehaviour
     TargetAreaPresenter targetAreaPresenter;
     TutorialPresenter tutorialPresenter;
     TutorialTaskPresenter tutorialTaskPresenter;
+    CustomObjectPresenter customObjectPresenter;
 
     private void Start()
     {
@@ -35,6 +36,7 @@ public class ObjectManager : NetworkBehaviour
         targetAreaPresenter = AppInit.Instance.TargetAreaPresenter;
         tutorialPresenter = AppInit.Instance.TutorialPresenter;
         tutorialTaskPresenter = AppInit.Instance.TutorialTaskPresenter;
+        customObjectPresenter = AppInit.Instance.CustomObjectPresenter;
 
         IHTutorialObjects = tutorialObjectPrefabs.ConvertAll(t => new IHTutorialObject { tutorialObject = t });
 
@@ -397,9 +399,9 @@ public class ObjectManager : NetworkBehaviour
         var tutorialObject =
             identity.GetComponent<TutorialObject>();
 
-        byte[] glbData = await HttpService.Instance.LoadGlb(customObjectId);
+        byte[] glbData = await customObjectPresenter.LoadGlb(customObjectId);
 
-        var spawnedCustomObject =  await HttpService.Instance.LoadCustomObject(glbData);
+        GameObject spawnedCustomObject = await GlbLoaderHelper.LoadCustomObject(glbData);
 
         spawnedCustomObject.transform.SetParent(
             tutorialObject.transform
@@ -435,8 +437,8 @@ public class ObjectManager : NetworkBehaviour
 
     public async Task<GameObject> LoadCustomObject(IHCustomObject customObject)
     {
-        var glbData = await HttpService.Instance.LoadGlb(customObject.id);
-        var spawnedCustomObject = await HttpService.Instance.LoadCustomObject(glbData);
+        var glbData = await customObjectPresenter.LoadGlb(customObject.id);
+        GameObject spawnedCustomObject = await GlbLoaderHelper.LoadCustomObject(glbData);
 
         var meshRenderers = spawnedCustomObject.transform.GetComponentsInChildren<MeshRenderer>();
         spawnedCustomObject.gameObject.tag = "InteractiveObject";

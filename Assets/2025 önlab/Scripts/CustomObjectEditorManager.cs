@@ -16,6 +16,13 @@ public class CustomObjectEditorManager : MonoBehaviour
             return instance;
         }
     }
+    public CustomObjectPresenter customObjectPresenter 
+    {
+        get
+        {
+            return AppInit.Instance.CustomObjectPresenter;
+        }
+    }
     public IHCustomObject currentCustomObject;
     public IHCustomObject CurrentCustomObject { get { return currentCustomObject; } }
     public bool isInEditor = false;
@@ -56,12 +63,12 @@ public class CustomObjectEditorManager : MonoBehaviour
         SpawnPointManager.Instance.SetPositions(Camera.main.transform.localPosition, new Vector3Data(Vector3.zero));
     }
 
-    public async Task<IHCustomObject> SaveCustomObject()
+    public async Task EditCustomObjectScale()
     {
         var scale = spawnedCustomObject.transform.localScale;
         var editScale = new Scale{ x = scale.x, y = scale.y, z = scale.z };
 
-        currentCustomObject = await HttpService.Instance.EditScale(currentCustomObject.id, editScale);
+        await customObjectPresenter.EditCustomObjectScale(currentCustomObject.id, editScale);
 
         /*currentTutorial.tutorialObjects = new List<TutorialObjectData>();
         foreach (var tutorialObject in ObjectManager.Instance.GetAllPlacedObjects())
@@ -84,7 +91,6 @@ public class CustomObjectEditorManager : MonoBehaviour
         }
 
         currentTutorial.tasks = tutorialTasks;*/
-        return CurrentCustomObject;
     }
 
     private void Start()

@@ -11,6 +11,14 @@ public class IHCustomObjectGrid : IHListViewRow
     [SerializeField] Image image;
     [SerializeField] SwitchViewButton openDetailButton;
 
+    public CustomObjectPresenter customObjectPresenter
+    {
+        get
+        {
+            return AppInit.Instance.CustomObjectPresenter;
+        }
+    }
+
     public override void BuildRow(IHViewElement element)
     {
         if (element is IHCustomObject customObject)
@@ -25,7 +33,7 @@ public class IHCustomObjectGrid : IHListViewRow
 
     public override async Task<List<IHViewElement>> GetElements()
     {
-        var tutorials = await HttpService.Instance.ListCustomObjects();
+        List<IHCustomObject> tutorials = await customObjectPresenter.ListCustomObjects();
         return tutorials.Select((step) => step as IHViewElement).ToList();
     }
 

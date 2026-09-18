@@ -36,4 +36,14 @@ public class GetPartyDataUsecase
     {
         _service.SetPartyLeader(playerId);
     }
+
+    public string GetPartyCode()
+    {
+        return _service.GetPartyCode();
+    }
+
+    public string GetStartedTutorialId()
+    {
+        return _service.GetStartedTutorialId();
+    }
 }

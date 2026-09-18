@@ -659,6 +659,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4061401126897746671, guid: 5b7698e6170dfe244ab97475db401738,
         type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4061401126897746671, guid: 5b7698e6170dfe244ab97475db401738,
+        type: 3}
       propertyPath: m_TagString
       value: XRRig
       objectReference: {fileID: 0}

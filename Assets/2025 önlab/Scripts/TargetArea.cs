@@ -48,6 +48,8 @@ public class TargetArea : InteractiveObject
         {
             ShowCollider(false);
             _renderer.enabled = false;
+            gameObject.layer = LayerMask.NameToLayer("Ignore Raycast");
+            gameObject.transform.Find("Cube").gameObject.layer = LayerMask.NameToLayer("Ignore Raycast");
         }
     }
 
@@ -58,6 +60,7 @@ public class TargetArea : InteractiveObject
         Presenter.AddListenerOnLockedChanged(OnLockedChanged);
         Presenter.AddListenerOnTargetAreasToggled(OnToggleCollider);
         Presenter.AddListenerOnTransformChanged(OnTransformChanged);
+        Presenter.AddListenerOnTargetAreasCleared(OnDeleted);
     }
 
     private void RemoveListeners()
@@ -69,6 +72,7 @@ public class TargetArea : InteractiveObject
         Presenter.RemoveListenerOnLockedChanged(OnLockedChanged);
         Presenter.RemoveListenerOnTargetAreasToggled(OnToggleCollider);
         Presenter.RemoveListenerOnTransformChanged(OnTransformChanged);
+        Presenter.RemoveListenerOnTargetAreasCleared(OnDeleted);
     }
 
     public override void Select()
@@ -98,7 +102,7 @@ public class TargetArea : InteractiveObject
 
     public void OnDeleted(TargetAreaDeletedEventArgs args)
     {
-        if (args.objectId != id)
+        if (args.objectId != id && args.objectId != null)
             return;
 
         RemoveListeners();
@@ -136,13 +140,15 @@ public class TargetArea : InteractiveObject
     
     void OnTriggerEnter(Collider other)
     {
-        var tutorialObject = other.GetComponent<TutorialObject>();
+        //var tutorialObject = other.GetComponent<TutorialObject>();
+        var tutorialObject = other.GetComponentInParent<TutorialObject>();
         Presenter.ChangeObjectsInside(id, 1, other.tag, tutorialObjectPresenter.GetTutorialObjectById(tutorialObject?.id));
     }
 
     private void OnTriggerExit(Collider other)
     {
-        var tutorialObject = other.GetComponent<TutorialObject>();
+        //var tutorialObject = other.GetComponent<TutorialObject>();
+        var tutorialObject = other.GetComponentInParent<TutorialObject>();
         Presenter.ChangeObjectsInside(id, -1, other.tag, tutorialObjectPresenter.GetTutorialObjectById(tutorialObject?.id));
     }
 

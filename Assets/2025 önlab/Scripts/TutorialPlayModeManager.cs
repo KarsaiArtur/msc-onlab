@@ -1,7 +1,9 @@
+using Mirror;
 using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.SceneManagement;
@@ -24,7 +26,6 @@ public class TutorialPlayModeManager : MonoBehaviour
             return AppInit.Instance.TutorialTaskPresenter;
         }
     }
-
     public TargetAreaPresenter TargetAreaPresenter
     {
         get
@@ -37,6 +38,13 @@ public class TutorialPlayModeManager : MonoBehaviour
         get
         {
             return AppInit.Instance.TutorialPresenter;
+        }
+    }
+    public TutorialNetworkSync TutorialNetworkSync
+    {
+        get
+        {
+            return TutorialNetworkSync.Instance;
         }
     }
 
@@ -79,31 +87,51 @@ public class TutorialPlayModeManager : MonoBehaviour
         TutorialTaskPresenter.SetActiveTask();
     }
 
-    public void StartTutorialPlayMode(IHTutorial tutorial)
+    public async void StartTutorialPlayMode(IHTutorial tutorial)
     {
-        SetLoadedTutorial(tutorial);
+        ExitTutorial();
         //var manager = GameObject.FindWithTag("NetworkManager").GetComponent<NetworkManager>();
         //manager.StartClient();
-        //SetLoadedTutorial(tutorial);
+        SetLoadedTutorial(tutorial);
 
         SceneManager.sceneLoaded += OnTutorialPlayModeLoaded;
-        SceneManager.LoadScene("TutorialPlayMode");
+        NetworkManager.singleton.ServerChangeScene("TutorialPlayMode");
     }
     
-    public void OnTutorialPlayModeLoaded(Scene scene, LoadSceneMode mode)
+    public async void OnTutorialPlayModeLoaded(Scene scene, LoadSceneMode mode)
     {
         if (scene.name == "TutorialPlayMode")
         {
+            await WaitForMirrorReady();
+            SceneManager.sceneLoaded -= OnTutorialPlayModeLoaded;
+
             SpawnPointManager.Instance.SetPositions(Camera.main.transform.localPosition, loadedTutorial.spawnPosition);
 
             foreach (var task in loadedTutorial.tasks)
             {
                 TutorialTaskPresenter.AddTutorialTask(task.ToData());
             }
-            
+
+            TutorialNetworkSync.LoadTutorial(loadedTutorial.id);
             TutorialTaskPresenter.SetActiveTask();
-            Presenter.LoadTutorial(loadedTutorial.id);
+            //Presenter.LoadTutorial(loadedTutorial.id);
         }
+    }
+
+    private async Task WaitForMirrorReady()
+    {
+        while
+        (
+            !NetworkClient.ready ||
+            NetworkClient.localPlayer == null ||
+            TutorialNetworkSync.Instance == null ||
+            Camera.main == null
+        )
+        {
+            await Task.Yield();
+        }
+
+        await Task.Yield();
     }
 
     public void SetLoadedTutorial(IHTutorial tutorial)
@@ -113,11 +141,6 @@ public class TutorialPlayModeManager : MonoBehaviour
 
     public void ExitTutorial()
     {
-        SetLoadedTutorial(null);
-        //currentTutorial = null;
-        SceneManager.LoadScene("TutorialMakerHub");
-        SpawnPointManager.Instance.SetPositions(Camera.main.transform.localPosition, new Vector3Data(Vector3.zero));
-
         TutorialTaskPresenter.ClearTutorialTasks();
         ObjectManager.Instance.ClearAllObjects();
     }

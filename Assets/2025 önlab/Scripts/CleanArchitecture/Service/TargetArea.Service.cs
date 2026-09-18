@@ -15,11 +15,22 @@ public class TargetAreaService : ITargetAreaService
 
     public void AddTargetArea(TargetAreaDto targetAreaData)
     {
+        var existingItem = _repository.GetItemsByFilter(item => item.id == targetAreaData.id).FirstOrDefault();
+        if (existingItem != null)
+            return;
         _repository.AddItem(targetAreaData);
     }
 
     public void AddTargetAreas(List<TargetAreaDto> targetAreas)
     {
+        var existingItemIds = _repository.GetItems().Select(item => item.id).ToList();
+        foreach (var targetArea in targetAreas)
+        {
+            if (!existingItemIds.Contains(targetArea.id))
+            {
+                _repository.AddItem(targetArea);
+            }
+        }
         _repository.AddItems(targetAreas);
     }
 
@@ -92,7 +103,7 @@ public class TargetAreaService : ITargetAreaService
         _repository.UpdateItem(targetArea);
 
         int allObjectsInside = 0;
-        foreach (var item in _repository.GetItemsByFilter(item => item.isActive))
+        foreach (var item in _repository.GetItemsByFilter(item => item.taskId == targetArea.taskId))
         {
             allObjectsInside += item.objectsInside;
         }

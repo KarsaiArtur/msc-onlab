@@ -18,6 +18,7 @@ public class RemoveTutorialObjectUsecase
     public void ClearTutorialObjects()
     {
         _service.ClearTutorialObjects();
+        OnDeletedChanged?.Invoke(new TutorialObjectDeletedEventArgs(null));
     }
     
     public void OnChange(Action<TutorialObjectDeletedEventArgs> listener)

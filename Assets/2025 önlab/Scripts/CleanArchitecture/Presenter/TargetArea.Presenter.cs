@@ -158,6 +158,11 @@ public class TargetAreaPresenter : MonoBehaviour
         _setTargetAreaTransformUsecase.OnChange(listener);
     }
 
+    public void AddListenerOnTargetAreasCleared(Action<TargetAreaDeletedEventArgs> listener)
+    {
+        _removeTargetAreaUsecase.OnChange(listener);
+    }
+
     //Remove Listeners
     public void RemoveListenerOnSelectedChanged(Action<SelectedChangedEventArgs> listener)
     {
@@ -192,5 +197,10 @@ public class TargetAreaPresenter : MonoBehaviour
     public void RemoveListenerOnTransformChanged(Action<TransformChangedEventArgs> listener)
     {
         _setTargetAreaTransformUsecase.RemoveListener(listener);
+    }
+
+    public void RemoveListenerOnTargetAreasCleared(Action<TargetAreaDeletedEventArgs> listener)
+    {
+        _removeTargetAreaUsecase.RemoveListener(listener);
     }
 }

@@ -28,6 +28,7 @@ public class RemoveTargetAreaUsecase
     public void ClearTargetAreas()
     {
         _service.ClearTargetAreas();
+        OnDeletedChanged?.Invoke(new TargetAreaDeletedEventArgs(null));
     }
     
     public void OnChange(Action<TargetAreaDeletedEventArgs> listener)

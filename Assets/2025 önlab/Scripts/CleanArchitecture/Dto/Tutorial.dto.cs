@@ -3,10 +3,11 @@ using System.Collections.Generic;
 
 public class TutorialDto : IData
 {
-    public string title { get; set; }
-    public string description { get; set; }
-    public string id { get; set; }
-    public DateTime lastModifiedAt { get; set; }
+    public string id;
+    string IData.id => id;
+    public string title;
+    public string description;
+    public DateTime lastModifiedAt;
     public Vector3Data spawnPosition;
 
     public TutorialDto() {}

@@ -5,7 +5,6 @@ using Newtonsoft.Json;
 [Serializable]
 public class IHTask : IHViewElement
 {
-    //public List<IHTaskStep> steps { get; set; } = new List<IHTaskStep>();
     public string id { get; set; }
     public string tutorialId { get; set; }
     public string objectId { get; set; }
@@ -17,7 +16,9 @@ public class IHTask : IHViewElement
     public int targetNumber { get; set; } = 0;
     public DetectMode detectMode { get; set; } = DetectMode.DETECT_OBJECTS;
     public ObjectDetectMode objectDetectMode { get; set; } = ObjectDetectMode.PUT_IN_OBJECTS;
-    
+    //public bool isBranching { get; set; } = false;
+    //public List<string> nextTaskIds { get; set; } = new List<string>();
+
     public TutorialTaskDto ToData()
     {
         return new TutorialTaskDto

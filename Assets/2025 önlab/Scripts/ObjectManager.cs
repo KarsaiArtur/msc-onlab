@@ -152,7 +152,7 @@ public class ObjectManager : NetworkBehaviour
         tutorialObject.FromData(objData);
         NetworkServer.Spawn(tutorialObject.gameObject);
 
-        tutorialObjectPresenter.AddObject(objData);
+        //tutorialObjectPresenter.AddObject(objData);
         if (objData.childScale.ToVector3() != Vector3.zero)
         {
             tutorialObjectPresenter.SetTutorialObjectTransform(objData.id, objData.position.ToVector3(), objData.rotation.ToVector3(), objData.scale.ToVector3(), objData.childScale.ToVector3());
@@ -163,7 +163,9 @@ public class ObjectManager : NetworkBehaviour
         (
             objData.id,
             objData.tutorialId,
+            objData.taskId,
             objData.name,
+            objData.tagName,
             objData.position.ToVector3(),
             objData.rotation.ToVector3(),
             objData.scale.ToVector3(),
@@ -187,7 +189,7 @@ public class ObjectManager : NetworkBehaviour
         targetArea.FromData(objData);
         NetworkServer.Spawn(targetArea.gameObject);
 
-        targetAreaPresenter.AddTargetArea(objData);
+        //targetAreaPresenter.AddTargetArea(objData);
         if (objData.childScale.ToVector3() != Vector3.zero)
             targetAreaPresenter.SetTargetAreaTransform(objData.id, objData.position.ToVector3(), objData.rotation.ToVector3(), objData.scale.ToVector3(), objData.childScale.ToVector3());
         
@@ -216,6 +218,8 @@ public class ObjectManager : NetworkBehaviour
     (
         string id,
         string tutorialId,
+        string taskId,
+        string tagName,
         string objectName,
         Vector3 position,
         Vector3 rotation,
@@ -239,8 +243,8 @@ public class ObjectManager : NetworkBehaviour
             rotation,
             scale,
             childScale,
-            null,
-            null,
+            taskId,
+            tagName,
             isLocked,
             useGravity,
             holdableByPlayer,
@@ -366,7 +370,9 @@ public class ObjectManager : NetworkBehaviour
         (
             objData.id,
             objData.tutorialId,
+            objData.taskId,
             objData.name,
+            objData.tagName,
             objData.position.ToVector3(),
             objData.rotation.ToVector3(),
             objData.scale.ToVector3(),

@@ -69,12 +69,23 @@ public class TutorialObjectService : ITutorialObjectService
 
     public void AddTutorialObject(TutorialObjectDto tutorialObjectData)
     {
+        var existingItem = _repository.GetItemsByFilter(item => item.id == tutorialObjectData.id).FirstOrDefault();
+        if (existingItem != null)
+            return;
         _repository.AddItem(tutorialObjectData);
     }
 
     public void AddTutorialObjects(List<TutorialObjectDto> tutorialObjects)
     {
-        _repository.AddItems(tutorialObjects);
+        var existingItemIds = _repository.GetItems().Select(item => item.id).ToList();
+        foreach (var tutorialObject in tutorialObjects)
+        {
+            if (!existingItemIds.Contains(tutorialObject.id))
+            {
+                _repository.AddItem(tutorialObject);
+            }
+        }
+        //_repository.AddItems(tutorialObjects);
     }
 
     public void RemoveTutorialObject(string objectId)

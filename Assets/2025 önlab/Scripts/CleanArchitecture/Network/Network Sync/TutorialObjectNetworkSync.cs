@@ -58,6 +58,7 @@ public class TutorialObjectNetworkSync : NetworkBehaviour
             true
         );
         ObjectManager.Instance.CreateNewObject(prefabName, objData);
+        tutorialObjectPresenter.AddObject(objData);
     }
 
     [Command(requiresAuthority = false)]

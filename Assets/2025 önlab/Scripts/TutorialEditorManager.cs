@@ -84,7 +84,8 @@ public class TutorialEditorManager : MonoBehaviour
 
     private async Task WaitForMirrorReady()
     {
-        while (
+        while
+        (
             !NetworkClient.ready ||
             NetworkClient.localPlayer == null ||
             TutorialNetworkSync.Instance == null

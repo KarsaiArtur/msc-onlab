@@ -4,9 +4,10 @@ using UnityEngine;
 
 public class TargetAreaDto: IData
 {
-    public string id { get; }
-    public string tutorialId { get; set; }
-    public bool isEdited { get; set; }
+    public string id;
+    string IData.id => id;
+    public string tutorialId;
+    public bool isEdited;
     public bool isNew = false;
     public Vector3Data position;
     public Vector3Data rotation;

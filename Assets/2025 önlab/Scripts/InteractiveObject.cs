@@ -155,6 +155,11 @@ public abstract class InteractiveObject : NetworkBehaviour
             return;
 
         //Debug.Log("4444444444444startScale: " + startScale + " transform.localScale: " + transform.localScale + " gameObject: " + childGameObject.transform.localScale);
+        //Debug.Log(args.objectId);
+        //Debug.Log(args.childScale);
+        //Debug.Log(childGameObject);
+        //Debug.Log(childGameObject.transform);
+        //Debug.Log(childGameObject.transform.localScale);
         childGameObject.transform.localScale = args.childScale;
         //Debug.Log("5555555555555startScale: " + startScale + " transform.localScale: " + transform.localScale + " gameObject: " + childGameObject.transform.localScale);
         /*childGameObject.transform.localScale += new Vector3

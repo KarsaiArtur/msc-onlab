@@ -42,6 +42,7 @@ public class TargetAreaNetworkSync : NetworkBehaviour
             true
         );
         ObjectManager.Instance.CreateTargetAreaFromData(objData);
+        targetAreaPresenter.AddTargetArea(objData);
 
         RpcCreateTargetArea(objectId);
     }

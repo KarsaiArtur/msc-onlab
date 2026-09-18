@@ -235,6 +235,10 @@ public class TutorialObjectPresenter : MonoBehaviour
     {
         _setTutorialObjectTransformUsecase.OnChange(listener);
     }
+    public void AddListenerOnObjectsCleared(Action<TutorialObjectDeletedEventArgs> listener)
+    {
+        _removeTutorialObjectUsecase.OnChange(listener);
+    }
 
     //Remove Listeners
     public void RemoveListenerOnGravityChanged(Action<GravityChangedEventArgs> listener)
@@ -290,5 +294,10 @@ public class TutorialObjectPresenter : MonoBehaviour
     public void RemoveListenerOnTransformChanged(Action<TransformChangedEventArgs> listener)
     {
         _setTutorialObjectTransformUsecase.RemoveListener(listener);
+    }
+
+    public void RemoveListenerOnObjectsCleared(Action<TutorialObjectDeletedEventArgs> listener)
+    {
+        _removeTutorialObjectUsecase.RemoveListener(listener);
     }
 }

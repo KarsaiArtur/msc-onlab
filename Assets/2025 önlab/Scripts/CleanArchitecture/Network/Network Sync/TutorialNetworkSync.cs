@@ -62,7 +62,6 @@ public class TutorialNetworkSync : NetworkBehaviour
     {
         if (suppressNetworkEvents)
             return;
-
         RpcTutorialLoaded(args.tutorial, args.tutorialObjects, args.targetAreas, args.tutorialTasks);
     }
 }

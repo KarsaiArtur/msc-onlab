@@ -201,6 +201,9 @@ public class IHTutorialTasksView : IHStepView
     public override async Task<List<IHViewElement>> GetElements()
     {
         //return TutorialPlayModeManager.Instance.currentTutorial.tasks.Cast<IHViewElement>().ToList();
-        return TutorialTaskPresenter.GetAllTutorialTasks().Cast<IHViewElement>().ToList();
+        //return TutorialTaskPresenter.GetAllTutorialTasks().Cast<IHViewElement>().ToList();
+        
+        var tutorialTasks = TutorialTaskPresenter.GetAllTutorialTasks().ConvertAll(task => IHTask.FromData(task));
+        return tutorialTasks.Cast<IHViewElement>().ToList();
     }
 }

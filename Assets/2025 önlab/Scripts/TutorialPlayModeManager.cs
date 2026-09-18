@@ -10,7 +10,7 @@ using UnityEngine.SceneManagement;
 
 public class TutorialPlayModeManager : MonoBehaviour
 {
-    private IHTutorial loadedTutorial = null;
+    private string loadedTutorialId = null;
     static private TutorialPlayModeManager instance;
     static public TutorialPlayModeManager Instance
     {
@@ -48,7 +48,7 @@ public class TutorialPlayModeManager : MonoBehaviour
         }
     }
 
-    public bool IsInTutorialPlayMode => loadedTutorial != null;
+    public bool IsInTutorialPlayMode => loadedTutorialId != null;
     
     void Start()
     {
@@ -87,7 +87,7 @@ public class TutorialPlayModeManager : MonoBehaviour
         TutorialTaskPresenter.SetActiveTask();
     }
 
-    public async void StartTutorialPlayMode(IHTutorial tutorial)
+    public async void StartTutorialPlayMode(string tutorial)
     {
         ExitTutorial();
         //var manager = GameObject.FindWithTag("NetworkManager").GetComponent<NetworkManager>();
@@ -105,14 +105,9 @@ public class TutorialPlayModeManager : MonoBehaviour
             await WaitForMirrorReady();
             SceneManager.sceneLoaded -= OnTutorialPlayModeLoaded;
 
-            SpawnPointManager.Instance.SetPositions(Camera.main.transform.localPosition, loadedTutorial.spawnPosition);
+            //todo: SpawnPointManager.Instance.SetPositions(Camera.main.transform.localPosition, loadedTutorial.spawnPosition);
 
-            foreach (var task in loadedTutorial.tasks)
-            {
-                TutorialTaskPresenter.AddTutorialTask(task.ToData());
-            }
-
-            TutorialNetworkSync.LoadTutorial(loadedTutorial.id);
+            TutorialNetworkSync.LoadTutorial(loadedTutorialId);
             TutorialTaskPresenter.SetActiveTask();
             //Presenter.LoadTutorial(loadedTutorial.id);
         }
@@ -134,9 +129,9 @@ public class TutorialPlayModeManager : MonoBehaviour
         await Task.Yield();
     }
 
-    public void SetLoadedTutorial(IHTutorial tutorial)
+    public void SetLoadedTutorial(string tutorialId)
     {
-        loadedTutorial = tutorial;
+        loadedTutorialId = tutorialId;
     }
 
     public void ExitTutorial()

@@ -136,7 +136,8 @@ public class IHPartyView : InfoHubView
 
     private void StartPartyPlayMode()
     {
-        //TutorialEditorManager.Instance.StartTutorialEditor(ihTutoral);
+        var tutorialId = tutorialPresenter.GetSelectedTutorial();
+        TutorialPlayModeManager.Instance.StartTutorialPlayMode(tutorialId);
     }
 
     public override void InitListeners(InfoHub infoHub)

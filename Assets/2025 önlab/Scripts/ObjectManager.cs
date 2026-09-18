@@ -67,19 +67,20 @@ public class ObjectManager : NetworkBehaviour
         //spawnPointCube = GameObject.FindWithTag("SpawnPointCube");
         var tutorialObjects = args.tutorialObjects;
         var targetAreas = args.targetAreas;
+        var tutorialTasks = args.tutorialTasks;
         //var tutorialTasks = args.tutorialTasks.ConvertAll(t => IHTask.FromData(t));
         var tutorial = IHTutorial.FromData(args.tutorial);
 
         if (TutorialEditorManager.Instance.IsInTutorialEditor)
         {
-            SpawnObjects(tutorialObjects, targetAreas);
+            SpawnObjects(tutorialObjects, targetAreas, tutorialTasks);
 
             var spawnPosition = tutorial.spawnPosition;
             spawnPointCube = Instantiate(spawnPointCubePrefab, new Vector3(spawnPosition.x, -0.2f, spawnPosition.z), Quaternion.identity);
         }
         else if (TutorialPlayModeManager.Instance.IsInTutorialPlayMode)
         {
-            SpawnObjects(tutorialObjects, targetAreas);
+            SpawnObjects(tutorialObjects, targetAreas, tutorialTasks);
         }
     }
 
@@ -93,7 +94,7 @@ public class ObjectManager : NetworkBehaviour
         return scale.x == 0 && scale.y == 0 && scale.z == 0;
     }
 
-    public void SpawnObjects(List<TutorialObjectDto> tutorialObjects, List<TargetAreaDto> targetAreas)
+    public void SpawnObjects(List<TutorialObjectDto> tutorialObjects, List<TargetAreaDto> targetAreas, List<TutorialTaskDto> tutorialTasks)
     {
         foreach (var obj in tutorialObjects)
         {
@@ -101,7 +102,7 @@ public class ObjectManager : NetworkBehaviour
         }
         foreach (var obj in targetAreas)
         {
-            CreateTargetAreaFromData(obj);
+            CreateTargetAreaFromData(obj, tutorialTasks);
         }
     }
 
@@ -180,7 +181,7 @@ public class ObjectManager : NetworkBehaviour
     }
 
     [Server]
-    public void CreateTargetAreaFromData(TargetAreaDto objData)
+    public void CreateTargetAreaFromData(TargetAreaDto objData, List<TutorialTaskDto> tutorialTasks)
     {
         var targetArea = Instantiate
         (
@@ -190,6 +191,9 @@ public class ObjectManager : NetworkBehaviour
         );
         targetArea.FromData(objData);
         NetworkServer.Spawn(targetArea.gameObject);
+
+        if (tutorialTasks != null)
+            objData.tagName = tutorialTasks.Find(t => t.id == objData.taskId)?.tagName;
 
         //targetAreaPresenter.AddTargetArea(objData);
         if (objData.childScale.ToVector3() != Vector3.zero)

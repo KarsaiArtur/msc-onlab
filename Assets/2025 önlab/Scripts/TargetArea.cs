@@ -142,14 +142,14 @@ public class TargetArea : InteractiveObject
     {
         //var tutorialObject = other.GetComponent<TutorialObject>();
         var tutorialObject = other.GetComponentInParent<TutorialObject>();
-        Presenter.ChangeObjectsInside(id, 1, tutorialObject.tag, tutorialObjectPresenter.GetTutorialObjectById(tutorialObject?.id));
+        Presenter.ChangeObjectsInside(id, 1, tutorialObject?.tag, tutorialObjectPresenter.GetTutorialObjectById(tutorialObject?.id));
     }
 
     private void OnTriggerExit(Collider other)
     {
         //var tutorialObject = other.GetComponent<TutorialObject>();
         var tutorialObject = other.GetComponentInParent<TutorialObject>();
-        Presenter.ChangeObjectsInside(id, -1, tutorialObject.tag, tutorialObjectPresenter.GetTutorialObjectById(tutorialObject?.id));
+        Presenter.ChangeObjectsInside(id, -1, tutorialObject?.tag, tutorialObjectPresenter.GetTutorialObjectById(tutorialObject?.id));
     }
 
     public override void ToggleTransformGizmo()

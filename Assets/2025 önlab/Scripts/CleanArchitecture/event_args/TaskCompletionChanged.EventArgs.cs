@@ -2,10 +2,10 @@ using System;
 
 public class TaskCompletionChangedEventArgs : EventArgs
 {
-    public bool isCompleted;
+    public bool isChanged;
 
-    public TaskCompletionChangedEventArgs(bool isCompleted)
+    public TaskCompletionChangedEventArgs(bool isChanged)
     {
-        this.isCompleted = isCompleted;
+        this.isChanged = isChanged;
     }
 }

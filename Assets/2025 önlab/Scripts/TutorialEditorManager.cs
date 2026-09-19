@@ -6,7 +6,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.SceneManagement;
 
-public class TutorialEditorManager : MonoBehaviour
+public class TutorialEditorManager : NetworkBehaviour
 {
     static private TutorialEditorManager instance;
     static public TutorialEditorManager Instance
@@ -14,17 +14,6 @@ public class TutorialEditorManager : MonoBehaviour
         get
         {
             return instance;
-        }
-    }
-    //public IHTutorial currentTutorial;
-    private string loadedTutorialId = null;
-    private ObservableList<IHTask> tutorialTasks;
-    public ObservableList<IHTask> TutorialTasks
-    {
-        get
-        {
-            tutorialTasks ??= new ObservableList<IHTask>();
-            return tutorialTasks;
         }
     }
 
@@ -50,12 +39,8 @@ public class TutorialEditorManager : MonoBehaviour
         }
     }
 
-    public bool IsInTutorialEditor => loadedTutorialId != null;
-
-    public void StartTutorialEditor(string tutorialId)
+    public void StartTutorialEditor()
     {
-        SetLoadedTutorial(tutorialId);
-
         SceneManager.sceneLoaded += OnTutorialEditorLoaded;
         NetworkManager.singleton.ServerChangeScene("TutorialEditor");
     }
@@ -73,6 +58,8 @@ public class TutorialEditorManager : MonoBehaviour
 
             await WaitForMirrorReady();
 
+            var loadedTutorialId = Presenter.GetSelectedTutorial();
+            Presenter.SetTutorialMode(TutorialMode.Editor);
             TutorialNetworkSync.LoadTutorial(loadedTutorialId);
         }
     }
@@ -92,20 +79,21 @@ public class TutorialEditorManager : MonoBehaviour
         await Task.Yield();
     }
 
-    public void SetLoadedTutorial(string tutorialId)
-    {
-        loadedTutorialId = tutorialId;
-    }
-
     public void ExitTutorial()
     {
-        SetLoadedTutorial(null);
-        //currentTutorial = null;
         SceneManager.LoadScene("TutorialMakerHub");
         SpawnPointManager.Instance.SetPositions(Camera.main.transform.localPosition, new Vector3Data(Vector3.zero));
 
         TutorialTaskPresenter.ClearTutorialTasks();
         ObjectManager.Instance.ClearAllObjects();
+    }
+
+    public bool IsInTutorialEditor
+    {
+        get
+        {
+            return Presenter.GetTutorialMode() == TutorialMode.Editor;
+        }
     }
 
     /*public List<IHTask> GetAllTutorialTasks()

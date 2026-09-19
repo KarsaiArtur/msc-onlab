@@ -17,6 +17,7 @@ public class TutorialPresenter : MonoBehaviour
     private DownloadTutorialUsecase _downloadTutorialUsecase;
     private SaveTutorialZipLocallyUsecase _saveTutorialZipLocallyUsecase;
     private DeleteTutorialLocallyUsecase _deleteTutorialLocallyUsecase;
+    private TutorialModeUsecase _tutorialModeUsecase;
 
     public void SetUsecases
     (
@@ -26,6 +27,7 @@ public class TutorialPresenter : MonoBehaviour
         LoadTutorialUsecase loadTutorialTaskUsecase,
         SaveTutorialZipLocallyUsecase saveTutorialZipLocallyUsecase,
         DeleteTutorialLocallyUsecase deleteTutorialLocallyUsecase,
+        TutorialModeUsecase tutorialModeUsecase,
         DownloadTutorialUsecase downloadTutorialUsecase
     )
     {
@@ -36,6 +38,7 @@ public class TutorialPresenter : MonoBehaviour
         _saveTutorialZipLocallyUsecase = saveTutorialZipLocallyUsecase;
         _deleteTutorialLocallyUsecase = deleteTutorialLocallyUsecase;
         _downloadTutorialUsecase = downloadTutorialUsecase;
+        _tutorialModeUsecase = tutorialModeUsecase;
     }
 
     public void SaveTutorial()
@@ -93,6 +96,16 @@ public class TutorialPresenter : MonoBehaviour
         return _getTutorialTaskUsecase.GetSelectedTutorial();
     }
 
+    public void SetTutorialMode(TutorialMode mode)
+    {
+        _tutorialModeUsecase.SetTutorialMode(mode);
+    }
+
+    public TutorialMode GetTutorialMode()
+    {
+        return _tutorialModeUsecase.GetTutorialMode();
+    }
+
     //Add Listeners
 
     public void AddListenerOnTutorialLoaded(Action<TutorialLoadedEventArgs> listener)
@@ -113,6 +126,11 @@ public class TutorialPresenter : MonoBehaviour
     public void AddListenerOnTutorialZipLocallyDeleted(Action<EventArgs> listener)
     {
         _deleteTutorialLocallyUsecase.OnChange(listener);
+    }
+
+    public void AddListenerOnTutorialModeChanged(Action<TutorialModeChangedEventArgs> listener)
+    {
+        _tutorialModeUsecase.OnChange(listener);
     }
     
     //Remove Listeners
@@ -135,5 +153,10 @@ public class TutorialPresenter : MonoBehaviour
     public void RemoveListenerOnTutorialZipLocallyDeleted(Action<EventArgs> listener)
     {
         _deleteTutorialLocallyUsecase.RemoveListener(listener);
+    }
+
+    public void RemoveListenerOnTutorialModeChanged(Action<TutorialModeChangedEventArgs> listener)
+    {
+        _tutorialModeUsecase.RemoveListener(listener);
     }
 }

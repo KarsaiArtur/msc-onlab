@@ -80,7 +80,7 @@ public class IHTutorialTasksView : IHStepView
 
     public void OnTaskCompletionChanged(TaskCompletionChangedEventArgs args)
     {
-        if (args.isCompleted)
+        if (args.isChanged)
         {
             BuildStep();
         }
@@ -130,8 +130,8 @@ public class IHTutorialTasksView : IHStepView
 
         backwardButton.gameObject.SetActive(currentTask.index > 0);
         forwardButton.gameObject.SetActive(currentTask.index < currentTask.count - 1);
-        doneButton.gameObject.SetActive(!currentTask.isCompleted && currentTask.isActive);
-        completedIcon.gameObject.SetActive(currentTask.isCompleted);
+        doneButton.gameObject.SetActive(currentTask.isActive);
+        completedIcon.gameObject.SetActive(currentTask.isCompleted && !currentTask.isActive);
         DisableButton(doneButton, currentTask.isCompleted);
 
 

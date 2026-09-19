@@ -5,6 +5,13 @@ using System.Threading.Tasks;
 using UnityEngine;
 using static ZipBuilderHelper;
 
+public enum TutorialMode
+{
+    Hub,
+    Editor,
+    Playmode
+}
+
 public class TutorialService : ITutorialService
 {
     private readonly ILocalStorageService _localStorageService;
@@ -16,6 +23,7 @@ public class TutorialService : ITutorialService
     private Repository<TutorialObjectDto> _deletedTutorialObjectsRepository;
     private Repository<TargetAreaDto> _targetAreasRepository;
     private Repository<TargetAreaDto> _deletedTargetAreasRepository;
+    private TutorialMode _currentMode;
 
     public TutorialService
     (
@@ -37,11 +45,22 @@ public class TutorialService : ITutorialService
         _deletedTargetAreasRepository = deletedTargetAreasRepository;
         _localStorageService = localStorageService;
         _httpClientService = httpClientService;
+        _currentMode = TutorialMode.Hub;
     }
 
     public void SetTutorial(TutorialDto tutorial)
     {
         this.tutorial = tutorial;
+    }
+
+    public void SetMode(TutorialMode mode)
+    {
+        _currentMode = mode;
+    }
+
+    public TutorialMode GetMode()
+    {
+        return _currentMode;
     }
 
     public async void SaveTutorial(List<TutorialObjectDto> tutorialObjects, List<TutorialTaskDto> tutorialTasks, List<TargetAreaDto> targetAreas)

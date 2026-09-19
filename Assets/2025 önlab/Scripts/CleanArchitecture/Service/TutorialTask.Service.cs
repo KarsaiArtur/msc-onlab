@@ -88,6 +88,8 @@ public class TutorialTaskService : ITutorialTaskService
     public GetTutorialTaskAndIndexDto GetTutorialTaskAndIndex(string id)
     {
         var activeTask = _repository.GetItemById(id);
+        Debug.Log("GetTutorialTaskAndIndex id : " + id);
+        Debug.Log("GetTutorialTaskAndIndex  activeTask: " + activeTask.title + ", isActive: " + activeTask.isActive + ", isCompleted: " + activeTask.isCompleted);
 
         return new GetTutorialTaskAndIndexDto
         (
@@ -150,8 +152,17 @@ public class TutorialTaskService : ITutorialTaskService
         {
             currentnumber = task.startingObjectsInside - objectsInside;
         }
+        
+        var previousCompletionStatus = task.isCompleted;
+        var newCompletionStatus = currentnumber == task.targetNumber;
+        var hasCompletionStatusChanged = previousCompletionStatus != newCompletionStatus;
+        if (hasCompletionStatusChanged)
+        {
+            task.isCompleted = newCompletionStatus;
+            _repository.UpdateItem(task);
+        }
 
-        return new TaskCompletionChangedEventArgs(currentnumber == task.targetNumber);
+        return new TaskCompletionChangedEventArgs(hasCompletionStatusChanged);
     }
 
     public void ClearTutorialTasks()

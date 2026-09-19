@@ -130,6 +130,7 @@ public class AppInit : MonoBehaviour
         var newDownloadTutorialUsecase = new DownloadTutorialUsecase(newTutorialService);
         var newSaveTutorialZipLocallyUsecase = new SaveTutorialZipLocallyUsecase(newTutorialService);
         var newDeleteTutorialLocallyUsecase = new DeleteTutorialLocallyUsecase(newTutorialService);
+        var newSetTutorialModeUsecase = new TutorialModeUsecase(newTutorialService);
 
         //Presenters
         GameObject tutorialObjectPresenterObj = new GameObject("TutorialObjectPresenter");
@@ -192,6 +193,7 @@ public class AppInit : MonoBehaviour
             newLoadTutorialUsecase,
             newSaveTutorialZipLocallyUsecase,
             newDeleteTutorialLocallyUsecase,
+            newSetTutorialModeUsecase,
             newDownloadTutorialUsecase
         );
         GameObject partyPresenterObj = new GameObject("PartyPresenter");

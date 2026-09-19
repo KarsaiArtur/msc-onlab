@@ -33,11 +33,17 @@ public class TutorialNetworkSync : NetworkBehaviour
         tutorialTaskPresenter = AppInit.Instance.TutorialTaskPresenter;
 
         tutorialPresenter.AddListenerOnTutorialLoaded(OnTutorialLoaded);
+        tutorialPresenter.AddListenerOnTutorialModeChanged(OnTutorialModeChanged);
     }
 
     public void LoadTutorial(string tutorialId)
     {
         tutorialPresenter.LoadTutorial(tutorialId);
+    }
+
+    public void ChangeTutorialMode(TutorialMode mode)
+    {
+        tutorialPresenter.SetTutorialMode(mode);
     }
 
     //ClientRpcs
@@ -63,5 +69,26 @@ public class TutorialNetworkSync : NetworkBehaviour
         if (suppressNetworkEvents)
             return;
         RpcTutorialLoaded(args.tutorial, args.tutorialObjects, args.targetAreas, args.tutorialTasks);
+    }
+
+    [ClientRpc]
+    public void RpcTutorialModeChanged(TutorialMode mode)
+    {
+        if (isServer)
+            return;
+
+        suppressNetworkEvents = true;
+
+        tutorialPresenter.SetTutorialMode(mode);
+
+        suppressNetworkEvents = false; 
+    }
+
+    //Event handlers
+    void OnTutorialModeChanged(TutorialModeChangedEventArgs args)
+    {
+        if (suppressNetworkEvents)
+            return;
+        RpcTutorialModeChanged(args.tutorialMode);
     }
 }

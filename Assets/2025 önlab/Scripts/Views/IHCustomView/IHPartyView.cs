@@ -51,7 +51,7 @@ public class IHPartyView : InfoHubView
         joinButton.onClick.AddListener(Join);
         leaveButton.onClick.AddListener(Leave);
         disbandButton.onClick.AddListener(Disband);
-        startEditorButton.onClick.AddListener(StartPartyEditor);
+        startEditorButton.onClick.AddListener(StartEditor);
         startPlayModeButton.onClick.AddListener(StartPartyPlayMode);
     }
 
@@ -128,10 +128,9 @@ public class IHPartyView : InfoHubView
         manager.StopHost();
     }
 
-    private void StartPartyEditor()
+    private void StartEditor()
     {
-        var tutorialId = tutorialPresenter.GetSelectedTutorial();
-        TutorialEditorManager.Instance.StartTutorialEditor(tutorialId);
+        TutorialEditorManager.Instance.StartTutorialEditor();
     }
 
     private void StartPartyPlayMode()

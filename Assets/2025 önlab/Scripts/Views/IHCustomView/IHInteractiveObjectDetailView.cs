@@ -110,6 +110,8 @@ public class IHInteractiveObjectDetailView : InfoHubView
 
     private void OnSelectedChanged(SelectedChangedEventArgs args)
     {
+        if (args.isTargetArea)
+            return;
         ReBuildView(new List<IHViewElement>(){ IHTutorialObjectList.fromId(args.objectId) });
     }
 

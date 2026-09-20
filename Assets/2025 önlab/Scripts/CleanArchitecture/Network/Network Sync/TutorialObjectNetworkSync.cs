@@ -1,3 +1,4 @@
+using System.Linq;
 using Mirror;
 using UnityEngine;
 
@@ -7,8 +8,15 @@ public class TutorialObjectNetworkSync : NetworkBehaviour
     TutorialObjectPresenter tutorialObjectPresenter;
     public static bool suppressNetworkEvents = false;
 
-    void Awake()
+    public override void OnStartClient()
     {
+        base.OnStartClient();
+        Instance = this;
+    }
+
+    public override void OnStartServer()
+    {
+        base.OnStartServer();
         Instance = this;
     }
 
@@ -170,7 +178,17 @@ public class TutorialObjectNetworkSync : NetworkBehaviour
 
         suppressNetworkEvents = true;
 
-        tutorialObjectPresenter.RemoveTutorialObject(objectId);
+        if (objectId == null)
+        {
+            var tutorialObjects = tutorialObjectPresenter.GetAllTutorialObjects();
+            foreach (var obj in tutorialObjects.ToList())
+            {
+                tutorialObjectPresenter.RemoveTutorialObject(obj.id);
+            }
+        } else
+        {
+            tutorialObjectPresenter.RemoveTutorialObject(objectId);
+        }
 
         suppressNetworkEvents = false;
     }
@@ -185,7 +203,7 @@ public class TutorialObjectNetworkSync : NetworkBehaviour
     //Event handlers
     void OnTutorialObjectLockedChanged(LockedChangedEventArgs args)
     {
-        if (suppressNetworkEvents)
+        if (suppressNetworkEvents || !isServer)
             return;
 
         RpcTutorialObjectLockedChanged(args.objectId, args.isLocked);
@@ -193,29 +211,63 @@ public class TutorialObjectNetworkSync : NetworkBehaviour
     
     void OnGravityChanged(GravityChangedEventArgs args)
     {
-        if (suppressNetworkEvents)
+        if (suppressNetworkEvents || !isServer)
             return;
         RpcGravityChanged(args.objectId, args.useGravity);
     }
 
     void OnPhaseThroughChanged(PhaseThroughChangedEventArgs args)
     {
-        if (suppressNetworkEvents)
+        if (suppressNetworkEvents || !isServer)
             return;
         RpcPhaseThroughChanged(args.objectId, args.phaseThrough);
     }
 
     void OnHoldableChanged(HoldableChangedEventArgs args)
     {
-        if (suppressNetworkEvents)
+        if (suppressNetworkEvents || !isServer)
             return;
         RpcHoldableChanged(args.objectId, args.holdableByPlayer);
     }
 
     void OnTutorialObjectDeleted(TutorialObjectDeletedEventArgs args)
     {
-        if (suppressNetworkEvents)
+        if (suppressNetworkEvents || !isServer)
             return;
+        Debug.Log(" event received for objectId: " + args.objectId);
         RpcTutorialObjectDeleted(args.objectId);
+    }
+
+    public override void OnStopClient()
+    {
+        base.OnStopClient();
+        Unsubscribe();
+    }
+
+    public override void OnStopServer()
+    {
+        base.OnStopServer();
+        Unsubscribe();
+    }
+
+    private void OnDestroy()
+    {
+        Unsubscribe();
+
+        if (Instance == this)
+            Instance = null;
+    }
+
+    private void Unsubscribe()
+    {
+        if (tutorialObjectPresenter == null)
+            return;
+
+
+        tutorialObjectPresenter.RemoveListenerOnLockedChanged(OnTutorialObjectLockedChanged);
+        tutorialObjectPresenter.RemoveListenerOnGravityChanged(OnGravityChanged);
+        tutorialObjectPresenter.RemoveListenerOnPhaseThroughChanged(OnPhaseThroughChanged);
+        tutorialObjectPresenter.RemoveListenerOnHoldableChanged(OnHoldableChanged);
+        tutorialObjectPresenter.RemoveListenerOnDeleted(OnTutorialObjectDeleted);
     }
 }

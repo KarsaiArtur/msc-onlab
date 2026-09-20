@@ -37,6 +37,8 @@ public class TargetAreaService : ITargetAreaService
     public void RemoveTargetArea(string objectId)
     {
         var targetArea = _repository.GetItemById(objectId);
+        if (targetArea == null)
+            return;
         _repository.DeleteItemById(objectId);
         if (targetArea.isNew == false)
         {

@@ -9,7 +9,7 @@ public enum TutorialMode
 {
     Hub,
     Editor,
-    Playmode
+    Play
 }
 
 public class TutorialService : ITutorialService
@@ -24,6 +24,7 @@ public class TutorialService : ITutorialService
     private Repository<TargetAreaDto> _targetAreasRepository;
     private Repository<TargetAreaDto> _deletedTargetAreasRepository;
     private TutorialMode _currentMode;
+    
 
     public TutorialService
     (

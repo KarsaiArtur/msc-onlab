@@ -26,6 +26,11 @@ public class Repository<T> where T : IData
         items.RemoveAll(item => item.id == id);
     }
 
+    public void DeleteItemsByFilter(Func<T, bool> filter)
+    {
+        items.RemoveAll(item => filter(item));
+    }
+
     public void ClearItems()
     {
         items.Clear();

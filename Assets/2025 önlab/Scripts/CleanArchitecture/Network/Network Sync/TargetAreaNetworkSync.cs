@@ -8,8 +8,15 @@ public class TargetAreaNetworkSync : NetworkBehaviour
     TutorialObjectPresenter tutorialObjectPresenter;
     public static bool suppressNetworkEvents = false;
 
-    void Awake()
+    public override void OnStartClient()
     {
+        base.OnStartClient();
+        Instance = this;
+    }
+
+    public override void OnStartServer()
+    {
+        base.OnStartServer();
         Instance = this;
     }
 
@@ -108,16 +115,46 @@ public class TargetAreaNetworkSync : NetworkBehaviour
     //Event handlers
     void OnTargetAreaLockedChanged(LockedChangedEventArgs args)
     {
-        if (suppressNetworkEvents)
+        if (suppressNetworkEvents || !isServer)
             return;
+
 
         RpcTargetAreaLockedChanged(args.objectId, args.isLocked);
     }
 
     void OnTargetAreaDeleted(TargetAreaDeletedEventArgs args)
     {
-        if (suppressNetworkEvents)
+        if (suppressNetworkEvents || !isServer)
             return;
         RpcTargetAreaDeleted(args.objectId);
+    }
+
+    public override void OnStopClient()
+    {
+        base.OnStopClient();
+        Unsubscribe();
+    }
+
+    public override void OnStopServer()
+    {
+        base.OnStopServer();
+        Unsubscribe();
+    }
+
+    private void OnDestroy()
+    {
+        Unsubscribe();
+
+        if (Instance == this)
+            Instance = null;
+    }
+
+    private void Unsubscribe()
+    {
+        if (targetAreaPresenter == null)
+            return;
+
+        targetAreaPresenter.RemoveListenerOnLockedChanged(OnTargetAreaLockedChanged);
+        targetAreaPresenter.RemoveListenerOnDeleted(OnTargetAreaDeleted);
     }
 }

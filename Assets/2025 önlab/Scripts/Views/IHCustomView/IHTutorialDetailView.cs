@@ -215,7 +215,10 @@ public class IHTutorialDetailView : InfoHubView
 
     private void Exit()
     {
-        TutorialEditorManager.Instance.ExitTutorial();
+        tutorialTaskPresenter.ClearTutorialTasks();
+        ObjectManager.Instance.ClearAllObjects();
+        PartyLeaveManager.Leave();
+        //TutorialEditorManager.Instance.ExitTutorial();
     }
 
     private void SaveAndExit()
@@ -228,15 +231,14 @@ public class IHTutorialDetailView : InfoHubView
     {
         Save();
 
-        var manager = GameObject.FindWithTag("NetworkManager").GetComponent<NetworkManager>();
+        var manager = NetworkManager.singleton;
         manager.StartHost();
     }
 
     private void StartPlayMode()
     {
         Save();
-        var tutorialId = tutorialPresenter.GetSelectedTutorial();
-        TutorialPlayModeManager.Instance.StartTutorialPlayMode(tutorialId);
+        TutorialPlayModeManager.Instance.StartTutorialPlayMode();
     }
 
     public bool IsInTutorialEditor()

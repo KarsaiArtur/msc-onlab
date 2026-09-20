@@ -85,8 +85,12 @@ public class TutorialTaskPresenter : MonoBehaviour
 
     public void RemoveTutorialTask(string taskId)
     {
-        AppInit.Instance.TargetAreaPresenter.RemoveTargetAreasByTaskId(taskId);
         _removeTutorialTaskUsecase.RemoveTutorialTask(taskId);
+    }
+
+    public void RemoveTutorialTaskByObjectId(string objectId)
+    {
+        _removeTutorialTaskUsecase.RemoveTutorialTaskByObjectId(objectId);
     }
 
     public void MoveTutorialTask(string taskId, bool isUp)

@@ -66,7 +66,7 @@ public class TutorialNetworkSync : NetworkBehaviour
     //Event handlers
     void OnTutorialLoaded(TutorialLoadedEventArgs args)
     {
-        if (suppressNetworkEvents)
+        if (suppressNetworkEvents || !isServer)
             return;
         RpcTutorialLoaded(args.tutorial, args.tutorialObjects, args.targetAreas, args.tutorialTasks);
     }
@@ -87,8 +87,36 @@ public class TutorialNetworkSync : NetworkBehaviour
     //Event handlers
     void OnTutorialModeChanged(TutorialModeChangedEventArgs args)
     {
-        if (suppressNetworkEvents)
+        if (suppressNetworkEvents || !isServer)
             return;
         RpcTutorialModeChanged(args.tutorialMode);
+    }
+
+    public override void OnStopClient()
+    {
+        base.OnStopClient();
+        Unsubscribe();
+    }
+
+    public override void OnStopServer()
+    {
+        base.OnStopServer();
+        Unsubscribe();
+    }
+
+    private void OnDestroy()
+    {
+        Unsubscribe();
+
+        if (Instance == this) Instance = null;
+    }
+
+    private void Unsubscribe()
+    {
+        if (tutorialPresenter == null)
+            return;
+
+        tutorialPresenter.RemoveListenerOnTutorialLoaded(OnTutorialLoaded);
+        tutorialPresenter.RemoveListenerOnTutorialModeChanged(OnTutorialModeChanged);
     }
 }

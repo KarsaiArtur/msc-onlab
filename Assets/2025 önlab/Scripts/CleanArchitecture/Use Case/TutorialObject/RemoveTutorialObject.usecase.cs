@@ -11,14 +11,14 @@ public class RemoveTutorialObjectUsecase
 
     public void RemoveTutorialObject(string id)
     {
-        _service.RemoveTutorialObject(id);
-        OnDeletedChanged?.Invoke(new TutorialObjectDeletedEventArgs(id));
+        var tutorialObject = _service.RemoveTutorialObject(id);
+        OnDeletedChanged?.Invoke(new TutorialObjectDeletedEventArgs(id, tutorialObject.taskId));
     }
 
     public void ClearTutorialObjects()
     {
         _service.ClearTutorialObjects();
-        OnDeletedChanged?.Invoke(new TutorialObjectDeletedEventArgs(null));
+        OnDeletedChanged?.Invoke(new TutorialObjectDeletedEventArgs(null, null));
     }
     
     public void OnChange(Action<TutorialObjectDeletedEventArgs> listener)

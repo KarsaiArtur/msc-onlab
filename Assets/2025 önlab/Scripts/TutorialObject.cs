@@ -26,6 +26,13 @@ public class TutorialObject : InteractiveObject
             return AppInit.Instance.TutorialPresenter;
         }
     }
+    public TargetAreaPresenter TargetAreaPresenter
+    {
+        get
+        {
+            return AppInit.Instance.TargetAreaPresenter;
+        }
+    }
     public TutorialObjectNetworkSync TutorialObjectNetworkSync
     {
         get
@@ -65,7 +72,7 @@ public class TutorialObject : InteractiveObject
         TutorialObjectPresenter.AddListenerOnTargetAreaToggled(OnTargetAreaToggled);
         TutorialObjectPresenter.AddListenerOnTransformChanged(OnTransformChanged);
         TutorialTaskPresenter.AddListenerOnRemoved(OnTutorialTaskRemoved);
-        AppInit.Instance.TutorialTaskPresenter.AddListenerOnAdded(OnTaskAdded);
+        TutorialTaskPresenter.AddListenerOnAdded(OnTaskAdded);
 
         TutorialObjectPresenter.AddListenerOnObjectsCleared(OnDeleted);
     }
@@ -83,7 +90,7 @@ public class TutorialObject : InteractiveObject
         TutorialObjectPresenter.RemoveListenerOnTargetAreaToggled(OnTargetAreaToggled);
         TutorialObjectPresenter.RemoveListenerOnTransformChanged(OnTransformChanged);
         TutorialTaskPresenter.RemoveListenerOnRemoved(OnTutorialTaskRemoved);
-        AppInit.Instance.TutorialTaskPresenter.RemoveListenerOnAdded(OnTaskAdded);
+        TutorialTaskPresenter.RemoveListenerOnAdded(OnTaskAdded);
 
         TutorialObjectPresenter.RemoveListenerOnObjectsCleared(OnDeleted);
     }
@@ -106,8 +113,11 @@ public class TutorialObject : InteractiveObject
     {
         if (args.tutorialObjectId == id)
         {
-            TutorialObjectPresenter.SetTaskId("", id);
             var tutorialObjectData = TutorialObjectPresenter.GetTutorialObjectById(id);
+            if (tutorialObjectData == null)
+                return;
+                
+            TutorialObjectPresenter.SetTaskId("", id);
             EnableButtons(tutorialObjectData);
             toggleTargetAreasImage.color = Color.red;
         }
@@ -181,6 +191,9 @@ public class TutorialObject : InteractiveObject
     {
         if (args.objectId != id && args.objectId != null)
             return;
+        
+        
+        TutorialTaskPresenter.RemoveTutorialTaskByObjectId(id);  
 
         RemoveListeners();
 

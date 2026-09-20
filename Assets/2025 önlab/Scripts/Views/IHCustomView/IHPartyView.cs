@@ -45,6 +45,14 @@ public class IHPartyView : InfoHubView
         }
     }
 
+    public TutorialTaskPresenter tutoirialTaskPresenter 
+    {
+        get
+        {
+            return AppInit.Instance.TutorialTaskPresenter;
+        }
+    }
+
 
     void Awake()
     {
@@ -99,11 +107,21 @@ public class IHPartyView : InfoHubView
         startEditorButton.gameObject.SetActive(isLeader);
         startPlayModeButton.gameObject.SetActive(isLeader);
         partyCodeText.text = partyPresenter.GetPartyCode();
+
+        DisableButton(startPlayModeButton, tutoirialTaskPresenter.GetAllTutorialTasks().Count != 0);
+    }
+
+    private void DisableButton(Button button, bool enabled)
+    {
+        button.enabled = enabled;
+        var colors = button.colors;
+        colors.normalColor = enabled ? Color.white : new Color(0.7f, 0.7f, 0.7f);
+        button.colors = colors;
     }
 
     private void Join()
     {   
-        var manager = GameObject.FindWithTag("NetworkManager").GetComponent<NetworkManager>();
+        var manager = NetworkManager.singleton;
 
         var partyCode = codeInputField.text;
         var ip = PartyCodeUtility.Decode(partyCode);
@@ -117,15 +135,17 @@ public class IHPartyView : InfoHubView
 
     private void Leave()
     {
-        var player = NetworkClient.localPlayer.GetComponent<TestPlayer>();
+        //var player = NetworkClient.localPlayer.GetComponent<TestPlayer>();
 
-        player.CmdRemovePlayer(player.playerId);
+        //player.CmdRemovePlayer(player.playerId);
+        PartyLeaveManager.Leave();
     }
 
     private void Disband()
     {
-        var manager = GameObject.FindWithTag("NetworkManager").GetComponent<NetworkManager>();
-        manager.StopHost();
+        //var manager = GameObject.FindWithTag("NetworkManager").GetComponent<NetworkManager>();
+        //manager.StopHost();
+        PartyLeaveManager.Leave();
     }
 
     private void StartEditor()
@@ -135,8 +155,7 @@ public class IHPartyView : InfoHubView
 
     private void StartPartyPlayMode()
     {
-        var tutorialId = tutorialPresenter.GetSelectedTutorial();
-        TutorialPlayModeManager.Instance.StartTutorialPlayMode(tutorialId);
+        TutorialPlayModeManager.Instance.StartTutorialPlayMode();
     }
 
     public override void InitListeners(InfoHub infoHub)

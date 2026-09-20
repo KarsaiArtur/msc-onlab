@@ -42,6 +42,7 @@ public class TutorialEditorManager : NetworkBehaviour
     public void StartTutorialEditor()
     {
         SceneManager.sceneLoaded += OnTutorialEditorLoaded;
+        Debug.Log("OK");
         NetworkManager.singleton.ServerChangeScene("TutorialEditor");
     }
     
@@ -49,6 +50,7 @@ public class TutorialEditorManager : NetworkBehaviour
     {
         if (scene.name == "TutorialEditor")
         {
+            await WaitForMirrorReady();
             SceneManager.sceneLoaded -= OnTutorialEditorLoaded;
 
             /*SpawnPointManager.Instance.SetPositions(
@@ -56,10 +58,9 @@ public class TutorialEditorManager : NetworkBehaviour
                 loadedTutorial.spawnPosition
             );*/
 
-            await WaitForMirrorReady();
 
             var loadedTutorialId = Presenter.GetSelectedTutorial();
-            Presenter.SetTutorialMode(TutorialMode.Editor);
+            TutorialNetworkSync.ChangeTutorialMode(TutorialMode.Editor);
             TutorialNetworkSync.LoadTutorial(loadedTutorialId);
         }
     }
@@ -81,6 +82,7 @@ public class TutorialEditorManager : NetworkBehaviour
 
     public void ExitTutorial()
     {
+        Presenter.SetTutorialMode(TutorialMode.Hub);
         SceneManager.LoadScene("TutorialMakerHub");
         SpawnPointManager.Instance.SetPositions(Camera.main.transform.localPosition, new Vector3Data(Vector3.zero));
 

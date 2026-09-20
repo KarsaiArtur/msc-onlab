@@ -19,7 +19,6 @@ public class SelectInteractiveObjectUsecase
     public void SelectTutorialObject(string objectId)
     {
         var newValue = _service.SelectTutorialObject(objectId);
-
         OnSelectedChanged?.Invoke(newValue);
     }
     

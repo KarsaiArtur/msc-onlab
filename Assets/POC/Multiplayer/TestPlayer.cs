@@ -5,6 +5,7 @@ using UnityEngine.XR.Interaction.Toolkit.Interactors;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
 using System.Linq;
 using System.Threading.Tasks;
+using UnityEngine.SceneManagement;
 
 public class TestPlayer : NetworkBehaviour
 {
@@ -37,6 +38,14 @@ public class TestPlayer : NetworkBehaviour
         }
     }
 
+    public TutorialTaskPresenter tutorialTaskPresenter 
+    {
+        get
+        {
+            return AppInit.Instance.TutorialTaskPresenter;
+        }
+    }
+
     static Vector3 defaultSpawnPoint = Vector3.zero;
     static GameObject lobbyRig;
     [SyncVar]
@@ -46,7 +55,10 @@ public class TestPlayer : NetworkBehaviour
 
     void Awake()
     {
-        lobbyRig ??= GameObject.FindWithTag("LobbyRig");
+        if (lobbyRig == null)
+        {
+            lobbyRig = GameObject.FindWithTag("LobbyRig");
+        }
 
         transform.position = Vector3.zero;
 
@@ -185,17 +197,27 @@ public class TestPlayer : NetworkBehaviour
     {
         partyPresenter.AddPlayer(player);
     }
+    
 
     public override void OnStopClient()
     {
         base.OnStopClient();
+        /*Debug.Log("OnStopClient called for player: " + playerId);
 
         if (!isLocalPlayer)
             return;
 
+
         partyPresenter.DisbandParty();
 
-        if (lobbyRig != null)
+        AppInit.Instance.TutorialPresenter.SetTutorialMode(TutorialMode.Hub);
+
+        tutorialTaskPresenter.ClearTutorialTasks();
+        ObjectManager.Instance.ClearAllObjects();
+
+        SceneManager.sceneLoaded += OnReturnedToHub;
+        SceneManager.LoadScene("TutorialMakerHub");*/
+        /*if (lobbyRig != null)
         {
             lobbyRig.SetActive(true);
 
@@ -234,7 +256,7 @@ public class TestPlayer : NetworkBehaviour
                     (IXRSelectInteractable)leftGrabbed
                 );
             }
-        }
+        }*/
     }
 
     [Command]

@@ -11,7 +11,7 @@ public interface ITutorialObjectService
     bool GetTogglePhaseTrough(string objectId);
     void AddTutorialObject(TutorialObjectDto tutorialObjectData);
     void AddTutorialObjects(List<TutorialObjectDto> tutorialObjects);
-    void RemoveTutorialObject(string objectId);
+    TutorialObjectDto RemoveTutorialObject(string objectId);
     LockedChangedEventArgs ToggleLocked(string objectId);
     LockedChangedEventArgs SetLocked(string objectId, bool isLocked);
     bool GetLocked(string objectId);

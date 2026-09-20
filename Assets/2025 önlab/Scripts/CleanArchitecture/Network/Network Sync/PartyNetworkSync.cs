@@ -7,8 +7,15 @@ public class PartyNetworkSync : NetworkBehaviour
     PartyPresenter presenter;
     public static bool suppressNetworkEvents = false;
 
-    void Awake()
+    public override void OnStartClient()
     {
+        base.OnStartClient();
+        Instance = this;
+    }
+
+    public override void OnStartServer()
+    {
+        base.OnStartServer();
         Instance = this;
     }
 

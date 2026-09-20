@@ -312,7 +312,7 @@ public class ObjectManager : NetworkBehaviour
     public void ClearAllObjects()
     {
         tutorialObjectPresenter.ClearTutorialObjects();
-        targetAreaPresenter.ClearTargetAreas();
+        //targetAreaPresenter.ClearTargetAreas();
     }
 
     public List<IHTutorialObject> GetAllTutorialObjects()

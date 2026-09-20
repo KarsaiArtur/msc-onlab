@@ -18,6 +18,7 @@ public class TutorialPresenter : MonoBehaviour
     private SaveTutorialZipLocallyUsecase _saveTutorialZipLocallyUsecase;
     private DeleteTutorialLocallyUsecase _deleteTutorialLocallyUsecase;
     private TutorialModeUsecase _tutorialModeUsecase;
+    //private ClearTutorialUsecase _clearTutorialUsecase;
 
     public void SetUsecases
     (

@@ -23,6 +23,13 @@ public class TargetArea : InteractiveObject
             return AppInit.Instance.TutorialObjectPresenter;
         }
     }
+    public TutorialTaskPresenter TutorialTaskPresenter
+    {
+        get
+        {
+            return AppInit.Instance.TutorialTaskPresenter;
+        }
+    }
     public TutorialObjectNetworkSync TutorialObjectNetworkSync
     {
         get
@@ -61,6 +68,7 @@ public class TargetArea : InteractiveObject
         Presenter.AddListenerOnTargetAreasToggled(OnToggleCollider);
         Presenter.AddListenerOnTransformChanged(OnTransformChanged);
         Presenter.AddListenerOnTargetAreasCleared(OnDeleted);
+        TutorialTaskPresenter.AddListenerOnRemoved(OnTutorialTaskRemoved);
     }
 
     private void RemoveListeners()
@@ -73,6 +81,7 @@ public class TargetArea : InteractiveObject
         Presenter.RemoveListenerOnTargetAreasToggled(OnToggleCollider);
         Presenter.RemoveListenerOnTransformChanged(OnTransformChanged);
         Presenter.RemoveListenerOnTargetAreasCleared(OnDeleted);
+        TutorialTaskPresenter.RemoveListenerOnRemoved(OnTutorialTaskRemoved);
     }
 
     public override void Select()
@@ -85,6 +94,11 @@ public class TargetArea : InteractiveObject
     {
         base.Deselect();
         Presenter.SelectTargetArea(null);
+    }
+
+    public void OnTutorialTaskRemoved(TutorialTaskRemovedEventArgs args)
+    {
+        Presenter.RemoveTargetAreasByTaskId(args.taskId);
     }
 
     public override void SetTransform(Vector3 childScale)
@@ -176,7 +190,6 @@ public class TargetArea : InteractiveObject
     {
         base.Init();
         var targetAreaData = Presenter.GetTargetAreaById(id);
-
         toggleLockImage.color = targetAreaData.isLocked == true ? Color.green : Color.red;
 
         _renderer = GetComponentInChildren<Renderer>();

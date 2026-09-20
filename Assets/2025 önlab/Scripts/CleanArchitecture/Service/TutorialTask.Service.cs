@@ -47,6 +47,26 @@ public class TutorialTaskService : ITutorialTaskService
         return new TutorialTaskRemovedEventArgs(id, tutorialTask.objectId, firstTaskID, lastTaskID);
     }
 
+    public TutorialTaskRemovedEventArgs RemoveTutorialTaskByObjectId(string objectId)
+    {
+        var tutorialTask = _repository.GetItemsByFilter(item => item.objectId == objectId).FirstOrDefault();
+        if (tutorialTask == null)
+        {
+            return new TutorialTaskRemovedEventArgs(null, objectId, null, null);
+        }
+        _repository.DeleteItemById(tutorialTask.id);
+        if (tutorialTask.isNew == false)
+        {
+            _repositoryDeleted.AddItem(tutorialTask);
+        }
+
+        var tutorialTasks = _repository.GetItems();
+        string firstTaskID = tutorialTasks.Count > 0 ? tutorialTasks[0].id : null;
+        string lastTaskID = tutorialTasks.Count > 0 ? tutorialTasks[tutorialTasks.Count - 1].id : null;
+        return new TutorialTaskRemovedEventArgs(tutorialTask.id, tutorialTask.objectId, firstTaskID, lastTaskID);
+    }
+
+
     public TutorialTaskMovedEventArgs MoveTutorialTask(string id, bool isUp)
     {
         ///TODO with order attribute

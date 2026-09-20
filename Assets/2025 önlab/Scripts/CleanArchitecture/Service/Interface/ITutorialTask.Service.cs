@@ -5,6 +5,7 @@ public interface ITutorialTaskService
     TutorialTaskAddedEventArgs AddTutorialTask(TutorialTaskDto tutorialTaskData);
     List<TutorialTaskAddedEventArgs> AddTutorialTasks(List<TutorialTaskDto> tutorialTaskData);
     TutorialTaskRemovedEventArgs RemoveTutorialTask(string taskId);
+    TutorialTaskRemovedEventArgs RemoveTutorialTaskByObjectId(string objectId);
     TutorialTaskMovedEventArgs MoveTutorialTask(string id, bool isUp);
     List<TutorialTaskDto> GetAllTutorialTasks();
     TutorialTaskDto GetTutorialTaskById(string id);

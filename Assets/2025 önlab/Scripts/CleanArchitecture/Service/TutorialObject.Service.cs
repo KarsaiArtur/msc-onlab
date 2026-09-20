@@ -88,7 +88,7 @@ public class TutorialObjectService : ITutorialObjectService
         //_repository.AddItems(tutorialObjects);
     }
 
-    public void RemoveTutorialObject(string objectId)
+    public TutorialObjectDto RemoveTutorialObject(string objectId)
     {
         var tutorialObject = _repository.GetItemById(objectId);
         _repository.DeleteItemById(objectId);
@@ -96,6 +96,7 @@ public class TutorialObjectService : ITutorialObjectService
         {
             _repositoryDeleted.AddItem(tutorialObject);
         }
+        return tutorialObject;
     }
 
     public LockedChangedEventArgs ToggleLocked(string objectId)
@@ -204,6 +205,8 @@ public class TutorialObjectService : ITutorialObjectService
     {
         //var tutorialObject = _repository.GetItemsByFilter(item => item.isSelected).FirstOrDefault();
         var tutorialObject = _repository.GetItemById(objectId);
+        if (tutorialObject == null)
+            return;
         tutorialObject.taskId = taskId;
         tutorialObject.isEdited = true;
         _repository.UpdateItem(tutorialObject);

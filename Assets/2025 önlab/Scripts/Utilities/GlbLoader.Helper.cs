@@ -6,10 +6,10 @@ using UnityEngine;
 
 public class GlbLoaderHelper
 {
-    static GltfImport gltf = new();
 
     async static public Task<GameObject> LoadCustomObject(byte[] glbData)
     {
+        GltfImport gltf = new();
         await gltf.Load(glbData);
 
         GameObject customObject = new GameObject("Model");

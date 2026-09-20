@@ -10,7 +10,6 @@ using UnityEngine.SceneManagement;
 
 public class TutorialPlayModeManager : MonoBehaviour
 {
-    private string loadedTutorialId = null;
     static private TutorialPlayModeManager instance;
     static public TutorialPlayModeManager Instance
     {
@@ -47,8 +46,21 @@ public class TutorialPlayModeManager : MonoBehaviour
             return TutorialNetworkSync.Instance;
         }
     }
+    public TutorialObjectNetworkSync TutorialTaskNetworkSync
+    {
+        get
+        {
+            return TutorialObjectNetworkSync.Instance;
+        }
+    }
 
-    public bool IsInTutorialPlayMode => loadedTutorialId != null;
+    public bool IsInTutorialPlayMode
+    {
+        get
+        {
+            return Presenter.GetTutorialMode() == TutorialMode.Play;
+        }
+    }
     
     void Start()
     {
@@ -91,12 +103,13 @@ public class TutorialPlayModeManager : MonoBehaviour
         TutorialTaskPresenter.SetActiveTask();
     }
 
-    public async void StartTutorialPlayMode(string tutorial)
+    public async void StartTutorialPlayMode()
     {
-        ExitTutorial();
-        //var manager = GameObject.FindWithTag("NetworkManager").GetComponent<NetworkManager>();
-        //manager.StartClient();
-        SetLoadedTutorial(tutorial);
+        //TutorialTaskPresenter.ClearTutorialTasks();
+        ObjectManager.Instance.ClearAllObjects();
+
+        //TODOARTUR: IDE EGY RESET TUTORIAL FÜGGVÉNY, AMIRE FELIRATKOZIK EZ ÉS UTÁNA INDÍTJA EL A SCENE-T
+        await Task.Delay(10000);
 
         SceneManager.sceneLoaded += OnTutorialPlayModeLoaded;
         NetworkManager.singleton.ServerChangeScene("TutorialPlayMode");
@@ -111,7 +124,9 @@ public class TutorialPlayModeManager : MonoBehaviour
 
             //todo: SpawnPointManager.Instance.SetPositions(Camera.main.transform.localPosition, loadedTutorial.spawnPosition);
 
+            var loadedTutorialId = Presenter.GetSelectedTutorial();
             TutorialNetworkSync.LoadTutorial(loadedTutorialId);
+            TutorialNetworkSync.ChangeTutorialMode(TutorialMode.Play);
             TutorialTaskPresenter.SetActiveTask();
             //Presenter.LoadTutorial(loadedTutorial.id);
         }
@@ -133,13 +148,12 @@ public class TutorialPlayModeManager : MonoBehaviour
         await Task.Yield();
     }
 
-    public void SetLoadedTutorial(string tutorialId)
-    {
-        loadedTutorialId = tutorialId;
-    }
-
     public void ExitTutorial()
     {
+        Presenter.SetTutorialMode(TutorialMode.Hub);
+        SceneManager.LoadScene("TutorialMakerHub");
+        SpawnPointManager.Instance.SetPositions(Camera.main.transform.localPosition, new Vector3Data(Vector3.zero));
+
         TutorialTaskPresenter.ClearTutorialTasks();
         ObjectManager.Instance.ClearAllObjects();
     }

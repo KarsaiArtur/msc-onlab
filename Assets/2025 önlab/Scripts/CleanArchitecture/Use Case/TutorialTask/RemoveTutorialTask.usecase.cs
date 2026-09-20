@@ -15,6 +15,12 @@ public class RemoveTutorialTaskUsecase
         OnDeletedChanged?.Invoke(newValue);
     }
 
+    public void RemoveTutorialTaskByObjectId(string objectId)
+    {
+        var newValue = _service.RemoveTutorialTaskByObjectId(objectId);
+        OnDeletedChanged?.Invoke(newValue);
+    }
+
     public void ClearTutorialTasks()
     {
         _service.ClearTutorialTasks();

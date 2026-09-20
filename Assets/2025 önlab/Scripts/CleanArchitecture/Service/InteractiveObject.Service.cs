@@ -38,9 +38,9 @@ public class InteractiveObjectService : IInteractiveObjectService
         var index = _tutorialObjectRepository.GetIndexByFilter(item => item.id == objectId);
 
 
-        return new SelectedChangedEventArgs(objectId, index);
+        return new SelectedChangedEventArgs(objectId, index, false);
     }
-
+ 
     public SelectedChangedEventArgs SelectTargetArea(string objectId)
     {
         var isObjectIdNull = string.IsNullOrEmpty(objectId);
@@ -61,6 +61,6 @@ public class InteractiveObjectService : IInteractiveObjectService
             }
             return item;
         });
-        return new SelectedChangedEventArgs(objectId, -1);
+        return new SelectedChangedEventArgs(objectId, -1, true);
     }
 }

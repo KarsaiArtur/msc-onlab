@@ -24,7 +24,7 @@ public class TargetAreaDto: IData
 
     public TargetAreaDto() {}
 
-    public TargetAreaDto(string id, string tutorialId, Vector3 position, Vector3 rotation, Vector3 scale, Vector3 childScale, string taskId, string tagName, bool isLocked, bool isSelected, bool isEdited = false, bool isNew = false)
+    public TargetAreaDto(string id, string tutorialId, Vector3 position, Vector3 rotation, Vector3 scale, Vector3 childScale, string taskId, string tagName, bool isLocked, bool isSelected, bool isEdited = false, bool isNew = false, DetectMode detectMode = DetectMode.DETECT_OBJECTS)
     {
         this.id = id;
         this.tutorialId = tutorialId;
@@ -38,6 +38,7 @@ public class TargetAreaDto: IData
         this.isSelected = isSelected;
         this.isEdited = isEdited;
         this.isNew = isNew;
+        this.detectMode = detectMode;
     }
 
     public TargetAreaData ToData()

@@ -216,7 +216,6 @@ public class AppInit : MonoBehaviour
             newIsAuthenticatedUsecase,
             newLogoutUsecase
         );
-        //PlayerPresenter.AutoLogin();
         GameObject friendsPresenterObj = new GameObject("FriendsPresenter");
         FriendsPresenter = friendsPresenterObj.AddComponent<FriendsPresenter>();
         FriendsPresenter.SetUsecases
@@ -236,5 +235,6 @@ public class AppInit : MonoBehaviour
             newListCustomObjectsUsecase,
             newLoadGlbUseCase
         );
+        //PlayerPresenter.AutoLogin();
     }
 }

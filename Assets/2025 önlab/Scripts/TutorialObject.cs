@@ -51,7 +51,6 @@ public class TutorialObject : InteractiveObject
     void Start()
     {
         base.Start();
-        
         Initialize();
     }
 
@@ -173,7 +172,6 @@ public class TutorialObject : InteractiveObject
     public override void DeleteObject()
     {
         base.DeleteObject();
-
         TutorialObjectNetworkSync.CmdDeleteTutorialObject(id);
 
         //TutorialObjectPresenter.RemoveTutorialObject(id);

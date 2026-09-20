@@ -88,8 +88,6 @@ public class TutorialTaskService : ITutorialTaskService
     public GetTutorialTaskAndIndexDto GetTutorialTaskAndIndex(string id)
     {
         var activeTask = _repository.GetItemById(id);
-        Debug.Log("GetTutorialTaskAndIndex id : " + id);
-        Debug.Log("GetTutorialTaskAndIndex  activeTask: " + activeTask.title + ", isActive: " + activeTask.isActive + ", isCompleted: " + activeTask.isCompleted);
 
         return new GetTutorialTaskAndIndexDto
         (
@@ -145,9 +143,12 @@ public class TutorialTaskService : ITutorialTaskService
     public TaskCompletionChangedEventArgs CheckTaskCompletion(int objectsInside)
     {
         var task = _repository.GetItems().FirstOrDefault(item => item.isActive);
+        if (task == null)
+        {
+            return new TaskCompletionChangedEventArgs(false);
+        }
 
         int currentnumber = objectsInside;
-        
         if (task.objectDetectMode == ObjectDetectMode.TAKE_AWAY_OBJECTS && task.detectMode == DetectMode.DETECT_OBJECTS)
         {
             currentnumber = task.startingObjectsInside - objectsInside;
@@ -155,6 +156,13 @@ public class TutorialTaskService : ITutorialTaskService
         
         var previousCompletionStatus = task.isCompleted;
         var newCompletionStatus = currentnumber == task.targetNumber;
+
+        //ideiglenes
+        if (task.objectDetectMode == ObjectDetectMode.PUT_IN_OBJECTS && task.detectMode == DetectMode.DETECT_PLAYERS)
+        {
+            newCompletionStatus = currentnumber == 1;
+        }
+
         var hasCompletionStatusChanged = previousCompletionStatus != newCompletionStatus;
         if (hasCompletionStatusChanged)
         {

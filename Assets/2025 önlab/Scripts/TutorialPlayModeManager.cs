@@ -71,7 +71,10 @@ public class TutorialPlayModeManager : MonoBehaviour
 
     public void OnObjectsInsideChanged(ObjectsInsideChangedEventArgs args)
     {
-        TutorialTaskPresenter.CheckTaskCompletion(args.objectsInside);
+        if (args.activeChanged)
+        {
+            TutorialTaskPresenter.CheckTaskCompletion(args.objectsInside);
+        }
     }
 
     public void OnActiveTaskChanged(ActiveTaskChangedEventArgs args)
@@ -79,6 +82,7 @@ public class TutorialPlayModeManager : MonoBehaviour
         if (args.taskId != null)
         {
             TargetAreaPresenter.SetActiveTargetAreas(args.taskId, args.detectMode);
+            TargetAreaPresenter.ChangeObjectsInside("init", 0, null, null);
         }
     }
 

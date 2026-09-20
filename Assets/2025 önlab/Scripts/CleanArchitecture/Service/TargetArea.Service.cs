@@ -85,6 +85,17 @@ public class TargetAreaService : ITargetAreaService
 
     public ObjectsInsideChangedEventArgs ChangeObjectsInside(string objectId, int number, string objectTag, TutorialObjectDto tutorialObjectData)
     {
+        if (objectId == "init")
+        {
+            var targetAreas = _repository.GetItemsByFilter(item => item.isActive).ToList();
+            int allObjectsInsideInit = 0;
+            foreach (var item in targetAreas)
+            {
+                allObjectsInsideInit += item.objectsInside;
+            }
+            return new ObjectsInsideChangedEventArgs(null, allObjectsInsideInit, true);
+        }
+
         var targetArea = _repository.GetItemById(objectId);
         bool activeChanged = false;
 

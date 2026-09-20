@@ -16,7 +16,7 @@ public class IHTask : IHViewElement
     public int targetNumber { get; set; } = 0;
     public DetectMode detectMode { get; set; } = DetectMode.DETECT_OBJECTS;
     public ObjectDetectMode objectDetectMode { get; set; } = ObjectDetectMode.PUT_IN_OBJECTS;
-    //public bool isBranching { get; set; } = false;
+    // > 1 elágazó
     //public List<string> nextTaskIds { get; set; } = new List<string>();
 
     public TutorialTaskDto ToData()

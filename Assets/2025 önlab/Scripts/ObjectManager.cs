@@ -193,7 +193,10 @@ public class ObjectManager : NetworkBehaviour
         NetworkServer.Spawn(targetArea.gameObject);
 
         if (tutorialTasks != null)
+        {
             objData.tagName = tutorialTasks.Find(t => t.id == objData.taskId)?.tagName;
+            objData.detectMode = tutorialTasks.Find(t => t.id == objData.taskId)?.detectMode ?? DetectMode.DETECT_OBJECTS;
+        }
 
         //targetAreaPresenter.AddTargetArea(objData);
         if (objData.childScale.ToVector3() != Vector3.zero)
@@ -212,6 +215,7 @@ public class ObjectManager : NetworkBehaviour
             objData.childScale.ToVector3(),
             objData.taskId,
             objData.tagName,
+            objData.detectMode,
             objData.isLocked,
             objData.isSelected,
             objData.isEdited,
@@ -273,6 +277,7 @@ public class ObjectManager : NetworkBehaviour
         Vector3 childScale,
         string taskId,
         string tagName,
+        DetectMode detectMode,
         bool isLocked,
         bool isSelected,
         bool isEdited,
@@ -295,7 +300,8 @@ public class ObjectManager : NetworkBehaviour
             isLocked,
             isSelected,
             isEdited,
-            isNew
+            isNew,
+            detectMode
         );
 
         targetAreaPresenter.AddTargetArea(dto);

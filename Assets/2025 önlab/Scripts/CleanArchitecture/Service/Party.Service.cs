@@ -18,6 +18,7 @@ public class PartyService : IPartyService
     {
         _partyLeaderId = playerData.id;
         _partyCode = PartyCodeUtility.Encode(Variables.PublicId);
+        Debug.Log($"New party created with code: {_partyCode}");
         _startedTutorialId = startedTutorialId;
         _partyMembersRepository.AddItem(playerData);
     }

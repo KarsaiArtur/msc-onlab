@@ -8,6 +8,12 @@ public abstract class InteractiveObject : NetworkBehaviour
 {
     public void OnSelectedChanged(SelectedChangedEventArgs args)
     {
+        if (isGizmoEnabled)
+        {
+            isGizmoEnabled = false;
+            var childScale = SetScale();
+            SetTransform(childScale);
+        }
         var isObjectSelected = args.objectId == id;
         ui.SetActive(isObjectSelected);
         /*foreach (var renderer in renderers)
@@ -52,6 +58,7 @@ public abstract class InteractiveObject : NetworkBehaviour
     protected Vector3 rotationEuler = Vector3.zero;
     [SerializeField] public GameObject childGameObject;
     Vector3 startScale;
+    bool isGizmoEnabled = false;
     //BoxCollider boxCollider;
 
     protected void Start()
@@ -118,6 +125,7 @@ public abstract class InteractiveObject : NetworkBehaviour
     public virtual void Select()
     {
     }
+
     public virtual void Deselect()
     {
         SetTransform(childGameObject.transform.localScale);
@@ -179,7 +187,7 @@ public abstract class InteractiveObject : NetworkBehaviour
         //transform.localScale = startScale;
     }
 
-    public virtual void ToggleTransformGizmo()
+    Vector3 SetScale()
     {
         //Debug.Log("11111111startScale: " + startScale + " transform.localScale: " + transform.localScale + " gameObject: " + childGameObject.transform.localScale);
         //GameObject.FindGameObjectWithTag("SelectTransformGizmo").GetComponent<SelectTransformGizmo>().EnableRuntimeTransformGameObj(this.gameObject);
@@ -193,6 +201,13 @@ public abstract class InteractiveObject : NetworkBehaviour
         //Debug.Log("22222222222startScale: " + startScale + " transform.localScale: " + transform.localScale + " gameObject: " + childGameObject.transform.localScale + " childScale: " + childScale);
         transform.localScale = startScale;
         //Debug.Log("333333333startScale: " + startScale + " transform.localScale: " + transform.localScale + " gameObject: " + childGameObject.transform.localScale + " childScale: " + childScale);
+        return childScale;
+    }
+
+    public virtual void ToggleTransformGizmo()
+    {
+        isGizmoEnabled = !isGizmoEnabled;
+        var childScale = SetScale();
         SetTransform(childScale);
     }
 }

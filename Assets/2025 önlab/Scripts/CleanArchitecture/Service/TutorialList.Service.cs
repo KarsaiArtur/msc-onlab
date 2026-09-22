@@ -7,7 +7,7 @@ public class TutorialListService : ITutorialListService
     private readonly IHttpClientService _httpService;
     private Repository<TutorialDto> _tutorialLocalRepository;
     private Repository<TutorialDto> _tutorialUploadedRepository;
-    private string selectedTutorial;
+    private TutorialDto selectedTutorial;
 
     public TutorialListService
     (
@@ -39,12 +39,12 @@ public class TutorialListService : ITutorialListService
         return _tutorialUploadedRepository.GetItems();
     }
 
-    public void SetSelectedTutorial(string tutorialId)
+    public void SetSelectedTutorial(TutorialDto tutorial)
     {
-        selectedTutorial = tutorialId;
+        selectedTutorial = tutorial;
     }
 
-    public string GetSelectedTutorial()
+    public TutorialDto GetSelectedTutorial()
     {
         return selectedTutorial;
     }

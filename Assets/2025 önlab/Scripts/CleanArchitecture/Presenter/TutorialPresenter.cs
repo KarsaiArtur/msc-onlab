@@ -87,12 +87,12 @@ public class TutorialPresenter : MonoBehaviour
         _deleteTutorialLocallyUsecase.DeleteTutorialLocally(tutorialId);
     }
 
-    public void SetSelectedTutorial(string tutorialId)
+    public void SetSelectedTutorial(TutorialDto tutorial)
     {
-        _getTutorialTaskUsecase.SetSelectedTutorial(tutorialId);
+        _getTutorialTaskUsecase.SetSelectedTutorial(tutorial);
     }
 
-    public string GetSelectedTutorial()
+    public TutorialDto GetSelectedTutorial()
     {
         return _getTutorialTaskUsecase.GetSelectedTutorial();
     }

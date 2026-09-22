@@ -8,7 +8,7 @@ using UnityEngine.UI;
 
 public abstract class InfoHubView : MonoBehaviour
 {
-    [SerializeField] Sprite buttonIcon;
+    [SerializeField] public Sprite buttonIcon;
     [SerializeField] public string buttonName;
 
     public abstract void BuildView(List<IHViewElement> elements);

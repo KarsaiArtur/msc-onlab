@@ -160,7 +160,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 470, y: -50}
+  m_AnchoredPosition: {x: 540, y: -50}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &156012142121937963
@@ -292,8 +292,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 32.8, y: 18.7}
-  m_SizeDelta: {x: 650, y: 550}
+  m_AnchoredPosition: {x: 67.8, y: 18.7}
+  m_SizeDelta: {x: 720, y: 550}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6981525459403343987
 CanvasRenderer:
@@ -661,6 +661,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   background: {fileID: 8892610922392810643}
   viewInstance: {fileID: 0}
+  xRGrabInteractable: {fileID: 0}
   viewHandler: {fileID: 6549604321845167629}
 --- !u!65 &4880820044638530706
 BoxCollider:
@@ -731,6 +732,7 @@ MonoBehaviour:
   background: {fileID: 8892610922392810643}
   defaultView: {fileID: 5566471632630182735, guid: 6dcb0219a5afe1b42880b0bb6f83fcf5,
     type: 3}
+  authenticationView: {fileID: 0}
 --- !u!1 &9205464738211315599
 GameObject:
   m_ObjectHideFlags: 0

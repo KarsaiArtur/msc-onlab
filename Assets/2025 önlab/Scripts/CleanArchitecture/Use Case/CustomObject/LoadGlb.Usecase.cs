@@ -8,7 +8,7 @@ public class LoadGlbUseCase
         _service = service;
     }
 
-    public async Task<byte[]> ListCustomObjects(string customObjectId)
+    public async Task<byte[]> LoadGlb(string customObjectId)
     {
         return await _service.LoadGlb(customObjectId);
     }

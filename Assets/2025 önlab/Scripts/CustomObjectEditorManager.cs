@@ -66,7 +66,7 @@ public class CustomObjectEditorManager : MonoBehaviour
     public async Task EditCustomObjectScale()
     {
         var scale = spawnedCustomObject.transform.localScale;
-        var editScale = new Scale{ x = scale.x, y = scale.y, z = scale.z };
+        var editScale = new Vector3Data{ x = scale.x, y = scale.y, z = scale.z };
 
         await customObjectPresenter.EditCustomObjectScale(currentCustomObject.id, editScale);
 

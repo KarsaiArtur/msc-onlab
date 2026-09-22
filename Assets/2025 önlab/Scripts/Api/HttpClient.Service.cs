@@ -68,9 +68,52 @@ public class HttpClientService : IHttpClientService
         return metadata;
     }
 
+    public async Task<IHCustomObject> GetCustomObjectData(string customObjectId)
+    {
+        byte[] zipData = await _apiService.GetBytes($"/model/custom-object/{customObjectId}");
+
+        IHCustomObject metadata = null;
+        Texture2D preview = null;
+
+        using (MemoryStream ms = new MemoryStream(zipData))
+        using (ZipArchive archive = new ZipArchive(ms))
+        {
+            foreach (ZipArchiveEntry entry in archive.Entries)
+            {
+                if (entry.FullName == "metadata.json")
+                {
+                    using var stream = entry.Open();
+                    using var reader = new StreamReader(stream);
+
+                    string json = reader.ReadToEnd();
+                    metadata = JsonUtility.FromJson<IHCustomObject>(json);
+                }
+                else
+                {
+                    using var stream = entry.Open();
+                    using var mem = new MemoryStream();
+                    stream.CopyTo(mem);
+
+                    preview = new Texture2D(2, 2);
+                    preview.LoadImage(mem.ToArray());
+                }
+            }
+        }
+
+        if (metadata != null && preview != null)
+        {
+            metadata.imageSprite = Sprite.Create(
+                preview,
+                new Rect(0, 0, preview.width, preview.height),
+                new Vector2(0.5f, 0.5f));
+        }
+
+        return metadata;
+    }
+
     public Task<byte[]> LoadGlb(string customObjectId) => _apiService.GetBytes($"/model/get-glb/{customObjectId}");
 
-    public Task<IHCustomObject> EditScale(string customObjectId, Scale editScale) => _apiService.Post<IHCustomObject>($"/model/edit-scale/{customObjectId}", editScale);
+    public Task<IHCustomObject> EditScale(string customObjectId, Vector3Data editScale) => _apiService.Post<IHCustomObject>($"/model/edit-scale/{customObjectId}", editScale);
 
     public Task UploadTutorialZip(byte[] zipBytes)
         => _apiService.PostMultipart<object>(

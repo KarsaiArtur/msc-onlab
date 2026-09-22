@@ -105,11 +105,7 @@ public class TutorialPlayModeManager : MonoBehaviour
 
     public async void StartTutorialPlayMode()
     {
-        //TutorialTaskPresenter.ClearTutorialTasks();
         ObjectManager.Instance.ClearAllObjects();
-
-        //TODOARTUR: IDE EGY RESET TUTORIAL FÜGGVÉNY, AMIRE FELIRATKOZIK EZ ÉS UTÁNA INDÍTJA EL A SCENE-T
-        await Task.Delay(10000);
 
         SceneManager.sceneLoaded += OnTutorialPlayModeLoaded;
         NetworkManager.singleton.ServerChangeScene("TutorialPlayMode");
@@ -124,8 +120,8 @@ public class TutorialPlayModeManager : MonoBehaviour
 
             //todo: SpawnPointManager.Instance.SetPositions(Camera.main.transform.localPosition, loadedTutorial.spawnPosition);
 
-            var loadedTutorialId = Presenter.GetSelectedTutorial();
-            TutorialNetworkSync.LoadTutorial(loadedTutorialId);
+            var selectedTutorial = Presenter.GetSelectedTutorial();
+            TutorialNetworkSync.LoadTutorial(selectedTutorial.id);
             TutorialNetworkSync.ChangeTutorialMode(TutorialMode.Play);
             TutorialTaskPresenter.SetActiveTask();
             //Presenter.LoadTutorial(loadedTutorial.id);

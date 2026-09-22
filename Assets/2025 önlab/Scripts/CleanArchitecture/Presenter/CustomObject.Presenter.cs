@@ -11,22 +11,30 @@ public class CustomObjectPresenter : MonoBehaviour
     }
 
     private EditCustomObjectScaleUsecase _editCustomObjectScaleUsecase;
+    private GetCustomObjectDataUsecase _getCustomObjectDataUsecase;
     private ListCustomObjectsUsecase _listCustomObjectsUsecase;
     private LoadGlbUseCase _loadGlbUseCase;
     public void SetUsecases(
         EditCustomObjectScaleUsecase editCustomObjectScaleUsecase,
+        GetCustomObjectDataUsecase getCustomObjectDataUsecase,
         ListCustomObjectsUsecase listCustomObjectsUsecase,
         LoadGlbUseCase loadGlbUseCase
     )
     {
         _editCustomObjectScaleUsecase = editCustomObjectScaleUsecase;
+        _getCustomObjectDataUsecase = getCustomObjectDataUsecase;
         _listCustomObjectsUsecase = listCustomObjectsUsecase;
         _loadGlbUseCase = loadGlbUseCase;
     }
 
-    public async Task EditCustomObjectScale(string customObjectId, Scale scale)
+    public async Task EditCustomObjectScale(string customObjectId, Vector3Data scale)
     {
         await _editCustomObjectScaleUsecase.EditCustomObjectScale(customObjectId, scale);
+    }
+
+    public async Task<IHCustomObject> GetCustomObjectData(string customObjectId)
+    {
+        return await _getCustomObjectDataUsecase.GetCustomObjectData(customObjectId);
     }
 
     public async Task<List<IHCustomObject>> ListCustomObjects()
@@ -36,7 +44,7 @@ public class CustomObjectPresenter : MonoBehaviour
 
     public async Task<byte[]> LoadGlb(string customObjectId)
     {
-        return await _loadGlbUseCase.ListCustomObjects(customObjectId);
+        return await _loadGlbUseCase.LoadGlb(customObjectId);
     }
 
     //Add Listeners

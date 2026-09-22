@@ -11,12 +11,18 @@ public class IHTutorialPlayModeView : InfoHubView
     [SerializeField] TextMeshProUGUI tasksCountText;
     [SerializeField] TextMeshProUGUI lastModifiedText;
     [SerializeField] Button exitButton;
-    private IHTutorial selectedTutorial;
     public TutorialPresenter tutorialPresenter 
     {
         get
         {
             return AppInit.Instance.TutorialPresenter;
+        }
+    }
+    public TutorialTaskPresenter tutorialTaskPresenter 
+    {
+        get
+        {
+            return AppInit.Instance.TutorialTaskPresenter;
         }
     }
 
@@ -27,12 +33,12 @@ public class IHTutorialPlayModeView : InfoHubView
 
     public override void BuildView(List<IHViewElement> elements)
     {
-        //selectedTutorial = TutorialPlayModeManager.Instance.currentTutorial;
-        selectedTutorial = IHTutorial.FromData(tutorialPresenter.GetTutorial());
+        var selectedTutorial = tutorialPresenter.GetTutorial();
+        var tutorialTasks = tutorialTaskPresenter.GetAllTutorialTasks();
 
         titleText.text = selectedTutorial.title;
         descriptionText.text = selectedTutorial.description;
-        tasksCountText.text = selectedTutorial.tasks.Count.ToString();
+        tasksCountText.text = tutorialTasks.Count.ToString();
         lastModifiedText.text = selectedTutorial.lastModifiedAt.ToString("yyyy.MM.dd. HH:mm");
     }
 

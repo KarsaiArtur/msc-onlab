@@ -9,16 +9,18 @@ public class TutorialDto : IData
     public string description;
     public DateTime lastModifiedAt;
     public Vector3Data spawnPosition;
+    public bool isPlayable;
 
     public TutorialDto() {}
 
-    public TutorialDto(string title, string description, string _id, DateTime lastModifiedAt, Vector3Data spawnPosition)
+    public TutorialDto(string title, string description, string _id, DateTime lastModifiedAt, Vector3Data spawnPosition, bool isPlayable)
     {
         this.title = title;
         this.description = description;
         this.id = _id;
         this.lastModifiedAt = lastModifiedAt;
         this.spawnPosition = spawnPosition;
+        this.isPlayable = isPlayable;
     }
 
     public static TutorialDto FromData(TutorialData data)
@@ -29,7 +31,8 @@ public class TutorialDto : IData
             data.description,
             data._id,
             data.lastModifiedAt,
-            data.spawnPosition
+            data.spawnPosition,
+            data.isPlayable
         );
     }
     
@@ -41,7 +44,21 @@ public class TutorialDto : IData
             description,
             id,
             lastModifiedAt,
-            spawnPosition
+            spawnPosition,
+            isPlayable
+        );
+    }
+
+    public static TutorialDto FromView(IHTutorial data)
+    {
+        return new TutorialDto
+        (
+            data.title,
+            data.description,
+            data.id,
+            data.lastModifiedAt,
+            data.spawnPosition,
+            data.isPlayable
         );
     }
 }

@@ -1,6 +1,7 @@
 using Mirror;
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class TargetArea : InteractiveObject
@@ -152,32 +153,100 @@ public class TargetArea : InteractiveObject
         _collider.isTrigger = !active;
     }
     
-    void OnTriggerEnter(Collider other)
+    private readonly HashSet<Collider> fullyInside = new();
+    private readonly Dictionary<Collider, float> nextCheckTime = new();
+    [SerializeField] private float checkInterval = 0.5f;
+    [SerializeField, Range(0.1f, 1f)] private float vertexSampleRatio = 0.8f;
+    private void OnTriggerStay(Collider other)
     {
-        //var tutorialObject = other.GetComponent<TutorialObject>();
-        var tutorialObject = other.GetComponentInParent<TutorialObject>();
-        if (tutorialObject != null)
+        if (Time.time < nextCheckTime.GetValueOrDefault(other, 0f))
+            return;
+
+        nextCheckTime[other] = Time.time + checkInterval;
+
+        bool isFullyInside = IsColliderFullyInside(_collider, other);
+
+        if (isFullyInside && !fullyInside.Contains(other))
         {
-            Presenter.ChangeObjectsInside(id, 1, tutorialObject.tag, tutorialObjectPresenter.GetTutorialObjectById(tutorialObject.id));
+            fullyInside.Add(other);
+
+            var tutorialObject = other.GetComponentInParent<TutorialObject>();
+            if (tutorialObject != null)
+            {
+                Presenter.ChangeObjectsInside(id, 1, tutorialObject.tag,
+                    tutorialObjectPresenter.GetTutorialObjectById(tutorialObject.id));
+            }
+            else
+            {
+                Presenter.ChangeObjectsInside(id, 1, other.tag, null);
+            }
         }
-        else
+        else if (!isFullyInside && fullyInside.Contains(other))
         {
-            Presenter.ChangeObjectsInside(id, 1, other.tag, tutorialObjectPresenter.GetTutorialObjectById(tutorialObject?.id));
+            fullyInside.Remove(other);
+
+            var tutorialObject = other.GetComponentInParent<TutorialObject>();
+            if (tutorialObject != null)
+            {
+                Presenter.ChangeObjectsInside(id, -1, tutorialObject.tag,
+                    tutorialObjectPresenter.GetTutorialObjectById(tutorialObject.id));
+            }
+            else
+            {
+                Presenter.ChangeObjectsInside(id, -1, other.tag, null);
+            }
         }
     }
 
     private void OnTriggerExit(Collider other)
     {
-        //var tutorialObject = other.GetComponent<TutorialObject>();
+        nextCheckTime.Remove(other);
+
+        if (!fullyInside.Remove(other))
+            return;
+
         var tutorialObject = other.GetComponentInParent<TutorialObject>();
         if (tutorialObject != null)
         {
-            Presenter.ChangeObjectsInside(id, -1, tutorialObject.tag, tutorialObjectPresenter.GetTutorialObjectById(tutorialObject.id));
+            Presenter.ChangeObjectsInside(id, -1, tutorialObject.tag,
+                tutorialObjectPresenter.GetTutorialObjectById(tutorialObject.id));
         }
         else
         {
-            Presenter.ChangeObjectsInside(id, -1, other.tag, tutorialObjectPresenter.GetTutorialObjectById(tutorialObject?.id));
+            Presenter.ChangeObjectsInside(id, -1, other.tag, null);
         }
+    }
+
+    private bool IsColliderFullyInside(BoxCollider outer, Collider inner, float tolerance = 0.001f)
+    {
+        if (inner is MeshCollider meshCollider && meshCollider.sharedMesh != null)
+        {
+            var vertices = meshCollider.sharedMesh.vertices;
+
+            int sampleCount = Mathf.Max(1, Mathf.CeilToInt(vertices.Length * vertexSampleRatio));
+            int step = Mathf.Max(1, vertices.Length / sampleCount);
+
+            int checkedVertices = 0;
+            int insideVertices = 0;
+
+            for (int i = 0; i < vertices.Length; i += step)
+            {
+                checkedVertices++;
+
+                Vector3 worldPoint = meshCollider.transform.TransformPoint(vertices[i]);
+                Vector3 closest = outer.ClosestPoint(worldPoint);
+
+                if ((closest - worldPoint).sqrMagnitude <= tolerance * tolerance)
+                    insideVertices++;
+            }
+
+            return insideVertices >= checkedVertices * 0.8f;
+        }
+
+        Bounds bounds = inner.bounds;
+
+        return outer.ClosestPoint(bounds.min) == bounds.min &&
+            outer.ClosestPoint(bounds.max) == bounds.max;
     }
 
     public override void ToggleTransformGizmo()

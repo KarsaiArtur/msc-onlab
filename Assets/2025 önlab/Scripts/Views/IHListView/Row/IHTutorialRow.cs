@@ -6,13 +6,13 @@ using UnityEngine;
 using UnityEngine.Assertions.Must;
 using UnityEngine.UI;
 
+//TODOARTUR: DELETE
 public class IHTutorialRow : IHListViewRow
 {
     [SerializeField] TextMeshProUGUI title;
     [SerializeField] Button downloadButton;
     [SerializeField] SwitchViewButton openDetailButton;
     [SerializeField] Image localOnlyTutorialIcon;
-    string id;
     public TutorialPresenter Presenter
     {
         get
@@ -47,7 +47,6 @@ public class IHTutorialRow : IHListViewRow
     private void BuildRow(IHTutorial tutorial)
     {
         title.text = tutorial.title;
-        id = tutorial.id;
         downloadButton.gameObject.SetActive(false);
         openDetailButton.gameObject.SetActive(true);
         localOnlyTutorialIcon.gameObject.SetActive(false);
@@ -55,7 +54,7 @@ public class IHTutorialRow : IHListViewRow
         openDetailButton.SetparamElements(new List<IHViewElement>(){ tutorial });
         openDetailButton.AddListener(() =>
         {
-            Presenter.SetSelectedTutorial(tutorial.id);
+            Presenter.SetSelectedTutorial(TutorialDto.FromView(tutorial));
         });
     }
 

@@ -1,4 +1,5 @@
 using System.Linq;
+using System.Threading.Tasks;
 using Mirror;
 using UnityEngine;
 
@@ -35,7 +36,6 @@ public class TutorialObjectNetworkSync : NetworkBehaviour
     [Command(requiresAuthority = false)]
     public void CmdCreateObject
     (
-        string prefabName,
         Vector3 position,
         Vector3 rotation,
         Vector3 scale,
@@ -44,7 +44,9 @@ public class TutorialObjectNetworkSync : NetworkBehaviour
         bool isLocked,
         bool useGravity,
         bool holdableByPlayer,
-        bool phaseThrough
+        bool phaseThrough,
+        bool isCustomObjectPrefab,
+        string prefabId
     )
     {
         var objData = new TutorialObjectDto
@@ -62,11 +64,13 @@ public class TutorialObjectNetworkSync : NetworkBehaviour
             useGravity,
             holdableByPlayer,
             phaseThrough,
+            isCustomObjectPrefab,
+            prefabId,
             true,
             true
         );
         tutorialObjectPresenter.AddObject(objData);
-        ObjectManager.Instance.CreateNewObject(prefabName, objData);
+        ObjectManager.Instance.CreateNewObject(objData, objData.childScale);
     }
 
     [Command(requiresAuthority = false)]

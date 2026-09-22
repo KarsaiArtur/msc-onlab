@@ -5,8 +5,9 @@ using UnityEngine;
 public interface IHttpClientService
 {
     Task<List<IHCustomObject>> ListCustomObjects();
+    Task<IHCustomObject> GetCustomObjectData(string customObjectId);
     Task<byte[]> LoadGlb(string customObjectId);
-    Task<IHCustomObject> EditScale(string customObjectId, Scale editScale);
+    Task<IHCustomObject> EditScale(string customObjectId, Vector3Data editScale);
 
     Task UploadTutorialZip(byte[] zipBytes);
     Task<string> Login(string username, string password);

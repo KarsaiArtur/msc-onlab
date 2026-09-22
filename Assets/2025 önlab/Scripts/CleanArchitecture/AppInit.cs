@@ -125,6 +125,7 @@ public class AppInit : MonoBehaviour
         var newAcceptFriendInviteUsecase = new AcceptFriendInviteUsecase(newFriendsService);
         var newRejectFriendInviteUsecase = new RejectFriendInviteUsecase(newFriendsService);
         var newEditCustomObjectScaleUsecase = new EditCustomObjectScaleUsecase(newCustomObjectService);
+        var newGetCustomObjectDataUsecase = new GetCustomObjectDataUsecase(newCustomObjectService);
         var newListCustomObjectsUsecase = new ListCustomObjectsUsecase(newCustomObjectService);
         var newLoadGlbUseCase = new LoadGlbUseCase(newCustomObjectService);
         var newDownloadTutorialUsecase = new DownloadTutorialUsecase(newTutorialService);
@@ -232,6 +233,7 @@ public class AppInit : MonoBehaviour
         CustomObjectPresenter.SetUsecases
         (
             newEditCustomObjectScaleUsecase,
+            newGetCustomObjectDataUsecase,
             newListCustomObjectsUsecase,
             newLoadGlbUseCase
         );

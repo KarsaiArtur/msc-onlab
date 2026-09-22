@@ -10,5 +10,5 @@ public class IHCustomObject : IHViewElement
     public string name;
     public string glbId;
     public Sprite imageSprite;
-    public Scale scale;
+    public Vector3Data scale;
 }

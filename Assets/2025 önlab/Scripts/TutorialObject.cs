@@ -1,5 +1,6 @@
 using Mirror;
 using System;
+using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -264,9 +265,10 @@ public class TutorialObject : InteractiveObject
     {
         var tutorialObjectData = TutorialObjectPresenter.GetTutorialObjectById(id);
 
+        Debug.Log(childGameObject.transform.localScale);
+
         TutorialObjectNetworkSync.CmdCreateObject
         (
-            prefabName,
             transform.position + new Vector3(0.5f, 0, 0),
             transform.rotation.eulerAngles,
             transform.localScale,
@@ -275,7 +277,9 @@ public class TutorialObject : InteractiveObject
             tutorialObjectData.isLocked,
             tutorialObjectData.useGravity,
             tutorialObjectData.holdableByPlayer,
-            tutorialObjectData.phaseThrough
+            tutorialObjectData.phaseThrough,
+            tutorialObjectData.isCustomObjectPrefab,
+            tutorialObjectData.prefabId
         );
     }
 
@@ -326,7 +330,8 @@ public class TutorialObject : InteractiveObject
         name = objData.name;
         rotationEuler = new Vector3(objData.rotation.x, objData.rotation.y, objData.rotation.z);
         transform.localScale = new Vector3(objData.scale.x, objData.scale.y, objData.scale.z);
-        if (objData.childScale.ToVector3() != Vector3.zero)
+        prefabName = objData.prefabId;
+        if (objData.childScale?.ToVector3() != Vector3.zero && childGameObject != null)
             childGameObject.transform.localScale = objData.childScale.ToVector3();
     }
 }

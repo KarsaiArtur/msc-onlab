@@ -16,11 +16,11 @@ public class CreateNewPartyUsecase
 
     public void CreateNewParty()
     {
-        var selectedTutorialId = _tutorialService.GetSelectedTutorial();
+        var selectedTutorial = _tutorialService.GetSelectedTutorial();
 
         var player = _playerService.GetCurrentPlayer();
         var partyMember = PartyMemberDto.CreateFromPlayerDto(player, PartyRole.Student);
-        _partyService.CreateNewParty(partyMember, selectedTutorialId);
+        _partyService.CreateNewParty(partyMember, selectedTutorial.id);
         OnPartyCreated?.Invoke(new EventArgs());
     }
     

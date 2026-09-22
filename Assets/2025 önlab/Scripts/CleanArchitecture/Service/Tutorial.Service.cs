@@ -69,6 +69,7 @@ public class TutorialService : ITutorialService
         var tutorialObjectDatas = tutorialObjects.Select(obj => obj.ToData()).ToList();
         var targetAreaDatas = targetAreas.Select(obj => obj.ToData()).ToList();
         var tutorialTaskDatas = tutorialTasks.Select(obj => obj.ToData()).ToList();
+        this.tutorial.isPlayable = tutorialTasks.Count > 0;
         var tutorial = this.tutorial;
 
         var tutorialZip = BuildZip(new BuildZipRequest

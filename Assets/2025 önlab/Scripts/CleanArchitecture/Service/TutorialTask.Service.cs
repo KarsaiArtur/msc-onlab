@@ -122,7 +122,8 @@ public class TutorialTaskService : ITutorialTaskService
 
     public string GetActiveTaskId()
     {
-        return _repository.GetItems().FirstOrDefault(item => item.isActive).id;
+        var activeTask = _repository.GetItems().FirstOrDefault(item => item.isActive);
+        return activeTask?.id;
     }
 
     public string GetAdjacentTaskId(string id, int step)

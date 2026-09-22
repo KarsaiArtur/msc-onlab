@@ -160,7 +160,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 470, y: -50}
+  m_AnchoredPosition: {x: 540, y: -50}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &156012142121937963
@@ -241,7 +241,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   views:
   - {fileID: 6265655703955629044, guid: 86cb652448e1e434d811352ce5a06e5f, type: 3}
-  - {fileID: 2532557307938836271, guid: 95aff20520d3e4c4da794788ac5d798e, type: 3}
+  - {fileID: 7959530682546571343, guid: 61561e36faf7c2a4ebd32717be116dac, type: 3}
   - {fileID: 2532557307938836271, guid: d05f691937ea2134ebb6471376143450, type: 3}
   - {fileID: 9219244874675295830, guid: 6172f3ff49a337c42a9ee9b3286cad4f, type: 3}
   - {fileID: 4898292879120458696, guid: 499b1cdf831e9a34daf9d96474110b48, type: 3}
@@ -298,8 +298,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 32.8, y: 18.7}
-  m_SizeDelta: {x: 650, y: 550}
+  m_AnchoredPosition: {x: 67.8, y: 18.7}
+  m_SizeDelta: {x: 720, y: 550}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6981525459403343987
 CanvasRenderer:

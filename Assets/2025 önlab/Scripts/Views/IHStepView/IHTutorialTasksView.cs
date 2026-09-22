@@ -17,14 +17,11 @@ public class IHTutorialTasksView : IHStepView
         }
     }
 
-    //int currentTaskIndex = 0;
     [SerializeField] Image targetImage;
     [SerializeField] Color disabledButtonColor;
     [SerializeField] Color disabledTextColor;
     [SerializeField] Color enabledButtonColor;
     [SerializeField] Image tutorialCompletedIcon;
-    //int lastTaskIndex = 0;
-    //IHTask currentElement;
 
     void Awake()
     {
@@ -45,12 +42,11 @@ public class IHTutorialTasksView : IHStepView
             this.elements = elements;
             allStepText.text = (lastTaskIndex + 1).ToString();
 
-            //currentTaskIndex = TutorialPlayModeManager.Instance.CurrentTaskIndex();
-            //currentTaskIndex = currentTaskIndex < 0 ? lastTaskIndex : currentTaskIndex;
-
             currentTaskId = TutorialTaskPresenter.GetActiveTaskId();
 
-            tutorialCompletedIcon.gameObject.SetActive(false);
+            tutorialCompletedIcon.gameObject.SetActive(currentTaskId == null);
+
+            currentTaskId = currentTaskId ?? TutorialTaskPresenter.GetAllTutorialTasks().LastOrDefault()?.id;
             
             BuildStep();
         }

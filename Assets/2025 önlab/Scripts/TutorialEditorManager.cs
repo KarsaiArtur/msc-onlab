@@ -59,9 +59,10 @@ public class TutorialEditorManager : NetworkBehaviour
             );*/
 
 
-            var loadedTutorialId = Presenter.GetSelectedTutorial();
+
+            var selectedTutorial = Presenter.GetSelectedTutorial();
             TutorialNetworkSync.ChangeTutorialMode(TutorialMode.Editor);
-            TutorialNetworkSync.LoadTutorial(loadedTutorialId);
+            TutorialNetworkSync.LoadTutorial(selectedTutorial.id);
         }
     }
 

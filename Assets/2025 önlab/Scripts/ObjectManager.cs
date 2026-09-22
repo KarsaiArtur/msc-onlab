@@ -3,8 +3,6 @@ using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using UnityEngine;
-using UnityEngine.SceneManagement;
-using UnityEngine.UIElements;
 
 public class ObjectManager : NetworkBehaviour
 {
@@ -25,7 +23,6 @@ public class ObjectManager : NetworkBehaviour
     TutorialObjectPresenter tutorialObjectPresenter;
     TargetAreaPresenter targetAreaPresenter;
     TutorialPresenter tutorialPresenter;
-    TutorialTaskPresenter tutorialTaskPresenter;
     CustomObjectPresenter customObjectPresenter;
 
     private void Start()
@@ -35,7 +32,6 @@ public class ObjectManager : NetworkBehaviour
         tutorialObjectPresenter = AppInit.Instance.TutorialObjectPresenter;
         targetAreaPresenter = AppInit.Instance.TargetAreaPresenter;
         tutorialPresenter = AppInit.Instance.TutorialPresenter;
-        tutorialTaskPresenter = AppInit.Instance.TutorialTaskPresenter;
         customObjectPresenter = AppInit.Instance.CustomObjectPresenter;
 
         IHTutorialObjects = tutorialObjectPrefabs.ConvertAll(t => new IHTutorialObject { tutorialObject = t });
@@ -64,11 +60,9 @@ public class ObjectManager : NetworkBehaviour
 
     public void OnTutorialLoaded(TutorialLoadedEventArgs args)
     {
-        //spawnPointCube = GameObject.FindWithTag("SpawnPointCube");
         var tutorialObjects = args.tutorialObjects;
         var targetAreas = args.targetAreas;
         var tutorialTasks = args.tutorialTasks;
-        //var tutorialTasks = args.tutorialTasks.ConvertAll(t => IHTask.FromData(t));
         var tutorial = IHTutorial.FromData(args.tutorial);
 
         if (TutorialEditorManager.Instance.IsInTutorialEditor)
@@ -89,7 +83,7 @@ public class ObjectManager : NetworkBehaviour
         spawnPointCube.transform.position = new Vector3(position.x, -0.25f, position.z);
     }
 
-    bool isScaleEmpty(Scale scale)
+    bool isScaleEmpty(Vector3Data scale)
     {
         return scale.x == 0 && scale.y == 0 && scale.z == 0;
     }
@@ -98,7 +92,7 @@ public class ObjectManager : NetworkBehaviour
     {
         foreach (var obj in tutorialObjects)
         {
-            CreateTutorialObjectFromData(obj);
+            CreateTutorialObjectFromData(obj, obj.childScale);
         }
         foreach (var obj in targetAreas)
         {
@@ -106,56 +100,57 @@ public class ObjectManager : NetworkBehaviour
         }
     }
 
-    //public void CreateNewObject(TutorialObject tutorialObject)
-    public void CreateNewObject(string prefabName, TutorialObjectDto objData)
+    public async Task CreateNewObject(TutorialObjectDto objData, Vector3Data childScale)
     {
-        var tutorialObject = tutorialObjectPrefabs.Find(p => p.name == prefabName);
-
-        if (tutorialObject == null)
-            return;
-
         objData.tutorialId = tutorialPresenter.GetTutorial().id;
 
-        /*var objData = new TutorialObjectDto
-        (
-            MongoIdGenerator.Generate(),
-            tutorialId,
-            tutorialObject.name,
-            new Vector3(position.x, position.y - 0.5f, position.z),
-            Quaternion.identity.eulerAngles,
-            Vector3.one,
-            null,
-            null,
-            false,
-            false,
-            false,
-            false,
-            true,
-            true
-        );*/
-
-        CreateTutorialObject(objData, tutorialObject);
+        await CreateTutorialObject(objData, childScale);
     }
 
-    public void CreateTutorialObjectFromData(TutorialObjectDto objData)
+    public async Task CreateTutorialObjectFromData(TutorialObjectDto objData, Vector3Data childScale)
     {
-        CreateTutorialObject(objData, tutorialObjectPrefabs[0]);
+        await CreateTutorialObject(objData, childScale);
     }
 
     [Server]
-    public void CreateTutorialObject(TutorialObjectDto objData, TutorialObject tutorialObjectPrefab)
+    public async Task CreateTutorialObject(TutorialObjectDto objData, Vector3Data childScale) 
     {
-        var tutorialObject = Instantiate
-        (
-            tutorialObjectPrefab,
-            objData.position.ToVector3(),
-            Quaternion.Euler(objData.rotation.x, objData.rotation.y, objData.rotation.z)
-        );
-        tutorialObject.prefabName = tutorialObjectPrefab.name;
-        tutorialObject.FromData(objData);
-        NetworkServer.Spawn(tutorialObject.gameObject);
+        TutorialObject tutorialObject = null;
+        //TODO CUSTOM OBJECT ÁG
+        Debug.Log(objData.isCustomObjectPrefab);
+        if (objData.isCustomObjectPrefab)
+        {
+            tutorialObject = Instantiate(
+                tutorialObjectPrefab,
+                objData.position.ToVector3(),
+                Quaternion.Euler(objData.rotation.x, objData.rotation.y, objData.rotation.z)
+            );
 
-        //tutorialObjectPresenter.AddObject(objData);
+            tutorialObject.FromData(objData);
+
+            NetworkServer.Spawn(tutorialObject.gameObject);
+
+            RpcCreateCustomObject(
+                tutorialObject.netId,
+                objData.prefabId,
+                childScale
+            );
+        }
+        //PREFAB ÁG
+        else
+        {
+            var prefab = tutorialObjectPrefabs.Find(p => p.name == objData.prefabId);
+            tutorialObject = Instantiate
+            (
+                prefab,
+                objData.position.ToVector3(),
+                Quaternion.Euler(objData.rotation.x, objData.rotation.y, objData.rotation.z)
+            );
+            tutorialObject.FromData(objData);
+
+            NetworkServer.Spawn(tutorialObject.gameObject);
+        }
+
         if (objData.childScale.ToVector3() != Vector3.zero)
         {
             tutorialObjectPresenter.SetTutorialObjectTransform(objData.id, objData.position.ToVector3(), objData.rotation.ToVector3(), objData.scale.ToVector3(), objData.childScale.ToVector3());
@@ -176,7 +171,9 @@ public class ObjectManager : NetworkBehaviour
             objData.isLocked,
             objData.useGravity,
             objData.holdableByPlayer,
-            objData.phaseThrough
+            objData.phaseThrough,
+            objData.isCustomObjectPrefab,
+            objData.prefabId
         );
     }
 
@@ -238,7 +235,9 @@ public class ObjectManager : NetworkBehaviour
         bool isLocked,
         bool useGravity,
         bool holdableByPlayer,
-        bool phaseThrough
+        bool phaseThrough,
+        bool isCustomObjectPrefab,
+        string prefabId
     )
     {
         if (isServer)
@@ -258,7 +257,10 @@ public class ObjectManager : NetworkBehaviour
             isLocked,
             useGravity,
             holdableByPlayer,
-            phaseThrough
+            phaseThrough,
+            isCustomObjectPrefab,
+            prefabId
+
         );
 
         tutorialObjectPresenter.AddObject(dto);
@@ -324,13 +326,13 @@ public class ObjectManager : NetworkBehaviour
     [SerializeField] TutorialObject tutorialObjectPrefab;
 
     [Command(requiresAuthority = false)]
-    public async void CmdCreateCustomObject(string customObjectName, Scale customObjectScale, string customObjectId)
+    public async void CmdCreateCustomObject(string customObjectName, Vector3Data customObjectScale, string customObjectId)
     {
        await CreateCustomObject(customObjectName, customObjectScale, customObjectId);
     }
 
     [Server]
-    public async Task CreateCustomObject(string customObjectName, Scale customObjectScale, string customObjectId)
+    public async Task CreateCustomObject(string customObjectName, Vector3Data customObjectScale, string customObjectId)
     {
         Vector3 camPos = Camera.main.transform.position;
         Vector3 camDir = Camera.main.transform.forward;
@@ -353,13 +355,15 @@ public class ObjectManager : NetworkBehaviour
             tutorialObject.transform.position,
             Quaternion.identity.eulerAngles,
             Vector3.one,
-            Vector3.zero,
+            customObjectScale.ToVector3(),
             null,
             null,
             false,
             false,
             false,
             false,
+            true,
+            customObjectId,
             true,
             true
         );
@@ -392,74 +396,31 @@ public class ObjectManager : NetworkBehaviour
             objData.isLocked,
             objData.useGravity,
             objData.holdableByPlayer,
-            objData.phaseThrough
+            objData.phaseThrough,
+            objData.isCustomObjectPrefab,
+            objData.prefabId
         );
     }
 
     [ClientRpc]
-    async void RpcCreateCustomObject(
-        uint netId,
-        string customObjectId,
-        Scale customObjectScale
-    )
+    async void RpcCreateCustomObject(uint netId, string customObjectId, Vector3Data customObjectScale)
     {
         if (!NetworkClient.spawned.TryGetValue(netId, out var identity))
             return;
 
-        var tutorialObject =
-            identity.GetComponent<TutorialObject>();
-
-        byte[] glbData = await customObjectPresenter.LoadGlb(customObjectId);
-
-        GameObject spawnedCustomObject = await GlbLoaderHelper.LoadCustomObject(glbData);
-
-        spawnedCustomObject.transform.SetParent(
-            tutorialObject.transform
+        await AttachCustomObjectToTutorialObject(
+            identity.GetComponent<TutorialObject>(),
+            customObjectId,
+            customObjectScale
         );
-
-        spawnedCustomObject.transform.localPosition =
-            Vector3.zero;
-
-        tutorialObject.childGameObject =
-            spawnedCustomObject;
-
-        var meshRenderers = spawnedCustomObject.GetComponentsInChildren<MeshRenderer>();
-
-        foreach (var renderer in meshRenderers)
-        {
-            var collider =
-                renderer.gameObject.AddComponent<MeshCollider>();
-
-            collider.convex = true;
-        }
-        SetScale(spawnedCustomObject, customObjectScale);
-
-        var interactable = tutorialObject.GetComponent<ObjectGrabInteractable>();
-
-        if (interactable != null)
-        {
-            interactable.ReAddColliders();
-
-            interactable.enabled = false;
-            interactable.enabled = true;
-        }
     }
 
     public async Task<GameObject> LoadCustomObject(IHCustomObject customObject)
     {
-        var glbData = await customObjectPresenter.LoadGlb(customObject.id);
-        GameObject spawnedCustomObject = await GlbLoaderHelper.LoadCustomObject(glbData);
-
-        var meshRenderers = spawnedCustomObject.transform.GetComponentsInChildren<MeshRenderer>();
-        spawnedCustomObject.gameObject.tag = "InteractiveObject";
-        foreach (var renderer in meshRenderers)
-        {
-            var collider = renderer.gameObject.AddComponent<MeshCollider>();
-            collider.convex = true;
-        }
-
-        SetScale(spawnedCustomObject, customObject.scale);
-        return spawnedCustomObject;
+        return await CreateCustomObjectGameObject(
+            customObject.id,
+            customObject.scale
+        );
     }
 
     float GetObjectTop(GameObject obj)
@@ -476,176 +437,50 @@ public class ObjectManager : NetworkBehaviour
         return bounds.max.y;
     }
 
-    private void SetScale(GameObject spawnedCustomObject, Scale newScale)
+    private async Task AttachCustomObjectToTutorialObject(
+        TutorialObject tutorialObject,
+        string customObjectId,
+        Vector3Data customObjectScale
+    )
+    {
+        GameObject obj = await CreateCustomObjectGameObject(customObjectId, customObjectScale);
+
+        obj.transform.SetParent(tutorialObject.transform);
+        obj.transform.localPosition = Vector3.zero;
+
+        tutorialObject.childGameObject = obj;
+
+        if (tutorialObject.TryGetComponent<ObjectGrabInteractable>(out var interactable))
+        {
+            interactable.ReAddColliders();
+            interactable.enabled = false;
+            interactable.enabled = true;
+        }
+    }
+
+    private async Task<GameObject> CreateCustomObjectGameObject(string customObjectId, Vector3Data customObjectScale)
+    {
+        byte[] glbData = await customObjectPresenter.LoadGlb(customObjectId);
+        GameObject obj = await GlbLoaderHelper.LoadCustomObject(glbData);
+
+        obj.tag = "InteractiveObject";
+
+        foreach (var renderer in obj.GetComponentsInChildren<MeshRenderer>())
+        {
+            var collider = renderer.gameObject.AddComponent<MeshCollider>();
+            collider.convex = true;
+        }
+
+        SetScale(obj, customObjectScale);
+
+        return obj;
+    }
+
+    private void SetScale(GameObject spawnedCustomObject, Vector3Data newScale)
     {
         if (!isScaleEmpty(newScale))
         {
             spawnedCustomObject.transform.localScale = new Vector3(newScale.x, newScale.y, newScale.z);
         }
     }
-
-    //********************************************************************************
-
-    /*public List<TargetArea> GetAllTargetAreas()
-    {
-        return tutorialObjects.Find(obj => obj.id == id && id != null && id != "");
-    }
-
-    public void SetActiveObject(InteractiveObject newActiveObject)
-    {
-        activeObject?.Deselect();
-        activeObject = newActiveObject;
-    }
-
-    public async Task CreateCustomObject(IHCustomObject customObject)
-    {
-        Vector3 camPos = Camera.main.transform.position;
-        var camDir = Camera.main.transform.forward;
-        var pos = camPos + camDir;
-        var customobject = await LoadCustomObject(customObject);
-        var objectTop = GetObjectTop(customobject);
-
-        customObject.id = Guid.NewGuid().ToString();
-
-        var tutorialObject = Instantiate(tutorialObjectPrefab, new Vector3(pos.x, camPos.y - 0.5f, pos.z), Quaternion.identity);
-        tutorialObject.id = Guid.NewGuid().ToString();
-        tutorialObject.name = customObject.name;
-        customobject.transform.SetParent(tutorialObject.transform);
-        customobject.transform.localPosition = Vector3.zero;
-
-        var objectGrabInteractable = tutorialObject.GetComponent<ObjectGrabInteractable>();
-        if (objectGrabInteractable != null)
-        {
-            objectGrabInteractable.ReAddColliders();
-            objectGrabInteractable.enabled = false;
-            objectGrabInteractable.enabled = true;
-        }
-
-        AddObject(tutorialObject);
-
-        tutorialObject.uiYPosition = objectTop + 0.25f;
-    }
-
-    public async Task<GameObject> LoadCustomObject(IHCustomObject customObject)
-    {
-        var glbData = await HttpService.Instance.LoadGlb(customObject.id);
-        var spawnedCustomObject = await HttpService.Instance.LoadCustomObject(glbData);
-
-        var meshRenderers = spawnedCustomObject.transform.GetComponentsInChildren<MeshRenderer>();
-        spawnedCustomObject.gameObject.tag = "InteractiveObject";
-        foreach (var renderer in meshRenderers)
-        {
-            var collider = renderer.gameObject.AddComponent<MeshCollider>();
-            collider.convex = true;
-        }
-
-        SetScale(spawnedCustomObject, customObject);
-        return spawnedCustomObject;
-    }
-
-    float GetObjectTop(GameObject obj)
-    {
-        Renderer[] renderers = obj.GetComponentsInChildren<Renderer>();
-
-        Bounds bounds = renderers[0].bounds;
-
-        foreach (Renderer r in renderers)
-        {
-            bounds.Encapsulate(r.bounds);
-        }
-
-        return bounds.max.y;
-    }
-
-    private void SetScale(GameObject spawnedCustomObject, IHCustomObject currentCustomObject)
-    {
-        if (!isScaleEmpty(currentCustomObject.scale))
-        {
-            spawnedCustomObject.transform.localScale = new Vector3(currentCustomObject.scale.x, currentCustomObject.scale.y, currentCustomObject.scale.z);
-        }
-    }
-
-    bool isScaleEmpty(Scale scale)
-    {
-        return scale.x == 0 && scale.y == 0 && scale.z == 0;
-    }
-
-    public void AddObject(TutorialObject tutorialObject)
-    {
-        tutorialObjects ??= new ObservableList<TutorialObject>();
-        tutorialObjects.Add(tutorialObject);
-    }
-
-    public void DestroyObject(TutorialObject tutorialObject)
-    {
-        FindAndDeleteTargetAreasByTaskID(tutorialObject.taskID);
-        tutorialObjects.Remove(tutorialObject);
-        Destroy(tutorialObject.gameObject);
-    }
-
-    public void FindAndDeleteTargetAreasByTaskID(string taskID)
-    {
-        var targetAreasToDelete = targetAreas?.FindAll(t => t.taskID == taskID) ?? new ();
-        foreach (var targetArea in targetAreasToDelete)
-        {
-            targetArea.DeleteObject();
-        }
-    }
-
-    public void AddTargetArea(TargetArea targetArea)
-    {
-        targetAreas ??= new List<TargetArea>();
-        targetAreas.Add(targetArea);
-    }
-
-    public void AddInteractiveObjectChangedAction(UnityAction action)
-    {
-        tutorialObjects.RemoveAllListeners();
-        tutorialObjects.Changed += action;
-    }
-
-    public void ResetInteractiveObjectChangedAction()
-    {
-        tutorialObjects.RemoveAllListeners();
-    }
-
-    public void DestroyTargetArea(TargetArea targetArea)
-    {
-        targetAreas.Remove(targetArea);
-        Destroy(targetArea.gameObject);
-    }
-
-    public List<TargetArea> GetAllTargetAreas()
-    {
-        return targetAreas ??= new List<TargetArea>();
-    }
-
-    public List<TargetArea> GetTargetAreasByTaskID(string id)
-    {
-        targetAreas ??= new List<TargetArea>();
-        return targetAreas.FindAll(t => t.taskID == id);
-    }
-        return new List<TargetArea>();
-    }*/
-
-    /*private void SpawnObjects(IHTutorial currentTutorial, List<IHTask> tasks)
-    {
-        if (currentTutorial.tutorialObjects != null)
-        {
-            foreach (var obj in currentTutorial.tutorialObjects)
-            {
-                CreateTutorialObjectFromData(obj);
-            }
-        }
-        foreach (var task in tasks)
-        {
-            if (task.targetAreas != null)
-            {
-                foreach (var targetAreaData in task.targetAreas)
-                {
-                    CreateTargetAreaFromData(targetAreaData);
-                }
-            }
-        }
-    }*/
 }

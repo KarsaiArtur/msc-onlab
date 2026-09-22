@@ -298,7 +298,6 @@ public class TestPlayer : NetworkBehaviour
 
         TutorialObjectNetworkSync.Instance.CmdCreateObject
         (
-            prefabName,
             pos + new Vector3(0, -0.5f, 0),
             Quaternion.identity.eulerAngles,
             Vector3.one,
@@ -307,7 +306,9 @@ public class TestPlayer : NetworkBehaviour
             false,
             false,
             false,
-            false
+            false,
+            false,
+            prefabName
         );
     }
 

@@ -4,18 +4,18 @@ using System.Collections.Generic;
 [Serializable]
 public class IHTutorial : IHViewElement
 {
-    public List<IHTask> tasks { get; set; }
     public string title { get; set; }
     public string description { get; set; }
     public string id { get; set; }
     public DateTime lastModifiedAt { get; set; }
     public List<TutorialObjectDto> tutorialObjects { get; set; }
     public Vector3Data spawnPosition;
-    public IHTutorial(string title, string description, List<IHTask> tasks)
+    public bool isPlayable { get; set; }
+    public IHTutorial(string title, string description, bool isPlayable)
     {
         this.title = title;
         this.description = description;
-        this.tasks = tasks;
+        this.isPlayable = isPlayable;
     }
 
     public TutorialDto ToTutorialData()
@@ -26,16 +26,19 @@ public class IHTutorial : IHViewElement
             description,
             id,
             lastModifiedAt,
-            spawnPosition
+            spawnPosition,
+            true
         );
     }
 
     public static IHTutorial FromData(TutorialDto data)
     {
-        var tutorial = new IHTutorial(data.title, data.description, new List<IHTask>());
-        tutorial.id = data.id;
-        tutorial.lastModifiedAt = data.lastModifiedAt;
-        tutorial.spawnPosition = data.spawnPosition;
+        var tutorial = new IHTutorial(data.title, data.description, data.isPlayable)
+        {
+            id = data.id,
+            lastModifiedAt = data.lastModifiedAt,
+            spawnPosition = data.spawnPosition
+        };
         return tutorial;
     }
 }

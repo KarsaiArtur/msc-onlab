@@ -5,7 +5,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class IHTabsView : InfoHubView
+public class IHTabsViewOld : InfoHubView
 {
     [SerializeField] List<InfoHubView> tabViews;
     [SerializeField] Button tabButtonPrefab;
@@ -53,7 +53,7 @@ public class IHTabsView : InfoHubView
         }
         currentView = Instantiate(view, transform);
         Utilities.ResetTransform(currentView.transform, transform);
-        currentView.transform.localScale *= 0.88f;
+        currentView.transform.localScale *= 1.0f;//0.88f;
 
         //currentView.InitListeners(infoHub);
         var elements = await view.GetElements();

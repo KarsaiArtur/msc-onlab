@@ -45,7 +45,7 @@ public class IHPartyView : InfoHubView
         }
     }
 
-    public TutorialTaskPresenter tutoirialTaskPresenter 
+    public TutorialTaskPresenter tutorialTaskPresenter 
     {
         get
         {
@@ -108,7 +108,8 @@ public class IHPartyView : InfoHubView
         startPlayModeButton.gameObject.SetActive(isLeader);
         partyCodeText.text = partyPresenter.GetPartyCode();
 
-        DisableButton(startPlayModeButton, tutoirialTaskPresenter.GetAllTutorialTasks().Count != 0);
+        var selectedTutorial = tutorialPresenter.GetSelectedTutorial();
+        DisableButton(startPlayModeButton, selectedTutorial.isPlayable);
     }
 
     private void DisableButton(Button button, bool enabled)

@@ -139,7 +139,7 @@ public class IHTutorialDetailView : InfoHubView
         createButton.gameObject.SetActive(!IsInTutorialEditor() && !IsInPlayMode() && selectedTutorial.id == null);
         removeButton.gameObject.SetActive(!IsInTutorialEditor() && !IsInPlayMode() && selectedTutorial.id != null);
         setSpawnPanel.SetActive(false);
-        DisableButton(startTutorialButton, (selectedTutorial.tasks ?? new()).Count != 0);
+        DisableButton(startTutorialButton, selectedTutorial.isPlayable);
 
         if (!IsInPlayMode() && selectedTutorial.id != null)
         {
@@ -189,7 +189,7 @@ public class IHTutorialDetailView : InfoHubView
 
     private void Create()
     {
-        var tutorial = new TutorialDto(tutorialNameField.text, tutorialDescriptionField.text, MongoIdGenerator.Generate(), DateTime.Now,  new Vector3Data(new Vector3(0, 0, 0)));
+        var tutorial = new TutorialDto(tutorialNameField.text, tutorialDescriptionField.text, MongoIdGenerator.Generate(), DateTime.Now,  new Vector3Data(new Vector3(0, 0, 0)), false);
 
         tutorialPresenter.SetTutorial(tutorial);
         tutorialPresenter.SaveTutorial();

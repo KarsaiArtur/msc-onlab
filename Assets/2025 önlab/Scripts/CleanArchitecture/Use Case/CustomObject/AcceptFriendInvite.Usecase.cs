@@ -10,7 +10,7 @@ public class EditCustomObjectScaleUsecase
         _service = service;
     }
 
-    public async Task EditCustomObjectScale(string customObjectId, Scale scale)
+    public async Task EditCustomObjectScale(string customObjectId, Vector3Data scale)
     {
         await _service.EditCustomObjectScale(customObjectId, scale);
         OnCustomObjectScaleEdited?.Invoke(new EventArgs());

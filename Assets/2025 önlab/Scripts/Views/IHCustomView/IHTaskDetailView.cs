@@ -19,6 +19,7 @@ public class IHTaskDetailView : InfoHubView
     [SerializeField] TMP_InputField taskTagField;
     [SerializeField] GameObject detectModeSwitch;
     [SerializeField] GameObject objectDetectModeSwitch;
+    [SerializeField] GameObject collisionDetectModeSwitch;
     [SerializeField] Button decrementTargetButton;
     [SerializeField] Button incrementTargetButton;
     [SerializeField] TextMeshProUGUI targetNumberText;
@@ -28,8 +29,11 @@ public class IHTaskDetailView : InfoHubView
     [SerializeField] TextMeshProUGUI playerModeText;
     [SerializeField] TextMeshProUGUI putInModeText;
     [SerializeField] TextMeshProUGUI takeAwayModeText;
+    [SerializeField] TextMeshProUGUI fullyInsideModeText;
+    [SerializeField] TextMeshProUGUI collideModeText;
     [SerializeField] Button detectModeSwitchButton;
     [SerializeField] Button objectDetectModeSwitchButton;
+    [SerializeField] Button collisionDetectModeSwitchButton;
     private string selectedTaskId;
 
     void Awake()
@@ -53,6 +57,10 @@ public class IHTaskDetailView : InfoHubView
         objectDetectModeSwitchButton.onClick.AddListener(() =>
         {
             Presenter.ToggleObjectDetectMode(selectedTaskId);
+        });
+        collisionDetectModeSwitchButton.onClick.AddListener(() =>
+        {
+            Presenter.ToggleCollisionDetectMode(selectedTaskId);
         });
         taskNameField.onValueChanged.AddListener((value) =>
         {
@@ -92,6 +100,7 @@ public class IHTaskDetailView : InfoHubView
 
         ChangeDetectModeSwitch(selectedTutorialTask.detectMode, false);
         ChangeObjectDetectModeSwitch(selectedTutorialTask.objectDetectMode, false);
+        ChangeCollisionDetectModeSwitch(selectedTutorialTask.collisionDetectMode, false);
     }
 
     void ChangeDetectModeSwitch(DetectMode value, bool animate = true)
@@ -123,6 +132,18 @@ public class IHTaskDetailView : InfoHubView
         takeAwayModeText.color = isTakeAwayMode ? new Color(0.85f, 1f, 0.98f) : new Color(0.96f, 0.77f, 0.40f);
     }
 
+    void ChangeCollisionDetectModeSwitch(CollisionDetectMode value, bool useAnimation = true)
+    {
+        var isFullyInsideMode = value == CollisionDetectMode.FULLY_INSIDE;
+        var isCollideMode = value == CollisionDetectMode.COLLIDE;
+
+        var pos = isFullyInsideMode ? 48 : -48;
+        collisionDetectModeSwitch.transform.DOLocalMoveX(pos, useAnimation ? 0.2f : 0f);
+        
+        collideModeText.color = isCollideMode ? new Color(0.85f, 1f, 0.98f) : new Color(0.96f, 0.77f, 0.40f);
+        fullyInsideModeText.color = isFullyInsideMode ? new Color(0.85f, 1f, 0.98f) : new Color(0.96f, 0.77f, 0.40f);
+    }
+
     public override void ReBuildView(List<IHViewElement> elements) {}
 
     public void OnDetectModeSwitched(DetectModeChangedEventArgs args)
@@ -138,6 +159,14 @@ public class IHTaskDetailView : InfoHubView
         if (args.taskId == selectedTaskId)
         {
             ChangeObjectDetectModeSwitch(args.objectDetectMode, true);
+        }
+    }
+
+    public void ToggleCollisionDetectMode(CollisionDetectModeChangedEventArgs args)
+    {
+        if (args.taskId == selectedTaskId)
+        {
+            ChangeCollisionDetectModeSwitch(args.collisionDetectMode, true);
         }
     }
 
@@ -186,6 +215,7 @@ public class IHTaskDetailView : InfoHubView
         base.InitListeners(infoHub);
         Presenter.AddListenerOnDetectModeChanged(OnDetectModeSwitched);
         Presenter.AddListenerOnObjectDetectModeChanged(ToggleObjectDetectMode);
+        Presenter.AddListenerOnCollisionDetectModeChanged(ToggleCollisionDetectMode);
         Presenter.AddListenerOnTargetNumberChanged(OnTargetNumberChanged);
         Presenter.AddListenerOnRemoved(OnTutorialTaskRemoved);
         Presenter.AddListenerOnTutorialTaskNameChanged(OnTutorialTaskNameChanged);
@@ -198,6 +228,7 @@ public class IHTaskDetailView : InfoHubView
         base.DisposeListeners();
         Presenter.RemoveListenerOnDetectModeChanged(OnDetectModeSwitched);
         Presenter.RemoveListenerOnObjectDetectModeChanged(ToggleObjectDetectMode);
+        Presenter.RemoveListenerOnCollisionDetectModeChanged(ToggleCollisionDetectMode);
         Presenter.RemoveListenerOnTargetNumberChanged(OnTargetNumberChanged);
         Presenter.RemoveListenerOnRemoved(OnTutorialTaskRemoved);
         Presenter.RemoveListenerOnTutorialTaskNameChanged(OnTutorialTaskNameChanged);

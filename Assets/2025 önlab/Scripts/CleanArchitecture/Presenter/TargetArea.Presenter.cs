@@ -13,6 +13,7 @@ public class TargetAreaPresenter : MonoBehaviour
     private AddTargetAreaUsecase _addTargetAreaUsecase;
     private RemoveTargetAreaUsecase _removeTargetAreaUsecase;
     private ToggleTargetAreaLockedUsecase _toggleTargetAreaLockedUsecase;
+    private ToggleTargetAreaVisibleUsecase _toggleTargetAreaVisibleUsecase;
     private ToggleTargetAreaUsecase _toggleTargetAreaUsecase;
     private GetTargetAreaUsecase _getTargetAreaUsecase;
     private ChangeObjectsInsideUsecase _changeObjectsInsideUsecase;
@@ -24,6 +25,7 @@ public class TargetAreaPresenter : MonoBehaviour
         AddTargetAreaUsecase addTargetAreaUsecase,
         RemoveTargetAreaUsecase removeTargetAreaUseCase,
         ToggleTargetAreaLockedUsecase toggleTargetAreaLockedUsecase,
+        ToggleTargetAreaVisibleUsecase toggleTargetAreaVisibleUsecase,
         ToggleTargetAreaUsecase toggleTargetAreaUsecase,
         GetTargetAreaUsecase getTargetAreaUsecase,
         ChangeObjectsInsideUsecase changeObjectsInsideUsecase,
@@ -35,6 +37,7 @@ public class TargetAreaPresenter : MonoBehaviour
         _addTargetAreaUsecase = addTargetAreaUsecase;
         _removeTargetAreaUsecase = removeTargetAreaUseCase;
         _toggleTargetAreaLockedUsecase = toggleTargetAreaLockedUsecase;
+        _toggleTargetAreaVisibleUsecase = toggleTargetAreaVisibleUsecase;
         _toggleTargetAreaUsecase = toggleTargetAreaUsecase;
         _getTargetAreaUsecase = getTargetAreaUsecase;
         _changeObjectsInsideUsecase = changeObjectsInsideUsecase;
@@ -65,6 +68,16 @@ public class TargetAreaPresenter : MonoBehaviour
     public void SetTargetAreaLocked(string objectId, bool isLocked)
     {
         _toggleTargetAreaLockedUsecase.SetLocked(objectId, isLocked);
+    }
+
+    public void ToggleTargetAreaVisible(string objectId)
+    {
+        _toggleTargetAreaVisibleUsecase.ToggleVisible(objectId);
+    }
+
+    public void SetTargetAreaVisible(string objectId, bool isVisible)
+    {
+        _toggleTargetAreaVisibleUsecase.SetVisible(objectId, isVisible);
     }
 
     public void RemoveTargetArea(string objectId)
@@ -107,6 +120,11 @@ public class TargetAreaPresenter : MonoBehaviour
         _changeObjectsInsideUsecase.SetStartingObjectsInside(objectId);
     }
 
+    public void SetObjectsInside(string objectId, int objectsInside, bool starting)
+    {
+        _changeObjectsInsideUsecase.SetObjectsInside(objectId, objectsInside, starting);
+    }
+
     public void SetActiveTargetAreas(string taskId, DetectMode detectMode)
     {
         _setActiveTargetAreasUsecase.SetActiveTargetAreas(taskId, detectMode);
@@ -127,6 +145,11 @@ public class TargetAreaPresenter : MonoBehaviour
     public void AddListenerOnLockedChanged(Action<LockedChangedEventArgs> listener)
     {
         _toggleTargetAreaLockedUsecase.OnChange(listener);
+    }
+
+    public void AddListenerOnVisibleChanged(Action<VisibleChangedEventArgs> listener)
+    {
+        _toggleTargetAreaVisibleUsecase.OnChange(listener);
     }
 
     public void AddListenerOnDeleted(Action<TargetAreaDeletedEventArgs> listener)
@@ -159,6 +182,11 @@ public class TargetAreaPresenter : MonoBehaviour
         _removeTargetAreaUsecase.OnChange(listener);
     }
 
+    public void AddListenerOnStartingObjectsInsideChanged(Action<ObjectsInsideChangedEventArgs> listener)
+    {
+        _changeObjectsInsideUsecase.OnStartingObjectsInsideChange(listener);
+    }
+
     //Remove Listeners
     public void RemoveListenerOnSelectedChanged(Action<SelectedChangedEventArgs> listener)
     {
@@ -168,6 +196,11 @@ public class TargetAreaPresenter : MonoBehaviour
     public void RemoveListenerOnLockedChanged(Action<LockedChangedEventArgs> listener)
     {
         _toggleTargetAreaLockedUsecase.RemoveListener(listener);
+    }
+    
+    public void RemoveListenerOnVisibleChanged(Action<VisibleChangedEventArgs> listener)
+    {
+        _toggleTargetAreaVisibleUsecase.RemoveListener(listener);
     }
     
     public void RemoveListenerOnDeleted(Action<TargetAreaDeletedEventArgs> listener)
@@ -198,5 +231,10 @@ public class TargetAreaPresenter : MonoBehaviour
     public void RemoveListenerOnTargetAreasCleared(Action<TargetAreaDeletedEventArgs> listener)
     {
         _removeTargetAreaUsecase.RemoveListener(listener);
+    }
+
+    public void RemoveListenerOnStartingObjectsInsideChanged(Action<ObjectsInsideChangedEventArgs> listener)
+    {
+        _changeObjectsInsideUsecase.RemoveStartingObjectsInsideListener(listener);
     }
 }

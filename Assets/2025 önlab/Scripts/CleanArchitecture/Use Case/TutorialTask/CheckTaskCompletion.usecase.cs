@@ -1,4 +1,5 @@
 using System;
+using Unity.Collections.LowLevel.Unsafe;
 using UnityEngine;
 
 public class CheckTaskCompletionUsecase
@@ -13,6 +14,12 @@ public class CheckTaskCompletionUsecase
     public void CheckTaskCompletion(int objectsInside)
     {
         var newValue = _service.CheckTaskCompletion(objectsInside);
+        OnTaskCompletionChanged?.Invoke(newValue);
+    }
+
+    public void SetTaskCompletion(bool isCompleted, bool isChanged)
+    {
+        var newValue = _service.SetTaskCompletion(isCompleted, isChanged);
         OnTaskCompletionChanged?.Invoke(newValue);
     }
 

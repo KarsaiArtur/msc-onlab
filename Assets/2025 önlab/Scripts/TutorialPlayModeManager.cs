@@ -1,14 +1,9 @@
 using Mirror;
-using System;
-using System.Collections;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
 using UnityEngine;
-using UnityEngine.Events;
 using UnityEngine.SceneManagement;
+using static UnityEngine.Rendering.GPUSort;
 
-public class TutorialPlayModeManager : MonoBehaviour
+public class TutorialPlayModeManager : NetworkBehaviour
 {
     static private TutorialPlayModeManager instance;
     static public TutorialPlayModeManager Instance
@@ -71,18 +66,22 @@ public class TutorialPlayModeManager : MonoBehaviour
         }
         instance = this;
 
-        TargetAreaPresenter.AddListenerOnActiveTargetAreasChanged(OnStartingObjectsInsideChanged);
+        TargetAreaPresenter.AddListenerOnActiveTargetAreasChanged(OnActiveTargetAreasChanged);
         TargetAreaPresenter.AddListenerOnObjectsInsideChanged(OnObjectsInsideChanged);
         TutorialTaskPresenter.AddListenerOnActiveTaskChanged(OnActiveTaskChanged);
     }
     
-    public void OnStartingObjectsInsideChanged(ActiveTargetAreasChangedEventArgs args)
+    public void OnActiveTargetAreasChanged(ActiveTargetAreasChangedEventArgs args)
     {
-        TutorialTaskPresenter.SetStartingObjectsInside(args.startingObjectsInside);
+        //TutorialTaskPresenter.SetStartingObjectsInside(args.startingObjectsInside);
+        TutorialNetworkSync.CmdSetStartingObjectsInside(args.startingObjectsInside);
     }
 
     public void OnObjectsInsideChanged(ObjectsInsideChangedEventArgs args)
     {
+        if (!isServer)
+            return;
+
         if (args.activeChanged)
         {
             TutorialTaskPresenter.CheckTaskCompletion(args.objectsInside);
@@ -91,16 +90,18 @@ public class TutorialPlayModeManager : MonoBehaviour
 
     public void OnActiveTaskChanged(ActiveTaskChangedEventArgs args)
     {
-        if (args.taskId != null)
+        if (args.taskId != null && isServer)
         {
-            TargetAreaPresenter.SetActiveTargetAreas(args.taskId, args.detectMode);
+            TutorialNetworkSync.CmdSetActiveTargetAreas(args.taskId, args.detectMode);
+            //TargetAreaPresenter.SetActiveTargetAreas(args.taskId, args.detectMode);
             TargetAreaPresenter.ChangeObjectsInside("init", 0, null, null);
         }
     }
 
     public void TaskDone()
     {
-        TutorialTaskPresenter.SetActiveTask();
+        //TutorialTaskPresenter.ChangeActiveTask();
+        TutorialNetworkSync.CmdChangeActiveTask();
     }
 
     public async void StartTutorialPlayMode()
@@ -123,12 +124,12 @@ public class TutorialPlayModeManager : MonoBehaviour
             var selectedTutorial = Presenter.GetSelectedTutorial();
             TutorialNetworkSync.LoadTutorial(selectedTutorial.id);
             TutorialNetworkSync.ChangeTutorialMode(TutorialMode.Play);
-            TutorialTaskPresenter.SetActiveTask();
+            TutorialTaskPresenter.ChangeActiveTask();
             //Presenter.LoadTutorial(loadedTutorial.id);
         }
     }
 
-    private async Task WaitForMirrorReady()
+    private async System.Threading.Tasks.Task WaitForMirrorReady()
     {
         while
         (
@@ -138,10 +139,10 @@ public class TutorialPlayModeManager : MonoBehaviour
             Camera.main == null
         )
         {
-            await Task.Yield();
+            await System.Threading.Tasks.Task.Yield();
         }
 
-        await Task.Yield();
+        await System.Threading.Tasks.Task.Yield();
     }
 
     public void ExitTutorial()

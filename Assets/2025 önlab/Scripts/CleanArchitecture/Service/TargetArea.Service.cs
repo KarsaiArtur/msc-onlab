@@ -66,6 +66,24 @@ public class TargetAreaService : ITargetAreaService
         return new LockedChangedEventArgs(_isLocked, targetArea.id);
     }
 
+    public VisibleChangedEventArgs ToggleVisible(string objectId)
+    {
+        var targetArea = _repository.GetItemById(objectId);
+        targetArea.isVisible = !targetArea.isVisible;
+        targetArea.isEdited = true;
+        _repository.UpdateItem(targetArea);
+        return new VisibleChangedEventArgs(targetArea.isVisible, targetArea.id);
+    }
+
+    public VisibleChangedEventArgs SetVisible(string objectId, bool isVisible)
+    {
+        var targetArea = _repository.GetItemById(objectId);
+        targetArea.isVisible = isVisible;
+        targetArea.isEdited = true;
+        _repository.UpdateItem(targetArea);
+        return new VisibleChangedEventArgs(targetArea.isVisible, targetArea.id);
+    }
+
     public List<string> GetTargetAreasByTaskId(string taskId)
     {
         var targetAreas = _repository.GetItemsByFilter(item => item.taskId == taskId).ToArray();
@@ -106,7 +124,7 @@ public class TargetAreaService : ITargetAreaService
             targetArea.objectsInside += number;
             activeChanged = true;
         }
-        if (targetArea.detectMode == DetectMode.DETECT_PLAYERS && objectTag == "MainCamera")
+        if (targetArea.detectMode == DetectMode.DETECT_PLAYERS && objectTag == "PlayerCharacter")
         {
             targetArea.objectsInside += number;
             activeChanged = true;
@@ -147,10 +165,30 @@ public class TargetAreaService : ITargetAreaService
         return _repository.GetItems();
     }
 
-    public void SetStartingObjectsInside(string objectId)
+    public ObjectsInsideChangedEventArgs SetStartingObjectsInside(string objectId)
     {
         var targetArea = _repository.GetItemById(objectId);
         targetArea.startingObjectsInside = targetArea.objectsInside;
+        _repository.UpdateItem(targetArea);
+        return new ObjectsInsideChangedEventArgs(targetArea.id, targetArea.startingObjectsInside, false);
+    }
+
+    public void SetObjectsInside(string objectId, int objectsInside, bool starting)
+    {
+        var targetArea = _repository.GetItemById(objectId);
+        if (targetArea == null)
+            return;
+
+        if (starting)
+        {
+            targetArea.startingObjectsInside = objectsInside;
+        }
+        else
+        {
+            targetArea.objectsInside = objectsInside;
+        }
+
+        Debug.Log($"SetObjectsInside: {objectId}, objectsInside: {objectsInside}, starting: {starting}");
         _repository.UpdateItem(targetArea);
     }
 

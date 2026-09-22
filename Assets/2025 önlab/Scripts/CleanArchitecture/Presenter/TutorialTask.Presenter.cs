@@ -18,6 +18,7 @@ public class TutorialTaskPresenter : MonoBehaviour
     private CheckTaskCompletionUsecase _checkTaskCompletionUsecase;
     private ToggleDetectModeUsecase _toggleDetectModeUsecase;
     private ToggleObjectDetectModeUsecase _toggleObjectDetectModeUsecase;
+    private ToggleCollisionDetectModeUsecase _toggleCollisionDetectModeUsecase;
     private ChangeTargetNumberUsecase _changeTargetNumberUsecase;
     private SetTutorialTaskNameUsecase _setTutorialTaskNameUsecase;
     private SetTutorialTaskTagUsecase _setTutorialTaskTagUsecase;
@@ -33,6 +34,7 @@ public class TutorialTaskPresenter : MonoBehaviour
         CheckTaskCompletionUsecase checkTaskCompletionUsecase,
         ToggleDetectModeUsecase toggleDetectModeUsecase,
         ToggleObjectDetectModeUsecase toggleObjectDetectModeUsecase,
+        ToggleCollisionDetectModeUsecase toggleCollisionDetectModeUsecase,
         ChangeTargetNumberUsecase changeTargetNumberUsecase,
         SetTutorialTaskNameUsecase setTutorialTaskNameUsecase,
         SetTutorialTaskTagUsecase setTutorialTaskTagUsecase,
@@ -47,6 +49,7 @@ public class TutorialTaskPresenter : MonoBehaviour
         _checkTaskCompletionUsecase = checkTaskCompletionUsecase;
         _toggleDetectModeUsecase = toggleDetectModeUsecase;
         _toggleObjectDetectModeUsecase = toggleObjectDetectModeUsecase;
+        _toggleCollisionDetectModeUsecase = toggleCollisionDetectModeUsecase;
         _changeTargetNumberUsecase = changeTargetNumberUsecase;
         _setTutorialTaskNameUsecase = setTutorialTaskNameUsecase;
         _setTutorialTaskTagUsecase = setTutorialTaskTagUsecase;
@@ -66,6 +69,7 @@ public class TutorialTaskPresenter : MonoBehaviour
             0,
             DetectMode.DETECT_OBJECTS,
             ObjectDetectMode.PUT_IN_OBJECTS,
+            CollisionDetectMode.COLLIDE,
             true,
             true
         );
@@ -123,9 +127,14 @@ public class TutorialTaskPresenter : MonoBehaviour
         return _getTutorialTaskUsecase.GetAdjacentTaskId(id, step);
     }
 
-    public void SetActiveTask()
+    public void ChangeActiveTask()
     {
-        _setActiveTaskUsecase.SetActiveTask();
+        _setActiveTaskUsecase.ChangeActiveTask();
+    }
+
+    public void SetActiveTask(string taskId)
+    {
+        _setActiveTaskUsecase.SetActiveTask(taskId);
     }
 
     public void SetStartingObjectsInside(int startingObjectsInside)
@@ -136,6 +145,11 @@ public class TutorialTaskPresenter : MonoBehaviour
     public void CheckTaskCompletion(int objectsInside)
     {
         _checkTaskCompletionUsecase.CheckTaskCompletion(objectsInside);
+    }
+
+    public void SetTaskCompletion(bool isCompleted, bool isChanged)
+    {
+        _checkTaskCompletionUsecase.SetTaskCompletion(isCompleted, isChanged);
     }
 
     public void ClearTutorialTasks()
@@ -151,6 +165,11 @@ public class TutorialTaskPresenter : MonoBehaviour
     public void ToggleObjectDetectMode(string taskId)
     {
         _toggleObjectDetectModeUsecase.ToggleObjectDetectMode(taskId);
+    }
+
+    public void ToggleCollisionDetectMode(string taskId)
+    {
+        _toggleCollisionDetectModeUsecase.ToggleCollisionDetectMode(taskId);
     }
 
     public void ChangeTargetNumber(string taskId, bool increment)
@@ -214,6 +233,11 @@ public class TutorialTaskPresenter : MonoBehaviour
         _toggleObjectDetectModeUsecase.OnChange(listener);
     }
 
+    public void AddListenerOnCollisionDetectModeChanged(Action<CollisionDetectModeChangedEventArgs> listener)
+    {
+        _toggleCollisionDetectModeUsecase.OnChange(listener);
+    }
+
     public void AddListenerOnTargetNumberChanged(Action<TargetNumberChangedEventArgs> listener)
     {
         _changeTargetNumberUsecase.OnChange(listener);
@@ -268,6 +292,11 @@ public class TutorialTaskPresenter : MonoBehaviour
     public void RemoveListenerOnObjectDetectModeChanged(Action<ObjectDetectModeChangedEventArgs> listener)
     {
         _toggleObjectDetectModeUsecase.RemoveListener(listener);
+    }
+
+    public void RemoveListenerOnCollisionDetectModeChanged(Action<CollisionDetectModeChangedEventArgs> listener)
+    {
+        _toggleCollisionDetectModeUsecase.RemoveListener(listener);
     }
 
     public void RemoveListenerOnTargetNumberChanged(Action<TargetNumberChangedEventArgs> listener)

@@ -9,12 +9,15 @@ public interface ITutorialTaskService
     TutorialTaskMovedEventArgs MoveTutorialTask(string id, bool isUp);
     List<TutorialTaskDto> GetAllTutorialTasks();
     TutorialTaskDto GetTutorialTaskById(string id);
-    ActiveTaskChangedEventArgs SetActiveTask();
+    ActiveTaskChangedEventArgs ChangeActiveTask();
+    ActiveTaskChangedEventArgs SetActiveTask(string taskId);
     void SetStartingObjectsInside(int objectsInside);
     TaskCompletionChangedEventArgs CheckTaskCompletion(int objectsInside);
+    TaskCompletionChangedEventArgs SetTaskCompletion(bool isCompleted, bool isChanged);
     void ClearTutorialTasks();
     DetectModeChangedEventArgs ToggleDetectMode(string taskId);
     ObjectDetectModeChangedEventArgs ToggleObjectDetectMode(string taskId);
+    CollisionDetectModeChangedEventArgs ToggleCollisionDetectMode(string taskId);
     TargetNumberChangedEventArgs ChangeTargetNumber(string taskId, bool increment);
     TutorialTaskNameChangedEventArgs SetTutorialTaskName(string taskId, string name);
     TutorialTaskTagChangedEventArgs SetTutorialTaskTag(string taskId, string tagName);

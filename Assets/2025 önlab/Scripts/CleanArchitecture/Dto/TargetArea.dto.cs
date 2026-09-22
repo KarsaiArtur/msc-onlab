@@ -21,10 +21,11 @@ public class TargetAreaDto: IData
     public int startingObjectsInside;
     public bool isActive = false;
     public DetectMode detectMode = DetectMode.DETECT_OBJECTS;
+    public bool isVisible = false;
 
     public TargetAreaDto() {}
 
-    public TargetAreaDto(string id, string tutorialId, Vector3 position, Vector3 rotation, Vector3 scale, Vector3 childScale, string taskId, string tagName, bool isLocked, bool isSelected, bool isEdited = false, bool isNew = false, DetectMode detectMode = DetectMode.DETECT_OBJECTS)
+    public TargetAreaDto(string id, string tutorialId, Vector3 position, Vector3 rotation, Vector3 scale, Vector3 childScale, string taskId, string tagName, bool isLocked, bool isSelected, bool isEdited = false, bool isNew = false, DetectMode detectMode = DetectMode.DETECT_OBJECTS, bool isVisible = false)
     {
         this.id = id;
         this.tutorialId = tutorialId;
@@ -39,6 +40,7 @@ public class TargetAreaDto: IData
         this.isEdited = isEdited;
         this.isNew = isNew;
         this.detectMode = detectMode;
+        this.isVisible = isVisible;
     }
 
     public TargetAreaData ToData()
@@ -53,7 +55,8 @@ public class TargetAreaDto: IData
             childScale.ToVector3(),
             taskId,
             tagName,
-            isLocked
+            isLocked,
+            isVisible
         );
     }
 
@@ -72,7 +75,9 @@ public class TargetAreaDto: IData
             data.isLocked,
             false,
             false,
-            false
+            false,
+            data.detectMode,
+            data.isVisible
         );
     }
 }

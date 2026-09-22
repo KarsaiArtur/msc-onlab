@@ -1765,6 +1765,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 775a2d34d4980f041a76e4699f0d2b1f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  syncDirection: 0
+  syncMode: 0
+  syncInterval: 0
 --- !u!4 &1045716655
 Transform:
   m_ObjectHideFlags: 0
@@ -2954,7 +2957,8 @@ GameObject:
   m_Component:
   - component: {fileID: 1868216030}
   - component: {fileID: 1868216029}
-  - component: {fileID: 1868216031}
+  - component: {fileID: 1868216033}
+  - component: {fileID: 1868216032}
   m_Layer: 0
   m_Name: TutorialPlayModeManager
   m_TagString: Untagged
@@ -2974,6 +2978,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b948fa26b480e64f9adf99336f10478, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  syncDirection: 0
+  syncMode: 0
+  syncInterval: 0
 --- !u!4 &1868216030
 Transform:
   m_ObjectHideFlags: 0
@@ -2989,7 +2996,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1868216031
+--- !u!114 &1868216032
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -2998,9 +3005,26 @@ MonoBehaviour:
   m_GameObject: {fileID: 1868216028}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5432ca33e175f29408a6872ff1f9d366, type: 3}
+  m_Script: {fileID: 11500000, guid: 9b91ecbcc199f4492b9a91e820070131, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: Mirror::Mirror.NetworkIdentity
+  sceneId: 2970055227
+  _assetId: 0
+  serverOnly: 0
+  visibility: 0
+  hasSpawned: 0
+--- !u!114 &1868216033
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1868216028}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d84adc1622094a29b4ac495436769e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: glTFast::GLTFast.DontDestroyOnLoad
 --- !u!1 &1964602097
 GameObject:
   m_ObjectHideFlags: 0

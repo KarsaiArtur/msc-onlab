@@ -34,6 +34,8 @@ public class TutorialNetworkSync : NetworkBehaviour
 
         tutorialPresenter.AddListenerOnTutorialLoaded(OnTutorialLoaded);
         tutorialPresenter.AddListenerOnTutorialModeChanged(OnTutorialModeChanged);
+        tutorialTaskPresenter.AddListenerOnTaskCompletionChanged(OnTaskCompletionChanged);
+        tutorialTaskPresenter.AddListenerOnActiveTaskChanged(OnActiveTaskChanged);
     }
 
     public void LoadTutorial(string tutorialId)
@@ -44,6 +46,25 @@ public class TutorialNetworkSync : NetworkBehaviour
     public void ChangeTutorialMode(TutorialMode mode)
     {
         tutorialPresenter.SetTutorialMode(mode);
+    }
+
+    //Commands
+    [Command(requiresAuthority = false)]
+    public void CmdSetStartingObjectsInside(int startingObjectsInside)
+    {
+        RpcSetStartingObjectsInside(startingObjectsInside);
+    }
+    
+    [Command(requiresAuthority = false)]
+    public void CmdSetActiveTargetAreas(string taskId, DetectMode detectMode)
+    {
+        RpcSetActiveTargetAreas(taskId, detectMode);
+    }
+    
+    [Command(requiresAuthority = false)]
+    public void CmdChangeActiveTask()
+    {
+        tutorialTaskPresenter.ChangeActiveTask();
     }
 
     //ClientRpcs
@@ -63,12 +84,10 @@ public class TutorialNetworkSync : NetworkBehaviour
         suppressNetworkEvents = false;
     }
 
-    //Event handlers
-    void OnTutorialLoaded(TutorialLoadedEventArgs args)
+    [ClientRpc]
+    public void RpcSetStartingObjectsInside(int startingObjectsInside)
     {
-        if (suppressNetworkEvents || !isServer)
-            return;
-        RpcTutorialLoaded(args.tutorial, args.tutorialObjects, args.targetAreas, args.tutorialTasks);
+        tutorialTaskPresenter.SetStartingObjectsInside(startingObjectsInside);
     }
 
     [ClientRpc]
@@ -84,12 +103,67 @@ public class TutorialNetworkSync : NetworkBehaviour
         suppressNetworkEvents = false; 
     }
 
+    [ClientRpc]
+    public void RpcSetTaskCompletion(bool isCompleted, bool isChanged)
+    {
+        if (isServer)
+            return;
+
+        suppressNetworkEvents = true;
+
+        tutorialTaskPresenter.SetTaskCompletion(isCompleted, isChanged);
+
+        suppressNetworkEvents = false; 
+    }
+
+    [ClientRpc]
+    public void RpcSetActiveTask(string taskId)
+    {
+        if (isServer)
+            return;
+
+        suppressNetworkEvents = true;
+
+        tutorialTaskPresenter.SetActiveTask(taskId);
+
+        suppressNetworkEvents = false; 
+    }
+
+    [ClientRpc]
+    public void RpcSetActiveTargetAreas(string taskId, DetectMode detectMode)
+    {
+        targetAreaPresenter.SetActiveTargetAreas(taskId, detectMode);
+    }
+
     //Event handlers
+    void OnTutorialLoaded(TutorialLoadedEventArgs args)
+    {
+        if (suppressNetworkEvents || !isServer)
+            return;
+        RpcTutorialLoaded(args.tutorial, args.tutorialObjects, args.targetAreas, args.tutorialTasks);
+    }
+
     void OnTutorialModeChanged(TutorialModeChangedEventArgs args)
     {
         if (suppressNetworkEvents || !isServer)
             return;
         RpcTutorialModeChanged(args.tutorialMode);
+    }
+
+    void OnTaskCompletionChanged(TaskCompletionChangedEventArgs args)
+    {
+        if (suppressNetworkEvents)
+            return;
+
+        RpcSetTaskCompletion(args.isCompleted, args.isChanged);
+    }
+
+    void OnActiveTaskChanged(ActiveTaskChangedEventArgs args)
+    {
+        if (suppressNetworkEvents || !isServer)
+            return;
+
+        RpcSetActiveTask(args.taskId);
     }
 
     public override void OnStopClient()

@@ -8,12 +8,15 @@ public interface ITargetAreaService
     void RemoveTargetArea(string id);
     LockedChangedEventArgs ToggleLocked(string objectId);
     LockedChangedEventArgs SetLocked(string objectId, bool isLocked);
+    VisibleChangedEventArgs ToggleVisible(string objectId);
+    VisibleChangedEventArgs SetVisible(string objectId, bool isVisible);
     List<string> GetTargetAreasByTaskId(string taskId);
     ObjectsInsideChangedEventArgs ChangeObjectsInside(string objectId, int number, string objectTag, TutorialObjectDto tutorialObjectData);
     TransformChangedEventArgs SetTargetAreaTransform(string objectId, Vector3 position, Vector3 rotation, Vector3 scale, Vector3 childScale);
     TargetAreaDto GetTargetAreaById(string id);
     List<TargetAreaDto> GetAllTargetAreas();
-    void SetStartingObjectsInside(string objectId);
+    ObjectsInsideChangedEventArgs SetStartingObjectsInside(string objectId);
+    void SetObjectsInside(string objectId, int objectsInside, bool starting);
     int SetActiveTargetAreas(string taskId, DetectMode detectMode);
     List<TargetAreaDto> GetEditedTargetAreas();
     void ClearTargetAreas();

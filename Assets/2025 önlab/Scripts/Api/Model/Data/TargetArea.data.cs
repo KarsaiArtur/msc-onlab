@@ -14,8 +14,9 @@ public class TargetAreaData
     public string tagName;
     public bool isLocked;
     public DetectMode detectMode = DetectMode.DETECT_OBJECTS;
+    public bool isVisible;
 
-    public TargetAreaData(string id, string tutorialId, Vector3 position, Vector3 rotation, Vector3 scale, Vector3 childScale, string taskId, string tagName, bool isLocked)
+    public TargetAreaData(string id, string tutorialId, Vector3 position, Vector3 rotation, Vector3 scale, Vector3 childScale, string taskId, string tagName, bool isLocked, bool isVisible)
     {
         this._id = id;
         this.tutorialId = tutorialId;
@@ -26,5 +27,6 @@ public class TargetAreaData
         this.taskId = taskId;
         this.tagName = tagName;
         this.isLocked = isLocked;
+        this.isVisible = isVisible;
     }
 }

@@ -2,13 +2,13 @@ using System;
 
 public class ObjectsInsideChangedEventArgs : EventArgs
 {
-    public string taskId;
+    public string objectId;
     public int objectsInside;
     public bool activeChanged;
 
-    public ObjectsInsideChangedEventArgs(string taskId, int objectsInside, bool isActive)
+    public ObjectsInsideChangedEventArgs(string objectId, int objectsInside, bool isActive)
     {
-        this.taskId = taskId;
+        this.objectId = objectId;
         this.objectsInside = objectsInside;
         this.activeChanged = isActive;
     }

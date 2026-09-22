@@ -15,7 +15,6 @@ public class ToggleTargetAreaLockedUsecase
         OnLockedChanged?.Invoke(newValue);
     }
     
-
     public void SetLocked(string objectId, bool isLocked)
     {
         var newValue = _service.SetLocked(objectId, isLocked);

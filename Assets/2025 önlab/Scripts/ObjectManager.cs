@@ -216,7 +216,8 @@ public class ObjectManager : NetworkBehaviour
             objData.isLocked,
             objData.isSelected,
             objData.isEdited,
-            objData.isNew
+            objData.isNew,
+            objData.isVisible
         );
     }
 
@@ -283,7 +284,8 @@ public class ObjectManager : NetworkBehaviour
         bool isLocked,
         bool isSelected,
         bool isEdited,
-        bool isNew
+        bool isNew,
+        bool isVisible
     )
     {
         if (isServer)
@@ -303,7 +305,8 @@ public class ObjectManager : NetworkBehaviour
             isSelected,
             isEdited,
             isNew,
-            detectMode
+            detectMode,
+            isVisible
         );
 
         targetAreaPresenter.AddTargetArea(dto);

@@ -19,6 +19,9 @@ public class TestPlayer : NetworkBehaviour
     [Header("Remote Visual Transforms")]
     public Transform head;
 
+    [Header("Collider")]
+    public Collider playerCollider;
+
     [SyncVar] private Vector3 syncedHeadPos;
     [SyncVar] private Quaternion syncedHeadRot;
     private static int counter = 0;
@@ -341,11 +344,14 @@ public class TestPlayer : NetworkBehaviour
             {
                 CmdUpdateHead(xrHead.position, xrHead.rotation);
             }
+
+            playerCollider.transform.position = syncedHeadPos;
         }
         else
         {
             head.position = syncedHeadPos;
             head.rotation = Quaternion.Euler(head.rotation.eulerAngles.x, syncedHeadRot.eulerAngles.y, head.rotation.eulerAngles.z);
+            playerCollider.transform.position = syncedHeadPos;
         }
     }
 

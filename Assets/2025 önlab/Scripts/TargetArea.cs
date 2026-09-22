@@ -3,9 +3,11 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class TargetArea : InteractiveObject
 {
+    [SerializeField] protected Image toggleVisibleImage;
     Renderer _renderer;
     BoxCollider _collider;
     Material _material;
@@ -54,8 +56,11 @@ public class TargetArea : InteractiveObject
 
         if (TutorialPlayModeManager.Instance.IsInTutorialPlayMode)
         {
+            var targetAreaData = Presenter.GetTargetAreaById(id);
             ShowCollider(false);
-            _renderer.enabled = false;
+            _renderer.enabled = targetAreaData.isVisible;
+            _colour.a = targetAreaData.isVisible ? 0.1f : 0f;
+            _material.color = _colour;
             gameObject.layer = LayerMask.NameToLayer("Ignore Raycast");
             gameObject.transform.Find("Cube").gameObject.layer = LayerMask.NameToLayer("Ignore Raycast");
         }
@@ -66,6 +71,7 @@ public class TargetArea : InteractiveObject
         Presenter.AddListenerOnDeleted(OnDeleted);
         Presenter.AddListenerOnSelectedChanged(OnSelectedChanged);
         Presenter.AddListenerOnLockedChanged(OnLockedChanged);
+        Presenter.AddListenerOnVisibleChanged(OnVisibleChanged);
         Presenter.AddListenerOnTargetAreasToggled(OnToggleCollider);
         Presenter.AddListenerOnTransformChanged(OnTransformChanged);
         Presenter.AddListenerOnTargetAreasCleared(OnDeleted);
@@ -79,6 +85,7 @@ public class TargetArea : InteractiveObject
         Presenter.RemoveListenerOnDeleted(OnDeleted);
         Presenter.RemoveListenerOnSelectedChanged(OnSelectedChanged);
         Presenter.RemoveListenerOnLockedChanged(OnLockedChanged);
+        Presenter.RemoveListenerOnVisibleChanged(OnVisibleChanged);
         Presenter.RemoveListenerOnTargetAreasToggled(OnToggleCollider);
         Presenter.RemoveListenerOnTransformChanged(OnTransformChanged);
         Presenter.RemoveListenerOnTargetAreasCleared(OnDeleted);
@@ -134,6 +141,19 @@ public class TargetArea : InteractiveObject
         TargetAreaNetworkSync.CmdToggleTargetAreaLocked(id);
     }
 
+    public void ToggleVisible()
+    {
+        TargetAreaNetworkSync.CmdToggleTargetAreaVisible(id);
+    }
+
+    public void OnVisibleChanged(VisibleChangedEventArgs args)
+    {
+        if (args.objectId == id)
+        {
+            toggleVisibleImage.color = args.isVisible ? Color.green : Color.red;
+        }
+    }
+
     public void OnToggleCollider(TargetAreaColliderChangedEventArgs args)
     {
         if (Presenter.GetTargetAreasByTaskId(args.taskId).Contains(id))
@@ -159,6 +179,9 @@ public class TargetArea : InteractiveObject
     [SerializeField, Range(0.1f, 1f)] private float vertexSampleRatio = 0.8f;
     private void OnTriggerStay(Collider other)
     {
+        if (!isServer)
+            return;
+
         if (Time.time < nextCheckTime.GetValueOrDefault(other, 0f))
             return;
 
@@ -200,6 +223,9 @@ public class TargetArea : InteractiveObject
 
     private void OnTriggerExit(Collider other)
     {
+        if (!isServer)
+            return;
+
         nextCheckTime.Remove(other);
 
         if (!fullyInside.Remove(other))
@@ -260,6 +286,7 @@ public class TargetArea : InteractiveObject
         base.Init();
         var targetAreaData = Presenter.GetTargetAreaById(id);
         toggleLockImage.color = targetAreaData.isLocked == true ? Color.green : Color.red;
+        toggleVisibleImage.color = targetAreaData.isVisible == true ? Color.green : Color.red;
 
         _renderer = GetComponentInChildren<Renderer>();
         _collider = GetComponentInChildren<BoxCollider>();
@@ -281,13 +308,17 @@ public class TargetArea : InteractiveObject
 
     public void SetStartingObjectsInside()
     {
+        if (!isServer)
+            return;
+
         StartCoroutine(SetStartingObjectsInsideDelay());
     }
 
     public IEnumerator SetStartingObjectsInsideDelay()
     {
         yield return new WaitForSeconds(1f);
-        Presenter.SetStartingObjectsInside(id);
+        TargetAreaNetworkSync.CmdSetStartingObjectsInside(id);
+        //Presenter.SetStartingObjectsInside(id);
     }
 
     public override void OnStartClient()

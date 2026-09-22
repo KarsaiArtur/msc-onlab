@@ -1,4 +1,5 @@
 using System;
+using Unity.Collections.LowLevel.Unsafe;
 
 public class SetActiveTaskUsecase
 {
@@ -9,9 +10,15 @@ public class SetActiveTaskUsecase
         _service = service;
     }
 
-    public void SetActiveTask()
+    public void ChangeActiveTask()
     {
-        var newValue = _service.SetActiveTask();
+        var newValue = _service.ChangeActiveTask();
+        OnActiveTaskChanged?.Invoke(newValue);
+    }
+
+    public void SetActiveTask(string taskId)
+    {
+        var newValue = _service.SetActiveTask(taskId);
         OnActiveTaskChanged?.Invoke(newValue);
     }
 

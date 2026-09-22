@@ -66,7 +66,6 @@ public class TutorialTaskService : ITutorialTaskService
         return new TutorialTaskRemovedEventArgs(tutorialTask.id, tutorialTask.objectId, firstTaskID, lastTaskID);
     }
 
-
     public TutorialTaskMovedEventArgs MoveTutorialTask(string id, bool isUp)
     {
         ///TODO with order attribute
@@ -132,17 +131,38 @@ public class TutorialTaskService : ITutorialTaskService
         return _repository.GetItems().ElementAtOrDefault(index + step)?.id;
     }
 
-    public ActiveTaskChangedEventArgs SetActiveTask()
+    public ActiveTaskChangedEventArgs ChangeActiveTask()
     {
         foreach (var task in _repository.GetItems())
         {
             if (task.isCompleted)
             {
                 task.isActive = false;
+                _repository.UpdateItem(task);
             }
             else
             {
                 task.isActive = true;
+                _repository.UpdateItem(task);
+                return new ActiveTaskChangedEventArgs(task.id, task.detectMode);
+            }
+        }
+        return new ActiveTaskChangedEventArgs(null, DetectMode.DETECT_OBJECTS);
+    }
+
+    public ActiveTaskChangedEventArgs SetActiveTask(string taskId)
+    {
+        foreach (var task in _repository.GetItems())
+        {
+            if (task.id != taskId)
+            {
+                task.isActive = false;
+                _repository.UpdateItem(task);
+            }
+            else if (taskId != null)
+            {
+                task.isActive = true;
+                _repository.UpdateItem(task);
                 return new ActiveTaskChangedEventArgs(task.id, task.detectMode);
             }
         }
@@ -166,7 +186,7 @@ public class TutorialTaskService : ITutorialTaskService
         var task = _repository.GetItems().FirstOrDefault(item => item.isActive);
         if (task == null)
         {
-            return new TaskCompletionChangedEventArgs(false);
+            return new TaskCompletionChangedEventArgs(false, false);
         }
 
         int currentnumber = objectsInside;
@@ -191,7 +211,25 @@ public class TutorialTaskService : ITutorialTaskService
             _repository.UpdateItem(task);
         }
 
-        return new TaskCompletionChangedEventArgs(hasCompletionStatusChanged);
+        return new TaskCompletionChangedEventArgs(hasCompletionStatusChanged, newCompletionStatus);
+    }
+
+    public TaskCompletionChangedEventArgs SetTaskCompletion(bool isCompleted, bool isChanged)
+    {
+        var task = _repository.GetItems().FirstOrDefault(item => item.isActive);
+
+        if (task == null)
+        {
+            return new TaskCompletionChangedEventArgs(false, false);
+        }
+
+        if (isChanged)
+        {
+            task.isCompleted = isCompleted;
+            _repository.UpdateItem(task);
+        }
+        Debug.Log($"Task completion status set to: {isCompleted} for task ID: {task.id} index: {_repository.GetItems().IndexOf(task)}");
+        return new TaskCompletionChangedEventArgs(isChanged, isCompleted);
     }
 
     public void ClearTutorialTasks()
@@ -223,6 +261,15 @@ public class TutorialTaskService : ITutorialTaskService
         var _objectDetectMode = tutorialTask.objectDetectMode;
         _repository.UpdateItem(tutorialTask);
         return new ObjectDetectModeChangedEventArgs(_objectDetectMode, tutorialTask.id);
+    }
+
+    public CollisionDetectModeChangedEventArgs ToggleCollisionDetectMode(string taskId)
+    {
+        var tutorialTask = _repository.GetItemById(taskId);
+        tutorialTask.isEdited = true;
+        tutorialTask.collisionDetectMode = tutorialTask.collisionDetectMode == CollisionDetectMode.COLLIDE ? CollisionDetectMode.FULLY_INSIDE : CollisionDetectMode.COLLIDE;
+        _repository.UpdateItem(tutorialTask);
+        return new CollisionDetectModeChangedEventArgs(tutorialTask.collisionDetectMode, tutorialTask.id);
     }
 
     public TargetNumberChangedEventArgs ChangeTargetNumber(string taskId, bool increment)

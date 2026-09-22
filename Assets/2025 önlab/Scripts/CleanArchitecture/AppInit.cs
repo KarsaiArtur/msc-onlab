@@ -79,6 +79,7 @@ public class AppInit : MonoBehaviour
         var newRemoveTargetAreaUsecase = new RemoveTargetAreaUsecase(newTargetAreaService);
         var newToggleTutorialObjectLockedUsecase = new ToggleTutorialObjectLockedUsecase(newTutorialObjectService);
         var newToggleTargetAreaLockedUsecase = new ToggleTargetAreaLockedUsecase(newTargetAreaService);
+        var newToggleTargetAreaVisibleUsecase = new ToggleTargetAreaVisibleUsecase(newTargetAreaService);
         var newRemoveTutorialObjectUsecase = new RemoveTutorialObjectUsecase(newTutorialObjectService);
         var newToggleHoldableByUserUsecase = new ToggleHoldableByUserUsecase(newTutorialObjectService);
         var newGetTutorialObjectUsecase = new GetTutorialObjectUsecase(newTutorialObjectService);
@@ -100,6 +101,7 @@ public class AppInit : MonoBehaviour
         var newCheckTaskCompletionUsecase = new CheckTaskCompletionUsecase(newTutorialTaskService);
         var newToggleDetectModeUsecase = new ToggleDetectModeUsecase(newTutorialTaskService);
         var newToggleObjectDetectModeUsecase = new ToggleObjectDetectModeUsecase(newTutorialTaskService);
+        var newToggleCollisionDetectModeUsecase = new ToggleCollisionDetectModeUsecase(newTutorialTaskService);
         var newChangeTargetNumberUsecase = new ChangeTargetNumberUsecase(newTutorialTaskService);
         var newSetTutorialTaskNameUsecase = new SetTutorialTaskNameUsecase(newTutorialTaskService);
         var newSetTutorialTaskTagUsecase = new SetTutorialTaskTagUsecase(newTutorialTaskService);
@@ -160,6 +162,7 @@ public class AppInit : MonoBehaviour
             newAddTargetAreaUsecase,
             newRemoveTargetAreaUsecase,
             newToggleTargetAreaLockedUsecase,
+            newToggleTargetAreaVisibleUsecase,
             newToggleTargetAreaUsecase,
             newGetTargetAreaUsecase,
             newChangeObjectsInsideUsecase,
@@ -179,6 +182,7 @@ public class AppInit : MonoBehaviour
             newCheckTaskCompletionUsecase,
             newToggleDetectModeUsecase,
             newToggleObjectDetectModeUsecase,
+            newToggleCollisionDetectModeUsecase,
             newChangeTargetNumberUsecase,
             newSetTutorialTaskNameUsecase,
             newSetTutorialTaskTagUsecase,
@@ -237,6 +241,6 @@ public class AppInit : MonoBehaviour
             newListCustomObjectsUsecase,
             newLoadGlbUseCase
         );
-        //PlayerPresenter.AutoLogin();
+        PlayerPresenter.AutoLogin();
     }
 }

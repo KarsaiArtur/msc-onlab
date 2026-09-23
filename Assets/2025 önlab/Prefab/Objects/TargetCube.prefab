@@ -989,7 +989,7 @@ GameObject:
   - component: {fileID: 255876181369078729}
   - component: {fileID: 369183497801516235}
   m_Layer: 0
-  m_Name: Cube
+  m_Name: TargetArea
   m_TagString: TransformableObject
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2118,8 +2118,6 @@ MonoBehaviour:
   syncMode: 0
   syncInterval: 0
   id: 
-  prefabName: 
-  color: {r: 0.11764707, g: 0.69803923, b: 0.7568628, a: 1}
   ui: {fileID: 2711521180814959889}
   proportionalScale: 0
   toggleProportionalScaleImage: {fileID: 2254328898712285954}
@@ -2128,6 +2126,8 @@ MonoBehaviour:
   toggleLockImage: {fileID: 6129672864989991446}
   childGameObject: {fileID: 4845419839928131366}
   toggleVisibleImage: {fileID: 5809876289782099212}
+  checkInterval: 0.5
+  vertexSampleRatio: 0.8
 --- !u!114 &5949798844200890914
 MonoBehaviour:
   m_ObjectHideFlags: 0

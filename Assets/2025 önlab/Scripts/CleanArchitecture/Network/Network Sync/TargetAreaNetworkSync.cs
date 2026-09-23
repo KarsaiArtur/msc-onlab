@@ -1,3 +1,4 @@
+using System.Threading.Tasks;
 using Mirror;
 using UnityEngine;
 
@@ -34,25 +35,27 @@ public class TargetAreaNetworkSync : NetworkBehaviour
 
     //Commands
     [Command(requiresAuthority = false)]
-    public void CmdCreateTargetArea(string objectId, string id, string tutorialId, Vector3 position, string taskId)
+    public void CmdCreateTargetArea(string objectId, string id, string tutorialId, Vector3 position, Vector3 childScale, string taskId, string customObjectId, bool isCustomObjectPrefab)
     {
-        var objData = new TargetAreaDto
+        var targetAreaDto = new TargetAreaDto
         (
             id,
             tutorialId,
             new Vector3(position.x + 0.5f, position.y, position.z),
             Quaternion.identity.eulerAngles,
             Vector3.one,
-            Vector3.zero,
+            childScale,
             taskId,
             "",
             false,
             false,
-            true,
+            isCustomObjectPrefab,
+            customObjectId,
+            false,
             true
         );
-        ObjectManager.Instance.CreateTargetAreaFromData(objData, null);
-        targetAreaPresenter.AddTargetArea(objData);
+        ObjectManager.Instance.CreateTargetAreaFromData(targetAreaDto, null);
+        targetAreaPresenter.AddTargetArea(targetAreaDto);
 
         RpcCreateTargetArea(objectId);
     }

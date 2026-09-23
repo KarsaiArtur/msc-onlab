@@ -12,6 +12,7 @@ public interface ITutorialObjectService
     void AddTutorialObject(TutorialObjectDto tutorialObjectData);
     void AddTutorialObjects(List<TutorialObjectDto> tutorialObjects);
     TutorialObjectDto RemoveTutorialObject(string objectId);
+    bool GetShowTargetAreas();
     LockedChangedEventArgs ToggleLocked(string objectId);
     LockedChangedEventArgs SetLocked(string objectId, bool isLocked);
     bool GetLocked(string objectId);

@@ -8,6 +8,8 @@ public class ObjectManager : NetworkBehaviour
 {
     [SerializeField] List<TutorialObject> tutorialObjectPrefabs;
     [SerializeField] public TargetArea targetAreaPrefab;
+    [SerializeField] TargetArea targetAreaFrame;
+    [SerializeField] Material targetAreaMaterial;   
     List<IHTutorialObject> IHTutorialObjects;
     static private ObjectManager instance;
     [SerializeField] GameObject spawnPointCubePrefab;
@@ -133,7 +135,8 @@ public class ObjectManager : NetworkBehaviour
             RpcCreateCustomObject(
                 tutorialObject.netId,
                 objData.prefabId,
-                childScale
+                childScale,
+                false
             );
         }
         //PREFAB ÁG
@@ -178,47 +181,87 @@ public class ObjectManager : NetworkBehaviour
     }
 
     [Server]
-    public void CreateTargetAreaFromData(TargetAreaDto objData, List<TutorialTaskDto> tutorialTasks)
+    public async Task CreateTargetAreaFromData(TargetAreaDto targetAreaDto, List<TutorialTaskDto> tutorialTasks)
     {
-        var targetArea = Instantiate
-        (
-            targetAreaPrefab,
-            new Vector3(objData.position.x, objData.position.y, objData.position.z),
-            Quaternion.Euler(objData.rotation.x, objData.rotation.y, objData.rotation.z)
-        );
-        targetArea.FromData(objData);
-        NetworkServer.Spawn(targetArea.gameObject);
+        TargetArea targetArea;
+        if (targetAreaDto.isCustomObjectPrefab)
+        {
+            Debug.Log("LEFUT11");
+            Debug.Log(targetAreaFrame);
+            Debug.Log(targetAreaDto.position);
+            Debug.Log(targetAreaDto.rotation);
+            targetArea = Instantiate(
+                targetAreaFrame,
+                targetAreaDto.position.ToVector3(),
+                Quaternion.Euler(targetAreaDto.rotation.x, targetAreaDto.rotation.y, targetAreaDto.rotation.z)
+            );
+            Debug.Log("LEFUT12");
+
+            targetArea.FromData(targetAreaDto);
+            Debug.Log("LEFUT13");
+
+            NetworkServer.Spawn(targetArea.gameObject);
+
+            Debug.Log("LEFUT1");
+
+            RpcCreateCustomObject(
+                targetArea.netId,
+                targetAreaDto.prefabId,
+                targetAreaDto.childScale,
+                true
+            );
+        }
+        else
+        {
+            targetArea = Instantiate(
+                targetAreaPrefab,
+                targetAreaDto.position.ToVector3(),
+                Quaternion.Euler(targetAreaDto.rotation.x, targetAreaDto.rotation.y, targetAreaDto.rotation.z)
+            );
+
+            targetArea.FromData(targetAreaDto);
+
+            NetworkServer.Spawn(targetArea.gameObject);
+        }
 
         if (tutorialTasks != null)
         {
-            objData.tagName = tutorialTasks.Find(t => t.id == objData.taskId)?.tagName;
-            objData.detectMode = tutorialTasks.Find(t => t.id == objData.taskId)?.detectMode ?? DetectMode.DETECT_OBJECTS;
-            objData.collisionDetectMode = tutorialTasks.Find(t => t.id == objData.taskId)?.collisionDetectMode ?? CollisionDetectMode.COLLIDE;
+            targetAreaDto.tagName = tutorialTasks.Find(t => t.id == targetAreaDto.taskId)?.tagName;
+            targetAreaDto.detectMode = tutorialTasks.Find(t => t.id == targetAreaDto.taskId)?.detectMode ?? DetectMode.DETECT_OBJECTS;
+            targetAreaDto.collisionDetectMode = tutorialTasks.Find(t => t.id == targetAreaDto.taskId)?.collisionDetectMode ?? CollisionDetectMode.COLLIDE;
         }
 
-        //targetAreaPresenter.AddTargetArea(objData);
-        if (objData.childScale.ToVector3() != Vector3.zero)
-            targetAreaPresenter.SetTargetAreaTransform(objData.id, objData.position.ToVector3(), objData.rotation.ToVector3(), objData.scale.ToVector3(), objData.childScale.ToVector3());
-        
+        if (targetAreaDto.childScale.ToVector3() != Vector3.zero)
+        {
+            targetAreaPresenter.SetTargetAreaTransform(
+                targetAreaDto.id,
+                targetAreaDto.position.ToVector3(),
+                targetAreaDto.rotation.ToVector3(),
+                targetAreaDto.scale.ToVector3(),
+                targetAreaDto.childScale.ToVector3()
+            );
+        }
+
         targetArea.SetPresenter();
 
-        RpcTargetAreaCreated
-        (
-            objData.id,
-            objData.tutorialId,
-            objData.position.ToVector3(),
-            objData.rotation.ToVector3(),
-            objData.scale.ToVector3(),
-            objData.childScale.ToVector3(),
-            objData.taskId,
-            objData.tagName,
-            objData.detectMode,
-            objData.collisionDetectMode,
-            objData.isLocked,
-            objData.isSelected,
-            objData.isEdited,
-            objData.isNew,
-            objData.isVisible
+        RpcTargetAreaCreated(
+            targetAreaDto.id,
+            targetAreaDto.tutorialId,
+            targetAreaDto.position.ToVector3(),
+            targetAreaDto.rotation.ToVector3(),
+            targetAreaDto.scale.ToVector3(),
+            targetAreaDto.childScale.ToVector3(),
+            targetAreaDto.taskId,
+            targetAreaDto.tagName,
+            targetAreaDto.detectMode,
+            targetAreaDto.collisionDetectMode,
+            targetAreaDto.isLocked,
+            targetAreaDto.isSelected,
+            targetAreaDto.isEdited,
+            targetAreaDto.isNew,
+            targetAreaDto.isVisible,
+            targetAreaDto.prefabId,
+            targetAreaDto.isCustomObjectPrefab
         );
     }
 
@@ -287,7 +330,9 @@ public class ObjectManager : NetworkBehaviour
         bool isSelected,
         bool isEdited,
         bool isNew,
-        bool isVisible
+        bool isVisible,
+        string prefabId,
+        bool isCustomObjectPrefab
     )
     {
         if (isServer)
@@ -306,6 +351,8 @@ public class ObjectManager : NetworkBehaviour
             isLocked,
             isSelected,
             isEdited,
+            prefabId,
+            isCustomObjectPrefab,
             isNew,
             detectMode,
             collisionDetectMode,
@@ -385,7 +432,8 @@ public class ObjectManager : NetworkBehaviour
         RpcCreateCustomObject(
             tutorialObject.netId,
             customObjectId,
-            customObjectScale
+            customObjectScale,
+            false
         );
 
         RpcTutorialObjectCreated
@@ -409,23 +457,31 @@ public class ObjectManager : NetworkBehaviour
     }
 
     [ClientRpc]
-    async void RpcCreateCustomObject(uint netId, string customObjectId, Vector3Data customObjectScale)
+    async void RpcCreateCustomObject(uint netId, string customObjectId, Vector3Data customObjectScale, bool isTargetArea)
     {
+            Debug.Log("LEFUT2");
         if (!NetworkClient.spawned.TryGetValue(netId, out var identity))
             return;
 
-        await AttachCustomObjectToTutorialObject(
-            identity.GetComponent<TutorialObject>(),
+            Debug.Log("LEFUT3");
+        var interactiveObject = identity.GetComponent<InteractiveObject>();
+        await AttachCustomObjectToInteractiveObject(
+            interactiveObject,
             customObjectId,
-            customObjectScale
+            customObjectScale,
+            isTargetArea
         );
+
+            Debug.Log("LEFUT5");
+        interactiveObject.InitCustom();
     }
 
     public async Task<GameObject> LoadCustomObject(IHCustomObject customObject)
     {
         return await CreateCustomObjectGameObject(
             customObject.id,
-            customObject.scale
+            customObject.scale,
+            false
         );
     }
 
@@ -443,13 +499,15 @@ public class ObjectManager : NetworkBehaviour
         return bounds.max.y;
     }
 
-    private async Task AttachCustomObjectToTutorialObject(
-        TutorialObject tutorialObject,
+    private async Task AttachCustomObjectToInteractiveObject(
+        InteractiveObject tutorialObject,
         string customObjectId,
-        Vector3Data customObjectScale
+        Vector3Data customObjectScale,
+        bool isTargetArea
     )
     {
-        GameObject obj = await CreateCustomObjectGameObject(customObjectId, customObjectScale);
+            Debug.Log("LEFUT4");
+        GameObject obj = await CreateCustomObjectGameObject(customObjectId, customObjectScale, isTargetArea);
 
         obj.transform.SetParent(tutorialObject.transform);
         obj.transform.localPosition = Vector3.zero;
@@ -464,18 +522,48 @@ public class ObjectManager : NetworkBehaviour
         }
     }
 
-    private async Task<GameObject> CreateCustomObjectGameObject(string customObjectId, Vector3Data customObjectScale)
+    private async Task<GameObject> CreateCustomObjectGameObject(string customObjectId, Vector3Data customObjectScale, bool isTargetArea)
     {
         byte[] glbData = await customObjectPresenter.LoadGlb(customObjectId);
         GameObject obj = await GlbLoaderHelper.LoadCustomObject(glbData);
 
-        obj.tag = "InteractiveObject";
+        if (!isTargetArea)
+        {
+            obj.tag = "InteractiveObject";
+        }
+        else
+        {
+            obj.name = "TargetArea";
+        }
 
         foreach (var renderer in obj.GetComponentsInChildren<MeshRenderer>())
         {
+            if (isTargetArea)
+            {
+                renderer.material = targetAreaMaterial;
+            }
+
             var collider = renderer.gameObject.AddComponent<MeshCollider>();
             collider.convex = true;
         }
+        //if convex = false
+        /*foreach (var meshFilter in obj.GetComponentsInChildren<MeshFilter>())
+            {
+                var renderer = meshFilter.GetComponent<MeshRenderer>();
+
+                if (renderer != null && isTargetArea)
+                {
+                    renderer.material = targetAreaMaterial;
+                }
+
+                if (meshFilter.sharedMesh == null)
+                    continue;
+
+                var collider = meshFilter.gameObject.AddComponent<MeshCollider>();
+
+                collider.sharedMesh = meshFilter.sharedMesh;
+                collider.convex = false;
+            }*/
 
         SetScale(obj, customObjectScale);
 

@@ -181,6 +181,12 @@ public class TutorialObjectService : ITutorialObjectService
         return new TargetAreaColliderChangedEventArgs(_showTargetAreas, tutorialObject.taskId, tutorialObject.id);
     }
 
+    public bool GetShowTargetAreas()
+    {
+        var tutorialObject = _repository.GetItemsByFilter(item => item.isSelected).FirstOrDefault();
+        return tutorialObject != null ? tutorialObject.showTargetAreas : false;
+    }
+
     public TutorialObjectNameChangedEventArgs SetTutorialObjectName(string name)
     {
         var tutorialObject = _repository.GetItemsByFilter(item => item.isSelected).FirstOrDefault();

@@ -18,6 +18,7 @@ public class TutorialObjectPresenter : MonoBehaviour
     private ToggleHoldableByUserUsecase _toggleHoldableByUserUsecase;
     private GetTutorialObjectUsecase _getTutorialObjectUsecase;
     private ToggleTargetAreaUsecase _toggleTargetAreaUsecase;
+    private GetShowTargetAreasUsecase _getShowTargetAreasUsecase;
     private SetTutorialObjectNameUsecase _setTutorialObjectNameUsecase;
     private SetTaskIdUsecase _setTaskIdUsecase;
     private SetTutorialObjectTransformUsecase _setTutorialObjectTransformUsecase;
@@ -37,7 +38,8 @@ public class TutorialObjectPresenter : MonoBehaviour
         SetTutorialObjectNameUsecase setTutorialObjectNameUsecase,
         SetTutorialObjectTagUsecase setTutorialObjectTagUsecase,
         SetTaskIdUsecase setTaskIdUsecase,
-        SetTutorialObjectTransformUsecase setTutorialObjectTransformUsecase
+        SetTutorialObjectTransformUsecase setTutorialObjectTransformUsecase,
+        GetShowTargetAreasUsecase getShowTargetAreasUsecase
     )
     {
         _toggleGravityUsecase = toggleGravityUsecase;
@@ -53,6 +55,7 @@ public class TutorialObjectPresenter : MonoBehaviour
         _setTaskIdUsecase = setTaskIdUsecase;
         _setTutorialObjectTransformUsecase = setTutorialObjectTransformUsecase;
         _setTutorialObjectTagUsecase = setTutorialObjectTagUsecase;
+        _getShowTargetAreasUsecase = getShowTargetAreasUsecase;
     }
 
     public void ToggleGravity(string objectId)
@@ -128,6 +131,11 @@ public class TutorialObjectPresenter : MonoBehaviour
     public void ToggleTargetAreas()
     {
         _toggleTargetAreaUsecase.ToggleTargetAreas();
+    }
+
+    public bool GetShowTargetAreas()
+    {
+        return _getShowTargetAreasUsecase.GetShowTargetAreas();
     }
 
     public void SetTargetAreas(string objectId, bool showTargetAreas)

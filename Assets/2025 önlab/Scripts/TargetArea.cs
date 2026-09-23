@@ -9,7 +9,7 @@ public class TargetArea : InteractiveObject
 {
     [SerializeField] protected Image toggleVisibleImage;
     Renderer _renderer;
-    BoxCollider _collider;
+    Collider _collider;
     Material _material;
     Color _colour;
     CollisionDetectMode _collisionDetectMode = CollisionDetectMode.COLLIDE;
@@ -60,11 +60,28 @@ public class TargetArea : InteractiveObject
             var targetAreaData = Presenter.GetTargetAreaById(id);
             _collisionDetectMode = targetAreaData.collisionDetectMode;
             ShowCollider(false);
-            _renderer.enabled = targetAreaData.isVisible;
-            _colour.a = targetAreaData.isVisible ? 0.1f : 0f;
-            _material.color = _colour;
+
+            if (_renderer != null)
+            {
+                _renderer.enabled = targetAreaData.isVisible;
+            }
+
+            if (_colour != null)
+            {
+                _colour.a = targetAreaData.isVisible ? 0.1f : 0f;
+            }
+
+            if (_material != null)
+            {
+                _material.color = _colour;
+            }
             gameObject.layer = LayerMask.NameToLayer("Ignore Raycast");
-            gameObject.transform.Find("Cube").gameObject.layer = LayerMask.NameToLayer("Ignore Raycast");
+            var targetAreaChild = gameObject.transform.Find("TargetArea");
+
+            if (targetAreaChild != null)
+            {
+                targetAreaChild.gameObject.layer = LayerMask.NameToLayer("Ignore Raycast");
+            }
             SetStartingObjectsInside();
         }
     }
@@ -169,7 +186,8 @@ public class TargetArea : InteractiveObject
     {
         if (_material == null || _renderer == null || _collider == null)
         {
-            Init();
+            return;
+            //Init();
         }
         _colour.a = active ? 0.5f : 0f;
         _material.color = _colour;
@@ -285,7 +303,7 @@ public class TargetArea : InteractiveObject
         }
     }
 
-    private bool IsColliderFullyInside(BoxCollider outer, Collider inner, float tolerance = 0.001f)
+    private bool IsColliderFullyInside(Collider outer, Collider inner, float tolerance = 0.001f)
     {
         if (inner is MeshCollider meshCollider && meshCollider.sharedMesh != null)
         {
@@ -330,9 +348,54 @@ public class TargetArea : InteractiveObject
         toggleVisibleImage.color = targetAreaData.isVisible == true ? Color.green : Color.red;
 
         _renderer = GetComponentInChildren<Renderer>();
-        _collider = GetComponentInChildren<BoxCollider>();
-        _material = _renderer.material;
-        _colour = _material.color;
+        _collider = GetComponentInChildren<Collider>();
+        
+        if (_renderer != null)
+        {
+            _material = _renderer.material;
+            _colour = _material.color;
+        }
+    }
+
+    public override void InitCustom()
+    {
+        _renderer = GetComponentInChildren<Renderer>();
+        _collider = GetComponentInChildren<Collider>();
+        
+        if (_renderer != null)
+        {
+            _material = _renderer.material;
+            _colour = _material.color;
+        }
+
+        var isTargetAreaVisible = tutorialObjectPresenter.GetShowTargetAreas();
+
+        ShowCollider(isTargetAreaVisible);
+
+        var targetAreaData = Presenter.GetTargetAreaById(id);
+
+        if (_renderer != null)
+        {
+            _renderer.enabled = targetAreaData.isVisible;
+        }
+
+        if (_colour != null)
+        {
+            _colour.a = targetAreaData.isVisible ? 0.1f : 0f;
+        }
+
+        if (_material != null)
+        {
+            _material.color = _colour;
+        }
+        
+        var targetAreaChild = gameObject.transform.Find("TargetArea");
+
+        if (targetAreaChild != null)
+        {
+            targetAreaChild.gameObject.layer = LayerMask.NameToLayer("Ignore Raycast");
+        }
+        SetStartingObjectsInside();
     }
 
     public override void OnGrab()
@@ -374,7 +437,7 @@ public class TargetArea : InteractiveObject
         id = objData.id;
         rotationEuler = new Vector3(objData.rotation.x, objData.rotation.y, objData.rotation.z);
         transform.localScale = new Vector3(objData.scale.x, objData.scale.y, objData.scale.z);
-        if (objData.childScale.ToVector3() != Vector3.zero)
+        if (objData.childScale?.ToVector3() != Vector3.zero && childGameObject != null)
             childGameObject.transform.localScale = objData.childScale.ToVector3();
     }
 }

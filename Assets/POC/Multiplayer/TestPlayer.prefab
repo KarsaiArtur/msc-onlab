@@ -275,6 +275,7 @@ MonoBehaviour:
   remoteRig: {fileID: 4017481087491408959}
   xrHead: {fileID: 8015192534990448038}
   head: {fileID: 5682582237934415269}
+  playerCollider: {fileID: 0}
   playerId: 
   isHost: 0
 --- !u!114 &7683285690017736939

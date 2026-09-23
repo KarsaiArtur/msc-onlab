@@ -83,8 +83,9 @@ public class AppInit : MonoBehaviour
         var newRemoveTutorialObjectUsecase = new RemoveTutorialObjectUsecase(newTutorialObjectService);
         var newToggleHoldableByUserUsecase = new ToggleHoldableByUserUsecase(newTutorialObjectService);
         var newGetTutorialObjectUsecase = new GetTutorialObjectUsecase(newTutorialObjectService);
+        var newGetShowTargetAreasUsecase = new GetShowTargetAreasUsecase(newTutorialObjectService);
         var newGetTargetAreaUsecase = new GetTargetAreaUsecase(newTargetAreaService);
-        var newToggleTargetAreaUsecase = new ToggleTargetAreaUsecase(newTargetAreaService, newTutorialObjectService);
+        var newToggleTargetAreaUsecase = new ToggleTargetAreaUsecase(newTutorialObjectService);
         var newSetTutorialObjectNameUsecase = new SetTutorialObjectNameUsecase(newTutorialObjectService);
         var newSetTutorialObjectTagUsecase = new SetTutorialObjectTagUsecase(newTutorialObjectService);
         var newSetTaskIdUsecase = new SetTaskIdUsecase(newTutorialObjectService);
@@ -152,7 +153,8 @@ public class AppInit : MonoBehaviour
             newSetTutorialObjectNameUsecase,
             newSetTutorialObjectTagUsecase,
             newSetTaskIdUsecase,
-            newSetTutorialObjectTransformUsecase
+            newSetTutorialObjectTransformUsecase,
+            newGetShowTargetAreasUsecase
         );
         GameObject targetAreaPresenterObj = new GameObject("TargetAreaPresenter");
         TargetAreaPresenter = targetAreaPresenterObj.AddComponent<TargetAreaPresenter>();

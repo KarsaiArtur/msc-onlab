@@ -129,7 +129,7 @@ public class TutorialPlayModeManager : NetworkBehaviour
             await WaitForMirrorReady();
             SceneManager.sceneLoaded -= OnTutorialPlayModeLoaded;
 
-            //todo: SpawnPointManager.Instance.SetPositions(Camera.main.transform.localPosition, loadedTutorial.spawnPosition);
+            //todoartur: SpawnPointManager.Instance.SetPositions(Camera.main.transform.localPosition, loadedTutorial.spawnPosition);
 
             var selectedTutorial = Presenter.GetSelectedTutorial();
             TutorialNetworkSync.LoadTutorial(selectedTutorial.id);

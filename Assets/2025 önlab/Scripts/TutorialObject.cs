@@ -50,6 +50,7 @@ public class TutorialObject : InteractiveObject
     }
     [SerializeField] Button createTaskButton;
     [SerializeField] Button createTargetAreaButton;
+    [SerializeField] Button createCustomTargetAreaButton;
     [SerializeField] Button toggleTargetAreasButton;
     [SerializeField] Image togglePhaseThroughImage;
     [SerializeField] Image toggleHoldableByPlayerImage;
@@ -221,13 +222,35 @@ public class TutorialObject : InteractiveObject
     {
         var tutorialObjectData = TutorialObjectPresenter.GetTutorialObjectById(id);
         var tutorialId = TutorialPresenter.GetTutorial().id;
+        var childScale = CalculateChildScale(childGameObject.transform.localScale);
 
-        TargetAreaNetworkSync.CmdCreateTargetArea(id, MongoIdGenerator.Generate(), tutorialId, transform.position, tutorialObjectData.taskId);
+        TargetAreaNetworkSync.CmdCreateTargetArea(id, MongoIdGenerator.Generate(), tutorialId, transform.position, childScale, tutorialObjectData.taskId, "", false);
 
         if (!tutorialObjectData.showTargetAreas)
         {
             ToggleTargetAreas();
         }
+    }
+
+    public void CreateCustomTargetArea()
+    {
+        var tutorialObjectData = TutorialObjectPresenter.GetTutorialObjectById(id);
+        var tutorialId = TutorialPresenter.GetTutorial().id;
+        var childScale = CalculateChildScale(childGameObject.transform.localScale);
+
+        TargetAreaNetworkSync.CmdCreateTargetArea(
+            id,
+            MongoIdGenerator.Generate(),
+            tutorialId,
+            transform.position,
+            childScale,
+            tutorialObjectData.taskId,
+            tutorialObjectData.prefabId,
+            tutorialObjectData.isCustomObjectPrefab
+        );
+
+        if (!tutorialObjectData.showTargetAreas)
+            ToggleTargetAreas();
     }
 
     public void ToggleTargetAreas()
@@ -263,14 +286,14 @@ public class TutorialObject : InteractiveObject
     {
         var tutorialObjectData = TutorialObjectPresenter.GetTutorialObjectById(id);
 
-        Debug.Log(childGameObject.transform.localScale);
+        var childScale = CalculateChildScale(childGameObject.transform.localScale);
 
         TutorialObjectNetworkSync.CmdCreateObject
         (
             transform.position + new Vector3(0.5f, 0, 0),
             transform.rotation.eulerAngles,
             transform.localScale,
-            childGameObject.transform.localScale,
+            childScale,
             name + "_Copy",
             tutorialObjectData.isLocked,
             tutorialObjectData.useGravity,
@@ -285,6 +308,7 @@ public class TutorialObject : InteractiveObject
     {
         createTaskButton.interactable = string.IsNullOrEmpty(tutorialObjectData.taskId);
         createTargetAreaButton.interactable = !string.IsNullOrEmpty(tutorialObjectData.taskId);
+        createCustomTargetAreaButton.interactable = !string.IsNullOrEmpty(tutorialObjectData.taskId);
         toggleTargetAreasButton.interactable = !string.IsNullOrEmpty(tutorialObjectData.taskId);
     }
 
@@ -328,7 +352,6 @@ public class TutorialObject : InteractiveObject
         name = objData.name;
         rotationEuler = new Vector3(objData.rotation.x, objData.rotation.y, objData.rotation.z);
         transform.localScale = new Vector3(objData.scale.x, objData.scale.y, objData.scale.z);
-        prefabName = objData.prefabId;
         if (objData.childScale?.ToVector3() != Vector3.zero && childGameObject != null)
             childGameObject.transform.localScale = objData.childScale.ToVector3();
     }

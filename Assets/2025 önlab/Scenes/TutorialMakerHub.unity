@@ -1541,6 +1541,9 @@ MonoBehaviour:
   - {fileID: 1230596069859661697, guid: 6a62f009fe4b1fd4fa7298f99df46590, type: 3}
   targetAreaPrefab: {fileID: 4385401737501480899, guid: f8d6e867be0c5594bb158a9981985185,
     type: 3}
+  targetAreaFrame: {fileID: 4385401737501480899, guid: f5077791951c28f4a8dd85d2813e3ccc,
+    type: 3}
+  targetAreaMaterial: {fileID: 2100000, guid: 8e388b71dd61bac45893b3ec2f09dd32, type: 2}
   spawnPointCubePrefab: {fileID: 8401919612046125868, guid: 25453eb9b668c704ab23e656f7637c83,
     type: 3}
   tutorialObjectPrefab: {fileID: 1230596069859661697, guid: 63e134dee1671e84fb93dc907ed658a4,

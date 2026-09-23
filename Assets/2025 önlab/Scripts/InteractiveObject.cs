@@ -11,7 +11,9 @@ public abstract class InteractiveObject : NetworkBehaviour
         if (isGizmoEnabled)
         {
             isGizmoEnabled = false;
-            var childScale = SetScale();
+            var childScale = childGameObject.transform.localScale;
+            childScale = CalculateChildScale(childScale);
+            transform.localScale = startScale;
             SetTransform(childScale);
         }
         var isObjectSelected = args.objectId == id;
@@ -38,9 +40,7 @@ public abstract class InteractiveObject : NetworkBehaviour
 
     //********************************************************************************
     [SyncVar] public string id;
-    [SyncVar] public string prefabName;
     //protected List<Renderer> renderers;
-    [SerializeField] protected Color color;
     [SerializeField] protected GameObject ui;
     public bool proportionalScale = false;
     [SerializeField] Image toggleProportionalScaleImage;
@@ -107,6 +107,11 @@ public abstract class InteractiveObject : NetworkBehaviour
 
         renderers2.ForEach(r => renderers.Add(r));*/
         grabInteractable = GetComponent<ObjectGrabInteractable>();
+    }
+
+    public virtual void InitCustom()
+    {
+        
     }
 
     public virtual void DeleteObject()
@@ -179,19 +184,18 @@ public abstract class InteractiveObject : NetworkBehaviour
         //transform.localScale = startScale;
     }
 
-    Vector3 SetScale()
+    protected Vector3 CalculateChildScale(Vector3 childScale)
     {
         //Debug.Log("11111111startScale: " + startScale + " transform.localScale: " + transform.localScale + " gameObject: " + childGameObject.transform.localScale);
         //GameObject.FindGameObjectWithTag("SelectTransformGizmo").GetComponent<SelectTransformGizmo>().EnableRuntimeTransformGameObj(this.gameObject);
-        var childScale = childGameObject.transform.localScale;
         childScale += new Vector3
         (
             (transform.localScale.x - startScale.x) * childGameObject.transform.localScale.x / startScale.x,
             (transform.localScale.y - startScale.y) * childGameObject.transform.localScale.y / startScale.y,
             (transform.localScale.z - startScale.z) * childGameObject.transform.localScale.z / startScale.z
         );
-        transform.localScale = startScale;
         //Debug.Log("22222222222startScale: " + startScale + " transform.localScale: " + transform.localScale + " gameObject: " + childGameObject.transform.localScale + " childScale: " + childScale);
+
         //Debug.Log("333333333startScale: " + startScale + " transform.localScale: " + transform.localScale + " gameObject: " + childGameObject.transform.localScale + " childScale: " + childScale);
         return childScale;
     }
@@ -199,7 +203,10 @@ public abstract class InteractiveObject : NetworkBehaviour
     public virtual void ToggleTransformGizmo()
     {
         isGizmoEnabled = !isGizmoEnabled;
-        var childScale = SetScale();
+        var childScale = childGameObject.transform.localScale;
+        childScale = CalculateChildScale(childScale);
+        transform.localScale = startScale;
+        
         SetTransform(childScale);
     }
 }

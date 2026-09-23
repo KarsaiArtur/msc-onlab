@@ -23,10 +23,12 @@ public class TargetAreaDto: IData
     public DetectMode detectMode = DetectMode.DETECT_OBJECTS;
     public CollisionDetectMode collisionDetectMode = CollisionDetectMode.COLLIDE;
     public bool isVisible = false;
+    public bool isCustomObjectPrefab;
+    public string prefabId;
 
     public TargetAreaDto() {}
 
-    public TargetAreaDto(string id, string tutorialId, Vector3 position, Vector3 rotation, Vector3 scale, Vector3 childScale, string taskId, string tagName, bool isLocked, bool isSelected, bool isEdited = false, bool isNew = false, DetectMode detectMode = DetectMode.DETECT_OBJECTS, CollisionDetectMode collisionDetectMode = CollisionDetectMode.COLLIDE, bool isVisible = false)
+    public TargetAreaDto(string id, string tutorialId, Vector3 position, Vector3 rotation, Vector3 scale, Vector3 childScale, string taskId, string tagName, bool isLocked, bool isSelected, bool isCustomObjectPrefab, string prefabId, bool isEdited = false, bool isNew = false, DetectMode detectMode = DetectMode.DETECT_OBJECTS, CollisionDetectMode collisionDetectMode = CollisionDetectMode.COLLIDE, bool isVisible = false)
     {
         this.id = id;
         this.tutorialId = tutorialId;
@@ -43,6 +45,8 @@ public class TargetAreaDto: IData
         this.detectMode = detectMode;
         this.collisionDetectMode = collisionDetectMode;
         this.isVisible = isVisible;
+        this.isCustomObjectPrefab = isCustomObjectPrefab;
+        this.prefabId = prefabId;
     }
 
     public TargetAreaData ToData()
@@ -58,7 +62,9 @@ public class TargetAreaDto: IData
             taskId,
             tagName,
             isLocked,
-            isVisible
+            isVisible,
+            prefabId,
+            isCustomObjectPrefab
         );
     }
 
@@ -76,6 +82,8 @@ public class TargetAreaDto: IData
             data.tagName,
             data.isLocked,
             false,
+            data.isCustomObjectPrefab,
+            data.prefabId,
             false,
             false,
             data.detectMode,

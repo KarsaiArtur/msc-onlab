@@ -4,7 +4,7 @@ public class ToggleTargetAreaUsecase
 {
     public event Action<TargetAreaColliderChangedEventArgs> OnTargetAreasToggled;
     private readonly ITutorialObjectService _tutorialObjectService;
-    public ToggleTargetAreaUsecase(ITargetAreaService targetAreaService, ITutorialObjectService tutorialObjectService)
+    public ToggleTargetAreaUsecase(ITutorialObjectService tutorialObjectService)
     {
         _tutorialObjectService = tutorialObjectService;
     }
@@ -14,7 +14,6 @@ public class ToggleTargetAreaUsecase
         var newValue = _tutorialObjectService.ToggleTargetAreas();
         OnTargetAreasToggled?.Invoke(newValue);
     }
-    
 
     public void SetTargetAreas(string objectId, bool showTargetAreas)
     {

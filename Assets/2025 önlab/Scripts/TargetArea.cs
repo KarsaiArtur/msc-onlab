@@ -12,6 +12,7 @@ public class TargetArea : InteractiveObject
     BoxCollider _collider;
     Material _material;
     Color _colour;
+    CollisionDetectMode _collisionDetectMode = CollisionDetectMode.COLLIDE;
     public TargetAreaPresenter Presenter
     {
         get
@@ -57,12 +58,14 @@ public class TargetArea : InteractiveObject
         if (TutorialPlayModeManager.Instance.IsInTutorialPlayMode)
         {
             var targetAreaData = Presenter.GetTargetAreaById(id);
+            _collisionDetectMode = targetAreaData.collisionDetectMode;
             ShowCollider(false);
             _renderer.enabled = targetAreaData.isVisible;
             _colour.a = targetAreaData.isVisible ? 0.1f : 0f;
             _material.color = _colour;
             gameObject.layer = LayerMask.NameToLayer("Ignore Raycast");
             gameObject.transform.Find("Cube").gameObject.layer = LayerMask.NameToLayer("Ignore Raycast");
+            SetStartingObjectsInside();
         }
     }
 
@@ -177,9 +180,27 @@ public class TargetArea : InteractiveObject
     private readonly Dictionary<Collider, float> nextCheckTime = new();
     [SerializeField] private float checkInterval = 0.5f;
     [SerializeField, Range(0.1f, 1f)] private float vertexSampleRatio = 0.8f;
+
+    void OnTriggerEnter(Collider other)
+    {
+        if (!isServer || _collisionDetectMode == CollisionDetectMode.FULLY_INSIDE)
+            return;
+
+        var tutorialObject = other.GetComponentInParent<TutorialObject>();
+
+        if (tutorialObject != null)
+        {
+            Presenter.ChangeObjectsInside(id, 1, tutorialObject.tag, tutorialObjectPresenter.GetTutorialObjectById(tutorialObject.id));
+        }
+        else
+        {
+            Presenter.ChangeObjectsInside(id, 1, other.tag, tutorialObjectPresenter.GetTutorialObjectById(tutorialObject?.id));
+        }
+    }
+
     private void OnTriggerStay(Collider other)
     {
-        if (!isServer)
+        if (!isServer || _collisionDetectMode == CollisionDetectMode.COLLIDE)
             return;
 
         if (Time.time < nextCheckTime.GetValueOrDefault(other, 0f))
@@ -187,17 +208,26 @@ public class TargetArea : InteractiveObject
 
         nextCheckTime[other] = Time.time + checkInterval;
 
+        var tutorialObject = other.GetComponentInParent<TutorialObject>();
+
+        if (!(other.tag == "PlayerCharacter" || (tutorialObject != null && tutorialObject.tag == "InteractiveObject")))
+            return;
+
+        var targetArea = Presenter.GetTargetAreaById(id);
+        var tutorialObjectData = tutorialObjectPresenter.GetTutorialObjectById(tutorialObject?.id);
+
+        if (tutorialObjectData != null && targetArea.tagName != tutorialObjectData.tagName)
+            return;
+
         bool isFullyInside = IsColliderFullyInside(_collider, other);
 
         if (isFullyInside && !fullyInside.Contains(other))
         {
             fullyInside.Add(other);
 
-            var tutorialObject = other.GetComponentInParent<TutorialObject>();
             if (tutorialObject != null)
             {
-                Presenter.ChangeObjectsInside(id, 1, tutorialObject.tag,
-                    tutorialObjectPresenter.GetTutorialObjectById(tutorialObject.id));
+                Presenter.ChangeObjectsInside(id, 1, tutorialObject.tag, tutorialObjectData);
             }
             else
             {
@@ -208,11 +238,9 @@ public class TargetArea : InteractiveObject
         {
             fullyInside.Remove(other);
 
-            var tutorialObject = other.GetComponentInParent<TutorialObject>();
             if (tutorialObject != null)
             {
-                Presenter.ChangeObjectsInside(id, -1, tutorialObject.tag,
-                    tutorialObjectPresenter.GetTutorialObjectById(tutorialObject.id));
+                Presenter.ChangeObjectsInside(id, -1, tutorialObject.tag, tutorialObjectData);
             }
             else
             {
@@ -226,20 +254,34 @@ public class TargetArea : InteractiveObject
         if (!isServer)
             return;
 
-        nextCheckTime.Remove(other);
-
-        if (!fullyInside.Remove(other))
-            return;
-
         var tutorialObject = other.GetComponentInParent<TutorialObject>();
-        if (tutorialObject != null)
+
+        if (_collisionDetectMode == CollisionDetectMode.COLLIDE)
         {
-            Presenter.ChangeObjectsInside(id, -1, tutorialObject.tag,
-                tutorialObjectPresenter.GetTutorialObjectById(tutorialObject.id));
+            if (tutorialObject != null)
+            {
+                Presenter.ChangeObjectsInside(id, -1, tutorialObject.tag, tutorialObjectPresenter.GetTutorialObjectById(tutorialObject.id));
+            }
+            else
+            {
+                Presenter.ChangeObjectsInside(id, -1, other.tag, tutorialObjectPresenter.GetTutorialObjectById(tutorialObject?.id));
+            }
         }
         else
         {
-            Presenter.ChangeObjectsInside(id, -1, other.tag, null);
+            nextCheckTime.Remove(other);
+
+            if (!fullyInside.Remove(other))
+                return;
+
+            if (tutorialObject != null)
+            {
+                Presenter.ChangeObjectsInside(id, -1, tutorialObject.tag, tutorialObjectPresenter.GetTutorialObjectById(tutorialObject.id));
+            }
+            else
+            {
+                Presenter.ChangeObjectsInside(id, -1, other.tag, null);
+            }
         }
     }
 
@@ -271,8 +313,7 @@ public class TargetArea : InteractiveObject
 
         Bounds bounds = inner.bounds;
 
-        return outer.ClosestPoint(bounds.min) == bounds.min &&
-            outer.ClosestPoint(bounds.max) == bounds.max;
+        return outer.ClosestPoint(bounds.min) == bounds.min && outer.ClosestPoint(bounds.max) == bounds.max;
     }
 
     public override void ToggleTransformGizmo()
@@ -316,7 +357,7 @@ public class TargetArea : InteractiveObject
 
     public IEnumerator SetStartingObjectsInsideDelay()
     {
-        yield return new WaitForSeconds(1f);
+        yield return new WaitForFixedUpdate();
         TargetAreaNetworkSync.CmdSetStartingObjectsInside(id);
         //Presenter.SetStartingObjectsInside(id);
     }
@@ -327,60 +368,6 @@ public class TargetArea : InteractiveObject
 
         SetPresenter();
     }
-
-    //********************************************************************************
-
-    /*public void ResetTargetNumber()
-    {
-        TargetNumberChanged = null;
-    }*/
-
-    /*void OnTriggerEnter(Collider other)
-    {
-        if (TutorialPlayModeManager.Instance.isInPlayMode && TutorialPlayModeManager.Instance.GetTaskByID(taskId).detectMode == DetectMode.DETECT_OBJECTS && other.CompareTag("InteractiveObject"))
-        {
-            var tutorialObject = other.GetComponent<TutorialObject>();
-            if (tutorialObject != null && tutorialObject.tagName != null && tagName != null && tutorialObject.tagName == tagName)
-            {
-                Presenter.ChangeObjectsInside(id, 1, other.tag, tutorialObject);
-                //ObjectsInsideChanged(1);
-            }
-        }
-        if (TutorialPlayModeManager.Instance.isInPlayMode && TutorialPlayModeManager.Instance.GetTaskByID(taskId).detectMode == DetectMode.DETECT_PLAYERS && other.CompareTag("MainCamera"))
-        {
-            Presenter.ChangeObjectsInside(id, 1);
-            //ObjectsInsideChanged(1);
-        }
-    }
-
-    private void OnTriggerExit(Collider other)
-    {
-        if (TutorialPlayModeManager.Instance.isInPlayMode && TutorialPlayModeManager.Instance.GetTaskByID(taskId).detectMode == DetectMode.DETECT_OBJECTS && other.CompareTag("InteractiveObject"))
-        {
-            var tutorialObject = other.GetComponent<TutorialObject>();
-            if (tutorialObject != null && tutorialObject.tagName != null && tagName != null && tutorialObject.tagName == tagName)
-            {
-                Presenter.ChangeObjectsInside(id, -1);
-                //ObjectsInsideChanged(-1);
-            }
-        }
-        if (TutorialPlayModeManager.Instance.isInPlayMode && TutorialPlayModeManager.Instance.GetTaskByID(taskId).detectMode == DetectMode.DETECT_PLAYERS && other.CompareTag("MainCamera"))
-        {
-            Presenter.ChangeObjectsInside(id, -1);
-            //ObjectsInsideChanged(-1);
-        }
-    }*/
-
-    /*void ObjectsInsideChanged(int number)
-    {
-        objectsInside += number;
-        RaiseChange();
-    }
-
-    public void RaiseChange()
-    {
-        TargetNumberChanged?.Invoke(this, EventArgs.Empty);
-    }*/
 
     public void FromData(TargetAreaDto objData)
     {

@@ -21,7 +21,7 @@ public abstract class InteractiveObject : NetworkBehaviour
             renderer.GetComponent<outline.OutlineFx>().enabled = isObjectSelected;
         }*/
 
-        if (isObjectSelected)
+        if (isObjectSelected || args.objectId == null)
         {
             SelectTransformGizmo.Instance.DisableRuntimeTransformGameObj();
         }
@@ -44,14 +44,6 @@ public abstract class InteractiveObject : NetworkBehaviour
     [SerializeField] protected GameObject ui;
     public bool proportionalScale = false;
     [SerializeField] Image toggleProportionalScaleImage;
-    /*
-        public string taskID;
-        public string tagName;
-        protected ObjectGrabInteractable grabInteractable;
-        public bool isLocked = false;
-        [SerializeField] Image toggleLockImage;
-        protected Vector3 rotationEuler = Vector3.zero;
-    */
     public float uiYPosition = 0.35f;
     public ObjectGrabInteractable grabInteractable;
     [SerializeField] protected Image toggleLockImage;
@@ -162,13 +154,13 @@ public abstract class InteractiveObject : NetworkBehaviour
         if (args.objectId != id)
             return;
 
+        childGameObject.transform.localScale = args.childScale;
         //Debug.Log("4444444444444startScale: " + startScale + " transform.localScale: " + transform.localScale + " gameObject: " + childGameObject.transform.localScale);
         //Debug.Log(args.objectId);
         //Debug.Log(args.childScale);
         //Debug.Log(childGameObject);
         //Debug.Log(childGameObject.transform);
         //Debug.Log(childGameObject.transform.localScale);
-        childGameObject.transform.localScale = args.childScale;
         //Debug.Log("5555555555555startScale: " + startScale + " transform.localScale: " + transform.localScale + " gameObject: " + childGameObject.transform.localScale);
         /*childGameObject.transform.localScale += new Vector3
         (
@@ -198,8 +190,8 @@ public abstract class InteractiveObject : NetworkBehaviour
             (transform.localScale.y - startScale.y) * childGameObject.transform.localScale.y / startScale.y,
             (transform.localScale.z - startScale.z) * childGameObject.transform.localScale.z / startScale.z
         );
-        //Debug.Log("22222222222startScale: " + startScale + " transform.localScale: " + transform.localScale + " gameObject: " + childGameObject.transform.localScale + " childScale: " + childScale);
         transform.localScale = startScale;
+        //Debug.Log("22222222222startScale: " + startScale + " transform.localScale: " + transform.localScale + " gameObject: " + childGameObject.transform.localScale + " childScale: " + childScale);
         //Debug.Log("333333333startScale: " + startScale + " transform.localScale: " + transform.localScale + " gameObject: " + childGameObject.transform.localScale + " childScale: " + childScale);
         return childScale;
     }

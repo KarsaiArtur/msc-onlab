@@ -193,6 +193,7 @@ public class ObjectManager : NetworkBehaviour
         {
             objData.tagName = tutorialTasks.Find(t => t.id == objData.taskId)?.tagName;
             objData.detectMode = tutorialTasks.Find(t => t.id == objData.taskId)?.detectMode ?? DetectMode.DETECT_OBJECTS;
+            objData.collisionDetectMode = tutorialTasks.Find(t => t.id == objData.taskId)?.collisionDetectMode ?? CollisionDetectMode.COLLIDE;
         }
 
         //targetAreaPresenter.AddTargetArea(objData);
@@ -200,7 +201,6 @@ public class ObjectManager : NetworkBehaviour
             targetAreaPresenter.SetTargetAreaTransform(objData.id, objData.position.ToVector3(), objData.rotation.ToVector3(), objData.scale.ToVector3(), objData.childScale.ToVector3());
         
         targetArea.SetPresenter();
-        targetArea.SetStartingObjectsInside();
 
         RpcTargetAreaCreated
         (
@@ -213,6 +213,7 @@ public class ObjectManager : NetworkBehaviour
             objData.taskId,
             objData.tagName,
             objData.detectMode,
+            objData.collisionDetectMode,
             objData.isLocked,
             objData.isSelected,
             objData.isEdited,
@@ -281,6 +282,7 @@ public class ObjectManager : NetworkBehaviour
         string taskId,
         string tagName,
         DetectMode detectMode,
+        CollisionDetectMode collisionDetectMode,
         bool isLocked,
         bool isSelected,
         bool isEdited,
@@ -306,6 +308,7 @@ public class ObjectManager : NetworkBehaviour
             isEdited,
             isNew,
             detectMode,
+            collisionDetectMode,
             isVisible
         );
 

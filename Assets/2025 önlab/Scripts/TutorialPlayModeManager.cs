@@ -1,7 +1,6 @@
 using Mirror;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using static UnityEngine.Rendering.GPUSort;
 
 public class TutorialPlayModeManager : NetworkBehaviour
 {
@@ -66,17 +65,20 @@ public class TutorialPlayModeManager : NetworkBehaviour
         }
         instance = this;
 
-        TargetAreaPresenter.AddListenerOnActiveTargetAreasChanged(OnActiveTargetAreasChanged);
-        TargetAreaPresenter.AddListenerOnObjectsInsideChanged(OnObjectsInsideChanged);
-        TutorialTaskPresenter.AddListenerOnActiveTaskChanged(OnActiveTaskChanged);
+        //TargetAreaPresenter.AddListenerOnStartingObjectsInsideChanged(OnStartingObjectsInsideChanged);
+        //TargetAreaPresenter.AddListenerOnObjectsInsideChanged(OnObjectsInsideChanged);
+        //TargetAreaPresenter.AddListenerOnActiveTargetAreasChanged(OnActiveTargetAreasChanged);
+        //TutorialTaskPresenter.AddListenerOnActiveTaskChanged(OnActiveTaskChanged);
+    }
+    /*
+    public void OnStartingObjectsInsideChanged(ObjectsInsideChangedEventArgs args)
+    {
+        if (!isServer)
+            return;
+
+        TutorialNetworkSync.CmdSetStartingObjectsInside(args.objectsInside, args.taskId);
     }
     
-    public void OnActiveTargetAreasChanged(ActiveTargetAreasChangedEventArgs args)
-    {
-        //TutorialTaskPresenter.SetStartingObjectsInside(args.startingObjectsInside);
-        TutorialNetworkSync.CmdSetStartingObjectsInside(args.startingObjectsInside);
-    }
-
     public void OnObjectsInsideChanged(ObjectsInsideChangedEventArgs args)
     {
         if (!isServer)
@@ -87,17 +89,25 @@ public class TutorialPlayModeManager : NetworkBehaviour
             TutorialTaskPresenter.CheckTaskCompletion(args.objectsInside);
         }
     }
-
+    
     public void OnActiveTaskChanged(ActiveTaskChangedEventArgs args)
     {
         if (args.taskId != null && isServer)
         {
             TutorialNetworkSync.CmdSetActiveTargetAreas(args.taskId, args.detectMode);
             //TargetAreaPresenter.SetActiveTargetAreas(args.taskId, args.detectMode);
-            TargetAreaPresenter.ChangeObjectsInside("init", 0, null, null);
+            //TargetAreaPresenter.ChangeObjectsInside("init", 0, null, null);
         }
     }
+    
+    public void OnActiveTargetAreasChanged(ActiveTargetAreasChangedEventArgs args)
+    {
+        if (!isServer)
+            return;
 
+        TargetAreaPresenter.ChangeObjectsInside("init", 0, null, null);
+    }
+    */
     public void TaskDone()
     {
         //TutorialTaskPresenter.ChangeActiveTask();
@@ -124,7 +134,8 @@ public class TutorialPlayModeManager : NetworkBehaviour
             var selectedTutorial = Presenter.GetSelectedTutorial();
             TutorialNetworkSync.LoadTutorial(selectedTutorial.id);
             TutorialNetworkSync.ChangeTutorialMode(TutorialMode.Play);
-            TutorialTaskPresenter.ChangeActiveTask();
+            //TutorialTaskPresenter.ChangeActiveTask();
+            TutorialNetworkSync.CmdChangeActiveTask();
             //Presenter.LoadTutorial(loadedTutorial.id);
         }
     }
@@ -154,131 +165,4 @@ public class TutorialPlayModeManager : NetworkBehaviour
         TutorialTaskPresenter.ClearTutorialTasks();
         ObjectManager.Instance.ClearAllObjects();
     }
-
-    //********************************************************************************
-
-    //public IHTutorial currentTutorial;
-    //public List<IHTask> incompletedTasks;
-    //public ObservableValue<bool> isCurrentTaskCompleted = new ObservableValue<bool>(false);
-    //public ObservableValue<bool> isTutorialCompleted = new ObservableValue<bool>(false);
-
-    /*public void TaskDone()
-    {
-        if (currentTutorial != null && 0 < incompletedTasks.Count)
-        {
-            incompletedTasks.RemoveAt(0);
-            isCurrentTaskCompleted.Value = false;
-            if (0 == incompletedTasks.Count)
-            {
-                isTutorialCompleted.Value = true;
-            }
-            else
-            {
-                //SubscribeToTargetAreaEvents();
-                //ProgressChanged(this, EventArgs.Empty);
-            }
-        }
-    }*/
-
-    /*public void InitTargetAreas()
-    {
-        StartCoroutine(InitTargetAreasDelay());
-    }
-
-    public IEnumerator InitTargetAreasDelay()
-    {
-        yield return new WaitForSeconds(1f);
-        SubscribeToTargetAreaEvents();
-        foreach (var targetArea in ObjectManager.Instance.GetAllTargetAreas())
-        {
-            targetArea.startingObjectsInside = targetArea.objectsInside;
-        }
-    }*/
-    
-    /*public bool IsCompleted(IHTask task)
-    {
-        return !incompletedTasks.Any((t) => t.id == task.id);
-    }*/
-
-    /*public int CurrentTaskIndex()
-    {
-        return currentTutorial.tasks.IndexOf(CurrentTask);
-    }*/
-
-    /*public void SubscribeToTargetAreaEvents()
-    {
-        foreach (var targetArea in ObjectManager.Instance.GetAllTargetAreas())
-        {
-            targetArea.ResetTargetNumber();
-
-            if (targetArea.taskId == CurrentTask.id)
-                targetArea.TargetNumberChanged += ProgressChanged;
-        }
-    }*/
-
-    /*public IHTask CurrentTask
-    {
-        get
-        {
-            if (incompletedTasks.Count == 0)
-                return null;
-            return incompletedTasks.First();
-        }
-    }
-
-    public IHTask GetTaskByID(string id)
-    {
-        return currentTutorial.tasks.Find(t => t.id == id);
-    }*/
-
-    /*void ProgressChanged(object sender, EventArgs e)
-    {
-        if (CurrentTask == null)
-            return;
-            
-        int targetNumber = 0;
-        if (CurrentTask.objectDetectMode == ObjectDetectMode.PUT_IN_OBJECTS)
-        {
-            foreach (var targetArea in ObjectManager.Instance.GetAllTargetAreas())
-            {
-                if (targetArea.taskId == CurrentTask.id)
-                    targetNumber += targetArea.objectsInside;
-            }
-        }
-        else if (CurrentTask.objectDetectMode == ObjectDetectMode.TAKE_AWAY_OBJECTS)
-        {
-            int startingObjects = 0;
-            foreach (var targetArea in ObjectManager.Instance.GetAllTargetAreas())
-            {
-                if (targetArea.taskId == CurrentTask.id)
-                {
-                    startingObjects += targetArea.startingObjectsInside;
-                    targetNumber += targetArea.objectsInside;
-                }
-            }
-            if (CurrentTask.detectMode == DetectMode.DETECT_OBJECTS)
-                targetNumber = startingObjects - targetNumber;
-        }
-
-        if (targetNumber == CurrentTask.targetNumber)
-        {
-            isCurrentTaskCompleted.Value = true;
-        }
-        else if (isCurrentTaskCompleted.Value)
-        {
-            isCurrentTaskCompleted.Value = false;
-        }
-    }*/
-
-    /*public void AddCurrentTaskCompletedChangedAction(UnityAction<bool> action)
-    {
-        isCurrentTaskCompleted.RemoveAllListeners();
-        isCurrentTaskCompleted.Changed += action;
-    }
-
-    public void AddTutorialCompletedChangedAction(UnityAction<bool> action)
-    {
-        isTutorialCompleted.RemoveAllListeners();
-        isTutorialCompleted.Changed += action;
-    }*/
 }

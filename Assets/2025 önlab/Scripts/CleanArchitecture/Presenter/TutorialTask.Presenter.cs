@@ -137,9 +137,9 @@ public class TutorialTaskPresenter : MonoBehaviour
         _setActiveTaskUsecase.SetActiveTask(taskId);
     }
 
-    public void SetStartingObjectsInside(int startingObjectsInside)
+    public void SetStartingObjectsInside(int startingObjectsInside, string taskId)
     {
-        _setStartingObjectsInsideUsecase.SetStartingObjectsInside(startingObjectsInside);
+        _setStartingObjectsInsideUsecase.SetStartingObjectsInside(startingObjectsInside, taskId);
     }
 
     public void CheckTaskCompletion(int objectsInside)

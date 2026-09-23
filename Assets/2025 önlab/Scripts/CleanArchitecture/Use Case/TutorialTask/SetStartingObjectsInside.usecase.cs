@@ -8,8 +8,8 @@ public class SetStartingObjectsInsideUsecase
         _service = service;
     }
 
-    public void SetStartingObjectsInside(int objectsInside)
+    public void SetStartingObjectsInside(int objectsInside, string taskId)
     {
-        _service.SetStartingObjectsInside(objectsInside);
+        _service.SetStartingObjectsInside(objectsInside, taskId);
     }
 }

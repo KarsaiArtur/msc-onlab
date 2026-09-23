@@ -11,7 +11,7 @@ public interface ITutorialTaskService
     TutorialTaskDto GetTutorialTaskById(string id);
     ActiveTaskChangedEventArgs ChangeActiveTask();
     ActiveTaskChangedEventArgs SetActiveTask(string taskId);
-    void SetStartingObjectsInside(int objectsInside);
+    void SetStartingObjectsInside(int objectsInside, string taskId);
     TaskCompletionChangedEventArgs CheckTaskCompletion(int objectsInside);
     TaskCompletionChangedEventArgs SetTaskCompletion(bool isCompleted, bool isChanged);
     void ClearTutorialTasks();

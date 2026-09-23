@@ -74,13 +74,13 @@ public class TutorialObject : InteractiveObject
         TutorialObjectPresenter.AddListenerOnTransformChanged(OnTransformChanged);
         TutorialTaskPresenter.AddListenerOnRemoved(OnTutorialTaskRemoved);
         TutorialTaskPresenter.AddListenerOnAdded(OnTaskAdded);
-
         TutorialObjectPresenter.AddListenerOnObjectsCleared(OnDeleted);
     }
 
     private void RemoveListeners()
     {
-        if (TutorialObjectPresenter == null) return;
+        if (TutorialObjectPresenter == null)
+            return;
         
         TutorialObjectPresenter.RemoveListenerOnSelectedChanged(OnSelectedChanged);
         TutorialObjectPresenter.RemoveListenerOnDeleted(OnDeleted);
@@ -92,7 +92,6 @@ public class TutorialObject : InteractiveObject
         TutorialObjectPresenter.RemoveListenerOnTransformChanged(OnTransformChanged);
         TutorialTaskPresenter.RemoveListenerOnRemoved(OnTutorialTaskRemoved);
         TutorialTaskPresenter.RemoveListenerOnAdded(OnTaskAdded);
-
         TutorialObjectPresenter.RemoveListenerOnObjectsCleared(OnDeleted);
     }
 
@@ -192,7 +191,6 @@ public class TutorialObject : InteractiveObject
     {
         if (args.objectId != id && args.objectId != null)
             return;
-        
         
         TutorialTaskPresenter.RemoveTutorialTaskByObjectId(id);  
 

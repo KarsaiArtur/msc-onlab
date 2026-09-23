@@ -36,6 +36,9 @@ public class TutorialNetworkSync : NetworkBehaviour
         tutorialPresenter.AddListenerOnTutorialModeChanged(OnTutorialModeChanged);
         tutorialTaskPresenter.AddListenerOnTaskCompletionChanged(OnTaskCompletionChanged);
         tutorialTaskPresenter.AddListenerOnActiveTaskChanged(OnActiveTaskChanged);
+        targetAreaPresenter.AddListenerOnStartingObjectsInsideChanged(OnStartingObjectsInsideChanged);
+        targetAreaPresenter.AddListenerOnActiveTargetAreasChanged(OnActiveTargetAreasChanged);
+        targetAreaPresenter.AddListenerOnObjectsInsideChanged(OnObjectsInsideChanged);
     }
 
     public void LoadTutorial(string tutorialId)
@@ -50,11 +53,23 @@ public class TutorialNetworkSync : NetworkBehaviour
 
     //Commands
     [Command(requiresAuthority = false)]
-    public void CmdSetStartingObjectsInside(int startingObjectsInside)
+    public void CmdSetStartingObjectsInside(int startingObjectsInside, string taskId)
     {
-        RpcSetStartingObjectsInside(startingObjectsInside);
+        RpcSetStartingObjectsInside(startingObjectsInside, taskId);
     }
-    
+
+    [Command(requiresAuthority = false)]
+    public void CmdChangeObjectsInside(string objectId, int number, string objectTag, TutorialObjectDto tutorialObjectData)
+    {
+        targetAreaPresenter.ChangeObjectsInside(objectId, number, objectTag, tutorialObjectData);
+    }
+
+    [Command(requiresAuthority = false)]
+    public void CmdCheckTaskCompletion(int objectsInside)
+    {
+        tutorialTaskPresenter.CheckTaskCompletion(objectsInside);
+    }
+
     [Command(requiresAuthority = false)]
     public void CmdSetActiveTargetAreas(string taskId, DetectMode detectMode)
     {
@@ -66,7 +81,7 @@ public class TutorialNetworkSync : NetworkBehaviour
     {
         tutorialTaskPresenter.ChangeActiveTask();
     }
-
+    
     //ClientRpcs
     [ClientRpc]
     public void RpcTutorialLoaded(TutorialDto tutorial, List<TutorialObjectDto> tutorialObjects, List<TargetAreaDto> targetAreas, List<TutorialTaskDto> tutorialTasks)
@@ -85,9 +100,9 @@ public class TutorialNetworkSync : NetworkBehaviour
     }
 
     [ClientRpc]
-    public void RpcSetStartingObjectsInside(int startingObjectsInside)
+    public void RpcSetStartingObjectsInside(int startingObjectsInside, string taskId)
     {
-        tutorialTaskPresenter.SetStartingObjectsInside(startingObjectsInside);
+        tutorialTaskPresenter.SetStartingObjectsInside(startingObjectsInside, taskId);
     }
 
     [ClientRpc]
@@ -150,6 +165,25 @@ public class TutorialNetworkSync : NetworkBehaviour
         RpcTutorialModeChanged(args.tutorialMode);
     }
 
+    public void OnStartingObjectsInsideChanged(ObjectsInsideChangedEventArgs args)
+    {
+        if (suppressNetworkEvents || !isServer)
+            return;
+
+        CmdSetStartingObjectsInside(args.objectsInside, args.taskId);
+    }
+
+    public void OnObjectsInsideChanged(ObjectsInsideChangedEventArgs args)
+    {
+        if (suppressNetworkEvents || !isServer)
+            return;
+
+        if (args.activeChanged)
+        {
+            CmdCheckTaskCompletion(args.objectsInside);
+        }
+    }
+
     void OnTaskCompletionChanged(TaskCompletionChangedEventArgs args)
     {
         if (suppressNetworkEvents)
@@ -164,6 +198,15 @@ public class TutorialNetworkSync : NetworkBehaviour
             return;
 
         RpcSetActiveTask(args.taskId);
+        CmdSetActiveTargetAreas(args.taskId, args.detectMode);
+    }
+
+    public void OnActiveTargetAreasChanged(ActiveTargetAreasChangedEventArgs args)
+    {
+        if (suppressNetworkEvents || !isServer)
+            return;
+
+        CmdChangeObjectsInside("init", 0, null, null);
     }
 
     public override void OnStopClient()

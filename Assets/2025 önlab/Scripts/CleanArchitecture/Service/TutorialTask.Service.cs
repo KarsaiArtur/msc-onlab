@@ -169,11 +169,11 @@ public class TutorialTaskService : ITutorialTaskService
         return new ActiveTaskChangedEventArgs(null, DetectMode.DETECT_OBJECTS);
     }
 
-    public void SetStartingObjectsInside(int objectsInside)
+    public void SetStartingObjectsInside(int objectsInside, string taskId)
     {
         _repository.UpdateByFilter(item =>
         {
-            if (item.isActive)
+            if (item.id == taskId)
             {
                 item.startingObjectsInside = objectsInside;
             }
@@ -211,6 +211,7 @@ public class TutorialTaskService : ITutorialTaskService
             _repository.UpdateItem(task);
         }
 
+        Debug.Log($"Task {task.id} task.startingObjectsInside: {task.startingObjectsInside}, objectsInside: {objectsInside}, task.targetNumber: {task.targetNumber}");
         return new TaskCompletionChangedEventArgs(hasCompletionStatusChanged, newCompletionStatus);
     }
 
@@ -228,7 +229,7 @@ public class TutorialTaskService : ITutorialTaskService
             task.isCompleted = isCompleted;
             _repository.UpdateItem(task);
         }
-        Debug.Log($"Task completion status set to: {isCompleted} for task ID: {task.id} index: {_repository.GetItems().IndexOf(task)}");
+
         return new TaskCompletionChangedEventArgs(isChanged, isCompleted);
     }
 

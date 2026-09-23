@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -112,8 +113,9 @@ public class TargetAreaService : ITargetAreaService
             foreach (var item in targetAreas)
             {
                 allObjectsInsideInit += item.objectsInside;
+                Debug.Log($"TargetAreaService: ChangeObjectsInside - init - TargetArea {item.id} has {item.objectsInside} objects inside.");
             }
-            return new ObjectsInsideChangedEventArgs(null, allObjectsInsideInit, true);
+            return new ObjectsInsideChangedEventArgs(null, null, allObjectsInsideInit, true);
         }
 
         var targetArea = _repository.GetItemById(objectId);
@@ -140,7 +142,7 @@ public class TargetAreaService : ITargetAreaService
 
         activeChanged = activeChanged && targetArea.isActive;
 
-        return new ObjectsInsideChangedEventArgs(targetArea.id, allObjectsInside, activeChanged);
+        return new ObjectsInsideChangedEventArgs(targetArea.id, targetArea.taskId, allObjectsInside, activeChanged);
     }
 
     public TransformChangedEventArgs SetTargetAreaTransform(string objectId, Vector3 position, Vector3 rotation, Vector3 scale, Vector3 childScale)
@@ -170,7 +172,7 @@ public class TargetAreaService : ITargetAreaService
         var targetArea = _repository.GetItemById(objectId);
         targetArea.startingObjectsInside = targetArea.objectsInside;
         _repository.UpdateItem(targetArea);
-        return new ObjectsInsideChangedEventArgs(targetArea.id, targetArea.startingObjectsInside, false);
+        return new ObjectsInsideChangedEventArgs(targetArea.id, targetArea.taskId, targetArea.startingObjectsInside, false);
     }
 
     public void SetObjectsInside(string objectId, int objectsInside, bool starting)
@@ -188,7 +190,6 @@ public class TargetAreaService : ITargetAreaService
             targetArea.objectsInside = objectsInside;
         }
 
-        Debug.Log($"SetObjectsInside: {objectId}, objectsInside: {objectsInside}, starting: {starting}");
         _repository.UpdateItem(targetArea);
     }
 

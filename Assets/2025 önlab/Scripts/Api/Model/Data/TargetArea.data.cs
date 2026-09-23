@@ -14,6 +14,7 @@ public class TargetAreaData
     public string tagName;
     public bool isLocked;
     public DetectMode detectMode = DetectMode.DETECT_OBJECTS;
+    public CollisionDetectMode collisionDetectMode = CollisionDetectMode.COLLIDE;
     public bool isVisible;
 
     public TargetAreaData(string id, string tutorialId, Vector3 position, Vector3 rotation, Vector3 scale, Vector3 childScale, string taskId, string tagName, bool isLocked, bool isVisible)

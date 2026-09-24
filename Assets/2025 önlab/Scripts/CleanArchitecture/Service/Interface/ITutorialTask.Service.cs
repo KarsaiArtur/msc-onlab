@@ -16,9 +16,13 @@ public interface ITutorialTaskService
     TaskCompletionChangedEventArgs SetTaskCompletion(bool isCompleted, bool isChanged);
     void ClearTutorialTasks();
     DetectModeChangedEventArgs ToggleDetectMode(string taskId);
+    DetectModeChangedEventArgs SetDetectMode(string taskId, DetectMode detectMode);
     ObjectDetectModeChangedEventArgs ToggleObjectDetectMode(string taskId);
+    ObjectDetectModeChangedEventArgs SetObjectDetectMode(string taskId, ObjectDetectMode objectDetectMode);
     CollisionDetectModeChangedEventArgs ToggleCollisionDetectMode(string taskId);
+    CollisionDetectModeChangedEventArgs SetCollisionDetectMode(string taskId, CollisionDetectMode collisionDetectMode);
     TargetNumberChangedEventArgs ChangeTargetNumber(string taskId, bool increment);
+    TargetNumberChangedEventArgs SetTargetNumber(string taskId, int targetNumber);
     TutorialTaskNameChangedEventArgs SetTutorialTaskName(string taskId, string name);
     TutorialTaskTagChangedEventArgs SetTutorialTaskTag(string taskId, string tagName);
     TutorialTaskDescriptionChangedEventArgs SetTutorialTaskDescription(string taskId, string description);

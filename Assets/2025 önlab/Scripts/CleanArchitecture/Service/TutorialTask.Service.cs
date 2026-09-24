@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using UnityEngine;
 
 public class TutorialTaskService : ITutorialTaskService
 {
@@ -35,6 +34,10 @@ public class TutorialTaskService : ITutorialTaskService
     public TutorialTaskRemovedEventArgs RemoveTutorialTask(string id)
     {
         var tutorialTask = _repository.GetItemById(id);
+
+        if (tutorialTask == null)
+            return new TutorialTaskRemovedEventArgs(id, null, null, null);
+
         _repository.DeleteItemById(id);
         if (tutorialTask.isNew == false)
         {
@@ -211,7 +214,6 @@ public class TutorialTaskService : ITutorialTaskService
             _repository.UpdateItem(task);
         }
 
-        Debug.Log($"Task {task.id} task.startingObjectsInside: {task.startingObjectsInside}, objectsInside: {objectsInside}, task.targetNumber: {task.targetNumber}");
         return new TaskCompletionChangedEventArgs(hasCompletionStatusChanged, newCompletionStatus);
     }
 
@@ -254,6 +256,15 @@ public class TutorialTaskService : ITutorialTaskService
         return new DetectModeChangedEventArgs(_detectMode, tutorialTask.id);
     }
 
+    public DetectModeChangedEventArgs SetDetectMode(string taskId, DetectMode detectMode)
+    {
+        var tutorialTask = _repository.GetItemById(taskId);
+        tutorialTask.isEdited = true;
+        tutorialTask.detectMode = detectMode;
+        _repository.UpdateItem(tutorialTask);
+        return new DetectModeChangedEventArgs(tutorialTask.detectMode, tutorialTask.id);
+    }
+
     public ObjectDetectModeChangedEventArgs ToggleObjectDetectMode(string taskId)
     {
         var tutorialTask = _repository.GetItemById(taskId);
@@ -264,11 +275,29 @@ public class TutorialTaskService : ITutorialTaskService
         return new ObjectDetectModeChangedEventArgs(_objectDetectMode, tutorialTask.id);
     }
 
+    public ObjectDetectModeChangedEventArgs SetObjectDetectMode(string taskId, ObjectDetectMode objectDetectMode)
+    {
+        var tutorialTask = _repository.GetItemById(taskId);
+        tutorialTask.isEdited = true;
+        tutorialTask.objectDetectMode = objectDetectMode;
+        _repository.UpdateItem(tutorialTask);
+        return new ObjectDetectModeChangedEventArgs(tutorialTask.objectDetectMode, tutorialTask.id);
+    }
+
     public CollisionDetectModeChangedEventArgs ToggleCollisionDetectMode(string taskId)
     {
         var tutorialTask = _repository.GetItemById(taskId);
         tutorialTask.isEdited = true;
         tutorialTask.collisionDetectMode = tutorialTask.collisionDetectMode == CollisionDetectMode.COLLIDE ? CollisionDetectMode.FULLY_INSIDE : CollisionDetectMode.COLLIDE;
+        _repository.UpdateItem(tutorialTask);
+        return new CollisionDetectModeChangedEventArgs(tutorialTask.collisionDetectMode, tutorialTask.id);
+    }
+
+    public CollisionDetectModeChangedEventArgs SetCollisionDetectMode(string taskId, CollisionDetectMode collisionDetectMode)
+    {
+        var tutorialTask = _repository.GetItemById(taskId);
+        tutorialTask.isEdited = true;
+        tutorialTask.collisionDetectMode = collisionDetectMode;
         _repository.UpdateItem(tutorialTask);
         return new CollisionDetectModeChangedEventArgs(tutorialTask.collisionDetectMode, tutorialTask.id);
     }
@@ -281,6 +310,15 @@ public class TutorialTaskService : ITutorialTaskService
         var _targetNumber = tutorialTask.targetNumber;
         _repository.UpdateItem(tutorialTask);
         return new TargetNumberChangedEventArgs(_targetNumber, tutorialTask.id);
+    }
+
+    public TargetNumberChangedEventArgs SetTargetNumber(string taskId, int targetNumber)
+    {
+        var tutorialTask = _repository.GetItemById(taskId);
+        tutorialTask.isEdited = true;
+        tutorialTask.targetNumber = targetNumber;
+        _repository.UpdateItem(tutorialTask);
+        return new TargetNumberChangedEventArgs(tutorialTask.targetNumber, tutorialTask.id);
     }
 
     public TutorialTaskNameChangedEventArgs SetTutorialTaskName(string taskId, string name)

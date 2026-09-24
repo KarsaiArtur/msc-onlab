@@ -41,13 +41,6 @@ public class TargetArea : InteractiveObject
             return AppInit.Instance.TutorialTaskPresenter;
         }
     }
-    public TutorialObjectNetworkSync TutorialObjectNetworkSync
-    {
-        get
-        {
-            return TutorialObjectNetworkSync.Instance;
-        }
-    }
     public TargetAreaNetworkSync TargetAreaNetworkSync
     {
         get
@@ -59,8 +52,6 @@ public class TargetArea : InteractiveObject
     void Start()
     {
         base.Start();
-
-        Init();
 
         if (TutorialPlayModeManager.Instance.IsInTutorialPlayMode)
         {
@@ -369,8 +360,12 @@ public class TargetArea : InteractiveObject
     {
         base.Init();
         var targetAreaData = Presenter.GetTargetAreaById(id);
-        toggleLockImage.color = targetAreaData.isLocked == true ? Color.green : Color.red;
-        toggleVisibleImage.color = targetAreaData.isVisible == true ? Color.green : Color.red;
+
+        if (targetAreaData != null)
+        {
+            toggleLockImage.color = targetAreaData.isLocked == true ? Color.green : Color.red;
+            toggleVisibleImage.color = targetAreaData.isVisible == true ? Color.green : Color.red;
+        }
 
         _renderer = GetComponentInChildren<Renderer>();
         _collider = GetComponentInChildren<Collider>();

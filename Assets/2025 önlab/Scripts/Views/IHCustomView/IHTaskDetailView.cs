@@ -14,6 +14,14 @@ public class IHTaskDetailView : InfoHubView
             return AppInit.Instance.TutorialTaskPresenter;
         }
     }
+    public TutorialTaskNetworkSync TutorialTaskNetworkSync
+    {
+        get
+        {
+            return TutorialTaskNetworkSync.Instance;
+        }
+    }
+
     [SerializeField] TMP_InputField taskNameField;
     [SerializeField] TMP_InputField taskDescriptionField;
     [SerializeField] TMP_InputField taskTagField;
@@ -40,39 +48,48 @@ public class IHTaskDetailView : InfoHubView
     {
         decrementTargetButton.onClick.AddListener(() =>
         {
-            Presenter.ChangeTargetNumber(selectedTaskId, false);
+            TutorialTaskNetworkSync.CmdChangeTargetNumber(selectedTaskId, false);
+            //Presenter.ChangeTargetNumber(selectedTaskId, false);
         });
         incrementTargetButton.onClick.AddListener(() =>
         {
-            Presenter.ChangeTargetNumber(selectedTaskId, true);
+            TutorialTaskNetworkSync.CmdChangeTargetNumber(selectedTaskId, true);
+            //Presenter.ChangeTargetNumber(selectedTaskId, true);
         });
         removeButton.AddListener(() =>
         {
-            Presenter.RemoveTutorialTask(selectedTaskId);
+            TutorialTaskNetworkSync.CmdRemoveTutorialTask(selectedTaskId);
+            //Presenter.RemoveTutorialTask(selectedTaskId);
         });
         detectModeSwitchButton.onClick.AddListener(() =>
         {
-            Presenter.ToggleDetectMode(selectedTaskId);
+            TutorialTaskNetworkSync.CmdToggleDetectMode(selectedTaskId);
+            //Presenter.ToggleDetectMode(selectedTaskId);
         });
         objectDetectModeSwitchButton.onClick.AddListener(() =>
         {
-            Presenter.ToggleObjectDetectMode(selectedTaskId);
+            TutorialTaskNetworkSync.CmdToggleObjectDetectMode(selectedTaskId);
+            //Presenter.ToggleObjectDetectMode(selectedTaskId);
         });
         collisionDetectModeSwitchButton.onClick.AddListener(() =>
         {
-            Presenter.ToggleCollisionDetectMode(selectedTaskId);
+            TutorialTaskNetworkSync.CmdToggleCollisionDetectMode(selectedTaskId);
+            //Presenter.ToggleCollisionDetectMode(selectedTaskId);
         });
         taskNameField.onValueChanged.AddListener((value) =>
         {
-            Presenter.SetTutorialTaskName(selectedTaskId, value);
+            TutorialTaskNetworkSync.CmdSetTutorialTaskName(selectedTaskId, value);
+            //Presenter.SetTutorialTaskName(selectedTaskId, value);
         });
         taskTagField.onValueChanged.AddListener((value) =>
         {
-            Presenter.SetTutorialTaskTag(selectedTaskId, value);
+            TutorialTaskNetworkSync.CmdSetTutorialTaskTag(selectedTaskId, value);
+            //Presenter.SetTutorialTaskTag(selectedTaskId, value);
         });
         taskDescriptionField.onValueChanged.AddListener((value) =>
         {
-            Presenter.SetTutorialTaskDescription(selectedTaskId, value);
+            TutorialTaskNetworkSync.CmdSetTutorialTaskDescription(selectedTaskId, value);
+            //Presenter.SetTutorialTaskDescription(selectedTaskId, value);
         });
     }
 

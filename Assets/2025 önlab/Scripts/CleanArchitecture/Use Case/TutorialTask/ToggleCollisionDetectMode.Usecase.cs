@@ -15,6 +15,12 @@ public class ToggleCollisionDetectModeUsecase
         OnCollisionDetectModeChanged?.Invoke(newValue);
     }
 
+    public void SetCollisionDetectMode(string taskId, CollisionDetectMode collisionDetectMode)
+    {
+        var newValue = _service.SetCollisionDetectMode(taskId, collisionDetectMode);
+        OnCollisionDetectModeChanged?.Invoke(newValue);
+    }
+
     public void OnChange(Action<CollisionDetectModeChangedEventArgs> listener)
     {
         OnCollisionDetectModeChanged += listener;

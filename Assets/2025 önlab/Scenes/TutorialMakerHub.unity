@@ -855,6 +855,7 @@ MonoBehaviour:
   autoCreatePlayer: 1
   playerSpawnMethod: 0
   spawnPrefabs:
+  - {fileID: 8281478256483289034, guid: 966f3e62bc8ee7547878e49a0f7bee69, type: 3}
   - {fileID: 8016972773828644733, guid: b51f2c166bc479743b6d465e501a040f, type: 3}
   - {fileID: 8016972773828644733, guid: c49a51011ab9f7943add85364bf08e3e, type: 3}
   - {fileID: 7962733871361365488, guid: 6a62f009fe4b1fd4fa7298f99df46590, type: 3}
@@ -864,9 +865,11 @@ MonoBehaviour:
   - {fileID: 2467213427915679865, guid: d49a1abe628a6a94a96c0427f0a95eae, type: 3}
   - {fileID: 3212386650817107805, guid: aacd0d06db17c0746b759fc7979a14d4, type: 3}
   - {fileID: 7962733871361365488, guid: f8d6e867be0c5594bb158a9981985185, type: 3}
+  - {fileID: 7962733871361365488, guid: f5077791951c28f4a8dd85d2813e3ccc, type: 3}
   - {fileID: 8281478256483289034, guid: 3c5d96c4248eac3439518768d5e7c99f, type: 3}
   - {fileID: 8517602697257500471, guid: 13727b6620d83b048bf0290d2de00f4d, type: 3}
   - {fileID: 8349590088378256757, guid: 386d9c3976b60a24da0677c6ce649104, type: 3}
+  - {fileID: 8349590088378256757, guid: 51820e43383f1394aa3a4dfb2f00f412, type: 3}
   - {fileID: 8623865397407397626, guid: 8a0475453e9f99041adb716f6960a483, type: 3}
   exceptionsDisconnect: 1
   snapshotSettings:
@@ -888,6 +891,7 @@ MonoBehaviour:
   - {fileID: 3212386650817107805, guid: aacd0d06db17c0746b759fc7979a14d4, type: 3}
   - {fileID: 8517602697257500471, guid: 13727b6620d83b048bf0290d2de00f4d, type: 3}
   - {fileID: 8349590088378256757, guid: 386d9c3976b60a24da0677c6ce649104, type: 3}
+  - {fileID: 8349590088378256757, guid: 51820e43383f1394aa3a4dfb2f00f412, type: 3}
 --- !u!114 &515750728
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -421,7 +421,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: be9450db08992fe4f8a5ee3bde11166f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::IHTabsView
-  buttonIcon: {fileID: 0}
+  buttonIcon: {fileID: 21300000, guid: a0a1f15842bb3fc4c9f4efb2498fe17e, type: 3}
   buttonName: 
   tabViews:
   - {fileID: 6334506888670560773, guid: 1338d45157d559040afb9b37f426e9cb, type: 3}

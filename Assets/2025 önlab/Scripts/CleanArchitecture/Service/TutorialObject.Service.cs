@@ -15,7 +15,6 @@ public class TutorialObjectService : ITutorialObjectService
 
     public GravityChangedEventArgs ToggleGravity(string objectId)
     {
-        //var tutorialObject = _repository.GetItemsByFilter(item => item.isSelected).FirstOrDefault();
         var tutorialObject = _repository.GetItemById(objectId);
         tutorialObject.useGravity = !tutorialObject.useGravity;
         tutorialObject.isEdited = true;
@@ -42,7 +41,6 @@ public class TutorialObjectService : ITutorialObjectService
 
     public PhaseThroughChangedEventArgs TogglePhaseThrough(string objectId)
     {
-        //var tutorialObject = _repository.GetItemsByFilter(item => item.isSelected).FirstOrDefault();
         var tutorialObject = _repository.GetItemById(objectId);
         tutorialObject.phaseThrough = !tutorialObject.phaseThrough;
         tutorialObject.isEdited = true;
@@ -85,7 +83,6 @@ public class TutorialObjectService : ITutorialObjectService
                 _repository.AddItem(tutorialObject);
             }
         }
-        //_repository.AddItems(tutorialObjects);
     }
 
     public TutorialObjectDto RemoveTutorialObject(string objectId)
@@ -101,7 +98,6 @@ public class TutorialObjectService : ITutorialObjectService
 
     public LockedChangedEventArgs ToggleLocked(string objectId)
     {
-        //var tutorialObject = _repository.GetItemsByFilter(item => item.isSelected).FirstOrDefault();
         var tutorialObject = _repository.GetItemById(objectId);
         tutorialObject.isLocked = !tutorialObject.isLocked;
         tutorialObject.isEdited = true;
@@ -128,7 +124,6 @@ public class TutorialObjectService : ITutorialObjectService
 
     public HoldableChangedEventArgs ToggleHoldableByPlayer(string objectId)
     {
-        //var tutorialObject = _repository.GetItemsByFilter(item => item.isSelected).FirstOrDefault();
         var tutorialObject = _repository.GetItemById(objectId);
         tutorialObject.holdableByPlayer = !tutorialObject.holdableByPlayer;
         tutorialObject.isEdited = true;
@@ -209,7 +204,6 @@ public class TutorialObjectService : ITutorialObjectService
 
     public void SetTaskId(string taskId, string objectId)
     {
-        //var tutorialObject = _repository.GetItemsByFilter(item => item.isSelected).FirstOrDefault();
         var tutorialObject = _repository.GetItemById(objectId);
         if (tutorialObject == null)
             return;

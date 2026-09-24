@@ -15,6 +15,12 @@ public class ChangeTargetNumberUsecase
         OnTargetNumberChanged?.Invoke(newValue);
     }
     
+    public void SetTargetNumber(string taskId, int targetNumber)
+    {
+        var newValue = _service.SetTargetNumber(taskId, targetNumber);
+        OnTargetNumberChanged?.Invoke(newValue);
+    }
+    
     public void OnChange(Action<TargetNumberChangedEventArgs> listener)
     {
         OnTargetNumberChanged += listener;

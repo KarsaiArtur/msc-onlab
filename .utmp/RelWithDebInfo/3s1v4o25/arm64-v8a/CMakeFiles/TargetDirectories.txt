@@ -1,0 +1,5 @@
+C:/Users/szilva07/Documents/GitHub/msc-onlab/.utmp/RelWithDebInfo/3s1v4o25/arm64-v8a/CMakeFiles/edit_cache.dir
+C:/Users/szilva07/Documents/GitHub/msc-onlab/.utmp/RelWithDebInfo/3s1v4o25/arm64-v8a/CMakeFiles/rebuild_cache.dir
+C:/Users/szilva07/Documents/GitHub/msc-onlab/.utmp/RelWithDebInfo/3s1v4o25/arm64-v8a/GameActivity/CMakeFiles/game.dir
+C:/Users/szilva07/Documents/GitHub/msc-onlab/.utmp/RelWithDebInfo/3s1v4o25/arm64-v8a/GameActivity/CMakeFiles/edit_cache.dir
+C:/Users/szilva07/Documents/GitHub/msc-onlab/.utmp/RelWithDebInfo/3s1v4o25/arm64-v8a/GameActivity/CMakeFiles/rebuild_cache.dir

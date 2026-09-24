@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -19,6 +18,7 @@ public class TargetAreaService : ITargetAreaService
         var existingItem = _repository.GetItemsByFilter(item => item.id == targetAreaData.id).FirstOrDefault();
         if (existingItem != null)
             return;
+
         _repository.AddItem(targetAreaData);
     }
 
@@ -113,7 +113,6 @@ public class TargetAreaService : ITargetAreaService
             foreach (var item in targetAreas)
             {
                 allObjectsInsideInit += item.objectsInside;
-                Debug.Log($"TargetAreaService: ChangeObjectsInside - init - TargetArea {item.id} has {item.objectsInside} objects inside.");
             }
             return new ObjectsInsideChangedEventArgs(null, null, allObjectsInsideInit, true);
         }

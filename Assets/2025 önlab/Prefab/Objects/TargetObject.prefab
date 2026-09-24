@@ -2063,9 +2063,9 @@ MonoBehaviour:
   overlayColor: {r: 0, g: 0, b: 0, a: 0.5}
   bufferResetMultiplier: 3
   useFixedUpdate: 0
-  positionSensitivity: 0.01
-  rotationSensitivity: 0.01
-  scaleSensitivity: 0.01
+  positionSensitivity: 0.0001
+  rotationSensitivity: 0.0001
+  scaleSensitivity: 0.0001
 --- !u!114 &5779316353454539688
 MonoBehaviour:
   m_ObjectHideFlags: 0

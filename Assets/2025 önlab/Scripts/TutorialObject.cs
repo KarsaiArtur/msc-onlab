@@ -1,6 +1,5 @@
 using Mirror;
 using System;
-using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -25,13 +24,6 @@ public class TutorialObject : InteractiveObject
         get
         {
             return AppInit.Instance.TutorialPresenter;
-        }
-    }
-    public TargetAreaPresenter TargetAreaPresenter
-    {
-        get
-        {
-            return AppInit.Instance.TargetAreaPresenter;
         }
     }
     public TutorialObjectNetworkSync TutorialObjectNetworkSync
@@ -60,7 +52,6 @@ public class TutorialObject : InteractiveObject
     void Start()
     {
         base.Start();
-        Initialize();
     }
 
     public void SetPresenter()
@@ -98,8 +89,10 @@ public class TutorialObject : InteractiveObject
         TutorialPresenter.RemoveListenerOnTutorialSaveRequested(OnTutorialSaveRequested);
     }
 
-    public void Initialize()
+    protected override void Init()
     {
+        base.Init();
+
         var tutorialObjectData = TutorialObjectPresenter.GetTutorialObjectById(id);
 
         EnableButtons(tutorialObjectData);
@@ -144,7 +137,6 @@ public class TutorialObject : InteractiveObject
 
     public void ToggleGravity()
     {
-        //TutorialObjectPresenter.ToggleGravity();
         TutorialObjectNetworkSync.CmdToggleGravity(id);
     }
 
@@ -159,7 +151,6 @@ public class TutorialObject : InteractiveObject
 
     public void TogglePhaseThrough()
     {
-        //TutorialObjectPresenter.TogglePhaseThrough();
         TutorialObjectNetworkSync.CmdTogglePhaseThrough(id);
     }
 
@@ -193,7 +184,6 @@ public class TutorialObject : InteractiveObject
 
     public void ToggleLocked()
     {
-        //TutorialObjectPresenter.ToggleTutorialObjectLocked();
         TutorialObjectNetworkSync.CmdToggleTutorialObjectLocked(id);
     }
 
@@ -201,8 +191,6 @@ public class TutorialObject : InteractiveObject
     {
         base.DeleteObject();
         TutorialObjectNetworkSync.CmdDeleteTutorialObject(id);
-
-        //TutorialObjectPresenter.RemoveTutorialObject(id);
     }
 
     public void OnDeleted(TutorialObjectDeletedEventArgs args)
@@ -222,7 +210,6 @@ public class TutorialObject : InteractiveObject
 
     public void ToggleHoldableByPlayer()
     {
-        //TutorialObjectPresenter.ToggleHoldableByPlayer();
         TutorialObjectNetworkSync.CmdToggleHoldableByPlayer(id);
     }
 
@@ -289,9 +276,6 @@ public class TutorialObject : InteractiveObject
         var newtaskId = MongoIdGenerator.Generate();
 
         TutorialObjectNetworkSync.CmdCreateTask(newtaskId, id, tutorialId);
-
-        //TutorialObjectPresenter.SetTaskId(newtaskId);
-        //AppInit.Instance.TutorialTaskPresenter.CreateTutorialTask(newtaskId, id, tutorialId);
     }
 
     public void OnTaskAdded(EventArgs args)
@@ -352,19 +336,8 @@ public class TutorialObject : InteractiveObject
         SetPresenter();
     }
 
-    /*[SyncVar]
-    public TutorialObjectDto dto;
-
-    public override void OnStartClient()
-    {
-        Debug.Log(dto + " " + dto.id);
-        SetPresenter();
-        TutorialObjectPresenter.AddObject(dto);
-    }*/
-
     public void FromData(TutorialObjectDto objData)
     {
-        //dto = objData;
         id = objData.id;
         name = objData.name;
         rotationEuler = new Vector3(objData.rotation.x, objData.rotation.y, objData.rotation.z);

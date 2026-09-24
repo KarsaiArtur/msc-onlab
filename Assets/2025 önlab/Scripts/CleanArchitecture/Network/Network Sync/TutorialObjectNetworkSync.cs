@@ -1,5 +1,4 @@
 using System.Linq;
-using System.Threading.Tasks;
 using Mirror;
 using UnityEngine;
 
@@ -217,6 +216,7 @@ public class TutorialObjectNetworkSync : NetworkBehaviour
     {
         if (suppressNetworkEvents || !isServer)
             return;
+
         RpcGravityChanged(args.objectId, args.useGravity);
     }
 
@@ -224,6 +224,7 @@ public class TutorialObjectNetworkSync : NetworkBehaviour
     {
         if (suppressNetworkEvents || !isServer)
             return;
+
         RpcPhaseThroughChanged(args.objectId, args.phaseThrough);
     }
 
@@ -231,6 +232,7 @@ public class TutorialObjectNetworkSync : NetworkBehaviour
     {
         if (suppressNetworkEvents || !isServer)
             return;
+
         RpcHoldableChanged(args.objectId, args.holdableByPlayer);
     }
 
@@ -238,7 +240,7 @@ public class TutorialObjectNetworkSync : NetworkBehaviour
     {
         if (suppressNetworkEvents || !isServer)
             return;
-        Debug.Log(" event received for objectId: " + args.objectId);
+
         RpcTutorialObjectDeleted(args.objectId);
     }
 

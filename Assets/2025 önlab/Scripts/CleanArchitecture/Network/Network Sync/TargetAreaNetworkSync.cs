@@ -1,4 +1,3 @@
-using System.Threading.Tasks;
 using Mirror;
 using UnityEngine;
 
@@ -54,8 +53,8 @@ public class TargetAreaNetworkSync : NetworkBehaviour
             false,
             true
         );
-        ObjectManager.Instance.CreateTargetAreaFromData(targetAreaDto, null);
         targetAreaPresenter.AddTargetArea(targetAreaDto);
+        ObjectManager.Instance.CreateTargetAreaFromData(targetAreaDto, null);
 
         RpcCreateTargetArea(objectId);
     }

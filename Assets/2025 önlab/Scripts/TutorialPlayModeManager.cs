@@ -19,13 +19,6 @@ public class TutorialPlayModeManager : NetworkBehaviour
             return AppInit.Instance.TutorialTaskPresenter;
         }
     }
-    public TargetAreaPresenter TargetAreaPresenter
-    {
-        get
-        {
-            return AppInit.Instance.TargetAreaPresenter;
-        }
-    }
     public TutorialPresenter Presenter
     {
         get
@@ -38,13 +31,6 @@ public class TutorialPlayModeManager : NetworkBehaviour
         get
         {
             return TutorialNetworkSync.Instance;
-        }
-    }
-    public TutorialObjectNetworkSync TutorialTaskNetworkSync
-    {
-        get
-        {
-            return TutorialObjectNetworkSync.Instance;
         }
     }
 
@@ -64,58 +50,16 @@ public class TutorialPlayModeManager : NetworkBehaviour
             return;
         }
         instance = this;
+    }
 
-        //TargetAreaPresenter.AddListenerOnStartingObjectsInsideChanged(OnStartingObjectsInsideChanged);
-        //TargetAreaPresenter.AddListenerOnObjectsInsideChanged(OnObjectsInsideChanged);
-        //TargetAreaPresenter.AddListenerOnActiveTargetAreasChanged(OnActiveTargetAreasChanged);
-        //TutorialTaskPresenter.AddListenerOnActiveTaskChanged(OnActiveTaskChanged);
-    }
-    /*
-    public void OnStartingObjectsInsideChanged(ObjectsInsideChangedEventArgs args)
-    {
-        if (!isServer)
-            return;
-
-        TutorialNetworkSync.CmdSetStartingObjectsInside(args.objectsInside, args.taskId);
-    }
-    
-    public void OnObjectsInsideChanged(ObjectsInsideChangedEventArgs args)
-    {
-        if (!isServer)
-            return;
-
-        if (args.activeChanged)
-        {
-            TutorialTaskPresenter.CheckTaskCompletion(args.objectsInside);
-        }
-    }
-    
-    public void OnActiveTaskChanged(ActiveTaskChangedEventArgs args)
-    {
-        if (args.taskId != null && isServer)
-        {
-            TutorialNetworkSync.CmdSetActiveTargetAreas(args.taskId, args.detectMode);
-            //TargetAreaPresenter.SetActiveTargetAreas(args.taskId, args.detectMode);
-            //TargetAreaPresenter.ChangeObjectsInside("init", 0, null, null);
-        }
-    }
-    
-    public void OnActiveTargetAreasChanged(ActiveTargetAreasChangedEventArgs args)
-    {
-        if (!isServer)
-            return;
-
-        TargetAreaPresenter.ChangeObjectsInside("init", 0, null, null);
-    }
-    */
     public void TaskDone()
     {
-        //TutorialTaskPresenter.ChangeActiveTask();
         TutorialNetworkSync.CmdChangeActiveTask();
     }
 
     public async void StartTutorialPlayMode()
     {
+        SelectTransformGizmo.Instance.DisableRuntimeTransformGameObj();
         ObjectManager.Instance.ClearAllObjects();
 
         SceneManager.sceneLoaded += OnTutorialPlayModeLoaded;
@@ -134,7 +78,6 @@ public class TutorialPlayModeManager : NetworkBehaviour
             var selectedTutorial = Presenter.GetSelectedTutorial();
             TutorialNetworkSync.LoadTutorial(selectedTutorial.id);
             TutorialNetworkSync.ChangeTutorialMode(TutorialMode.Play);
-            //TutorialTaskPresenter.ChangeActiveTask();
             TutorialNetworkSync.CmdChangeActiveTask();
             //Presenter.LoadTutorial(loadedTutorial.id);
         }

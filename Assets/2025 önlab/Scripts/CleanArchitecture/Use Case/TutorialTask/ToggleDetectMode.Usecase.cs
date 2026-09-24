@@ -15,6 +15,12 @@ public class ToggleDetectModeUsecase
         OnDetectModeChanged?.Invoke(newValue);
     }
     
+    public void SetDetectMode(string taskId, DetectMode detectMode)
+    {
+        var newValue = _service.SetDetectMode(taskId, detectMode);
+        OnDetectModeChanged?.Invoke(newValue);
+    }
+    
     public void OnChange(Action<DetectModeChangedEventArgs> listener)
     {
         OnDetectModeChanged += listener;

@@ -1,0 +1,1 @@
+C:\Users\szilva07\Documents\GitHub\msc-onlab\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\build\intermediates\cxx\RelWithDebInfo\3s1v4o25\obj\arm64-v8a

@@ -162,9 +162,19 @@ public class TutorialTaskPresenter : MonoBehaviour
         _toggleDetectModeUsecase.ToggleDetectMode(taskId);
     }
 
+    public void SetDetectMode(string taskId, DetectMode detectMode)
+    {
+        _toggleDetectModeUsecase.SetDetectMode(taskId, detectMode);
+    }
+
     public void ToggleObjectDetectMode(string taskId)
     {
         _toggleObjectDetectModeUsecase.ToggleObjectDetectMode(taskId);
+    }
+
+    public void SetObjectDetectMode(string taskId, ObjectDetectMode objectDetectMode)
+    {
+        _toggleObjectDetectModeUsecase.SetObjectDetectMode(taskId, objectDetectMode);
     }
 
     public void ToggleCollisionDetectMode(string taskId)
@@ -172,9 +182,19 @@ public class TutorialTaskPresenter : MonoBehaviour
         _toggleCollisionDetectModeUsecase.ToggleCollisionDetectMode(taskId);
     }
 
+    public void SetCollisionDetectMode(string taskId, CollisionDetectMode collisionDetectMode)
+    {
+        _toggleCollisionDetectModeUsecase.SetCollisionDetectMode(taskId, collisionDetectMode);
+    }
+
     public void ChangeTargetNumber(string taskId, bool increment)
     {
         _changeTargetNumberUsecase.ChangeTargetNumber(taskId, increment);
+    }
+
+    public void SetTargetNumber(string taskId, int targetNumber)
+    {
+        _changeTargetNumberUsecase.SetTargetNumber(taskId, targetNumber);
     }
 
     public void SetTutorialTaskName(string taskId, string name)

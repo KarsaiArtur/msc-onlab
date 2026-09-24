@@ -1,9 +1,6 @@
-using System;
-using System.Collections.Generic;
 using System.Threading.Tasks;
 using Mirror;
 using UnityEngine;
-using UnityEngine.Events;
 using UnityEngine.SceneManagement;
 
 public class TutorialEditorManager : NetworkBehaviour
@@ -16,7 +13,6 @@ public class TutorialEditorManager : NetworkBehaviour
             return instance;
         }
     }
-
     public TutorialPresenter Presenter
     {
         get
@@ -83,6 +79,7 @@ public class TutorialEditorManager : NetworkBehaviour
 
     public void ExitTutorial()
     {
+        SelectTransformGizmo.Instance.DisableRuntimeTransformGameObj();
         Presenter.SetTutorialMode(TutorialMode.Hub);
         SceneManager.LoadScene("TutorialMakerHub");
         SpawnPointManager.Instance.SetPositions(Camera.main.transform.localPosition, new Vector3Data(Vector3.zero));

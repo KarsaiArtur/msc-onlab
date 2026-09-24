@@ -14,6 +14,12 @@ public class ToggleObjectDetectModeUsecase
         var newValue = _service.ToggleObjectDetectMode(taskId);
         OnObjectDetectModeChanged?.Invoke(newValue);
     }
+
+    public void SetObjectDetectMode(string taskId, ObjectDetectMode objectDetectMode)
+    {
+        var newValue = _service.SetObjectDetectMode(taskId, objectDetectMode);
+        OnObjectDetectModeChanged?.Invoke(newValue);
+    }
     
     public void OnChange(Action<ObjectDetectModeChangedEventArgs> listener)
     {

@@ -51,10 +51,7 @@ public class IHTutorialDetailView : InfoHubView
         createButton.onClick.AddListener(Create);
         versionWidget.SetUploadAction(UploadTutorial);
         versionWidget.SetUpdateAction(UpdateTutorial);
-        saveButton.onClick.AddListener(() =>
-        {
-            tutorialPresenter.SaveTutorial();
-        });
+        saveButton.onClick.AddListener(Save);
         exitButton.onClick.AddListener(Exit);
         saveAndExitButton.onClick.AddListener(SaveAndExit);
 
@@ -192,25 +189,12 @@ public class IHTutorialDetailView : InfoHubView
         var tutorial = new TutorialDto(tutorialNameField.text, tutorialDescriptionField.text, MongoIdGenerator.Generate(), DateTime.Now,  new Vector3Data(new Vector3(0, 0, 0)), false);
 
         tutorialPresenter.SetTutorial(tutorial);
-        tutorialPresenter.SaveTutorial();
+        Save();
     }
 
     private void Save()
     {
-        /*if (IsInTutorialEditor())
-        {
-            selectedTutorial = TutorialEditorManager.Instance.SaveTutorial();
-        }
-        selectedTutorial.lastModifiedAt = DateTime.Now;
-        selectedTutorial = SetTutorialValues(selectedTutorial);
-        if (selectedTutorial.id == null)
-        {
-            selectedTutorial.spawnPosition = new Vector3Data(new Vector3(0, 0, 0));
-        }
-        var savedTutorial = HttpService.Instance.SaveTutorialLocal(selectedTutorial);
-        var updatedTutorial = new IHTutorialList();
-        updatedTutorial.downloadedTutorial = savedTutorial;
-        ReBuildView(new List<IHViewElement>(){ updatedTutorial });*/
+        tutorialPresenter.SaveTutorialRequested();
     }
 
     private void Exit()

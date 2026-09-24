@@ -138,12 +138,7 @@ public abstract class InteractiveObject : NetworkBehaviour
         SetTransform(childGameObject.transform.localScale);
     }
 
-    public virtual void SetTransform(Vector3 childScale)
-    {
-        //var gizmo = GameObject.FindGameObjectWithTag("SelectTransformGizmo").GetComponent<SelectTransformGizmo>();
-        //gizmo.EnableRuntimeTransformGameObj(this.gameObject);
-        //gizmo.SetProportionalScale(proportionalScale);
-    }
+    public virtual void SetTransform(Vector3 childScale) {}
 
     public void ToggleTransformGizmoProportionalScale()
     {

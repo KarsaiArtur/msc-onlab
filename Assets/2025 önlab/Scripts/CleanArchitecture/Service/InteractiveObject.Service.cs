@@ -63,4 +63,19 @@ public class InteractiveObjectService : IInteractiveObjectService
         });
         return new SelectedChangedEventArgs(objectId, -1, true);
     }
+
+    public InteractiveObjectDto GetSelectedTutorialObject()
+    {
+        var selectedTutorialObject = _tutorialObjectRepository.GetItemsByFilter(item => item.isSelected).FirstOrDefault();
+
+        if (selectedTutorialObject != null)
+            return new InteractiveObjectDto(selectedTutorialObject.id, false);
+
+        var selectedTargetArea = _targetAreaRepository.GetItemsByFilter(item => item.isSelected).FirstOrDefault();
+        
+        if (selectedTargetArea == null)
+            return null;
+
+        return new InteractiveObjectDto(selectedTargetArea.id, true);
+    }
 }

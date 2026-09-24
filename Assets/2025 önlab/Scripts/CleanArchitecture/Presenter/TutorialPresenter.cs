@@ -18,7 +18,6 @@ public class TutorialPresenter : MonoBehaviour
     private SaveTutorialZipLocallyUsecase _saveTutorialZipLocallyUsecase;
     private DeleteTutorialLocallyUsecase _deleteTutorialLocallyUsecase;
     private TutorialModeUsecase _tutorialModeUsecase;
-    //private ClearTutorialUsecase _clearTutorialUsecase;
 
     public void SetUsecases
     (
@@ -42,9 +41,14 @@ public class TutorialPresenter : MonoBehaviour
         _tutorialModeUsecase = tutorialModeUsecase;
     }
 
-    public void SaveTutorial()
+    public void SaveTutorialRequested()
     {
-        _saveTutorialTaskUsecase.SaveTutorial();
+        _saveTutorialTaskUsecase.SaveTutorialRequested();
+    }
+
+    public void SaveTutorial(SaveInteractiveObjectChildScaleDto saveDto = null)
+    {
+        _saveTutorialTaskUsecase.SaveTutorial(saveDto);
     }
 
     public void LoadTutorial(string tutorialId)
@@ -133,6 +137,11 @@ public class TutorialPresenter : MonoBehaviour
     {
         _tutorialModeUsecase.OnChange(listener);
     }
+
+    public void AddListenerOnTutorialSaveRequested(Action<TutorialSaveRequestedEventArgs> listener)
+    {
+        _saveTutorialTaskUsecase.OnChange(listener);
+    }
     
     //Remove Listeners
 
@@ -159,5 +168,10 @@ public class TutorialPresenter : MonoBehaviour
     public void RemoveListenerOnTutorialModeChanged(Action<TutorialModeChangedEventArgs> listener)
     {
         _tutorialModeUsecase.RemoveListener(listener);
+    }
+
+    public void RemoveListenerOnTutorialSaveRequested(Action<TutorialSaveRequestedEventArgs> listener)
+    {
+        _saveTutorialTaskUsecase.RemoveListener(listener);
     }
 }

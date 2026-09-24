@@ -27,6 +27,13 @@ public class TargetArea : InteractiveObject
             return AppInit.Instance.TutorialObjectPresenter;
         }
     }
+    public TutorialPresenter tutorialPresenter
+    {
+        get
+        {
+            return AppInit.Instance.TutorialPresenter;
+        }
+    }
     public TutorialTaskPresenter TutorialTaskPresenter
     {
         get
@@ -96,6 +103,7 @@ public class TargetArea : InteractiveObject
         Presenter.AddListenerOnTransformChanged(OnTransformChanged);
         Presenter.AddListenerOnTargetAreasCleared(OnDeleted);
         TutorialTaskPresenter.AddListenerOnRemoved(OnTutorialTaskRemoved);
+        tutorialPresenter.AddListenerOnTutorialSaveRequested(OnTutorialSaveRequested);
     }
 
     private void RemoveListeners()
@@ -110,6 +118,7 @@ public class TargetArea : InteractiveObject
         Presenter.RemoveListenerOnTransformChanged(OnTransformChanged);
         Presenter.RemoveListenerOnTargetAreasCleared(OnDeleted);
         TutorialTaskPresenter.RemoveListenerOnRemoved(OnTutorialTaskRemoved);
+        tutorialPresenter.RemoveListenerOnTutorialSaveRequested(OnTutorialSaveRequested);
     }
 
     public override void Select()
@@ -127,6 +136,22 @@ public class TargetArea : InteractiveObject
     public void OnTutorialTaskRemoved(TutorialTaskRemovedEventArgs args)
     {
         Presenter.RemoveTargetAreasByTaskId(args.taskId);
+    }
+
+    public void OnTutorialSaveRequested(TutorialSaveRequestedEventArgs args)
+    {
+        if (args.interactiveObject.isTargetArea && args.interactiveObject.id == id)
+        {
+            var childScale = childGameObject.transform.localScale;
+            tutorialPresenter.SaveTutorial(new SaveInteractiveObjectChildScaleDto
+            {
+                id = id,
+                isTargetArea = true,
+                position = new Vector3Data(transform.position),
+                rotation = new Vector3Data(transform.rotation.eulerAngles),
+                childScale = new Vector3Data(CalculateChildScale(childScale)),
+            });
+        }
     }
 
     public override void SetTransform(Vector3 childScale)

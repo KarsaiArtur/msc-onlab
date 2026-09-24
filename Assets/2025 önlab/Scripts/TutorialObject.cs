@@ -76,6 +76,7 @@ public class TutorialObject : InteractiveObject
         TutorialTaskPresenter.AddListenerOnRemoved(OnTutorialTaskRemoved);
         TutorialTaskPresenter.AddListenerOnAdded(OnTaskAdded);
         TutorialObjectPresenter.AddListenerOnObjectsCleared(OnDeleted);
+        TutorialPresenter.AddListenerOnTutorialSaveRequested(OnTutorialSaveRequested);
     }
 
     private void RemoveListeners()
@@ -94,6 +95,7 @@ public class TutorialObject : InteractiveObject
         TutorialTaskPresenter.RemoveListenerOnRemoved(OnTutorialTaskRemoved);
         TutorialTaskPresenter.RemoveListenerOnAdded(OnTaskAdded);
         TutorialObjectPresenter.RemoveListenerOnObjectsCleared(OnDeleted);
+        TutorialPresenter.RemoveListenerOnTutorialSaveRequested(OnTutorialSaveRequested);
     }
 
     public void Initialize()
@@ -108,6 +110,22 @@ public class TutorialObject : InteractiveObject
         toggleHoldableByPlayerImage.color = tutorialObjectData.holdableByPlayer ? Color.green : Color.red;
 
         SetGrabInteractableOptions(tutorialObjectData);
+    }
+
+    public void OnTutorialSaveRequested(TutorialSaveRequestedEventArgs args)
+    {
+        if (!args.interactiveObject.isTargetArea && args.interactiveObject.id == id)
+        {
+            var childScale = childGameObject.transform.localScale;
+            TutorialPresenter.SaveTutorial(new SaveInteractiveObjectChildScaleDto
+            {
+                id = id,
+                isTargetArea = false,
+                position = new Vector3Data(transform.position),
+                rotation = new Vector3Data(transform.rotation.eulerAngles),
+                childScale = new Vector3Data(CalculateChildScale(childScale)),
+            });
+        }
     }
 
     private void OnTutorialTaskRemoved(TutorialTaskRemovedEventArgs args)
@@ -170,7 +188,6 @@ public class TutorialObject : InteractiveObject
 
     public override void SetTransform(Vector3 childScale)
     {
-        //TutorialObjectPresenter.SetTutorialObjectTransform(id, transform.position, transform.rotation.eulerAngles, transform.localScale);
         TutorialObjectNetworkSync.CmdSetTutorialObjectTransform(id, transform.position, transform.rotation.eulerAngles, transform.localScale, childScale);
     }
 

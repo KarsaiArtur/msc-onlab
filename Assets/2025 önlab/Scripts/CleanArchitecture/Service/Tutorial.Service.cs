@@ -66,9 +66,9 @@ public class TutorialService : ITutorialService
 
     public async void SaveTutorial(List<TutorialObjectDto> tutorialObjects, List<TutorialTaskDto> tutorialTasks, List<TargetAreaDto> targetAreas)
     {
-        var tutorialObjectDatas = tutorialObjects.Select(obj => obj.ToData()).ToList();
-        var targetAreaDatas = targetAreas.Select(obj => obj.ToData()).ToList();
-        var tutorialTaskDatas = tutorialTasks.Select(obj => obj.ToData()).ToList();
+        var tutorialObjectDatas = tutorialObjects?.Select(obj => obj.ToData()).ToList();
+        var targetAreaDatas = targetAreas?.Select(obj => obj.ToData()).ToList();
+        var tutorialTaskDatas = tutorialTasks?.Select(obj => obj.ToData()).ToList();
         this.tutorial.isPlayable = tutorialTasks.Count > 0;
         var tutorial = this.tutorial;
 

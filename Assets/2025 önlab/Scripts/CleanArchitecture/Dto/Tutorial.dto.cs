@@ -23,6 +23,16 @@ public class TutorialDto : IData
         this.isPlayable = isPlayable;
     }
 
+    public TutorialDto(TutorialDto data, string title, string description)
+    {
+        this.title = title;
+        this.description = description;
+        this.id = data.id;
+        this.lastModifiedAt = data.lastModifiedAt;
+        this.spawnPosition = data.spawnPosition;
+        this.isPlayable = data.isPlayable;
+    }
+
     public static TutorialDto FromData(TutorialData data)
     {
         return new TutorialDto

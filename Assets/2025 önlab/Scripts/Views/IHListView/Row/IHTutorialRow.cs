@@ -54,7 +54,7 @@ public class IHTutorialRow : IHListViewRow
         openDetailButton.SetparamElements(new List<IHViewElement>(){ tutorial });
         openDetailButton.AddListener(() =>
         {
-            Presenter.SetSelectedTutorial(TutorialDto.FromView(tutorial));
+            Presenter.SetTutorial(TutorialDto.FromView(tutorial));
         });
     }
 

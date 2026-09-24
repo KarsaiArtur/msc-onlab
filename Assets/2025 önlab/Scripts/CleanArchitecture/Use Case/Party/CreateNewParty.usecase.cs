@@ -6,8 +6,8 @@ public class CreateNewPartyUsecase
     public event Action<EventArgs> OnPartyCreated;
     private readonly IPartyService _partyService;
     private readonly IPlayerService _playerService;
-    private readonly ITutorialListService _tutorialService;
-    public CreateNewPartyUsecase(IPartyService service, IPlayerService playerService, ITutorialListService tutorialService)
+    private readonly ITutorialService _tutorialService;
+    public CreateNewPartyUsecase(IPartyService service, IPlayerService playerService, ITutorialService tutorialService)
     {
         _partyService = service;
         _playerService = playerService;
@@ -16,7 +16,7 @@ public class CreateNewPartyUsecase
 
     public void CreateNewParty()
     {
-        var selectedTutorial = _tutorialService.GetSelectedTutorial();
+        var selectedTutorial = _tutorialService.GetTutorial();
 
         var player = _playerService.GetCurrentPlayer();
         var partyMember = PartyMemberDto.CreateFromPlayerDto(player, PartyRole.Student);

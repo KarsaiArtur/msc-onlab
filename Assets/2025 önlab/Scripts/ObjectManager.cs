@@ -118,7 +118,6 @@ public class ObjectManager : NetworkBehaviour
     public async Task CreateTutorialObject(TutorialObjectDto objData, Vector3Data childScale) 
     {
         TutorialObject tutorialObject = null;
-        //TODO CUSTOM OBJECT ÁG
         Debug.Log(objData.isCustomObjectPrefab);
         if (objData.isCustomObjectPrefab)
         {
@@ -139,7 +138,6 @@ public class ObjectManager : NetworkBehaviour
                 false
             );
         }
-        //PREFAB ÁG
         else
         {
             var prefab = tutorialObjectPrefabs.Find(p => p.name == objData.prefabId);
@@ -186,23 +184,14 @@ public class ObjectManager : NetworkBehaviour
         TargetArea targetArea;
         if (targetAreaDto.isCustomObjectPrefab)
         {
-            Debug.Log("LEFUT11");
-            Debug.Log(targetAreaFrame);
-            Debug.Log(targetAreaDto.position);
-            Debug.Log(targetAreaDto.rotation);
             targetArea = Instantiate(
                 targetAreaFrame,
                 targetAreaDto.position.ToVector3(),
                 Quaternion.Euler(targetAreaDto.rotation.x, targetAreaDto.rotation.y, targetAreaDto.rotation.z)
             );
-            Debug.Log("LEFUT12");
 
             targetArea.FromData(targetAreaDto);
-            Debug.Log("LEFUT13");
-
             NetworkServer.Spawn(targetArea.gameObject);
-
-            Debug.Log("LEFUT1");
 
             RpcCreateCustomObject(
                 targetArea.netId,
@@ -219,9 +208,13 @@ public class ObjectManager : NetworkBehaviour
                 Quaternion.Euler(targetAreaDto.rotation.x, targetAreaDto.rotation.y, targetAreaDto.rotation.z)
             );
 
+            targetArea.InitPrefab(targetAreaDto);
             targetArea.FromData(targetAreaDto);
 
             NetworkServer.Spawn(targetArea.gameObject);
+
+            var isTargetAreaVisible = tutorialObjectPresenter.GetShowTargetAreas();
+            targetArea.ShowCollider(isTargetAreaVisible);
         }
 
         if (tutorialTasks != null)
@@ -242,7 +235,7 @@ public class ObjectManager : NetworkBehaviour
             );
         }
 
-        targetArea.SetPresenter();
+        //targetArea.SetPresenter();
 
         RpcTargetAreaCreated(
             targetAreaDto.id,
@@ -459,11 +452,9 @@ public class ObjectManager : NetworkBehaviour
     [ClientRpc]
     async void RpcCreateCustomObject(uint netId, string customObjectId, Vector3Data customObjectScale, bool isTargetArea)
     {
-            Debug.Log("LEFUT2");
         if (!NetworkClient.spawned.TryGetValue(netId, out var identity))
             return;
 
-            Debug.Log("LEFUT3");
         var interactiveObject = identity.GetComponent<InteractiveObject>();
         await AttachCustomObjectToInteractiveObject(
             interactiveObject,
@@ -472,7 +463,6 @@ public class ObjectManager : NetworkBehaviour
             isTargetArea
         );
 
-            Debug.Log("LEFUT5");
         interactiveObject.InitCustom();
     }
 
@@ -506,7 +496,6 @@ public class ObjectManager : NetworkBehaviour
         bool isTargetArea
     )
     {
-            Debug.Log("LEFUT4");
         GameObject obj = await CreateCustomObjectGameObject(customObjectId, customObjectScale, isTargetArea);
 
         obj.transform.SetParent(tutorialObject.transform);

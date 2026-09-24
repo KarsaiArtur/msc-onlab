@@ -43,6 +43,7 @@ public class TutorialObjectDto : IData
         this.isCustomObjectPrefab = isCustomObjectPrefab;
         this.prefabId = prefabId;
         this.isEdited = isEdited;
+        showTargetAreas = false;
         this.isNew = isNew;
     }
 

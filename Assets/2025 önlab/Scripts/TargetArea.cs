@@ -52,12 +52,14 @@ public class TargetArea : InteractiveObject
     void Start()
     {
         base.Start();
+        //FOR GRABABLE TO WORK (BECAUSE OF COLLIDER ISTRIGGER)
+        gameObject.SetActive(false);
+        gameObject.SetActive(true);
 
         if (TutorialPlayModeManager.Instance.IsInTutorialPlayMode)
         {
             var targetAreaData = Presenter.GetTargetAreaById(id);
             _collisionDetectMode = targetAreaData.collisionDetectMode;
-            ShowCollider(false);
 
             if (_renderer != null)
             {
@@ -203,7 +205,6 @@ public class TargetArea : InteractiveObject
         if (_material == null || _renderer == null || _collider == null)
         {
             return;
-            //Init();
         }
         _colour.a = active ? 0.5f : 0f;
         _material.color = _colour;
@@ -356,15 +357,13 @@ public class TargetArea : InteractiveObject
         Presenter.ToggleTransformGizmo(transform);
     }
 
-    protected override void Init()
+    public void InitPrefab(TargetAreaDto targetAreaDto)
     {
-        base.Init();
-        var targetAreaData = Presenter.GetTargetAreaById(id);
 
-        if (targetAreaData != null)
+        if (targetAreaDto != null)
         {
-            toggleLockImage.color = targetAreaData.isLocked == true ? Color.green : Color.red;
-            toggleVisibleImage.color = targetAreaData.isVisible == true ? Color.green : Color.red;
+            toggleLockImage.color = targetAreaDto.isLocked == true ? Color.green : Color.red;
+            toggleVisibleImage.color = targetAreaDto.isVisible == true ? Color.green : Color.red;
         }
 
         _renderer = GetComponentInChildren<Renderer>();
@@ -389,33 +388,36 @@ public class TargetArea : InteractiveObject
         }
 
         var isTargetAreaVisible = tutorialObjectPresenter.GetShowTargetAreas();
-
         ShowCollider(isTargetAreaVisible);
 
-        var targetAreaData = Presenter.GetTargetAreaById(id);
-
-        if (_renderer != null)
+        if (TutorialPlayModeManager.Instance.IsInTutorialPlayMode)
         {
-            _renderer.enabled = targetAreaData.isVisible;
-        }
+            var targetAreaData = Presenter.GetTargetAreaById(id);
+            _collisionDetectMode = targetAreaData.collisionDetectMode;
 
-        if (_colour != null)
-        {
-            _colour.a = targetAreaData.isVisible ? 0.1f : 0f;
-        }
+            if (_renderer != null)
+            {
+                _renderer.enabled = targetAreaData.isVisible;
+            }
 
-        if (_material != null)
-        {
-            _material.color = _colour;
-        }
-        
-        var targetAreaChild = gameObject.transform.Find("TargetArea");
+            if (_colour != null)
+            {
+                _colour.a = targetAreaData.isVisible ? 0.1f : 0f;
+            }
 
-        if (targetAreaChild != null)
-        {
-            targetAreaChild.gameObject.layer = LayerMask.NameToLayer("Ignore Raycast");
+            if (_material != null)
+            {
+                _material.color = _colour;
+            }
+            gameObject.layer = LayerMask.NameToLayer("Ignore Raycast");
+            var targetAreaChild = gameObject.transform.Find("TargetArea");
+
+            if (targetAreaChild != null)
+            {
+                targetAreaChild.gameObject.layer = LayerMask.NameToLayer("Ignore Raycast");
+            }
+            SetStartingObjectsInside();
         }
-        SetStartingObjectsInside();
     }
 
     public override void OnGrab()

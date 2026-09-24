@@ -111,7 +111,7 @@ public class AppInit : MonoBehaviour
         var newLoadTutorialUsecase = new LoadTutorialUsecase(newTutorialService, newTutorialTaskService, newTutorialObjectService, newTargetAreaService);
         var newSetTutorialUsecase = new SetTutorialUsecase(newTutorialService);
         var newGetTutorialUsecase = new GetTutorialUsecase(newTutorialService, newTutorialListService);
-        var newCreateNewPartyUsecase = new CreateNewPartyUsecase(newPartyService, newPlayerService, newTutorialListService);
+        var newCreateNewPartyUsecase = new CreateNewPartyUsecase(newPartyService, newPlayerService, newTutorialService);
         var newAddPlayerUsecase = new AddPlayerUsecase(newPartyService, newPlayerService);
         var newRemovePlayerUsecase = new RemovePlayerUsecase(newPartyService);
         var newGetPartyDataUsecase = new GetPartyDataUsecase(newPartyService, newPlayerService);

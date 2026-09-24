@@ -225,20 +225,21 @@ public class TutorialObject : InteractiveObject
     public void CreateTargetArea()
     {
         var tutorialObjectData = TutorialObjectPresenter.GetTutorialObjectById(id);
+        if (!tutorialObjectData.showTargetAreas)
+            ToggleTargetAreas();
+
         var tutorialId = TutorialPresenter.GetTutorial().id;
         var childScale = CalculateChildScale(childGameObject.transform.localScale);
 
         TargetAreaNetworkSync.CmdCreateTargetArea(id, MongoIdGenerator.Generate(), tutorialId, transform.position, childScale, tutorialObjectData.taskId, "", false);
-
-        if (!tutorialObjectData.showTargetAreas)
-        {
-            ToggleTargetAreas();
-        }
     }
 
     public void CreateCustomTargetArea()
     {
         var tutorialObjectData = TutorialObjectPresenter.GetTutorialObjectById(id);
+        if (!tutorialObjectData.showTargetAreas)
+            ToggleTargetAreas();
+            
         var tutorialId = TutorialPresenter.GetTutorial().id;
         var childScale = CalculateChildScale(childGameObject.transform.localScale);
 
@@ -252,9 +253,6 @@ public class TutorialObject : InteractiveObject
             tutorialObjectData.prefabId,
             tutorialObjectData.isCustomObjectPrefab
         );
-
-        if (!tutorialObjectData.showTargetAreas)
-            ToggleTargetAreas();
     }
 
     public void ToggleTargetAreas()

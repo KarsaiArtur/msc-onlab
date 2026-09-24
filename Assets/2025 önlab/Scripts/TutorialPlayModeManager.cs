@@ -75,7 +75,7 @@ public class TutorialPlayModeManager : NetworkBehaviour
 
             //todoartur: SpawnPointManager.Instance.SetPositions(Camera.main.transform.localPosition, loadedTutorial.spawnPosition);
 
-            var selectedTutorial = Presenter.GetSelectedTutorial();
+            var selectedTutorial = Presenter.GetTutorial();
             TutorialNetworkSync.LoadTutorial(selectedTutorial.id);
             TutorialNetworkSync.ChangeTutorialMode(TutorialMode.Play);
             TutorialNetworkSync.CmdChangeActiveTask();

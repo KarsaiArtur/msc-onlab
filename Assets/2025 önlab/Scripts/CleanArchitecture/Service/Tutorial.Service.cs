@@ -72,6 +72,19 @@ public class TutorialService : ITutorialService
         this.tutorial.isPlayable = tutorialTasks.Count > 0;
         var tutorial = this.tutorial;
 
+        var isInEditorMode = _currentMode == TutorialMode.Editor;
+        if (!isInEditorMode)
+        {
+            var result = _localStorageService.LoadLocalTutorialZip(tutorial.id);
+            
+            if (result != null)
+            {
+                tutorialObjectDatas = result.tutorialObjects.ToList();
+                targetAreaDatas = result.targetAreas.ToList();
+                tutorialTaskDatas = result.tutorialTasks.ToList();
+            }
+        }
+
         var tutorialZip = BuildZip(new BuildZipRequest
         {
             tutorial = tutorial.ToData(),

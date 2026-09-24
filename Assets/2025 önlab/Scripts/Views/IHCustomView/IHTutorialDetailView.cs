@@ -194,6 +194,10 @@ public class IHTutorialDetailView : InfoHubView
 
     private void Save()
     {
+        var currentTutorial = tutorialPresenter.GetTutorial();
+        var tutorial = new TutorialDto(currentTutorial, tutorialNameField.text, tutorialDescriptionField.text);
+
+        tutorialPresenter.SetTutorial(tutorial);
         tutorialPresenter.SaveTutorialRequested();
     }
 

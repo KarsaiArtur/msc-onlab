@@ -48,7 +48,7 @@ public class IHBrowsedTutorialGrid : IHListViewRow
         openTutorialDetailsButton.SetparamElements(new List<IHViewElement>(){ tutorial });
         openTutorialDetailsButton.AddListener(() =>
         {
-            tutorialPresenter.SetSelectedTutorial(TutorialDto.FromView(tutorial));
+            tutorialPresenter.SetTutorial(TutorialDto.FromView(tutorial));
         });
     }
 }

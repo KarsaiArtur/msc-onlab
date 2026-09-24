@@ -91,16 +91,6 @@ public class TutorialPresenter : MonoBehaviour
         _deleteTutorialLocallyUsecase.DeleteTutorialLocally(tutorialId);
     }
 
-    public void SetSelectedTutorial(TutorialDto tutorial)
-    {
-        _getTutorialTaskUsecase.SetSelectedTutorial(tutorial);
-    }
-
-    public TutorialDto GetSelectedTutorial()
-    {
-        return _getTutorialTaskUsecase.GetSelectedTutorial();
-    }
-
     public void SetTutorialMode(TutorialMode mode)
     {
         _tutorialModeUsecase.SetTutorialMode(mode);

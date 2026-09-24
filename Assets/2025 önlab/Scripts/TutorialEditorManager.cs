@@ -56,7 +56,7 @@ public class TutorialEditorManager : NetworkBehaviour
 
 
 
-            var selectedTutorial = Presenter.GetSelectedTutorial();
+            var selectedTutorial = Presenter.GetTutorial();
             TutorialNetworkSync.ChangeTutorialMode(TutorialMode.Editor);
             TutorialNetworkSync.LoadTutorial(selectedTutorial.id);
         }

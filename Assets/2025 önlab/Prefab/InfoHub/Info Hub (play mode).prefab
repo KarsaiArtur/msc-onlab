@@ -665,6 +665,7 @@ MonoBehaviour:
   viewInstance: {fileID: 0}
   xRGrabInteractable: {fileID: 0}
   viewHandler: {fileID: 6549604321845167629}
+  menuPanel: {fileID: 4753876048736920367}
 --- !u!65 &9085872852086993272
 BoxCollider:
   m_ObjectHideFlags: 0

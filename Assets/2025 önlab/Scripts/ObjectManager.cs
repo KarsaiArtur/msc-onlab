@@ -29,6 +29,10 @@ public class ObjectManager : NetworkBehaviour
 
     private void Start()
     {
+        if (instance != null && instance != this)
+        {
+            instance.DisposeListeners();
+        }
         instance = this;
 
         tutorialObjectPresenter = AppInit.Instance.TutorialObjectPresenter;
@@ -38,6 +42,7 @@ public class ObjectManager : NetworkBehaviour
 
         IHTutorialObjects = tutorialObjectPrefabs.ConvertAll(t => new IHTutorialObject { tutorialObject = t });
 
+        tutorialPresenter.RemoveListenerOnTutorialLoaded(OnTutorialLoaded);
         tutorialPresenter.AddListenerOnTutorialLoaded(OnTutorialLoaded);
         
         //tutorialObjectPresenter.AddListenerOnTargetAreaCreated(CreateNewTargetArea);
@@ -58,6 +63,11 @@ public class ObjectManager : NetworkBehaviour
             SpawnObjects(currentTutorial, iHTasks);
             //TutorialPlayModeManager.Instance.SubscribeToTargetAreaEvents();
         }*/
+    }
+    
+    public void DisposeListeners()
+    {
+        tutorialPresenter.RemoveListenerOnTutorialLoaded(OnTutorialLoaded);
     }
 
     public void OnTutorialLoaded(TutorialLoadedEventArgs args)
@@ -92,6 +102,7 @@ public class ObjectManager : NetworkBehaviour
 
     public void SpawnObjects(List<TutorialObjectDto> tutorialObjects, List<TargetAreaDto> targetAreas, List<TutorialTaskDto> tutorialTasks)
     {
+        Debug.Log("Spawning objects and target areas" + tutorialObjects.Count);
         foreach (var obj in tutorialObjects)
         {
             CreateTutorialObjectFromData(obj, obj.childScale);
@@ -152,11 +163,11 @@ public class ObjectManager : NetworkBehaviour
             NetworkServer.Spawn(tutorialObject.gameObject);
         }
 
-        if (objData.childScale.ToVector3() != Vector3.zero)
+        /*if (objData.childScale.ToVector3() != Vector3.zero)
         {
             tutorialObjectPresenter.SetTutorialObjectTransform(objData.id, objData.position.ToVector3(), objData.rotation.ToVector3(), objData.scale.ToVector3(), objData.childScale.ToVector3());
-        }
-        tutorialObject.SetPresenter();
+        }*/
+        //tutorialObject.SetPresenter();
 
         RpcTutorialObjectCreated
         (
@@ -208,13 +219,11 @@ public class ObjectManager : NetworkBehaviour
                 Quaternion.Euler(targetAreaDto.rotation.x, targetAreaDto.rotation.y, targetAreaDto.rotation.z)
             );
 
-            targetArea.InitPrefab(targetAreaDto);
             targetArea.FromData(targetAreaDto);
 
             NetworkServer.Spawn(targetArea.gameObject);
 
-            var isTargetAreaVisible = tutorialObjectPresenter.GetShowTargetAreas();
-            targetArea.ShowCollider(isTargetAreaVisible);
+            targetArea.RpcInitPrefab(targetAreaDto);
         }
 
         if (tutorialTasks != null)
@@ -224,7 +233,7 @@ public class ObjectManager : NetworkBehaviour
             targetAreaDto.collisionDetectMode = tutorialTasks.Find(t => t.id == targetAreaDto.taskId)?.collisionDetectMode ?? CollisionDetectMode.COLLIDE;
         }
 
-        if (targetAreaDto.childScale.ToVector3() != Vector3.zero)
+        /*if (targetAreaDto.childScale.ToVector3() != Vector3.zero)
         {
             targetAreaPresenter.SetTargetAreaTransform(
                 targetAreaDto.id,
@@ -233,7 +242,7 @@ public class ObjectManager : NetworkBehaviour
                 targetAreaDto.scale.ToVector3(),
                 targetAreaDto.childScale.ToVector3()
             );
-        }
+        }*/
 
         //targetArea.SetPresenter();
 
@@ -302,8 +311,8 @@ public class ObjectManager : NetworkBehaviour
         );
 
         tutorialObjectPresenter.AddObject(dto);
-        if (childScale != Vector3.zero)
-            tutorialObjectPresenter.SetTutorialObjectTransform(id, position, rotation, scale, childScale);
+        //if (childScale != Vector3.zero)
+        //    tutorialObjectPresenter.SetTutorialObjectTransform(id, position, rotation, scale, childScale);
     }
 
     [ClientRpc]
@@ -353,8 +362,8 @@ public class ObjectManager : NetworkBehaviour
         );
 
         targetAreaPresenter.AddTargetArea(dto);
-        if (childScale != Vector3.zero)
-            targetAreaPresenter.SetTargetAreaTransform(id, position, rotation, scale, childScale);
+        /*if (childScale != Vector3.zero)
+            targetAreaPresenter.SetTargetAreaTransform(id, position, rotation, scale, childScale);*/
     }
 
     public void ClearAllObjects()
@@ -420,7 +429,7 @@ public class ObjectManager : NetworkBehaviour
 
         tutorialObjectPresenter.AddObject(objData);
 
-        tutorialObject.SetPresenter();
+        //tutorialObject.SetPresenter();
 
         RpcCreateCustomObject(
             tutorialObject.netId,

@@ -6,12 +6,10 @@ public static class PartyLeaveManager
     {
         if (NetworkServer.active && NetworkClient.isConnected)
         {
-            // Host (party leader)
             NetworkManager.singleton.StopHost();
         }
         else if (NetworkClient.isConnected)
         {
-            // Kliens
             var player = NetworkClient.localPlayer.GetComponent<TestPlayer>();
             player.CmdRemovePlayer(player.playerId);
         }

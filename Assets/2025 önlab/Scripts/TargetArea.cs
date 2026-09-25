@@ -475,4 +475,28 @@ public class TargetArea : InteractiveObject
         if (objData.childScale?.ToVector3() != Vector3.zero && childGameObject != null)
             childGameObject.transform.localScale = objData.childScale.ToVector3();
     }
+
+    [ClientRpc]
+    public async void RpcInitPrefab(TargetAreaDto targetAreaDto)
+    {
+        if (targetAreaDto != null)
+        {
+            toggleLockImage.color = targetAreaDto.isLocked == true ? Color.green : Color.red;
+            toggleVisibleImage.color = targetAreaDto.isVisible == true ? Color.green : Color.red;
+        }
+
+        _renderer = GetComponentInChildren<Renderer>();
+        _collider = GetComponentInChildren<Collider>();
+        
+        if (_renderer != null)
+        {
+            _material = _renderer.material;
+            _colour = _material.color;
+        }
+
+        var isTargetAreaVisible = tutorialObjectPresenter.GetShowTargetAreas();
+        ShowCollider(isTargetAreaVisible);
+
+        childGameObject.transform.localScale = new Vector3(targetAreaDto.childScale.x, targetAreaDto.childScale.y, targetAreaDto.childScale.z);
+    }
 }

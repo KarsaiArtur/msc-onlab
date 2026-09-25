@@ -76,10 +76,25 @@ public class IHTutorialDetailView : InfoHubView
     public override void InitListeners(InfoHub infoHub)
     {
         base.InitListeners(infoHub);
-        /*TutorialEditorManager.Instance.AddTutorialTasksChangedAction(async ()  =>
-        {
-            await infoHub?.ReBuildView();
-        });*/
+        tutorialTaskPresenter.AddListenerOnAdded(OnTaskAdded);
+        tutorialTaskPresenter.AddListenerOnRemoved(OnTaskRemoved);
+    }
+
+    public override void DisposeListeners()
+    {
+        base.DisposeListeners();
+        tutorialTaskPresenter.RemoveListenerOnAdded(OnTaskAdded);
+        tutorialTaskPresenter.RemoveListenerOnRemoved(OnTaskRemoved);
+    }
+
+    public void OnTaskAdded(TutorialTaskAddedEventArgs args)
+    {
+        ReBuildView(new List<IHViewElement>() { selectedTutorial });
+    }
+
+    public void OnTaskRemoved(TutorialTaskRemovedEventArgs args)
+    {
+        ReBuildView(new List<IHViewElement>() { selectedTutorial });
     }
 
     private void BuildEditorView()
@@ -136,7 +151,8 @@ public class IHTutorialDetailView : InfoHubView
         createButton.gameObject.SetActive(!IsInTutorialEditor() && !IsInPlayMode() && selectedTutorial.id == null);
         removeButton.gameObject.SetActive(!IsInTutorialEditor() && !IsInPlayMode() && selectedTutorial.id != null);
         setSpawnPanel.SetActive(false);
-        DisableButton(startTutorialButton, selectedTutorial.isPlayable);
+        var tutorialTaskCount = tutorialTaskPresenter.GetAllTutorialTasks().Count;
+        DisableButton(startTutorialButton, tutorialTaskCount != 0 && selectedTutorial.id != null);
 
         if (!IsInPlayMode() && selectedTutorial.id != null)
         {
@@ -203,7 +219,6 @@ public class IHTutorialDetailView : InfoHubView
 
     private void Exit()
     {
-        tutorialTaskPresenter.ClearTutorialTasks();
         ObjectManager.Instance.ClearAllObjects();
         PartyLeaveManager.Leave();
         //TutorialEditorManager.Instance.ExitTutorial();

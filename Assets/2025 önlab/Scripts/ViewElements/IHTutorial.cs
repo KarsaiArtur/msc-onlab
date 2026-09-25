@@ -27,7 +27,7 @@ public class IHTutorial : IHViewElement
             id,
             lastModifiedAt,
             spawnPosition,
-            true
+            isPlayable
         );
     }
 

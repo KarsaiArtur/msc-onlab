@@ -665,7 +665,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   background: {fileID: 8892610922392810643}
   viewInstance: {fileID: 0}
+  xRGrabInteractable: {fileID: 0}
   viewHandler: {fileID: 6549604321845167629}
+  menuPanel: {fileID: 4753876048736920367}
 --- !u!65 &4880820044638530706
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -735,6 +737,7 @@ MonoBehaviour:
   background: {fileID: 8892610922392810643}
   defaultView: {fileID: 5153985212084318553, guid: 5c1bfc7c408c0ba41b3477265d858689,
     type: 3}
+  authenticationView: {fileID: 0}
 --- !u!1 &9205464738211315599
 GameObject:
   m_ObjectHideFlags: 0

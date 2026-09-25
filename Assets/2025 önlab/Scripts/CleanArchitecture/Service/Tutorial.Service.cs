@@ -69,13 +69,14 @@ public class TutorialService : ITutorialService
         var tutorialObjectDatas = tutorialObjects?.Select(obj => obj.ToData()).ToList();
         var targetAreaDatas = targetAreas?.Select(obj => obj.ToData()).ToList();
         var tutorialTaskDatas = tutorialTasks?.Select(obj => obj.ToData()).ToList();
-        this.tutorial.isPlayable = tutorialTasks.Count > 0;
         var tutorial = this.tutorial;
+        tutorial.lastModifiedAt = System.DateTime.Now;
 
         var isInEditorMode = _currentMode == TutorialMode.Editor;
         if (!isInEditorMode)
         {
             var result = _localStorageService.LoadLocalTutorialZip(tutorial.id);
+                Debug.Log("Load tutorial result " + result);
             
             if (result != null)
             {
@@ -84,6 +85,7 @@ public class TutorialService : ITutorialService
                 tutorialTaskDatas = result.tutorialTasks.ToList();
             }
         }
+        this.tutorial.isPlayable = tutorialTaskDatas.Count > 0;
 
         var tutorialZip = BuildZip(new BuildZipRequest
         {

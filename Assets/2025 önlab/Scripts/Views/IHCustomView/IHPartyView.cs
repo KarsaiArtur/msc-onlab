@@ -109,7 +109,9 @@ public class IHPartyView : InfoHubView
         partyCodeText.text = partyPresenter.GetPartyCode();
 
         var selectedTutorial = tutorialPresenter.GetTutorial();
-        DisableButton(startPlayModeButton, selectedTutorial.isPlayable);
+
+        var enableStartPlayModeButton = isLeader && selectedTutorial?.isPlayable == true;
+        DisableButton(startPlayModeButton, enableStartPlayModeButton);
     }
 
     private void DisableButton(Button button, bool enabled)

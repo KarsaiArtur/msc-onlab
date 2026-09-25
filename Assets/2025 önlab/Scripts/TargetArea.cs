@@ -61,20 +61,6 @@ public class TargetArea : InteractiveObject
             var targetAreaData = Presenter.GetTargetAreaById(id);
             _collisionDetectMode = targetAreaData.collisionDetectMode;
 
-            if (_renderer != null)
-            {
-                _renderer.enabled = targetAreaData.isVisible;
-            }
-
-            if (_colour != null)
-            {
-                _colour.a = targetAreaData.isVisible ? 0.1f : 0f;
-            }
-
-            if (_material != null)
-            {
-                _material.color = _colour;
-            }
             gameObject.layer = LayerMask.NameToLayer("Ignore Raycast");
             var targetAreaChild = gameObject.transform.Find("TargetArea");
 
@@ -95,6 +81,7 @@ public class TargetArea : InteractiveObject
         Presenter.AddListenerOnTargetAreasToggled(OnToggleCollider);
         Presenter.AddListenerOnTransformChanged(OnTransformChanged);
         Presenter.AddListenerOnTargetAreasCleared(OnDeleted);
+        Presenter.AddListenerOnActiveTargetAreasChanged(OnActiveTargetAreasChanged);
         TutorialTaskPresenter.AddListenerOnRemoved(OnTutorialTaskRemoved);
         tutorialPresenter.AddListenerOnTutorialSaveRequested(OnTutorialSaveRequested);
     }
@@ -110,6 +97,7 @@ public class TargetArea : InteractiveObject
         Presenter.RemoveListenerOnTargetAreasToggled(OnToggleCollider);
         Presenter.RemoveListenerOnTransformChanged(OnTransformChanged);
         Presenter.RemoveListenerOnTargetAreasCleared(OnDeleted);
+        Presenter.RemoveListenerOnActiveTargetAreasChanged(OnActiveTargetAreasChanged);
         TutorialTaskPresenter.RemoveListenerOnRemoved(OnTutorialTaskRemoved);
         tutorialPresenter.RemoveListenerOnTutorialSaveRequested(OnTutorialSaveRequested);
     }
@@ -149,7 +137,6 @@ public class TargetArea : InteractiveObject
 
     public override void SetTransform(Vector3 childScale)
     {
-        //Presenter.SetTargetAreaTransform(id, transform.position, transform.rotation.eulerAngles, transform.localScale, childScale);
         TargetAreaNetworkSync.CmdSetTargetAreaTransform(id, transform.position, transform.rotation.eulerAngles, transform.localScale, childScale);
     }
 
@@ -157,7 +144,6 @@ public class TargetArea : InteractiveObject
     {
         base.DeleteObject();
         TargetAreaNetworkSync.CmdDeleteTargetArea(id);
-        //Presenter.RemoveTargetArea(id);
     }
 
     public void OnDeleted(TargetAreaDeletedEventArgs args)
@@ -175,7 +161,6 @@ public class TargetArea : InteractiveObject
 
     public void ToggleLocked()
     {
-        //Presenter.ToggleTargetAreaLocked();
         TargetAreaNetworkSync.CmdToggleTargetAreaLocked(id);
     }
 
@@ -204,13 +189,37 @@ public class TargetArea : InteractiveObject
     {
         if (_material == null || _renderer == null || _collider == null)
         {
-            return;
+            if (!SetComponentValues())
+                return;
         }
         _colour.a = active ? 0.5f : 0f;
         _material.color = _colour;
         _collider.isTrigger = !active;
     }
-    
+
+    public void OnActiveTargetAreasChanged(ActiveTargetAreasChangedEventArgs args)
+    {
+        if (_material == null || _renderer == null || _collider == null)
+        {
+            if (!SetComponentValues())
+                return;
+        }
+
+        if (args.targetAreaIds.Contains(id))
+        {
+            var targetAreaData = Presenter.GetTargetAreaById(id);
+            _renderer.enabled = targetAreaData.isVisible;
+            _colour.a = targetAreaData.isVisible ? 0.1f : 0f;
+            _material.color = _colour;
+        }
+        else
+        {
+            _renderer.enabled = false;
+            _colour.a = 0f;
+            _material.color = _colour;
+        }
+    }
+
     private readonly HashSet<Collider> fullyInside = new();
     private readonly Dictionary<Collider, float> nextCheckTime = new();
     [SerializeField] private float checkInterval = 0.5f;
@@ -357,6 +366,25 @@ public class TargetArea : InteractiveObject
         Presenter.ToggleTransformGizmo(transform);
     }
 
+    public bool SetComponentValues()
+    {
+        _renderer = GetComponentInChildren<Renderer>();
+        _collider = GetComponentInChildren<Collider>();
+
+        if (_renderer != null)
+        {
+            _material = _renderer.material;
+            _colour = _material.color;
+        }
+
+        if (_renderer == null || _collider == null || _material == null)
+        {
+            return false;
+        }
+
+        return true;
+    }
+
     public void InitPrefab(TargetAreaDto targetAreaDto)
     {
 
@@ -366,26 +394,12 @@ public class TargetArea : InteractiveObject
             toggleVisibleImage.color = targetAreaDto.isVisible == true ? Color.green : Color.red;
         }
 
-        _renderer = GetComponentInChildren<Renderer>();
-        _collider = GetComponentInChildren<Collider>();
-        
-        if (_renderer != null)
-        {
-            _material = _renderer.material;
-            _colour = _material.color;
-        }
+        SetComponentValues();
     }
 
     public override void InitCustom()
     {
-        _renderer = GetComponentInChildren<Renderer>();
-        _collider = GetComponentInChildren<Collider>();
-        
-        if (_renderer != null)
-        {
-            _material = _renderer.material;
-            _colour = _material.color;
-        }
+        SetComponentValues();
 
         var isTargetAreaVisible = tutorialObjectPresenter.GetShowTargetAreas();
         ShowCollider(isTargetAreaVisible);
@@ -394,21 +408,21 @@ public class TargetArea : InteractiveObject
         {
             var targetAreaData = Presenter.GetTargetAreaById(id);
             _collisionDetectMode = targetAreaData.collisionDetectMode;
-
+            /*
             if (_renderer != null)
             {
-                _renderer.enabled = targetAreaData.isVisible;
+                _renderer.enabled = false;
             }
 
             if (_colour != null)
             {
-                _colour.a = targetAreaData.isVisible ? 0.1f : 0f;
+                _colour.a = 0f;
             }
 
             if (_material != null)
             {
                 _material.color = _colour;
-            }
+            }*/
             gameObject.layer = LayerMask.NameToLayer("Ignore Raycast");
             var targetAreaChild = gameObject.transform.Find("TargetArea");
 
@@ -444,7 +458,6 @@ public class TargetArea : InteractiveObject
     {
         yield return new WaitForFixedUpdate();
         TargetAreaNetworkSync.CmdSetStartingObjectsInside(id);
-        //Presenter.SetStartingObjectsInside(id);
     }
 
     public override void OnStartClient()

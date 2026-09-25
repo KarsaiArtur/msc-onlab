@@ -17,7 +17,7 @@ public interface ITargetAreaService
     List<TargetAreaDto> GetAllTargetAreas();
     ObjectsInsideChangedEventArgs SetStartingObjectsInside(string objectId);
     void SetObjectsInside(string objectId, int objectsInside, bool starting);
-    int SetActiveTargetAreas(string taskId, DetectMode detectMode);
+    ActiveTargetAreasChangedEventArgs SetActiveTargetAreas(string taskId, DetectMode detectMode);
     List<TargetAreaDto> GetEditedTargetAreas();
     void ClearTargetAreas();
     void SetTargetAreas(List<TargetAreaDto> targetAreas);

@@ -11,8 +11,8 @@ public class SetActiveTargetAreasUsecase
 
     public void SetActiveTargetAreas(string taskId, DetectMode detectMode)
     {
-        var startingObjectsInside = _service.SetActiveTargetAreas(taskId, detectMode);
-        OnActiveTargetAreasChanged?.Invoke(new ActiveTargetAreasChangedEventArgs(startingObjectsInside));
+        var newValue = _service.SetActiveTargetAreas(taskId, detectMode);
+        OnActiveTargetAreasChanged?.Invoke(newValue);
     }
     
     public void OnChange(Action<ActiveTargetAreasChangedEventArgs> listener)

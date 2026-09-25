@@ -192,7 +192,7 @@ public class TargetAreaService : ITargetAreaService
         _repository.UpdateItem(targetArea);
     }
 
-    public int SetActiveTargetAreas(string taskId, DetectMode detectMode)
+    public ActiveTargetAreasChangedEventArgs SetActiveTargetAreas(string taskId, DetectMode detectMode)
     {
         _repository.UpdateByFilter(item =>
         {
@@ -210,12 +210,14 @@ public class TargetAreaService : ITargetAreaService
         
         int startingObjectsInside = 0;
 
-        foreach (var item in _repository.GetItemsByFilter(item => item.isActive))
+        var activeTargetAreas = _repository.GetItemsByFilter(item => item.isActive).ToList();
+
+        foreach (var item in activeTargetAreas)
         {
             startingObjectsInside += item.startingObjectsInside;
         }
 
-        return startingObjectsInside;
+        return new ActiveTargetAreasChangedEventArgs(startingObjectsInside, activeTargetAreas.Select(x => x.id).ToList());
     }
     
     public List<TargetAreaDto> GetEditedTargetAreas()

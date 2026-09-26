@@ -161,6 +161,8 @@ public class ObjectManager : NetworkBehaviour
             tutorialObject.FromData(objData);
 
             NetworkServer.Spawn(tutorialObject.gameObject);
+
+            tutorialObject.RpcInitPrefab(objData);
         }
 
         /*if (objData.childScale.ToVector3() != Vector3.zero)

@@ -92,17 +92,6 @@ public class TutorialObject : InteractiveObject
     protected override void Init()
     {
         base.Init();
-
-        var tutorialObjectData = TutorialObjectPresenter.GetTutorialObjectById(id);
-
-        EnableButtons(tutorialObjectData);
-
-        toggleLockImage.color = tutorialObjectData.isLocked ? Color.green : Color.red;
-        toggleGravityImage.color = tutorialObjectData.useGravity ? Color.green : Color.red;
-        togglePhaseThroughImage.color = tutorialObjectData.phaseThrough ? Color.green : Color.red;
-        toggleHoldableByPlayerImage.color = tutorialObjectData.holdableByPlayer ? Color.green : Color.red;
-
-        SetGrabInteractableOptions(tutorialObjectData);
     }
 
     public void OnTutorialSaveRequested(TutorialSaveRequestedEventArgs args)
@@ -342,5 +331,21 @@ public class TutorialObject : InteractiveObject
         transform.localScale = new Vector3(objData.scale.x, objData.scale.y, objData.scale.z);
         if (objData.childScale?.ToVector3() != Vector3.zero && childGameObject != null)
             childGameObject.transform.localScale = objData.childScale.ToVector3();
+    }
+
+    [ClientRpc]
+    public async void RpcInitPrefab(TutorialObjectDto tutorialObjectDto)
+    {
+        EnableButtons(tutorialObjectDto);
+
+        toggleLockImage.color = tutorialObjectDto.isLocked ? Color.green : Color.red;
+        toggleGravityImage.color = tutorialObjectDto.useGravity ? Color.green : Color.red;
+        togglePhaseThroughImage.color = tutorialObjectDto.phaseThrough ? Color.green : Color.red;
+        toggleHoldableByPlayerImage.color = tutorialObjectDto.holdableByPlayer ? Color.green : Color.red;
+        
+        grabInteractable = GetComponent<ObjectGrabInteractable>();
+        SetGrabInteractableOptions(tutorialObjectDto);
+
+        childGameObject.transform.localScale = new Vector3(tutorialObjectDto.childScale.x, tutorialObjectDto.childScale.y, tutorialObjectDto.childScale.z);
     }
 }

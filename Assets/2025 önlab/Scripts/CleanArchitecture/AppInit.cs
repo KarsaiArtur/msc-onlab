@@ -135,6 +135,7 @@ public class AppInit : MonoBehaviour
         var newSaveTutorialZipLocallyUsecase = new SaveTutorialZipLocallyUsecase(newTutorialService);
         var newDeleteTutorialLocallyUsecase = new DeleteTutorialLocallyUsecase(newTutorialService);
         var newSetTutorialModeUsecase = new TutorialModeUsecase(newTutorialService);
+        var newLoadedClientsUsecase = new LoadedClientsUsecase(newTutorialService);
 
         //Presenters
         GameObject tutorialObjectPresenterObj = new GameObject("TutorialObjectPresenter");
@@ -201,7 +202,8 @@ public class AppInit : MonoBehaviour
             newSaveTutorialZipLocallyUsecase,
             newDeleteTutorialLocallyUsecase,
             newSetTutorialModeUsecase,
-            newDownloadTutorialUsecase
+            newDownloadTutorialUsecase,
+            newLoadedClientsUsecase
         );
         GameObject partyPresenterObj = new GameObject("PartyPresenter");
         PartyPresenter = partyPresenterObj.AddComponent<PartyPresenter>();
@@ -243,6 +245,6 @@ public class AppInit : MonoBehaviour
             newListCustomObjectsUsecase,
             newLoadGlbUseCase
         );
-        //PlayerPresenter.AutoLogin();
+        PlayerPresenter.AutoLogin();
     }
 }

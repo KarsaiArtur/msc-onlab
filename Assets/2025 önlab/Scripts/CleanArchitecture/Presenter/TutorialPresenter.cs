@@ -18,6 +18,7 @@ public class TutorialPresenter : MonoBehaviour
     private SaveTutorialZipLocallyUsecase _saveTutorialZipLocallyUsecase;
     private DeleteTutorialLocallyUsecase _deleteTutorialLocallyUsecase;
     private TutorialModeUsecase _tutorialModeUsecase;
+    private LoadedClientsUsecase _loadedClientsUsecase;
 
     public void SetUsecases
     (
@@ -28,7 +29,8 @@ public class TutorialPresenter : MonoBehaviour
         SaveTutorialZipLocallyUsecase saveTutorialZipLocallyUsecase,
         DeleteTutorialLocallyUsecase deleteTutorialLocallyUsecase,
         TutorialModeUsecase tutorialModeUsecase,
-        DownloadTutorialUsecase downloadTutorialUsecase
+        DownloadTutorialUsecase downloadTutorialUsecase,
+        LoadedClientsUsecase loadedClientsUsecase
     )
     {
         _saveTutorialTaskUsecase = saveUsecase;
@@ -39,6 +41,7 @@ public class TutorialPresenter : MonoBehaviour
         _deleteTutorialLocallyUsecase = deleteTutorialLocallyUsecase;
         _downloadTutorialUsecase = downloadTutorialUsecase;
         _tutorialModeUsecase = tutorialModeUsecase;
+        _loadedClientsUsecase = loadedClientsUsecase;
     }
 
     public void SaveTutorialRequested()
@@ -99,6 +102,21 @@ public class TutorialPresenter : MonoBehaviour
     public TutorialMode GetTutorialMode()
     {
         return _tutorialModeUsecase.GetTutorialMode();
+    }
+
+    public void IncrementLoadedClientCount()
+    {
+        _loadedClientsUsecase.IncrementLoadedClientCount();
+    }
+
+    public int GetLoadedClientCount()
+    {
+        return _loadedClientsUsecase.GetLoadedClientCount();
+    }
+
+    public void ClearLoadedClientCount()
+    {
+        _loadedClientsUsecase.ClearLoadedClientCount();
     }
 
     //Add Listeners

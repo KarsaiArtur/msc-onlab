@@ -12,4 +12,8 @@ public interface ITutorialService
     Task<byte[]> DownloadTutorialZip(string tutorialId);
     string SaveTutorialZipLocally(byte[] zipBytes, string tutorialId);
     void DeleteTutorialLocally(string tutorialId);
+
+    void IncrementLoadedClientCount();
+    int GetLoadedClientCount();
+    void ClearLoadedClientCount();
 }

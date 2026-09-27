@@ -1,37 +1,17 @@
-<Solution>
+﻿<Solution>
   <Project Path="Mirror.Transports.csproj" />
   <Project Path="Assembly-CSharp.csproj" />
-  <Project Path="Unity.AI.Navigation.csproj" />
-  <Project Path="Unity.Burst.csproj" />
-  <Project Path="Unity.Collections.csproj" />
-  <Project Path="Unity.InputSystem.csproj" />
-  <Project Path="Unity.Mathematics.csproj" />
   <Project Path="Unity.Mirror.CodeGen.csproj" />
   <Project Path="Edgegap.csproj" />
   <Project Path="Mirror.Components.csproj" />
   <Project Path="Mirror.Editor.csproj" />
   <Project Path="RuntimeTransformHandle.csproj" />
   <Project Path="Mirror.Examples.csproj" />
-  <Project Path="Meta.Net.endel.nativewebsocket.csproj" />
-  <Project Path="Meta.Voice.NLayer.csproj" />
-  <Project Path="Meta.Voice.Opus.csproj" />
   <Project Path="Meta.Voice.Samples.Dictation.csproj" />
-  <Project Path="glTFast.csproj" />
-  <Project Path="glTFast.Editor.csproj" />
-  <Project Path="glTFast.Export.csproj" />
   <Project Path="kcp2k.csproj" />
   <Project Path="Unity.XR.Hands.Samples.VisualizerSample.csproj" />
   <Project Path="Mirror.csproj" />
   <Project Path="SimpleWebTransport.csproj" />
-  <Project Path="Meta.VoiceSDK.Mic.Common.csproj" />
-  <Project Path="Meta.VoiceSDK.Mic.Other.csproj" />
-  <Project Path="Meta.VoiceSDK.Mic.WebGL.csproj" />
-  <Project Path="Meta.WitAi.csproj" />
-  <Project Path="Meta.WitAi.Editor.csproj" />
-  <Project Path="Meta.WitAi.Lib.csproj" />
-  <Project Path="Meta.WitAI.Lib.Editor.csproj" />
-  <Project Path="Meta.WitAi.TTS.csproj" />
-  <Project Path="Meta.WitAi.TTS.Editor.csproj" />
   <Project Path="Mirror.Authenticators.csproj" />
   <Project Path="EncryptionTransportEditor.csproj" />
   <Project Path="Unity.XR.Interaction.Toolkit.Samples.DeviceSimulator.csproj" />
@@ -43,8 +23,6 @@
   <Project Path="ParrelSync.csproj" />
   <Project Path="undream.llmunity.Editor.csproj" />
   <Project Path="Unity.XR.Interaction.Toolkit.Samples.Hands.csproj" />
-  <Project Path="AssistantCoreSDKEditor.csproj" />
-  <Project Path="AssistantCoreSDKRuntime.csproj" />
   <Project Path="Cloud.Unum.USearch.csproj" />
   <Project Path="Unity.XR.Interaction.Toolkit.Samples.Hands.Editor.csproj" />
   <Project Path="Mirror.CompilerSymbols.csproj" />
@@ -52,6 +30,4 @@
   <Project Path="undream.llmunity.Editor.Tests.csproj" />
   <Project Path="Assembly-CSharp-Editor.csproj" />
   <Project Path="Meta.Voice.Samples.TTSVoices.csproj" />
-  <Project Path="VoiceSDK.Telemetry.csproj" />
-  <Project Path="VoiceSDK.Telemetry.Runtime.csproj" />
 </Solution>

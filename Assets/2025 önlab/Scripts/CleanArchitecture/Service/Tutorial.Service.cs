@@ -24,6 +24,7 @@ public class TutorialService : ITutorialService
     private Repository<TargetAreaDto> _targetAreasRepository;
     private Repository<TargetAreaDto> _deletedTargetAreasRepository;
     private TutorialMode _currentMode;
+    private int _loadedClientCount = 0;
     
 
     public TutorialService
@@ -162,5 +163,20 @@ public class TutorialService : ITutorialService
     public void DeleteTutorialLocally(string tutorialId)
     {
         _localStorageService.RemoveTutorialFromLocal(tutorialId);
+    }
+
+    public void IncrementLoadedClientCount()
+    {
+        _loadedClientCount++;
+    }
+
+    public int GetLoadedClientCount()
+    {
+        return _loadedClientCount;
+    }
+
+    public void ClearLoadedClientCount()
+    {
+        _loadedClientCount = 0;
     }
 }

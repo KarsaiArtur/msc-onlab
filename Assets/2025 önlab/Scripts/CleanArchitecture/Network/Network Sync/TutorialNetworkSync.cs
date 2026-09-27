@@ -1,5 +1,6 @@
 using Mirror;
 using System.Collections.Generic;
+using UnityEngine;
 
 public class TutorialNetworkSync : NetworkBehaviour
 {
@@ -83,9 +84,11 @@ public class TutorialNetworkSync : NetworkBehaviour
     [ClientRpc]
     public void RpcTutorialLoaded(TutorialDto tutorial, List<TutorialObjectDto> tutorialObjects, List<TargetAreaDto> targetAreas, List<TutorialTaskDto> tutorialTasks)
     {
+        Debug.Log("RpcTutorialLoaded called");
         if (isServer)
             return;
 
+        Debug.Log("RpcTutorialLoaded2");
         suppressNetworkEvents = true;
 
         tutorialPresenter.SetTutorial(tutorial);
@@ -150,8 +153,10 @@ public class TutorialNetworkSync : NetworkBehaviour
     //Event handlers
     void OnTutorialLoaded(TutorialLoadedEventArgs args)
     {
+        Debug.Log("TutorialNetworkSync: OnTutorialLoaded called");
         if (suppressNetworkEvents || !isServer)
             return;
+        Debug.Log("TutorialNetworkSync2");
         RpcTutorialLoaded(args.tutorial, args.tutorialObjects, args.targetAreas, args.tutorialTasks);
     }
 

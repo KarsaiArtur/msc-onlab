@@ -37,31 +37,9 @@ public class TutorialEditorManager : NetworkBehaviour
 
     public void StartTutorialEditor()
     {
-        SceneManager.sceneLoaded += OnTutorialEditorLoaded;
-        Debug.Log("OK");
         NetworkManager.singleton.ServerChangeScene("TutorialEditor");
     }
     
-    public async void OnTutorialEditorLoaded(Scene scene, LoadSceneMode mode)
-    {
-        if (scene.name == "TutorialEditor")
-        {
-            await WaitForMirrorReady();
-            SceneManager.sceneLoaded -= OnTutorialEditorLoaded;
-
-            /*SpawnPointManager.Instance.SetPositions(
-                Camera.main.transform.localPosition,
-                loadedTutorial.spawnPosition
-            );*/
-
-
-
-            var selectedTutorial = Presenter.GetTutorial();
-            TutorialNetworkSync.ChangeTutorialMode(TutorialMode.Editor);
-            TutorialNetworkSync.LoadTutorial(selectedTutorial.id);
-        }
-    }
-
     private async Task WaitForMirrorReady()
     {
         while

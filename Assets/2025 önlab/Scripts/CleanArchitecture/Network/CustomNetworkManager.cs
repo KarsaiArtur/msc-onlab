@@ -6,6 +6,21 @@ using UnityEngine.SceneManagement;
 public class MyNetworkManager : NetworkManager
 {
     [SerializeField] List<GameObject> networkSyncPrefabs;
+    public TutorialPresenter tutorialPresenter
+    {
+        get
+        {
+            return AppInit.Instance.TutorialPresenter;
+        }
+    }
+
+    public PartyPresenter partyPresenter
+    {
+        get
+        {
+            return AppInit.Instance.PartyPresenter;
+        }
+    }
 
     public override void OnStartServer()
     {
@@ -80,6 +95,29 @@ public class MyNetworkManager : NetworkManager
         foreach (var ni in FindObjectsOfType<NetworkIdentity>(true))
         {
             ni.gameObject.SetActive(true);
+        }
+    }
+
+    public override void OnServerSceneChanged(string sceneName)
+    {
+        base.OnServerSceneChanged(sceneName);
+
+        tutorialPresenter.ClearLoadedClientCount();
+    }
+
+    public override void OnServerReady(NetworkConnectionToClient conn)
+    {
+        base.OnServerReady(conn);
+
+        tutorialPresenter.IncrementLoadedClientCount();
+        var partyMembers = partyPresenter.GetPartyMembers();
+        var loadedClients = tutorialPresenter.GetLoadedClientCount();
+
+        if (loadedClients == partyMembers.Count)
+        {
+            var selectedTutorial = TutorialEditorManager.Instance.Presenter.GetTutorial();
+            TutorialNetworkSync.Instance.ChangeTutorialMode(TutorialMode.Editor);
+            TutorialNetworkSync.Instance.LoadTutorial(selectedTutorial.id);
         }
     }
 }

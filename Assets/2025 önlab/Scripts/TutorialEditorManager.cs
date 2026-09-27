@@ -40,21 +40,6 @@ public class TutorialEditorManager : NetworkBehaviour
         Presenter.SetTutorialMode(TutorialMode.Editor);
         NetworkManager.singleton.ServerChangeScene("TutorialEditor");
     }
-    
-    private async Task WaitForMirrorReady()
-    {
-        while
-        (
-            !NetworkClient.ready ||
-            NetworkClient.localPlayer == null ||
-            TutorialNetworkSync.Instance == null
-        )
-        {
-            await Task.Yield();
-        }
-
-        await Task.Yield();
-    }
 
     public void ExitTutorial()
     {

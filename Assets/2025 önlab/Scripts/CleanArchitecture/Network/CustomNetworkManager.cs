@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Threading.Tasks;
 using Mirror;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -107,6 +108,11 @@ public class MyNetworkManager : NetworkManager
     public override void OnServerReady(NetworkConnectionToClient conn)
     {
         base.OnServerReady(conn);
+        CheckAllClientsReady();
+    }
+
+    async Task CheckAllClientsReady()
+    {
         if (tutorialPresenter.GetTutorialMode() == TutorialMode.Hub)
         {
             return;
@@ -118,9 +124,26 @@ public class MyNetworkManager : NetworkManager
         Debug.Log("Loaded Clients: " + loadedClients + " / Party Members: " + partyMembers.Count);
         if (loadedClients == partyMembers.Count)
         {
+            await WaitForMirrorReady();
+
             var selectedTutorial = TutorialEditorManager.Instance.Presenter.GetTutorial();
             TutorialNetworkSync.Instance.ChangeTutorialMode(TutorialMode.Editor);
             TutorialNetworkSync.Instance.LoadTutorial(selectedTutorial.id);
         }
+    }
+
+    private async Task WaitForMirrorReady()
+    {
+        while
+        (
+            !NetworkClient.ready ||
+            NetworkClient.localPlayer == null ||
+            TutorialNetworkSync.Instance == null
+        )
+        {
+            await Task.Yield();
+        }
+
+        await Task.Yield();
     }
 }

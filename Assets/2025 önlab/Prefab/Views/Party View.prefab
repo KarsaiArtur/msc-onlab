@@ -1589,7 +1589,6 @@ MonoBehaviour:
   buttonName: 
   noPartyPanel: {fileID: 2498104471327972048}
   joinButton: {fileID: 1757761148374949251}
-  createButton: {fileID: 3748541416047574092}
   leaveButton: {fileID: 2263742612677351521}
   disbandButton: {fileID: 143743039504260951}
   startEditorButton: {fileID: 3758574757143367350}
@@ -3462,7 +3461,7 @@ PrefabInstance:
     - target: {fileID: 2927460130000711765, guid: 2b21132842c15bb41a52b0a0a95b19ec,
         type: 3}
       propertyPath: m_text
-      value: "\u200B"
+      value: "DNsRz1W8C7U\u200B"
       objectReference: {fileID: 0}
     - target: {fileID: 2927460130000711765, guid: 2b21132842c15bb41a52b0a0a95b19ec,
         type: 3}
@@ -3472,7 +3471,7 @@ PrefabInstance:
     - target: {fileID: 4306040014301584155, guid: 2b21132842c15bb41a52b0a0a95b19ec,
         type: 3}
       propertyPath: m_Text
-      value: 
+      value: DNsRz1W8C7U
       objectReference: {fileID: 0}
     - target: {fileID: 5747289591030824711, guid: 2b21132842c15bb41a52b0a0a95b19ec,
         type: 3}
@@ -3512,7 +3511,7 @@ PrefabInstance:
     - target: {fileID: 8497229615993031683, guid: 2b21132842c15bb41a52b0a0a95b19ec,
         type: 3}
       propertyPath: m_Enabled
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8497229615993031683, guid: 2b21132842c15bb41a52b0a0a95b19ec,
         type: 3}

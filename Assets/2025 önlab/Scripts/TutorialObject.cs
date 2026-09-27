@@ -294,6 +294,7 @@ public class TutorialObject : InteractiveObject
 
     void EnableButtons(TutorialObjectDto tutorialObjectData)
     {
+        Debug.Log(tutorialObjectData);
         createTaskButton.interactable = string.IsNullOrEmpty(tutorialObjectData.taskId);
         createTargetAreaButton.interactable = !string.IsNullOrEmpty(tutorialObjectData.taskId);
         createCustomTargetAreaButton.interactable = !string.IsNullOrEmpty(tutorialObjectData.taskId);

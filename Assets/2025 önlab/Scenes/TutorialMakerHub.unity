@@ -2410,7 +2410,7 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6598815579406187037, guid: 18ddb545287c546e19cc77dc9fbb2189,
         type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1720210462}
+      addedObject: {fileID: 1720210467}
   m_SourcePrefab: {fileID: 100100000, guid: 18ddb545287c546e19cc77dc9fbb2189, type: 3}
 --- !u!4 &1585244241 stripped
 Transform:
@@ -2424,7 +2424,7 @@ GameObject:
     type: 3}
   m_PrefabInstance: {fileID: 1573054255}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1720210462
+--- !u!114 &1720210467
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -2433,9 +2433,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 1720210459}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5432ca33e175f29408a6872ff1f9d366, type: 3}
+  m_Script: {fileID: 11500000, guid: 6d84adc1622094a29b4ac495436769e6, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: glTFast::GLTFast.DontDestroyOnLoad
 --- !u!1 &1745754395
 GameObject:
   m_ObjectHideFlags: 0

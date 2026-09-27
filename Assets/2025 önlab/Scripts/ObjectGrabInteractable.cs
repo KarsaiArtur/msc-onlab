@@ -1,10 +1,6 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.XR.Interaction.Toolkit;
-using TMPro;
-using UnityEngine.XR;
 using System;
 using System.Linq;
 
@@ -85,9 +81,10 @@ public class ObjectGrabInteractable : UnityEngine.XR.Interaction.Toolkit.Interac
 
     public void ResetObject()
     {
-        if (_rigidbody == null) return;
+        if (_rigidbody == null)
+            return;
 
-        if (!useGravity || TutorialPlayModeManager.Instance.IsInTutorialPlayMode)
+        if (!useGravity || TutorialEditorManager.Instance.IsInTutorialEditor)
         {
             _rigidbody.isKinematic = true;
             _rigidbody.linearVelocity = Vector3.zero;

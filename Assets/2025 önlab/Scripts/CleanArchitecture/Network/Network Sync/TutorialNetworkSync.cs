@@ -15,6 +15,7 @@ public class TutorialNetworkSync : NetworkBehaviour
     {
         base.OnStartClient();
         Instance = this;
+        Debug.Log($"TutorialNetworkSync OnStartClient netId={netId}");
     }
 
     public override void OnStartServer()
@@ -79,7 +80,7 @@ public class TutorialNetworkSync : NetworkBehaviour
     {
         tutorialTaskPresenter.ChangeActiveTask();
     }
-    
+
     //ClientRpcs
     [ClientRpc]
     public void RpcTutorialLoaded(TutorialDto tutorial, List<TutorialObjectDto> tutorialObjects, List<TargetAreaDto> targetAreas, List<TutorialTaskDto> tutorialTasks)

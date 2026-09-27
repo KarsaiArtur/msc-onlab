@@ -161,7 +161,10 @@ public class TestPlayer : NetworkBehaviour
             CmdRegisterPlayer(player);
         } else
         {
-            partyPresenter.CreateNewParty();
+            if (!TutorialEditorManager.Instance.IsInTutorialEditor && !TutorialPlayModeManager.Instance.IsInTutorialPlayMode)
+            {
+                partyPresenter.CreateNewParty();
+            }
         }
 
         LocalPlayer = this;
@@ -313,6 +316,15 @@ public class TestPlayer : NetworkBehaviour
             false,
             prefabName
         );
+    }
+
+    public void CreateCustomObject(string name, Vector3Data scale, string id)
+    {
+        Vector3 camPos = gameObject.GetComponentInChildren<Camera>().transform.position;
+        Vector3 camDir = gameObject.GetComponentInChildren<Camera>().transform.forward;
+        Vector3 pos = camPos + camDir;
+
+        ObjectManager.Instance.CmdCreateCustomObject(name, scale, id, pos + new Vector3(0, -0.5f, 0));
     }
 
     void Start()

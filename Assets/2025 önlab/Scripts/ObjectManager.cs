@@ -383,21 +383,21 @@ public class ObjectManager : NetworkBehaviour
     [SerializeField] TutorialObject tutorialObjectPrefab;
 
     [Command(requiresAuthority = false)]
-    public async void CmdCreateCustomObject(string customObjectName, Vector3Data customObjectScale, string customObjectId)
+    public async void CmdCreateCustomObject(string customObjectName, Vector3Data customObjectScale, string customObjectId, Vector3 position)
     {
-       await CreateCustomObject(customObjectName, customObjectScale, customObjectId);
+       await CreateCustomObject(customObjectName, customObjectScale, customObjectId, position);
     }
 
     [Server]
-    public async Task CreateCustomObject(string customObjectName, Vector3Data customObjectScale, string customObjectId)
+    public async Task CreateCustomObject(string customObjectName, Vector3Data customObjectScale, string customObjectId, Vector3 pos)
     {
-        Vector3 camPos = Camera.main.transform.position;
-        Vector3 camDir = Camera.main.transform.forward;
-        Vector3 pos = camPos + camDir;
+        //Vector3 camPos = Camera.main.transform.position;
+        //Vector3 camDir = Camera.main.transform.forward;
+        //Vector3 pos = camPos + camDir;
 
         var tutorialObject = Instantiate(
             tutorialObjectPrefab,
-            new Vector3(pos.x, camPos.y - 0.5f, pos.z),
+            new Vector3(pos.x, pos.y, pos.z),
             Quaternion.identity
         );
 

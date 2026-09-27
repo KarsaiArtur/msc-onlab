@@ -104,15 +104,18 @@ public class MyNetworkManager : NetworkManager
 
         tutorialPresenter.ClearLoadedClientCount();
     }
-
     public override void OnServerReady(NetworkConnectionToClient conn)
     {
         base.OnServerReady(conn);
+        if (tutorialPresenter.GetTutorialMode() == TutorialMode.Hub)
+        {
+            return;
+        }
 
         tutorialPresenter.IncrementLoadedClientCount();
         var partyMembers = partyPresenter.GetPartyMembers();
         var loadedClients = tutorialPresenter.GetLoadedClientCount();
-
+        Debug.Log("Loaded Clients: " + loadedClients + " / Party Members: " + partyMembers.Count);
         if (loadedClients == partyMembers.Count)
         {
             var selectedTutorial = TutorialEditorManager.Instance.Presenter.GetTutorial();

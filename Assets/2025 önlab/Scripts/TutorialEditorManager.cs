@@ -37,6 +37,7 @@ public class TutorialEditorManager : NetworkBehaviour
 
     public void StartTutorialEditor()
     {
+        Presenter.SetTutorialMode(TutorialMode.Editor);
         NetworkManager.singleton.ServerChangeScene("TutorialEditor");
     }
     

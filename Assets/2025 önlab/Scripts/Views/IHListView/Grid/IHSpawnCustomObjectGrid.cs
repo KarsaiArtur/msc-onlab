@@ -41,6 +41,7 @@ public class IHSpawnCustomObjectGrid : IHListViewRow
         image.sprite = customObject.imageSprite;
         title.text = customObject.name;
 
-        spawnObjectButton.onClick.AddListener(() => ObjectManager.Instance.CmdCreateCustomObject(customObject.name, customObject.scale, customObject.id));
+        //spawnObjectButton.onClick.AddListener(() => ObjectManager.Instance.CmdCreateCustomObject(customObject.name, customObject.scale, customObject.id));
+        spawnObjectButton.onClick.AddListener(() => TestPlayer.LocalPlayer.CreateCustomObject(customObject.name, customObject.scale, customObject.id));
     }
 }

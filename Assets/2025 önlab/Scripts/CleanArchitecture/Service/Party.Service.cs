@@ -8,6 +8,7 @@ public class PartyService : IPartyService
     private string _partyLeaderId;
     private string _partyCode;
     private string _startedTutorialId;
+    private string _enteredPartyCode;
 
     public PartyService(Repository<PartyMemberDto> repository)
     {
@@ -88,5 +89,15 @@ public class PartyService : IPartyService
     public string GetStartedTutorialId()
     {
         return _startedTutorialId;
+    }
+
+    public void SetEnteredPartyCode(string partyCode)
+    {
+        _enteredPartyCode = partyCode;
+    }
+
+    public string GetEnteredPartyCode()
+    {
+        return _enteredPartyCode;
     }
 }

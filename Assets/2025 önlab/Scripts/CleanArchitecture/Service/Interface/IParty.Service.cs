@@ -14,4 +14,6 @@ public interface IPartyService
     void SetRole(string playerId, PartyRole role);
     string GetPartyCode();
     public string GetStartedTutorialId();
+    public void SetEnteredPartyCode(string partyCode);
+    public string GetEnteredPartyCode();
 }

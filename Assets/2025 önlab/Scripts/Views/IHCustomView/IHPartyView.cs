@@ -129,6 +129,8 @@ public class IHPartyView : InfoHubView
         var partyCode = codeInputField.text;
         var ip = PartyCodeUtility.Decode(partyCode);
 
+        partyPresenter.SetEnteredPartyCode(partyCode);
+
         manager.networkAddress = ip;
         
         //TestPlayer.SelectGrabInteractable();

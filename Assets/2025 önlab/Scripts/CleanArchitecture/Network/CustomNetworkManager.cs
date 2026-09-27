@@ -20,6 +20,11 @@ public class MyNetworkManager : NetworkManager
     
     public override void OnServerDisconnect(NetworkConnectionToClient conn)
     {
+        if (conn.identity == null)
+        {
+            base.OnServerDisconnect(conn);
+            return;
+        }
         var player = conn.identity.GetComponent<TestPlayer>();
 
         if (player != null)

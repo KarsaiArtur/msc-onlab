@@ -817,6 +817,7 @@ GameObject:
   - component: {fileID: 515750729}
   - component: {fileID: 515750728}
   - component: {fileID: 515750725}
+  - component: {fileID: 515750732}
   m_Layer: 0
   m_Name: Network Manager
   m_TagString: NetworkManager
@@ -849,13 +850,12 @@ MonoBehaviour:
   maxConnections: 100
   disconnectInactiveConnections: 0
   disconnectInactiveTimeout: 60
-  authenticator: {fileID: 0}
+  authenticator: {fileID: 515750732}
   playerPrefab: {fileID: 8281478256483289034, guid: 966f3e62bc8ee7547878e49a0f7bee69,
     type: 3}
   autoCreatePlayer: 1
   playerSpawnMethod: 0
   spawnPrefabs:
-  - {fileID: 8281478256483289034, guid: 966f3e62bc8ee7547878e49a0f7bee69, type: 3}
   - {fileID: 8016972773828644733, guid: b51f2c166bc479743b6d465e501a040f, type: 3}
   - {fileID: 8016972773828644733, guid: c49a51011ab9f7943add85364bf08e3e, type: 3}
   - {fileID: 7962733871361365488, guid: 6a62f009fe4b1fd4fa7298f99df46590, type: 3}
@@ -972,6 +972,24 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &515750732
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 515750724}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c90eb1a865dd815449333621c4e702f6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PartyAuthenticator
+  OnServerAuthenticated:
+    m_PersistentCalls:
+      m_Calls: []
+  OnClientAuthenticated:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &525335775
 GameObject:
   m_ObjectHideFlags: 0

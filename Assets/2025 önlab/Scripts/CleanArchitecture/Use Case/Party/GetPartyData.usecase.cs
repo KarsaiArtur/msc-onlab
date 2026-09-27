@@ -46,4 +46,14 @@ public class GetPartyDataUsecase
     {
         return _service.GetStartedTutorialId();
     }
+
+    public void SetEnteredPartyCode(string partyCode)
+    {
+        _service.SetEnteredPartyCode(partyCode);
+    }
+
+    public string GetEnteredPartyCode()
+    {
+        return _service.GetEnteredPartyCode();
+    }
 }

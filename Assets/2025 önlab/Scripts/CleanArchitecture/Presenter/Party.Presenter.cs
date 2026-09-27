@@ -100,6 +100,16 @@ public class PartyPresenter : MonoBehaviour
         return _getPartyDataUsecase.GetStartedTutorialId();
     }
 
+    public void SetEnteredPartyCode(string partyCode)
+    {
+        _getPartyDataUsecase.SetEnteredPartyCode(partyCode);
+    }
+
+    public string GetEnteredPartyCode()
+    {
+        return _getPartyDataUsecase.GetEnteredPartyCode();
+    }
+
     //Add Listeners
     public void AddListenerOnPartyMemberAdded(Action<EventArgs> listener)
     {

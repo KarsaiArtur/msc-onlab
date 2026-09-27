@@ -304,7 +304,7 @@ public class TestPlayer : NetworkBehaviour
             pos + new Vector3(0, -0.5f, 0),
             Quaternion.identity.eulerAngles,
             Vector3.one,
-            Vector3.zero,
+            new Vector3(0.25f, 0.25f, 0.25f),
             prefabName,
             false,
             false,

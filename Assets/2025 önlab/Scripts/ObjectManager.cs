@@ -540,7 +540,14 @@ public class ObjectManager : NetworkBehaviour
         {
             if (isTargetArea)
             {
-                renderer.material = targetAreaMaterial;
+                var materials = new Material[renderer.sharedMaterials.Length];
+
+                for (int i = 0; i < materials.Length; i++)
+                {
+                    materials[i] = targetAreaMaterial;
+                }
+
+                renderer.materials = materials;
             }
 
             var collider = renderer.gameObject.AddComponent<MeshCollider>();

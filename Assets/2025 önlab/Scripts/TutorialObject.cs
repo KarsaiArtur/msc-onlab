@@ -334,7 +334,7 @@ public class TutorialObject : InteractiveObject
     }
 
     [ClientRpc]
-    public async void RpcInitPrefab(TutorialObjectDto tutorialObjectDto)
+    public void RpcInitPrefab(TutorialObjectDto tutorialObjectDto)
     {
         EnableButtons(tutorialObjectDto);
 

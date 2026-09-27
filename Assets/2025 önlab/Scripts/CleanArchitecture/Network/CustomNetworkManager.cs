@@ -23,6 +23,14 @@ public class MyNetworkManager : NetworkManager
         }
     }
 
+    public TutorialNetworkSync TutorialNetworkSync
+    {
+        get
+        {
+            return TutorialNetworkSync.Instance;
+        }
+    }
+
     public override void OnStartServer()
     {
         base.OnStartServer();
@@ -113,7 +121,8 @@ public class MyNetworkManager : NetworkManager
 
     async Task CheckAllClientsReady()
     {
-        if (tutorialPresenter.GetTutorialMode() == TutorialMode.Hub)
+        var mode = tutorialPresenter.GetTutorialMode();
+        if (mode == TutorialMode.Hub)
         {
             return;
         }
@@ -122,13 +131,19 @@ public class MyNetworkManager : NetworkManager
         var partyMembers = partyPresenter.GetPartyMembers();
         var loadedClients = tutorialPresenter.GetLoadedClientCount();
         Debug.Log("Loaded Clients: " + loadedClients + " / Party Members: " + partyMembers.Count);
+
         if (loadedClients == partyMembers.Count)
         {
             await WaitForMirrorReady();
 
             var selectedTutorial = TutorialEditorManager.Instance.Presenter.GetTutorial();
-            TutorialNetworkSync.Instance.ChangeTutorialMode(TutorialMode.Editor);
+            TutorialNetworkSync.Instance.ChangeTutorialMode(mode);
             TutorialNetworkSync.Instance.LoadTutorial(selectedTutorial.id);
+
+            if (mode == TutorialMode.Play)
+            {
+                TutorialNetworkSync.CmdChangeActiveTask();
+            }
         }
     }
 
@@ -138,7 +153,8 @@ public class MyNetworkManager : NetworkManager
         (
             !NetworkClient.ready ||
             NetworkClient.localPlayer == null ||
-            TutorialNetworkSync.Instance == null
+            TutorialNetworkSync.Instance == null ||
+            Camera.main == null
         )
         {
             await Task.Yield();

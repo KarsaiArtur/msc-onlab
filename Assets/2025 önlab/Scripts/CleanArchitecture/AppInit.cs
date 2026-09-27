@@ -245,6 +245,6 @@ public class AppInit : MonoBehaviour
             newListCustomObjectsUsecase,
             newLoadGlbUseCase
         );
-        //PlayerPresenter.AutoLogin();
+        PlayerPresenter.AutoLogin();
     }
 }

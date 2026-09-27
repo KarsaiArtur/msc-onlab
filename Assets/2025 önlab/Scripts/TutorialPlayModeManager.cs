@@ -59,44 +59,11 @@ public class TutorialPlayModeManager : NetworkBehaviour
 
     public async void StartTutorialPlayMode()
     {
+        Presenter.SetTutorialMode(TutorialMode.Play);
         SelectTransformGizmo.Instance.DisableRuntimeTransformGameObj();
         ObjectManager.Instance.ClearAllObjects();
 
-        SceneManager.sceneLoaded += OnTutorialPlayModeLoaded;
         NetworkManager.singleton.ServerChangeScene("TutorialPlayMode");
-    }
-    
-    public async void OnTutorialPlayModeLoaded(Scene scene, LoadSceneMode mode)
-    {
-        if (scene.name == "TutorialPlayMode")
-        {
-            await WaitForMirrorReady();
-            SceneManager.sceneLoaded -= OnTutorialPlayModeLoaded;
-
-            //todoartur: SpawnPointManager.Instance.SetPositions(Camera.main.transform.localPosition, loadedTutorial.spawnPosition);
-
-            var selectedTutorial = Presenter.GetTutorial();
-            TutorialNetworkSync.LoadTutorial(selectedTutorial.id);
-            TutorialNetworkSync.ChangeTutorialMode(TutorialMode.Play);
-            TutorialNetworkSync.CmdChangeActiveTask();
-            //Presenter.LoadTutorial(loadedTutorial.id);
-        }
-    }
-
-    private async System.Threading.Tasks.Task WaitForMirrorReady()
-    {
-        while
-        (
-            !NetworkClient.ready ||
-            NetworkClient.localPlayer == null ||
-            TutorialNetworkSync.Instance == null ||
-            Camera.main == null
-        )
-        {
-            await System.Threading.Tasks.Task.Yield();
-        }
-
-        await System.Threading.Tasks.Task.Yield();
     }
 
     public void ExitTutorial()

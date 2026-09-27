@@ -220,11 +220,6 @@ public class TargetArea : InteractiveObject
         }
     }
 
-    private readonly HashSet<Collider> fullyInside = new();
-    private readonly Dictionary<Collider, float> nextCheckTime = new();
-    [SerializeField] private float checkInterval = 0.5f;
-    [SerializeField, Range(0.1f, 1f)] private float vertexSampleRatio = 0.8f;
-
     void OnTriggerEnter(Collider other)
     {
         if (!isServer || _collisionDetectMode == CollisionDetectMode.FULLY_INSIDE)
@@ -329,35 +324,81 @@ public class TargetArea : InteractiveObject
         }
     }
 
-    private bool IsColliderFullyInside(Collider outer, Collider inner, float tolerance = 0.001f)
+    private readonly HashSet<Collider> fullyInside = new();
+    private readonly Dictionary<Collider, float> nextCheckTime = new();
+    [SerializeField] private float checkInterval = 0.3f;
+    [SerializeField] private int minVertexSamples = 30;
+    [SerializeField] private int maxVertexSamples = 600;
+    [SerializeField, Range(0.1f, 1f)] private float insideThreshold = 0.85f;
+
+    private bool IsColliderFullyInside(
+        Collider outer,
+        Collider inner,
+        float tolerance = 0.001f)
     {
-        if (inner is MeshCollider meshCollider && meshCollider.sharedMesh != null)
+        if (inner is MeshCollider meshCollider &&
+            meshCollider.sharedMesh != null)
         {
             var vertices = meshCollider.sharedMesh.vertices;
+            int vertexCount = vertices.Length;
 
-            int sampleCount = Mathf.Max(1, Mathf.CeilToInt(vertices.Length * vertexSampleRatio));
-            int step = Mathf.Max(1, vertices.Length / sampleCount);
+            if (vertexCount == 0)
+                return false;
+
+            int sampleCount = Mathf.Clamp(
+                Mathf.CeilToInt(Mathf.Sqrt(vertexCount)),
+                minVertexSamples,
+                maxVertexSamples
+            );
+
+            sampleCount = Mathf.Min(sampleCount, vertexCount);
+
+            int step = Mathf.Max(1, vertexCount / sampleCount);
 
             int checkedVertices = 0;
             int insideVertices = 0;
 
-            for (int i = 0; i < vertices.Length; i += step)
+            float toleranceSqr = tolerance * tolerance;
+            int requiredInside = Mathf.CeilToInt(sampleCount * insideThreshold);
+
+            for (int i = 0; i < vertexCount; i += step)
             {
                 checkedVertices++;
 
-                Vector3 worldPoint = meshCollider.transform.TransformPoint(vertices[i]);
-                Vector3 closest = outer.ClosestPoint(worldPoint);
+                Vector3 worldPoint =
+                    meshCollider.transform.TransformPoint(vertices[i]);
 
-                if ((closest - worldPoint).sqrMagnitude <= tolerance * tolerance)
+                Vector3 closestPoint = outer.ClosestPoint(worldPoint);
+
+                if ((closestPoint - worldPoint).sqrMagnitude <= toleranceSqr)
+                {
                     insideVertices++;
+                }
+
+                int remainingVertices = sampleCount - checkedVertices;
+
+                if (insideVertices + remainingVertices < requiredInside)
+                    return false;
             }
 
-            return insideVertices >= checkedVertices * 0.8f;
+            return insideVertices >= requiredInside;
         }
 
         Bounds bounds = inner.bounds;
 
-        return outer.ClosestPoint(bounds.min) == bounds.min && outer.ClosestPoint(bounds.max) == bounds.max;
+        return
+            IsPointInsideCollider(outer, bounds.min, tolerance) &&
+            IsPointInsideCollider(outer, bounds.max, tolerance);
+    }
+
+    private bool IsPointInsideCollider(
+        Collider collider,
+        Vector3 point,
+        float tolerance)
+    {
+        Vector3 closestPoint = collider.ClosestPoint(point);
+
+        return (closestPoint - point).sqrMagnitude <= tolerance * tolerance;
     }
 
     public override void ToggleTransformGizmo()

@@ -349,4 +349,18 @@ public class TutorialObject : InteractiveObject
 
         childGameObject.transform.localScale = new Vector3(tutorialObjectDto.childScale.x, tutorialObjectDto.childScale.y, tutorialObjectDto.childScale.z);
     }
+
+    public override void InitCustom()
+    {
+        var tutorialObjectDto = TutorialObjectPresenter.GetTutorialObjectById(id);
+        EnableButtons(tutorialObjectDto);
+
+        toggleLockImage.color = tutorialObjectDto.isLocked ? Color.green : Color.red;
+        toggleGravityImage.color = tutorialObjectDto.useGravity ? Color.green : Color.red;
+        togglePhaseThroughImage.color = tutorialObjectDto.phaseThrough ? Color.green : Color.red;
+        toggleHoldableByPlayerImage.color = tutorialObjectDto.holdableByPlayer ? Color.green : Color.red;
+        
+        grabInteractable = GetComponent<ObjectGrabInteractable>();
+        SetGrabInteractableOptions(tutorialObjectDto);
+    }
 }

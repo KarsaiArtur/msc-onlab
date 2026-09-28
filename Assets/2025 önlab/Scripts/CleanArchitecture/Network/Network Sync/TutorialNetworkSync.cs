@@ -174,7 +174,7 @@ public class TutorialNetworkSync : NetworkBehaviour
         if (suppressNetworkEvents || !isServer)
             return;
 
-        CmdSetStartingObjectsInside(args.objectsInside, args.taskId);
+        CmdSetStartingObjectsInside(args.objectsInside.Count, args.taskId);
     }
 
     public void OnObjectsInsideChanged(ObjectsInsideChangedEventArgs args)
@@ -184,7 +184,7 @@ public class TutorialNetworkSync : NetworkBehaviour
 
         if (args.activeChanged)
         {
-            CmdCheckTaskCompletion(args.objectsInside);
+            CmdCheckTaskCompletion(args.objectsInside.Count);
         }
     }
 

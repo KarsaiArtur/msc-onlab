@@ -20,12 +20,13 @@ public class TutorialObjectDto : IData
     public bool useGravity;
     public bool holdableByPlayer;
     public bool phaseThrough;
+    public bool isConvex;
     public bool isSelected;
     public bool showTargetAreas;
     public bool isCustomObjectPrefab;
     public string prefabId;
 
-    public TutorialObjectDto(string id, string tutorialId, string name, Vector3 position, Vector3 rotation, Vector3 scale, Vector3 childScale, string taskId, string tagName, bool isLocked, bool useGravity, bool holdableByPlayer, bool phaseThrough, bool isCustomObjectPrefab, string prefabId, bool isEdited = false, bool isNew = false)
+    public TutorialObjectDto(string id, string tutorialId, string name, Vector3 position, Vector3 rotation, Vector3 scale, Vector3 childScale, string taskId, string tagName, bool isLocked, bool useGravity, bool holdableByPlayer, bool phaseThrough, bool isConvex, bool isCustomObjectPrefab, string prefabId, bool isEdited = false, bool isNew = false)
     {
         this.id = id;
         this.tutorialId = tutorialId;
@@ -40,6 +41,7 @@ public class TutorialObjectDto : IData
         this.useGravity = useGravity;
         this.holdableByPlayer = holdableByPlayer;
         this.phaseThrough = phaseThrough;
+        this.isConvex = isConvex;
         this.isCustomObjectPrefab = isCustomObjectPrefab;
         this.prefabId = prefabId;
         this.isEdited = isEdited;
@@ -66,6 +68,7 @@ public class TutorialObjectDto : IData
             useGravity,
             holdableByPlayer,
             phaseThrough,
+            isConvex,
             isCustomObjectPrefab,
             prefabId
         );
@@ -88,6 +91,7 @@ public class TutorialObjectDto : IData
             data.useGravity,
             data.holdableByPlayer,
             data.phaseThrough,
+            data.isConvex,
             data.isCustomObjectPrefab,
             data.prefabId
         );

@@ -222,7 +222,7 @@ public class TargetArea : InteractiveObject
 
     void OnTriggerEnter(Collider other)
     {
-        if (!isServer || _collisionDetectMode == CollisionDetectMode.FULLY_INSIDE)
+        if (!isServer || _collisionDetectMode == CollisionDetectMode.FULLY_INSIDE || !TutorialPlayModeManager.Instance.IsInTutorialPlayMode)
             return;
 
         var tutorialObject = other.GetComponentInParent<TutorialObject>();
@@ -239,7 +239,7 @@ public class TargetArea : InteractiveObject
 
     private void OnTriggerStay(Collider other)
     {
-        if (!isServer || _collisionDetectMode == CollisionDetectMode.COLLIDE)
+        if (!isServer || _collisionDetectMode == CollisionDetectMode.COLLIDE || !TutorialPlayModeManager.Instance.IsInTutorialPlayMode)
             return;
 
         if (Time.time < nextCheckTime.GetValueOrDefault(other, 0f))
@@ -290,7 +290,7 @@ public class TargetArea : InteractiveObject
 
     private void OnTriggerExit(Collider other)
     {
-        if (!isServer)
+        if (!isServer || !TutorialPlayModeManager.Instance.IsInTutorialPlayMode)
             return;
 
         var tutorialObject = other.GetComponentInParent<TutorialObject>();

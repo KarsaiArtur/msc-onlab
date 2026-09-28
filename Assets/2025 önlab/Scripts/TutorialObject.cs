@@ -44,9 +44,12 @@ public class TutorialObject : InteractiveObject
     [SerializeField] Button createTargetAreaButton;
     [SerializeField] Button createCustomTargetAreaButton;
     [SerializeField] Button toggleTargetAreasButton;
+    [SerializeField] Button toggleUseGravityButton;
+    [SerializeField] Button toggleIsConvexButton;
     [SerializeField] Image togglePhaseThroughImage;
     [SerializeField] Image toggleHoldableByPlayerImage;
     [SerializeField] Image toggleGravityImage;
+    [SerializeField] Image toggleIsConvexImage;
     [SerializeField] Image toggleTargetAreasImage;
 
     void Start()
@@ -62,6 +65,7 @@ public class TutorialObject : InteractiveObject
         TutorialObjectPresenter.AddListenerOnLockedChanged(OnLockedChanged);
         TutorialObjectPresenter.AddListenerOnDeleted(OnDeleted);
         TutorialObjectPresenter.AddListenerOnHoldableChanged(OnHoldableChanged);
+        TutorialObjectPresenter.AddListenerOnIsConvexChanged(OnIsConvexChanged);
         TutorialObjectPresenter.AddListenerOnTargetAreaToggled(OnTargetAreaToggled);
         TutorialObjectPresenter.AddListenerOnTransformChanged(OnTransformChanged);
         TutorialTaskPresenter.AddListenerOnRemoved(OnTutorialTaskRemoved);
@@ -81,6 +85,7 @@ public class TutorialObject : InteractiveObject
         TutorialObjectPresenter.RemoveListenerOnGravityChanged(OnGravityChanged);
         TutorialObjectPresenter.RemoveListenerOnPhaseThroughChanged(OnPhaseTroughChanged);
         TutorialObjectPresenter.RemoveListenerOnHoldableChanged(OnHoldableChanged);
+        TutorialObjectPresenter.RemoveListenerOnIsConvexChanged(OnIsConvexChanged);
         TutorialObjectPresenter.RemoveListenerOnTargetAreaToggled(OnTargetAreaToggled);
         TutorialObjectPresenter.RemoveListenerOnTransformChanged(OnTransformChanged);
         TutorialTaskPresenter.RemoveListenerOnRemoved(OnTutorialTaskRemoved);
@@ -133,6 +138,7 @@ public class TutorialObject : InteractiveObject
     {
         if (args.objectId == id)
         {
+            EnableButtons(TutorialObjectPresenter.GetTutorialObjectById(id));
             grabInteractable.useGravity = args.useGravity;
             toggleGravityImage.color = args.useGravity ? Color.green : Color.red;
         }
@@ -208,6 +214,22 @@ public class TutorialObject : InteractiveObject
         {
             grabInteractable.holdableByPlayer = args.holdableByPlayer;
             toggleHoldableByPlayerImage.color = args.holdableByPlayer ? Color.green : Color.red;
+        }
+    }
+
+    public void ToggleIsConvex()
+    {
+        TutorialObjectNetworkSync.CmdToggleIsConvex(id);
+    }
+
+    public void OnIsConvexChanged(IsConvexChangedEventArgs args)
+    {
+        if (args.objectId == id)
+        {
+            EnableButtons(TutorialObjectPresenter.GetTutorialObjectById(id));
+            grabInteractable.isConvex = args.isConvex;
+            toggleIsConvexImage.color = args.isConvex ? Color.green : Color.red;
+            grabInteractable.ResetObject();
         }
     }
 
@@ -287,6 +309,7 @@ public class TutorialObject : InteractiveObject
             tutorialObjectData.useGravity,
             tutorialObjectData.holdableByPlayer,
             tutorialObjectData.phaseThrough,
+            tutorialObjectData.isConvex,
             tutorialObjectData.isCustomObjectPrefab,
             tutorialObjectData.prefabId
         );
@@ -299,6 +322,11 @@ public class TutorialObject : InteractiveObject
         createTargetAreaButton.interactable = !string.IsNullOrEmpty(tutorialObjectData.taskId);
         createCustomTargetAreaButton.interactable = !string.IsNullOrEmpty(tutorialObjectData.taskId);
         toggleTargetAreasButton.interactable = !string.IsNullOrEmpty(tutorialObjectData.taskId);
+        if (toggleUseGravityButton != null)
+        {
+            toggleUseGravityButton.interactable = tutorialObjectData.isConvex;
+            toggleIsConvexButton.interactable = !tutorialObjectData.useGravity;
+        }
     }
 
     private void SetGrabInteractableOptions(TutorialObjectDto tutorialObjectData)
@@ -307,6 +335,7 @@ public class TutorialObject : InteractiveObject
         grabInteractable.useGravity = tutorialObjectData.useGravity;
         grabInteractable.phaseThrough = tutorialObjectData.phaseThrough;
         grabInteractable.holdableByPlayer = tutorialObjectData.holdableByPlayer;
+        grabInteractable.isConvex = tutorialObjectData.isConvex;
 
         grabInteractable.ResetObject();
     }
@@ -343,7 +372,11 @@ public class TutorialObject : InteractiveObject
         toggleGravityImage.color = tutorialObjectDto.useGravity ? Color.green : Color.red;
         togglePhaseThroughImage.color = tutorialObjectDto.phaseThrough ? Color.green : Color.red;
         toggleHoldableByPlayerImage.color = tutorialObjectDto.holdableByPlayer ? Color.green : Color.red;
-        
+        if (toggleIsConvexImage != null)
+        {
+            toggleIsConvexImage.color = tutorialObjectDto.isConvex ? Color.green : Color.red;
+        }
+
         grabInteractable = GetComponent<ObjectGrabInteractable>();
         SetGrabInteractableOptions(tutorialObjectDto);
 
@@ -359,8 +392,13 @@ public class TutorialObject : InteractiveObject
         toggleGravityImage.color = tutorialObjectDto.useGravity ? Color.green : Color.red;
         togglePhaseThroughImage.color = tutorialObjectDto.phaseThrough ? Color.green : Color.red;
         toggleHoldableByPlayerImage.color = tutorialObjectDto.holdableByPlayer ? Color.green : Color.red;
-        
+        if (toggleIsConvexImage != null)
+        {
+            toggleIsConvexImage.color = tutorialObjectDto.isConvex ? Color.green : Color.red;
+        }
+
         grabInteractable = GetComponent<ObjectGrabInteractable>();
+        grabInteractable._meshCollider = GetComponentInChildren<MeshCollider>();
         SetGrabInteractableOptions(tutorialObjectDto);
     }
 }

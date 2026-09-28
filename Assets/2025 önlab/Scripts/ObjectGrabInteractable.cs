@@ -10,12 +10,14 @@ public class ObjectGrabInteractable : UnityEngine.XR.Interaction.Toolkit.Interac
     public InputActionProperty leftThumbstickAction;
     public InputActionProperty rightThumbstickAction;
     Rigidbody _rigidbody;
+    public MeshCollider _meshCollider;
     [SerializeField] float rotationSpeed = 1f;
     [SerializeField] InteractiveObject tutorialObject;
     public bool isLocked = false;
     public bool useGravity = false;
     public bool phaseThrough = true;
     public bool holdableByPlayer = false;
+    public bool isConvex = false;
 
     private void Start()
     {
@@ -106,6 +108,11 @@ public class ObjectGrabInteractable : UnityEngine.XR.Interaction.Toolkit.Interac
         _rigidbody.useGravity = useGravity;
         movementType = phaseThrough ? MovementType.Kinematic : MovementType.VelocityTracking;
         _rigidbody.interpolation = phaseThrough ? RigidbodyInterpolation.None : RigidbodyInterpolation.Interpolate;
+
+        if (_meshCollider != null)
+        {
+            _meshCollider.convex = isConvex;
+        }
     }
 
     protected override void OnSelectExited(SelectExitEventArgs args)
@@ -125,6 +132,11 @@ public class ObjectGrabInteractable : UnityEngine.XR.Interaction.Toolkit.Interac
 
         if (_rigidbody != null)
         {
+            if (_meshCollider != null)
+            {
+                _meshCollider.convex = true;
+            }
+
             if (!isLocked)
             {
                 _rigidbody.isKinematic = false;

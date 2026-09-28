@@ -109,10 +109,10 @@ public class TargetAreaService : ITargetAreaService
         if (objectId == "init")
         {
             var targetAreas = _repository.GetItemsByFilter(item => item.isActive).ToList();
-            int allObjectsInsideInit = 0;
+            HashSet<string> allObjectsInsideInit = new HashSet<string>();
             foreach (var item in targetAreas)
             {
-                allObjectsInsideInit += item.objectsInside;
+                allObjectsInsideInit.UnionWith(item.startingObjectsInside);
             }
             return new ObjectsInsideChangedEventArgs(null, null, allObjectsInsideInit, true);
         }
@@ -122,21 +122,37 @@ public class TargetAreaService : ITargetAreaService
 
         if (tutorialObjectData != null && targetArea.detectMode == DetectMode.DETECT_OBJECTS && objectTag == "InteractiveObject" && tutorialObjectData.tagName == targetArea.tagName)
         {
-            targetArea.objectsInside += number;
+            if (number > 0)
+            {
+                targetArea.objectsInside.Add(tutorialObjectData.id);
+            }
+            else
+            {
+                targetArea.objectsInside.Remove(tutorialObjectData.id);
+            }
+            //targetArea.objectInsideIds += number;
             activeChanged = true;
         }
         if (targetArea.detectMode == DetectMode.DETECT_PLAYERS && objectTag == "PlayerCharacter")
         {
-            targetArea.objectsInside += number;
+            if (number > 0)
+            {
+                targetArea.objectsInside.Add("Player");
+            }
+            else
+            {
+                targetArea.objectsInside.Remove("Player");
+            }
+            //targetArea.objectInsideIds += number;
             activeChanged = true;
         }
 
         _repository.UpdateItem(targetArea);
 
-        int allObjectsInside = 0;
+        HashSet<string> allObjectsInside = new HashSet<string>();
         foreach (var item in _repository.GetItemsByFilter(item => item.taskId == targetArea.taskId))
         {
-            allObjectsInside += item.objectsInside;
+            allObjectsInside.UnionWith(item.objectsInside);
         }
 
         activeChanged = activeChanged && targetArea.isActive;
@@ -174,7 +190,7 @@ public class TargetAreaService : ITargetAreaService
         return new ObjectsInsideChangedEventArgs(targetArea.id, targetArea.taskId, targetArea.startingObjectsInside, false);
     }
 
-    public void SetObjectsInside(string objectId, int objectsInside, bool starting)
+    public void SetObjectsInside(string objectId, HashSet<string> objectsInside, bool starting)
     {
         var targetArea = _repository.GetItemById(objectId);
         if (targetArea == null)
@@ -214,7 +230,7 @@ public class TargetAreaService : ITargetAreaService
 
         foreach (var item in activeTargetAreas)
         {
-            startingObjectsInside += item.startingObjectsInside;
+            startingObjectsInside += item.startingObjectsInside.Count;
         }
 
         return new ActiveTargetAreasChangedEventArgs(startingObjectsInside, activeTargetAreas.Select(x => x.id).ToList());

@@ -82,6 +82,7 @@ public class AppInit : MonoBehaviour
         var newToggleTargetAreaVisibleUsecase = new ToggleTargetAreaVisibleUsecase(newTargetAreaService);
         var newRemoveTutorialObjectUsecase = new RemoveTutorialObjectUsecase(newTutorialObjectService);
         var newToggleHoldableByUserUsecase = new ToggleHoldableByUserUsecase(newTutorialObjectService);
+        var newToggleIsConvexUsecase = new ToggleIsConvexUsecase(newTutorialObjectService);
         var newGetTutorialObjectUsecase = new GetTutorialObjectUsecase(newTutorialObjectService);
         var newGetShowTargetAreasUsecase = new GetShowTargetAreasUsecase(newTutorialObjectService);
         var newGetTargetAreaUsecase = new GetTargetAreaUsecase(newTargetAreaService);
@@ -149,6 +150,7 @@ public class AppInit : MonoBehaviour
             newToggleTutorialObjectLockedUsecase,
             newRemoveTutorialObjectUsecase,
             newToggleHoldableByUserUsecase,
+            newToggleIsConvexUsecase,
             newGetTutorialObjectUsecase,
             newToggleTargetAreaUsecase,
             newSetTutorialObjectNameUsecase,

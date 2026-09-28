@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Unity.Collections.LowLevel.Unsafe;
 
 public class ChangeObjectsInsideUsecase
@@ -23,7 +24,7 @@ public class ChangeObjectsInsideUsecase
         OnStartingObjectsInsideChanged?.Invoke(newValue);
     }
 
-    public void SetObjectsInside(string objectId, int objectsInside, bool starting)
+    public void SetObjectsInside(string objectId, HashSet<string> objectsInside, bool starting)
     {
         _service.SetObjectsInside(objectId, objectsInside, starting);
     }

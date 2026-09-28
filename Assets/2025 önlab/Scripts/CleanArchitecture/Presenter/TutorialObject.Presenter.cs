@@ -16,6 +16,7 @@ public class TutorialObjectPresenter : MonoBehaviour
     private ToggleTutorialObjectLockedUsecase _toggleTutorialObjectLockedUsecase;
     private RemoveTutorialObjectUsecase _removeTutorialObjectUsecase;
     private ToggleHoldableByUserUsecase _toggleHoldableByUserUsecase;
+    private ToggleIsConvexUsecase _toggleIsConvexUsecase;
     private GetTutorialObjectUsecase _getTutorialObjectUsecase;
     private ToggleTargetAreaUsecase _toggleTargetAreaUsecase;
     private GetShowTargetAreasUsecase _getShowTargetAreasUsecase;
@@ -33,6 +34,7 @@ public class TutorialObjectPresenter : MonoBehaviour
         ToggleTutorialObjectLockedUsecase toggleTutorialObjectLockedUsecase,
         RemoveTutorialObjectUsecase removeTutorialObjectUsecase,
         ToggleHoldableByUserUsecase toggleHoldableByUserUsecase,
+        ToggleIsConvexUsecase toggleIsConvexUsecase,
         GetTutorialObjectUsecase getTutorialObjectUsecase,
         ToggleTargetAreaUsecase toggleTargetAreaUsecase,
         SetTutorialObjectNameUsecase setTutorialObjectNameUsecase,
@@ -49,6 +51,7 @@ public class TutorialObjectPresenter : MonoBehaviour
         _toggleTutorialObjectLockedUsecase = toggleTutorialObjectLockedUsecase;
         _removeTutorialObjectUsecase = removeTutorialObjectUsecase;
         _toggleHoldableByUserUsecase = toggleHoldableByUserUsecase;
+        _toggleIsConvexUsecase = toggleIsConvexUsecase;
         _getTutorialObjectUsecase = getTutorialObjectUsecase;
         _toggleTargetAreaUsecase = toggleTargetAreaUsecase;
         _setTutorialObjectNameUsecase = setTutorialObjectNameUsecase;
@@ -116,6 +119,16 @@ public class TutorialObjectPresenter : MonoBehaviour
     public void SetHoldableByPlayer(string objectId, bool holdableByPlayer)
     {
         _toggleHoldableByUserUsecase.SetHoldableByPlayer(objectId, holdableByPlayer);
+    }
+
+    public void ToggleIsConvex(string objectId)
+    {
+        _toggleIsConvexUsecase.ToggleIsConvex(objectId);
+    }
+
+    public void SetIsConvex(string objectId, bool isConvex)
+    {
+        _toggleIsConvexUsecase.SetIsConvex(objectId, isConvex);
     }
 
     public List<TutorialObjectDto> GetAllTutorialObjects()
@@ -214,6 +227,11 @@ public class TutorialObjectPresenter : MonoBehaviour
         _toggleHoldableByUserUsecase.OnChange(listener);
     }
 
+    public void AddListenerOnIsConvexChanged(Action<IsConvexChangedEventArgs> listener)
+    {
+        _toggleIsConvexUsecase.OnChange(listener);
+    }
+
     public void AddListenerAdded(Action<EventArgs> listener)
     {
         _addTutorialObjectUsecase.OnChange(listener);
@@ -272,6 +290,11 @@ public class TutorialObjectPresenter : MonoBehaviour
     public void RemoveListenerOnHoldableChanged(Action<HoldableChangedEventArgs> listener)
     {
         _toggleHoldableByUserUsecase.RemoveListener(listener);
+    }
+
+    public void RemoveListenerOnIsConvexChanged(Action<IsConvexChangedEventArgs> listener)
+    {
+        _toggleIsConvexUsecase.RemoveListener(listener);
     }
 
     public void RemoveListenerOnAdded(Action<EventArgs> listener)

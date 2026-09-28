@@ -142,6 +142,25 @@ public class TutorialObjectService : ITutorialObjectService
         return new HoldableChangedEventArgs(_holdableByPlayer, tutorialObject.id);
     }
 
+
+    public IsConvexChangedEventArgs ToggleIsConvex(string objectId)
+    {
+        var tutorialObject = _repository.GetItemById(objectId);
+        tutorialObject.isConvex = !tutorialObject.isConvex;
+        tutorialObject.isEdited = true;
+        _repository.UpdateItem(tutorialObject);
+        return new IsConvexChangedEventArgs(tutorialObject.isConvex, tutorialObject.id);
+    }
+
+    public IsConvexChangedEventArgs SetIsConvex(string objectId, bool isConvex)
+    {
+        var tutorialObject = _repository.GetItemById(objectId);
+        tutorialObject.isConvex = isConvex;
+        tutorialObject.isEdited = true;
+        _repository.UpdateItem(tutorialObject);
+        return new IsConvexChangedEventArgs(tutorialObject.isConvex, tutorialObject.id);
+    }
+
     public bool GetHoldableByPlayer(string objectId)
     {
         var tutorialObject = _repository.GetItemById(objectId);

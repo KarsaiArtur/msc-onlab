@@ -120,7 +120,7 @@ public class TargetAreaPresenter : MonoBehaviour
         _changeObjectsInsideUsecase.SetStartingObjectsInside(objectId);
     }
 
-    public void SetObjectsInside(string objectId, int objectsInside, bool starting)
+    public void SetObjectsInside(string objectId, HashSet<string> objectsInside, bool starting)
     {
         _changeObjectsInsideUsecase.SetObjectsInside(objectId, objectsInside, starting);
     }

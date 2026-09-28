@@ -186,6 +186,7 @@ public class ObjectManager : NetworkBehaviour
             objData.useGravity,
             objData.holdableByPlayer,
             objData.phaseThrough,
+            objData.isConvex,
             objData.isCustomObjectPrefab,
             objData.prefabId
         );
@@ -285,6 +286,7 @@ public class ObjectManager : NetworkBehaviour
         bool useGravity,
         bool holdableByPlayer,
         bool phaseThrough,
+        bool isConvex,
         bool isCustomObjectPrefab,
         string prefabId
     )
@@ -307,6 +309,7 @@ public class ObjectManager : NetworkBehaviour
             useGravity,
             holdableByPlayer,
             phaseThrough,
+            isConvex,
             isCustomObjectPrefab,
             prefabId
 
@@ -420,6 +423,7 @@ public class ObjectManager : NetworkBehaviour
             false,
             false,
             true,
+            true,
             customObjectId,
             true,
             true
@@ -455,6 +459,7 @@ public class ObjectManager : NetworkBehaviour
             objData.useGravity,
             objData.holdableByPlayer,
             objData.phaseThrough,
+            objData.isConvex,
             objData.isCustomObjectPrefab,
             objData.prefabId
         );

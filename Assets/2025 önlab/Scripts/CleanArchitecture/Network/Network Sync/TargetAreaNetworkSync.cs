@@ -1,4 +1,5 @@
 using Mirror;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class TargetAreaNetworkSync : NetworkBehaviour
@@ -143,7 +144,7 @@ public class TargetAreaNetworkSync : NetworkBehaviour
     }
 
     [ClientRpc]
-    void RpcStartingObjectsInsideChanged(string objectId, int objectsInside)
+    void RpcStartingObjectsInsideChanged(string objectId, HashSet<string> objectsInside)
     {
         if (isServer)
             return;
@@ -156,7 +157,7 @@ public class TargetAreaNetworkSync : NetworkBehaviour
     }
 
     [ClientRpc]
-    void RpcObjectsInsideChanged(string objectId, int objectsInside)
+    void RpcObjectsInsideChanged(string objectId, HashSet<string> objectsInside)
     {
         if (isServer)
             return;

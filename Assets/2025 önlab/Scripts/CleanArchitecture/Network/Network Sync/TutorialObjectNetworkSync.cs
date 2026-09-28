@@ -28,6 +28,7 @@ public class TutorialObjectNetworkSync : NetworkBehaviour
         tutorialObjectPresenter.AddListenerOnGravityChanged(OnGravityChanged);
         tutorialObjectPresenter.AddListenerOnPhaseThroughChanged(OnPhaseThroughChanged);
         tutorialObjectPresenter.AddListenerOnHoldableChanged(OnHoldableChanged);
+        tutorialObjectPresenter.AddListenerOnIsConvexChanged(OnIsConvexChanged);
         tutorialObjectPresenter.AddListenerOnDeleted(OnTutorialObjectDeleted);
     }
 
@@ -44,6 +45,7 @@ public class TutorialObjectNetworkSync : NetworkBehaviour
         bool useGravity,
         bool holdableByPlayer,
         bool phaseThrough,
+        bool isConvex,
         bool isCustomObjectPrefab,
         string prefabId
     )
@@ -62,6 +64,7 @@ public class TutorialObjectNetworkSync : NetworkBehaviour
             isLocked,
             useGravity,
             holdableByPlayer,
+            isConvex,
             phaseThrough,
             isCustomObjectPrefab,
             prefabId,
@@ -94,6 +97,12 @@ public class TutorialObjectNetworkSync : NetworkBehaviour
     public void CmdToggleHoldableByPlayer(string objectId)
     {
         tutorialObjectPresenter.ToggleHoldableByPlayer(objectId);
+    }
+
+    [Command(requiresAuthority = false)]
+    public void CmdToggleIsConvex(string objectId)
+    {
+        tutorialObjectPresenter.ToggleIsConvex(objectId);
     }
 
     [Command(requiresAuthority = false)]
@@ -168,6 +177,19 @@ public class TutorialObjectNetworkSync : NetworkBehaviour
     }
 
     [ClientRpc]
+    public void RpcIsConvexChanged(string objectId, bool isConvex)
+    {
+        if (isServer)
+            return;
+
+        suppressNetworkEvents = true;
+
+        tutorialObjectPresenter.SetIsConvex(objectId, isConvex);
+
+        suppressNetworkEvents = false;
+    }
+
+    [ClientRpc]
     public void RpcSetTutorialObjectTransform(string objectId, Vector3 position, Vector3 rotation, Vector3 scale, Vector3 childScale)
     {
         tutorialObjectPresenter.SetTutorialObjectTransform(objectId, position, rotation, scale, childScale);
@@ -236,6 +258,14 @@ public class TutorialObjectNetworkSync : NetworkBehaviour
         RpcHoldableChanged(args.objectId, args.holdableByPlayer);
     }
 
+    void OnIsConvexChanged(IsConvexChangedEventArgs args)
+    {
+        if (suppressNetworkEvents || !isServer)
+            return;
+
+        RpcIsConvexChanged(args.objectId, args.isConvex);
+    }
+
     void OnTutorialObjectDeleted(TutorialObjectDeletedEventArgs args)
     {
         if (suppressNetworkEvents || !isServer)
@@ -274,6 +304,7 @@ public class TutorialObjectNetworkSync : NetworkBehaviour
         tutorialObjectPresenter.RemoveListenerOnGravityChanged(OnGravityChanged);
         tutorialObjectPresenter.RemoveListenerOnPhaseThroughChanged(OnPhaseThroughChanged);
         tutorialObjectPresenter.RemoveListenerOnHoldableChanged(OnHoldableChanged);
+        tutorialObjectPresenter.RemoveListenerOnIsConvexChanged(OnIsConvexChanged);
         tutorialObjectPresenter.RemoveListenerOnDeleted(OnTutorialObjectDeleted);
     }
 }

@@ -18,6 +18,8 @@ public interface ITutorialObjectService
     bool GetLocked(string objectId);
     HoldableChangedEventArgs ToggleHoldableByPlayer(string objectId);
     HoldableChangedEventArgs SetHoldableByPlayer(string objectId, bool holdableByPlayer);
+    IsConvexChangedEventArgs ToggleIsConvex(string objectId);
+    IsConvexChangedEventArgs SetIsConvex(string objectId, bool isConvex);
     bool GetHoldableByPlayer(string objectId);
     List<TutorialObjectDto> GetAllTutorialObjects();
     TutorialObjectDto GetTutorialObjectById(string id);

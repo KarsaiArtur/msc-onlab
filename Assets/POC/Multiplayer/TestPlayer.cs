@@ -314,6 +314,7 @@ public class TestPlayer : NetworkBehaviour
             false,
             false,
             false,
+            true,
             prefabName
         );
     }

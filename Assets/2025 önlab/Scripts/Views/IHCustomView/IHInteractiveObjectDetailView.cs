@@ -27,6 +27,16 @@ public class IHInteractiveObjectDetailView : InfoHubView
         ChangeHoldableSwitch(args.holdableByPlayer);
     }
 
+    public void ToggleIsConvex()
+    {
+        Presenter.ToggleIsConvex(tutorialObjectId);
+    }
+
+    private void OnIsConvexChanged(IsConvexChangedEventArgs args)
+    {
+        ChangeIsConvexSwitch(args.isConvex);
+    }
+
     public void ToggleGravity()
     {
         Presenter.ToggleGravity(tutorialObjectId);
@@ -56,11 +66,15 @@ public class IHInteractiveObjectDetailView : InfoHubView
     [SerializeField] SwitchViewButton removeButton;
     [SerializeField] TextMeshProUGUI holdableModeOnText;
     [SerializeField] TextMeshProUGUI holdableModeOffText;
+    [SerializeField] TextMeshProUGUI isConvexModeOnText;
+    [SerializeField] TextMeshProUGUI isConvexModeOffText;
     [SerializeField] TextMeshProUGUI gravityModeOnText;
     [SerializeField] TextMeshProUGUI gravityModeOffText;
     [SerializeField] GameObject holdableModeSwitch;
+    [SerializeField] GameObject isConvexModeSwitch;
     [SerializeField] GameObject gravityModeSwitch;
     [SerializeField] Button holdableModeSwitchButton;
+    [SerializeField] Button isConvexModeSwitchButton;
     [SerializeField] Button gravityModeSwitchButton;
     private string tutorialObjectId;
 
@@ -77,6 +91,7 @@ public class IHInteractiveObjectDetailView : InfoHubView
         });
 
         holdableModeSwitchButton.onClick.AddListener(ToggleHoldableByPlayer);
+        isConvexModeSwitchButton.onClick.AddListener(ToggleIsConvex);
         gravityModeSwitchButton.onClick.AddListener(ToggleGravity);
     }
 
@@ -101,6 +116,7 @@ public class IHInteractiveObjectDetailView : InfoHubView
         taskTagField.text = selectedTutorialObject.tagName;
         ChangeGravitySwitch(selectedTutorialObject.useGravity, false);
         ChangeHoldableSwitch(selectedTutorialObject.holdableByPlayer, false);
+        ChangeIsConvexSwitch(selectedTutorialObject.isConvex, false);
     }
 
     void Remove()
@@ -120,6 +136,7 @@ public class IHInteractiveObjectDetailView : InfoHubView
         base.InitListeners(infoHub);
         Presenter.AddListenerOnSelectedChanged(OnSelectedChanged);
         Presenter.AddListenerOnHoldableChanged(OnHoldableChanged);
+        Presenter.AddListenerOnIsConvexChanged(OnIsConvexChanged);
         Presenter.AddListenerOnGravityChanged(OnGravityChanged);
         Presenter.AddListenerOnDeleted(OnTutorialObjectRemoved);
         Presenter.AddListenerOnTutorialObjectNameChanged(OnTutorialObjectNameChanged);
@@ -131,6 +148,7 @@ public class IHInteractiveObjectDetailView : InfoHubView
         base.DisposeListeners();
         Presenter.RemoveListenerOnSelectedChanged(OnSelectedChanged);
         Presenter.RemoveListenerOnHoldableChanged(OnHoldableChanged);
+        Presenter.RemoveListenerOnIsConvexChanged(OnIsConvexChanged);
         Presenter.RemoveListenerOnGravityChanged(OnGravityChanged);
         Presenter.RemoveListenerOnDeleted(OnTutorialObjectRemoved);
         Presenter.RemoveListenerOnTutorialObjectNameChanged(OnTutorialObjectNameChanged);
@@ -144,6 +162,15 @@ public class IHInteractiveObjectDetailView : InfoHubView
 
         holdableModeOnText.color = value ? Color.green : Color.red;
         holdableModeOffText.color = !value ? Color.green : Color.red;
+    }
+
+    void ChangeIsConvexSwitch(bool value, bool useAnimation = true)
+    {
+        var pos = value ? 48 : -48;
+        isConvexModeSwitch.transform.DOLocalMoveX(pos, useAnimation ? 0.2f : 0f);
+
+        isConvexModeOnText.color = value ? Color.green : Color.red;
+        isConvexModeOffText.color = !value ? Color.green : Color.red;
     }
 
     void ChangeGravitySwitch(bool value, bool useAnimation = true)

@@ -221,7 +221,6 @@ public class IHTutorialDetailView : InfoHubView
     {
         ObjectManager.Instance.ClearAllObjects();
         PartyLeaveManager.Leave();
-        //TutorialEditorManager.Instance.ExitTutorial();
     }
 
     private void SaveAndExit()

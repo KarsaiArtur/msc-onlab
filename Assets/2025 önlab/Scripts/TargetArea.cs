@@ -8,10 +8,10 @@ using UnityEngine.UI;
 public class TargetArea : InteractiveObject
 {
     [SerializeField] protected Image toggleVisibleImage;
-    Renderer _renderer;
+    List<Renderer> _renderers;
     Collider _collider;
-    Material _material;
-    Color _colour;
+    List<Material> _materials;
+    List<Color> _colours;
     CollisionDetectMode _collisionDetectMode = CollisionDetectMode.COLLIDE;
     public TargetAreaPresenter Presenter
     {
@@ -187,19 +187,19 @@ public class TargetArea : InteractiveObject
 
     public void ShowCollider(bool active)
     {
-        if (_material == null || _renderer == null || _collider == null)
+        if (_materials == null || _renderers == null || _collider == null)
         {
             if (!SetComponentValues())
                 return;
         }
-        _colour.a = active ? 0.5f : 0f;
-        _material.color = _colour;
+
+        SetMaterialAlpha(active ? 0.5f : 0f);
         _collider.isTrigger = !active;
     }
 
     public void OnActiveTargetAreasChanged(ActiveTargetAreasChangedEventArgs args)
     {
-        if (_material == null || _renderer == null || _collider == null)
+        if (_materials == null || _renderers == null || _collider == null)
         {
             if (!SetComponentValues())
                 return;
@@ -208,15 +208,14 @@ public class TargetArea : InteractiveObject
         if (args.targetAreaIds.Contains(id))
         {
             var targetAreaData = Presenter.GetTargetAreaById(id);
-            _renderer.enabled = targetAreaData.isVisible;
-            _colour.a = targetAreaData.isVisible ? 0.1f : 0f;
-            _material.color = _colour;
+
+            SetRenderersEnabled(targetAreaData.isVisible);
+            SetMaterialAlpha(targetAreaData.isVisible ? 0.1f : 0f);
         }
         else
         {
-            _renderer.enabled = false;
-            _colour.a = 0f;
-            _material.color = _colour;
+            SetRenderersEnabled(false);
+            SetMaterialAlpha(0f);
         }
     }
 
@@ -409,21 +408,26 @@ public class TargetArea : InteractiveObject
 
     public bool SetComponentValues()
     {
-        _renderer = GetComponentInChildren<Renderer>();
+        _renderers = new List<Renderer>();
+        _materials = new List<Material>();
+        _colours = new List<Color>();
+
+        _renderers.AddRange(GetComponentsInChildren<MeshRenderer>(true));
         _collider = GetComponentInChildren<Collider>();
 
-        if (_renderer != null)
+        foreach (var renderer in _renderers)
         {
-            _material = _renderer.material;
-            _colour = _material.color;
+            foreach (var material in renderer.materials)
+            {
+                if (!_materials.Contains(material))
+                {
+                    _materials.Add(material);
+                    _colours.Add(material.color);
+                }
+            }
         }
 
-        if (_renderer == null || _collider == null || _material == null)
-        {
-            return false;
-        }
-
-        return true;
+        return _renderers.Count > 0 &&  _collider != null && _materials.Count > 0;
     }
 
     public void InitPrefab(TargetAreaDto targetAreaDto)
@@ -526,18 +530,29 @@ public class TargetArea : InteractiveObject
             toggleVisibleImage.color = targetAreaDto.isVisible == true ? Color.green : Color.red;
         }
 
-        _renderer = GetComponentInChildren<Renderer>();
-        _collider = GetComponentInChildren<Collider>();
-        
-        if (_renderer != null)
-        {
-            _material = _renderer.material;
-            _colour = _material.color;
-        }
+        SetComponentValues();
 
         var isTargetAreaVisible = tutorialObjectPresenter.GetShowTargetAreas();
         ShowCollider(isTargetAreaVisible);
 
         childGameObject.transform.localScale = new Vector3(targetAreaDto.childScale.x, targetAreaDto.childScale.y, targetAreaDto.childScale.z);
+    }
+    
+    private void SetRenderersEnabled(bool enabled)
+    {
+        foreach (var renderer in _renderers)
+        {
+            renderer.enabled = enabled;
+        }
+    }
+
+    private void SetMaterialAlpha(float alpha)
+    {
+        for (int i = 0; i < _materials.Count; i++)
+        {
+            var colour = _colours[i];
+            colour.a = alpha;
+            _materials[i].color = colour;
+        }
     }
 }

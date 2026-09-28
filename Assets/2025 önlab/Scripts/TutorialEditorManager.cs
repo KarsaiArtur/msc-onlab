@@ -41,14 +41,6 @@ public class TutorialEditorManager : NetworkBehaviour
         NetworkManager.singleton.ServerChangeScene("TutorialEditor");
     }
 
-    public void ExitTutorial()
-    {
-        SelectTransformGizmo.Instance.DisableRuntimeTransformGameObj();
-        Presenter.SetTutorialMode(TutorialMode.Hub);
-        SceneManager.LoadScene("TutorialMakerHub");
-        SpawnPointManager.Instance.SetPositions(Camera.main.transform.localPosition, new Vector3Data(Vector3.zero));
-    }
-
     public bool IsInTutorialEditor
     {
         get

@@ -65,14 +65,4 @@ public class TutorialPlayModeManager : NetworkBehaviour
 
         NetworkManager.singleton.ServerChangeScene("TutorialPlayMode");
     }
-
-    public void ExitTutorial()
-    {
-        Presenter.SetTutorialMode(TutorialMode.Hub);
-        SceneManager.LoadScene("TutorialMakerHub");
-        SpawnPointManager.Instance.SetPositions(Camera.main.transform.localPosition, new Vector3Data(Vector3.zero));
-
-        TutorialTaskPresenter.ClearTutorialTasks();
-        ObjectManager.Instance.ClearAllObjects();
-    }
 }

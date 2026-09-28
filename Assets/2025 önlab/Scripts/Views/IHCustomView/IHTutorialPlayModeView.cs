@@ -44,7 +44,8 @@ public class IHTutorialPlayModeView : InfoHubView
 
     private void Exit()
     {
-        TutorialPlayModeManager.Instance.ExitTutorial();
+        ObjectManager.Instance.ClearAllObjects();
+        PartyLeaveManager.Leave();
     }
 
     public override void ReBuildView(List<IHViewElement> elements)

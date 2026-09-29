@@ -261,8 +261,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   buttonIcon: {fileID: 21300000, guid: a0a1f15842bb3fc4c9f4efb2498fe17e, type: 3}
+  buttonName: 
   title: 
-  rowPrefab: {fileID: 6912143924463767470, guid: acf935432cebbff4ea078fff8b9fd19a,
+  rowPrefab: {fileID: 3792916915723057267, guid: 64ae5ce54bda9df478c4143ec4dd28ad,
     type: 3}
   listPanel: {fileID: 7360894368299597028}
   scrollRect: {fileID: 0}

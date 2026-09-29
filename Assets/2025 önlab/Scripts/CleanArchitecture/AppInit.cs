@@ -64,7 +64,7 @@ public class AppInit : MonoBehaviour
             newLocalStorageService,
             newHttpClientService
         );
-        var newTutorialListService = new TutorialListService(tutorialLocalRepository, tutorialUploadedRepository, newLocalStorageService);
+        var newTutorialListService = new TutorialListService(tutorialLocalRepository, tutorialUploadedRepository, newLocalStorageService, newHttpClientService);
         var newPartyService = new PartyService(partyRepository);
         var newPlayerService = new PlayerService(newHttpClientService, newAuthTokenProvider);
         var newFriendsService = new FriendsService(friendRepository, friendRequestRepository, newHttpClientService);

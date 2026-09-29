@@ -313,8 +313,8 @@ public class TestPlayer : NetworkBehaviour
             false,
             false,
             false,
-            false,
             true,
+            false,
             prefabName
         );
     }

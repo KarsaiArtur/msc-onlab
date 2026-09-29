@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using UnityEngine;
 
 public class TutorialListService : ITutorialListService
 {
@@ -12,12 +13,14 @@ public class TutorialListService : ITutorialListService
     (
         Repository<TutorialDto> tutorialLocalRepository,
         Repository<TutorialDto> tutorialUploadedRepository,
-        ILocalStorageService localStorageService
+        ILocalStorageService localStorageService,
+        IHttpClientService httpService
     )
     {
         _tutorialLocalRepository = tutorialLocalRepository;
         _tutorialUploadedRepository = tutorialUploadedRepository;
         _localStorageService = localStorageService;
+        _httpService = httpService;
     }
 
     public List<TutorialDto> GetLocalTutorials()

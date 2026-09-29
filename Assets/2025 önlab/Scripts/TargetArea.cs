@@ -444,6 +444,9 @@ public class TargetArea : InteractiveObject
 
     public override void InitCustom()
     {
+        var targetAreaData = Presenter.GetTargetAreaById(id);
+        transform.rotation = Quaternion.Euler(targetAreaData.rotation.x, targetAreaData.rotation.y, targetAreaData.rotation.z);
+        grabInteractable.yRotation = targetAreaData.rotation.y;
         SetComponentValues();
 
         var isTargetAreaVisible = tutorialObjectPresenter.GetShowTargetAreas();
@@ -451,7 +454,6 @@ public class TargetArea : InteractiveObject
 
         if (TutorialPlayModeManager.Instance.IsInTutorialPlayMode)
         {
-            var targetAreaData = Presenter.GetTargetAreaById(id);
             _collisionDetectMode = targetAreaData.collisionDetectMode;
             /*
             if (_renderer != null)
@@ -515,7 +517,6 @@ public class TargetArea : InteractiveObject
     public void FromData(TargetAreaDto objData)
     {
         id = objData.id;
-        rotationEuler = new Vector3(objData.rotation.x, objData.rotation.y, objData.rotation.z);
         transform.localScale = new Vector3(objData.scale.x, objData.scale.y, objData.scale.z);
         if (objData.childScale?.ToVector3() != Vector3.zero && childGameObject != null)
             childGameObject.transform.localScale = objData.childScale.ToVector3();

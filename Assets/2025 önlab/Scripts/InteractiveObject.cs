@@ -40,7 +40,6 @@ public abstract class InteractiveObject : NetworkBehaviour
     public float uiYPosition = 0.35f;
     public ObjectGrabInteractable grabInteractable;
     [SerializeField] protected Image toggleLockImage;
-    protected Vector3 rotationEuler = Vector3.zero;
     [SerializeField] public GameObject childGameObject;
     Vector3 startScale;
     bool isGizmoEnabled = false;
@@ -48,9 +47,6 @@ public abstract class InteractiveObject : NetworkBehaviour
     protected void Start()
     {
         Init();
-
-        grabInteractable.yRotation = rotationEuler.y;
-        transform.rotation = Quaternion.Euler(rotationEuler.x, rotationEuler.y, rotationEuler.z);
 
         startScale = transform.localScale;
     }

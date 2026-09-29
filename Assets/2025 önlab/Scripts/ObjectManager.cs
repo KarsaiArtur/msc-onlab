@@ -130,13 +130,12 @@ public class ObjectManager : NetworkBehaviour
     public async Task CreateTutorialObject(TutorialObjectDto objData, Vector3Data childScale) 
     {
         TutorialObject tutorialObject = null;
-        Debug.Log(objData.isCustomObjectPrefab);
         if (objData.isCustomObjectPrefab)
         {
             tutorialObject = Instantiate(
                 tutorialObjectPrefab,
                 objData.position.ToVector3(),
-                Quaternion.Euler(objData.rotation.x, objData.rotation.y, objData.rotation.z)
+                Quaternion.identity
             );
 
             tutorialObject.FromData(objData);
@@ -202,7 +201,7 @@ public class ObjectManager : NetworkBehaviour
             targetArea = Instantiate(
                 targetAreaFrame,
                 targetAreaDto.position.ToVector3(),
-                Quaternion.Euler(targetAreaDto.rotation.x, targetAreaDto.rotation.y, targetAreaDto.rotation.z)
+                Quaternion.identity
             );
 
             targetArea.FromData(targetAreaDto);

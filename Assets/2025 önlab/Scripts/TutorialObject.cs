@@ -365,7 +365,6 @@ public class TutorialObject : InteractiveObject
     {
         id = objData.id;
         name = objData.name;
-        rotationEuler = new Vector3(objData.rotation.x, objData.rotation.y, objData.rotation.z);
         transform.localScale = new Vector3(objData.scale.x, objData.scale.y, objData.scale.z);
         if (objData.childScale?.ToVector3() != Vector3.zero && childGameObject != null)
             childGameObject.transform.localScale = objData.childScale.ToVector3();
@@ -394,6 +393,9 @@ public class TutorialObject : InteractiveObject
     public override void InitCustom()
     {
         var tutorialObjectDto = TutorialObjectPresenter.GetTutorialObjectById(id);
+        transform.rotation = Quaternion.Euler(tutorialObjectDto.rotation.x, tutorialObjectDto.rotation.y, tutorialObjectDto.rotation.z);
+        grabInteractable.yRotation = tutorialObjectDto.rotation.y;
+
         EnableButtons(tutorialObjectDto);
 
         toggleLockImage.color = tutorialObjectDto.isLocked ? Color.green : Color.red;

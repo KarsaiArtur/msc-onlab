@@ -138,6 +138,10 @@ public class TutorialObject : InteractiveObject
     {
         if (args.objectId == id)
         {
+            if (args.useGravity)
+            {
+                TutorialObjectPresenter.SetIsConvex(id, true);
+            }
             EnableButtons(TutorialObjectPresenter.GetTutorialObjectById(id));
             grabInteractable.useGravity = args.useGravity;
             toggleGravityImage.color = args.useGravity ? Color.green : Color.red;
@@ -226,6 +230,10 @@ public class TutorialObject : InteractiveObject
     {
         if (args.objectId == id)
         {
+            if (!args.isConvex)
+            {
+                TutorialObjectPresenter.SetGravity(id, false);
+            }
             EnableButtons(TutorialObjectPresenter.GetTutorialObjectById(id));
             grabInteractable.isConvex = args.isConvex;
             toggleIsConvexImage.color = args.isConvex ? Color.green : Color.red;

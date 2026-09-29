@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using UnityEngine;
+using UnityMeshSimplifier;
 
 public class ObjectManager : NetworkBehaviour
 {
@@ -543,19 +544,34 @@ public class ObjectManager : NetworkBehaviour
 
         foreach (var renderer in obj.GetComponentsInChildren<MeshRenderer>())
         {
+            var meshFilter = renderer.GetComponent<MeshFilter>();
+
+            if (meshFilter == null || meshFilter.sharedMesh == null)
+                continue;
+
+            Mesh originalMesh = meshFilter.sharedMesh;
+
+            var simplifier = new MeshSimplifier();
+
+            simplifier.Initialize(originalMesh);
+            simplifier.SimplifyMesh(0.07f);
+
+            Mesh simplifiedMesh = simplifier.ToMesh();
+
+            var collider = renderer.gameObject.AddComponent<MeshCollider>();
+
+            collider.sharedMesh = simplifiedMesh;
+
             if (isTargetArea)
             {
                 var materials = new Material[renderer.sharedMaterials.Length];
-
+                
                 for (int i = 0; i < materials.Length; i++)
                 {
                     materials[i] = targetAreaMaterial;
-                }
-
+                } 
                 renderer.materials = materials;
             }
-
-            var collider = renderer.gameObject.AddComponent<MeshCollider>();
             collider.convex = true;
         }
         //if convex = false

@@ -21,6 +21,9 @@ TagManager:
   - DeviceSimulator
   - NetworkManager
   - LobbyRig
+  - PlayerCharacter
+  - LeftControllerRoot
+  - RightControllerRoot
   layers:
   - Default
   - TransparentFX

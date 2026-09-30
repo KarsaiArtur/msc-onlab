@@ -39,22 +39,26 @@ public class SelectTransformGizmo : MonoBehaviour
     { 
         get
         { 
-            if (GameObject.FindGameObjectWithTag("LeftController") == null)
+            var parent = GameObject.FindGameObjectWithTag("LeftControllerRoot");
+            if (parent == null)
             {
                 return null;
             }
-            return xrRayInteractorLeft ?? GameObject.FindGameObjectWithTag("LeftController").GetComponent<CustomXRRayInteractor>();
+            xrRayInteractorLeft = parent.GetComponentInChildren<CustomXRRayInteractor>();
+            return xrRayInteractorLeft;
         }
     }
     public CustomXRRayInteractor XrRayInteractorRight
     {
         get
         {
-            if (GameObject.FindGameObjectWithTag("RightController") == null)
+            var parent = GameObject.FindGameObjectWithTag("RightControllerRoot");
+            if (parent == null)
             {
                 return null;
             }
-            return xrRayInteractorRight ?? GameObject.FindGameObjectWithTag("RightController").GetComponent<CustomXRRayInteractor>();
+            xrRayInteractorRight = parent.GetComponentInChildren<CustomXRRayInteractor>();
+            return xrRayInteractorRight;
         }
     }
 
@@ -120,10 +124,6 @@ public class SelectTransformGizmo : MonoBehaviour
 
     void Update()
     {
-        Debug.Log(XrRayInteractorLeft);
-        Debug.Log(thumbstickActionLeft);
-        Debug.Log(thumbstickActionLeft.action.ReadValue<Vector2>());
-
         //if (runtimeTransformGameObj.activeSelf)
         {
             if (XrRayInteractorLeft == null || XrRayInteractorRight == null)

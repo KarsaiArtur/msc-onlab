@@ -2,6 +2,7 @@ using Mirror;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.XR.Interaction.Toolkit.Interactors;
 
 public class TutorialNetworkSync : NetworkBehaviour
 {
@@ -154,20 +155,33 @@ public class TutorialNetworkSync : NetworkBehaviour
     }
 
     [ClientRpc]
-    public void RpcResetPosition()
+    public void RpcResetXROrigin()
     {
-        StartCoroutine(InitHubPosition());
+        StartCoroutine(ResetXROrigin());
     }
 
-    private IEnumerator InitHubPosition()
+    private IEnumerator ResetXROrigin()
     {
         yield return null;
+
         var xRRig = GameObject.FindGameObjectWithTag("XRRig");
-        Debug.Log($"InitHubPosition xRRig={xRRig.transform.position}");
         var mainCameraPos = xRRig.GetComponentInChildren<Camera>().transform.position;
-        Debug.Log($"InitHubPosition mainCameraPos={mainCameraPos}");
         var newPos = Vector3.zero - mainCameraPos + Vector3.zero;
         xRRig.transform.position = new Vector3(newPos.x, 0, newPos.z);
+
+        var leftControllerParent = GameObject.FindGameObjectWithTag("LeftControllerRoot").transform.parent;
+        var rightControllerParent = GameObject.FindGameObjectWithTag("RightControllerRoot").transform.parent;
+
+        if (tutorialPresenter.GetTutorialMode() == TutorialMode.Play)
+        {
+            leftControllerParent.GetComponentInChildren<XRDirectInteractor>().gameObject.SetActive(true);
+            rightControllerParent.GetComponentInChildren<XRDirectInteractor>().gameObject.SetActive(true);
+        }
+        else
+        {
+            leftControllerParent.GetComponentInChildren<XRDirectInteractor>().gameObject.SetActive(false);
+            rightControllerParent.GetComponentInChildren<XRDirectInteractor>().gameObject.SetActive(false);
+        }
     }
 
     //Event handlers

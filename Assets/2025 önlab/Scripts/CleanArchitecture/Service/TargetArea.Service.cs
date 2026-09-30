@@ -185,7 +185,11 @@ public class TargetAreaService : ITargetAreaService
     public ObjectsInsideChangedEventArgs SetStartingObjectsInside(string objectId)
     {
         var targetArea = _repository.GetItemById(objectId);
-        targetArea.startingObjectsInside = targetArea.objectsInside;
+
+        if (targetArea.startingObjectsInside.Count == targetArea.objectsInside.Count)
+            return new ObjectsInsideChangedEventArgs(null, null, null, false);
+
+        targetArea.startingObjectsInside.UnionWith(targetArea.objectsInside);
         _repository.UpdateItem(targetArea);
         return new ObjectsInsideChangedEventArgs(targetArea.id, targetArea.taskId, targetArea.startingObjectsInside, false);
     }

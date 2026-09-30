@@ -120,6 +120,14 @@ public class TargetAreaPresenter : MonoBehaviour
         _changeObjectsInsideUsecase.SetStartingObjectsInside(objectId);
     }
 
+    public void SetStartingObjectsInsideForAll()
+    {
+        foreach (var targetArea in _getTargetAreaUsecase.GetAllTargetAreas())
+        {
+            _changeObjectsInsideUsecase.SetStartingObjectsInside(targetArea.id);
+        }
+    }
+
     public void SetObjectsInside(string objectId, HashSet<string> objectsInside, bool starting)
     {
         _changeObjectsInsideUsecase.SetObjectsInside(objectId, objectsInside, starting);

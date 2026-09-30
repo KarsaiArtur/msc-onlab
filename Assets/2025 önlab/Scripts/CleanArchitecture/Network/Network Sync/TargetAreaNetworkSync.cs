@@ -90,6 +90,12 @@ public class TargetAreaNetworkSync : NetworkBehaviour
         targetAreaPresenter.SetStartingObjectsInside(objectId);
     }
 
+    [Command(requiresAuthority = false)]
+    public void CmdSetStartingObjectsInsideForAll()
+    {
+        targetAreaPresenter.SetStartingObjectsInsideForAll();
+    }
+
     //ClientRpcs
     [ClientRpc]
     public void RpcTargetAreaLockedChanged(string objectId, bool isLocked)
@@ -196,7 +202,7 @@ public class TargetAreaNetworkSync : NetworkBehaviour
 
     void OnStartingObjectsInsideChanged(ObjectsInsideChangedEventArgs args)
     {
-        if (suppressNetworkEvents)
+        if (suppressNetworkEvents || args.objectId == null)
             return;
 
         RpcStartingObjectsInsideChanged(args.objectId, args.objectsInside);

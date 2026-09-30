@@ -23,4 +23,9 @@ public class GetTargetAreaUsecase
     {
         return _service.GetEditedTargetAreas();
     }
+
+    public List<TargetAreaDto> GetAllTargetAreas()
+    {
+        return _service.GetAllTargetAreas();
+    }
 }

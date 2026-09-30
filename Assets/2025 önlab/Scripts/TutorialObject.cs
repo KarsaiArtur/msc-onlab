@@ -398,9 +398,10 @@ public class TutorialObject : InteractiveObject
         if (TutorialPlayModeManager.Instance.IsInTutorialPlayMode)
         {
             grabInteractable.trackRotation = true;
+
+            if (isServer)
+                TargetAreaNetworkSync.CmdSetStartingObjectsInsideForAll();
         }
-        if (isServer)
-            TutorialNetworkSync.CmdChangeObjectsInside("init", 0, null, null);
     }
 
     public override void InitCustom()
@@ -426,8 +427,9 @@ public class TutorialObject : InteractiveObject
         if (TutorialPlayModeManager.Instance.IsInTutorialPlayMode)
         {
             grabInteractable.trackRotation = true;
+
+            if (isServer)
+                TargetAreaNetworkSync.CmdSetStartingObjectsInsideForAll();
         }
-        if (isServer)
-            TutorialNetworkSync.CmdChangeObjectsInside("init", 0, null, null);
     }
 }

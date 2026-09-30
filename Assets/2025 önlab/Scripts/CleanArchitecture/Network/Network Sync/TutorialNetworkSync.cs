@@ -203,7 +203,7 @@ public class TutorialNetworkSync : NetworkBehaviour
 
     public void OnStartingObjectsInsideChanged(ObjectsInsideChangedEventArgs args)
     {
-        if (suppressNetworkEvents || !isServer)
+        if (suppressNetworkEvents || !isServer || args.objectId == null)
             return;
 
         CmdSetStartingObjectsInside(args.objectsInside.Count, args.taskId);

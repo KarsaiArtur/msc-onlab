@@ -33,6 +33,13 @@ public class TutorialObject : InteractiveObject
             return TutorialObjectNetworkSync.Instance;
         }
     }
+    public TutorialNetworkSync TutorialNetworkSync
+    {
+        get
+        {
+            return TutorialNetworkSync.Instance;
+        }
+    }
     public TargetAreaNetworkSync TargetAreaNetworkSync
     {
         get
@@ -388,6 +395,12 @@ public class TutorialObject : InteractiveObject
         SetGrabInteractableOptions(tutorialObjectDto);
 
         childGameObject.transform.localScale = new Vector3(tutorialObjectDto.childScale.x, tutorialObjectDto.childScale.y, tutorialObjectDto.childScale.z);
+        if (TutorialPlayModeManager.Instance.IsInTutorialPlayMode)
+        {
+            grabInteractable.trackRotation = true;
+        }
+        if (isServer)
+            TutorialNetworkSync.CmdChangeObjectsInside("init", 0, null, null);
     }
 
     public override void InitCustom()
@@ -410,5 +423,11 @@ public class TutorialObject : InteractiveObject
         grabInteractable = GetComponent<ObjectGrabInteractable>();
         grabInteractable._meshCollider = GetComponentInChildren<MeshCollider>();
         SetGrabInteractableOptions(tutorialObjectDto);
+        if (TutorialPlayModeManager.Instance.IsInTutorialPlayMode)
+        {
+            grabInteractable.trackRotation = true;
+        }
+        if (isServer)
+            TutorialNetworkSync.CmdChangeObjectsInside("init", 0, null, null);
     }
 }

@@ -243,13 +243,13 @@ public class IHTutorialDetailView : InfoHubView
 
     public bool IsInTutorialEditor()
     {
-        return TutorialEditorManager.Instance.IsInTutorialEditor;
-        
+        return tutorialPresenter.GetTutorialMode() == TutorialMode.Editor;
+
     }
 
     public bool IsInPlayMode()
     {
-        return TutorialPlayModeManager.Instance.IsInTutorialPlayMode;
+        return tutorialPresenter.GetTutorialMode() == TutorialMode.Play;
     }
 
     public void SetSpawnPoint()

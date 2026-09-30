@@ -120,6 +120,10 @@ public class SelectTransformGizmo : MonoBehaviour
 
     void Update()
     {
+        Debug.Log(XrRayInteractorLeft);
+        Debug.Log(thumbstickActionLeft);
+        Debug.Log(thumbstickActionLeft.action.ReadValue<Vector2>());
+
         //if (runtimeTransformGameObj.activeSelf)
         {
             if (XrRayInteractorLeft == null || XrRayInteractorRight == null)

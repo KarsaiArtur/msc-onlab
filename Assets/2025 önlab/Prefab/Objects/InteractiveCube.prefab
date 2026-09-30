@@ -4436,12 +4436,14 @@ MonoBehaviour:
         m_Flags: 0
       m_Flags: 0
     m_Reference: {fileID: 0}
+  _meshCollider: {fileID: 0}
   rotationSpeed: 1
   tutorialObject: {fileID: 1230596069859661697}
   isLocked: 0
   useGravity: 0
   phaseThrough: 0
   holdableByPlayer: 0
+  isConvex: 0
 --- !u!114 &1230596069859661697
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4469,9 +4471,12 @@ MonoBehaviour:
   createTargetAreaButton: {fileID: 2628286410301280459}
   createCustomTargetAreaButton: {fileID: 7306763793251390919}
   toggleTargetAreasButton: {fileID: 2746680519990164871}
+  toggleUseGravityButton: {fileID: 0}
+  toggleIsConvexButton: {fileID: 0}
   togglePhaseThroughImage: {fileID: 8538186270946020049}
   toggleHoldableByPlayerImage: {fileID: 2452191801484412994}
   toggleGravityImage: {fileID: 3511155696105125079}
+  toggleIsConvexImage: {fileID: 0}
   toggleTargetAreasImage: {fileID: 8353669368053763032}
 --- !u!114 &9134413385491304739
 MonoBehaviour:

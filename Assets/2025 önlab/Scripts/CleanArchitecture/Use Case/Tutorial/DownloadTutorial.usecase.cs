@@ -4,7 +4,7 @@ using System.Threading.Tasks;
 
 public class DownloadTutorialUsecase
 {
-    public event Action<TutorialDownloadedEventArgs> OnTutorialDownloaded;
+    public event Action<EventArgs> OnTutorialDownloaded;
     private readonly ITutorialService _tutorialService;
 
     public DownloadTutorialUsecase(ITutorialService tutorialService)
@@ -14,16 +14,16 @@ public class DownloadTutorialUsecase
 
     public async Task DownloadTutorial(string tutorialId)
     {
-        var tutorialData = await _tutorialService.DownloadTutorialZip(tutorialId);
-        OnTutorialDownloaded?.Invoke(new TutorialDownloadedEventArgs(tutorialData, tutorialId));
+        await _tutorialService.DownloadTutorialZip(tutorialId);
+        OnTutorialDownloaded?.Invoke(new EventArgs());
     }
     
-    public void OnChange(Action<TutorialDownloadedEventArgs> listener)
+    public void OnChange(Action<EventArgs> listener)
     {
         OnTutorialDownloaded += listener;
     }
 
-    public void RemoveListener(Action<TutorialDownloadedEventArgs> listener)
+    public void RemoveListener(Action<EventArgs> listener)
     {
         OnTutorialDownloaded -= listener;
     }

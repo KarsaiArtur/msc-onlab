@@ -19,6 +19,7 @@ public class TutorialPresenter : MonoBehaviour
     private DeleteTutorialLocallyUsecase _deleteTutorialLocallyUsecase;
     private TutorialModeUsecase _tutorialModeUsecase;
     private LoadedClientsUsecase _loadedClientsUsecase;
+    private UploadTutorialUsecase _uploadTutorialUsecase;
 
     public void SetUsecases
     (
@@ -30,7 +31,8 @@ public class TutorialPresenter : MonoBehaviour
         DeleteTutorialLocallyUsecase deleteTutorialLocallyUsecase,
         TutorialModeUsecase tutorialModeUsecase,
         DownloadTutorialUsecase downloadTutorialUsecase,
-        LoadedClientsUsecase loadedClientsUsecase
+        LoadedClientsUsecase loadedClientsUsecase,
+        UploadTutorialUsecase uploadTutorialUsecase
     )
     {
         _saveTutorialTaskUsecase = saveUsecase;
@@ -42,6 +44,7 @@ public class TutorialPresenter : MonoBehaviour
         _downloadTutorialUsecase = downloadTutorialUsecase;
         _tutorialModeUsecase = tutorialModeUsecase;
         _loadedClientsUsecase = loadedClientsUsecase;
+        _uploadTutorialUsecase = uploadTutorialUsecase;
     }
 
     public void SaveTutorialRequested()
@@ -119,6 +122,11 @@ public class TutorialPresenter : MonoBehaviour
         _loadedClientsUsecase.ClearLoadedClientCount();
     }
 
+    public void UploadTutorial()
+    {
+        _uploadTutorialUsecase.UploadTutorial();
+    }
+
     //Add Listeners
 
     public void AddListenerOnTutorialLoaded(Action<TutorialLoadedEventArgs> listener)
@@ -126,7 +134,7 @@ public class TutorialPresenter : MonoBehaviour
         _loadTutorialTaskUsecase.OnChange(listener);
     }
 
-    public void AddListenerOnTutorialDownloaded(Action<TutorialDownloadedEventArgs> listener)
+    public void AddListenerOnTutorialDownloaded(Action<EventArgs> listener)
     {
         _downloadTutorialUsecase.OnChange(listener);
     }
@@ -158,7 +166,7 @@ public class TutorialPresenter : MonoBehaviour
         _loadTutorialTaskUsecase.RemoveListener(listener);
     }
 
-    public void RemoveListenerOnTutorialDownloaded(Action<TutorialDownloadedEventArgs> listener)
+    public void RemoveListenerOnTutorialDownloaded(Action<EventArgs> listener)
     {
         _downloadTutorialUsecase.RemoveListener(listener);
     }

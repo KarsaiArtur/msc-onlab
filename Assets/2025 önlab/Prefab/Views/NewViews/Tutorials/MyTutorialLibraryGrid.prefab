@@ -12,11 +12,11 @@ GameObject:
   - component: {fileID: 4576687561628740942}
   - component: {fileID: 7317027561767634982}
   - component: {fileID: 7571522120388581532}
+  - component: {fileID: 3396116184140568448}
   - component: {fileID: 3729067036257862633}
   - component: {fileID: 5872622620251763134}
-  - component: {fileID: 3792916915723057267}
   m_Layer: 5
-  m_Name: UploadedTutorialGrid
+  m_Name: MyTutorialLibraryGrid
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -109,6 +109,23 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
+--- !u!114 &3396116184140568448
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 16871636474443797}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 870c1758f17536f45a24d9bfabba1c11, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::IHBrowsedTutorialGrid
+  title: {fileID: 3391706175415018960}
+  description: {fileID: 6950182593899009966}
+  image: {fileID: 3221833065164931321}
+  openTutorialDetailsButton: {fileID: 3729067036257862633}
+  localOnlyTutorialIcon: {fileID: 6531803302680529452}
 --- !u!114 &3729067036257862633
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -170,22 +187,6 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
---- !u!114 &3792916915723057267
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 16871636474443797}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: be307f00374f13a48aa491448d66cba9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::IHUploadedTutorialGrid
-  title: {fileID: 3391706175415018960}
-  description: {fileID: 6950182593899009966}
-  image: {fileID: 8922803364763646220}
-  downloadTutorialButton: {fileID: 5872622620251763134}
 --- !u!1 &204040065278757413
 GameObject:
   m_ObjectHideFlags: 0

@@ -23,6 +23,7 @@ public class IHTutorialDetailView : InfoHubView
     [SerializeField] GameObject setSpawnPanel;
     [SerializeField] Button saveAndExitButton;
     [SerializeField] Button exitButton;
+    [SerializeField] Button uploadButton;
     private IHTutorial selectedTutorial;
     private DateTime? serverLastModifiedAt;
 
@@ -61,6 +62,7 @@ public class IHTutorialDetailView : InfoHubView
         setSpawnButton.onClick.AddListener(SetSpawnPoint);
 
         removeButton.AddListener(Remove);
+        uploadButton.onClick.AddListener(UploadTutorial);
     }
 
     public override void BuildView(List<IHViewElement> elements)
@@ -183,11 +185,7 @@ public class IHTutorialDetailView : InfoHubView
 
     private void UploadTutorial()
     {
-        /*var savedTutorial = HttpService.Instance.UploadTutorial(selectedTutorial);
-        var updatedTutorial = new IHTutorialList();
-        updatedTutorial.downloadedTutorial = savedTutorial;
-        updatedTutorial.lastModifiedAt = savedTutorial.lastModifiedAt;
-        ReBuildView(new List<IHViewElement>(){ updatedTutorial });*/
+        tutorialPresenter.UploadTutorial();
     }
 
     private void UpdateTutorial()

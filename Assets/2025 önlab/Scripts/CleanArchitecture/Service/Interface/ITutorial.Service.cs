@@ -9,11 +9,12 @@ public interface ITutorialService
     void SetMode(TutorialMode mode);
     TutorialMode GetMode();
     TutorialDto GetTutorial();
-    Task<byte[]> DownloadTutorialZip(string tutorialId);
+    Task DownloadTutorialZip(string tutorialId);
     string SaveTutorialZipLocally(byte[] zipBytes, string tutorialId);
     void DeleteTutorialLocally(string tutorialId);
 
     void IncrementLoadedClientCount();
     int GetLoadedClientCount();
     void ClearLoadedClientCount();
+    Task UploadTutorial();
 }

@@ -145,14 +145,67 @@ public class TutorialService : ITutorialService
         HttpService.SaveZipLocally(tutorialZip, tutorial.id);
     }*/
 
+    //TODO: implement the upload tutorial method, which will send the tutorial zip to the server
+    public async Task UploadTutorial()
+    {
+        if (tutorial == null)
+        {
+            Debug.LogError("UploadTutorial: tutorial is null");
+            return;
+        }
+
+        var localTutorial = _localStorageService.LoadLocalTutorialZip(tutorial.id);
+
+        if (localTutorial == null)
+        {
+            Debug.LogError(
+                $"UploadTutorial: local tutorial not found: {tutorial.id}"
+            );
+            return;
+        }
+
+        var updatedTutorialObjectsDto = new UpdatedTutorialObjectsDto
+        {
+            updatedTutorialObjects = localTutorial.tutorialObjects,
+            removedTutorialObjects = new List<string>()
+        };
+
+        var updatedTargetAreasDto = new UpdatedTargetAreasDto
+        {
+            updatedTargetAreas = localTutorial.targetAreas,
+            removedTargetAreas = new List<string>()
+        };
+
+        var updatedTutorialTasksDto = new UpdatedTutorialTasksDto
+        {
+            updatedTutorialTasks = localTutorial.tutorialTasks,
+            removedTutorialTasks = new List<string>()
+        };
+
+        var tutorialZip = BuildZip(new BuildZipRequest
+        {
+            tutorial = tutorial.ToData(),
+            tutorialObjects = updatedTutorialObjectsDto,
+            targetAreas = updatedTargetAreasDto,
+            tutorialTasks = updatedTutorialTasksDto
+        });
+        Debug.Log("Upload tutorial button clicked1");
+
+        await _httpClientService.UploadTutorialZip(tutorialZip);
+        Debug.Log("Upload tutorial button clicked2");
+
+        Debug.Log($"Tutorial uploaded successfully: {tutorial.id}");
+    }
+
     public TutorialDto GetTutorial()
     {
         return tutorial;
     }
 
-    public async Task<byte[]> DownloadTutorialZip(string tutorialId)
+    public async Task DownloadTutorialZip(string tutorialId)
     {
-        return await _httpClientService.DownloadTutorialZip(tutorialId);
+        var tutorialData = await _httpClientService.DownloadTutorialZip(tutorialId);
+        _localStorageService.SaveZipLocally(tutorialData, tutorialId);
     }
 
     public string SaveTutorialZipLocally(byte[] zipBytes, string tutorialId)

@@ -117,7 +117,7 @@ public class HttpClientService : IHttpClientService
 
     public Task UploadTutorialZip(byte[] zipBytes)
         => _apiService.PostMultipart<object>(
-            "/model/update",
+            "/tutorial/update",
             new List<IMultipartFormSection>
             {
                 new MultipartFormFileSection(

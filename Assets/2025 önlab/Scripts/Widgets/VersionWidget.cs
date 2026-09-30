@@ -36,7 +36,8 @@ public class VersionWidget : MonoBehaviour
             return;
         }
         
-        gameObject.SetActive(true);
+        gameObject.SetActive(false);
+        //gameObject.SetActive(true);
 
         if (serverLastModifiedAt == null || serverLastModifiedAt < localLastModifiedAt)
         {

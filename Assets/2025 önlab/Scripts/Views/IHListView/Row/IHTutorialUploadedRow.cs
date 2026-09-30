@@ -58,21 +58,4 @@ public class IHTutorialUploadedRow : IHListViewRow
     {
         await Presenter.DownloadTutorial(id);
     }
-
-    private void OnTutorialDownloaded(TutorialDownloadedEventArgs args)
-    {
-        Presenter.SaveTutorialZipLocally(args.tutorialData, args.tutorialId);
-    }
-
-    public override void InitListeners()
-    {
-        base.InitListeners();
-        Presenter.AddListenerOnTutorialDownloaded(OnTutorialDownloaded);
-    }
-
-    public override void DisposeListeners()
-    {
-        base.DisposeListeners();
-        Presenter.RemoveListenerOnTutorialDownloaded(OnTutorialDownloaded);
-    }
 }

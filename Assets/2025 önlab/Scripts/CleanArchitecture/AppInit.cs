@@ -137,6 +137,7 @@ public class AppInit : MonoBehaviour
         var newDeleteTutorialLocallyUsecase = new DeleteTutorialLocallyUsecase(newTutorialService);
         var newSetTutorialModeUsecase = new TutorialModeUsecase(newTutorialService);
         var newLoadedClientsUsecase = new LoadedClientsUsecase(newTutorialService);
+        var newUploadTutorialUsecase = new UploadTutorialUsecase(newTutorialService);
 
         //Presenters
         GameObject tutorialObjectPresenterObj = new GameObject("TutorialObjectPresenter");
@@ -205,7 +206,8 @@ public class AppInit : MonoBehaviour
             newDeleteTutorialLocallyUsecase,
             newSetTutorialModeUsecase,
             newDownloadTutorialUsecase,
-            newLoadedClientsUsecase
+            newLoadedClientsUsecase,
+            newUploadTutorialUsecase
         );
         GameObject partyPresenterObj = new GameObject("PartyPresenter");
         PartyPresenter = partyPresenterObj.AddComponent<PartyPresenter>();

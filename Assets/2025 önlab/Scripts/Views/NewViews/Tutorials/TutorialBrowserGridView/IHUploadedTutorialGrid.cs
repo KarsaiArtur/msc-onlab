@@ -5,7 +5,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class IHUploadedTutorialGrid : IHListViewRow
+public class IHBrowsedTutorialGrid : IHListViewRow
 {
     [SerializeField] TextMeshProUGUI title;
     [SerializeField] TextMeshProUGUI description;

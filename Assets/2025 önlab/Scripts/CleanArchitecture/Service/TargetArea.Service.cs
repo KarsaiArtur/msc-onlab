@@ -112,7 +112,7 @@ public class TargetAreaService : ITargetAreaService
             HashSet<string> allObjectsInsideInit = new HashSet<string>();
             foreach (var item in targetAreas)
             {
-                allObjectsInsideInit.UnionWith(item.startingObjectsInside);
+                allObjectsInsideInit.UnionWith(item.objectsInside);
             }
             return new ObjectsInsideChangedEventArgs(null, null, allObjectsInsideInit, true);
         }

@@ -72,7 +72,10 @@ public class ObjectGrabInteractable : UnityEngine.XR.Interaction.Toolkit.Interac
             }
         }
 
-        transform.rotation = Quaternion.Euler(transform.rotation.eulerAngles.x, yRotation, transform.rotation.eulerAngles.z);
+        if (TutorialEditorManager.Instance.IsInTutorialEditor)
+        {
+            transform.rotation = Quaternion.Euler(transform.rotation.eulerAngles.x, yRotation, transform.rotation.eulerAngles.z);
+        }
     }
 
     private bool IsRotating(Vector2 thumbstickValue)
@@ -140,7 +143,14 @@ public class ObjectGrabInteractable : UnityEngine.XR.Interaction.Toolkit.Interac
             if (!isLocked)
             {
                 _rigidbody.isKinematic = false;
-                _rigidbody.constraints = RigidbodyConstraints.FreezeRotation;
+                if (TutorialEditorManager.Instance.IsInTutorialEditor)
+                {
+                    _rigidbody.constraints = RigidbodyConstraints.FreezeRotation;
+                }
+                else
+                {
+                    _rigidbody.constraints = RigidbodyConstraints.None;
+                }
             }
             yRotation = transform.rotation.eulerAngles.y;
 

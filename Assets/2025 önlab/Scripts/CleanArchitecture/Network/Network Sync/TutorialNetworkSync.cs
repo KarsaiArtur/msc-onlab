@@ -1,4 +1,5 @@
 using Mirror;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -150,6 +151,23 @@ public class TutorialNetworkSync : NetworkBehaviour
     public void RpcSetActiveTargetAreas(string taskId, DetectMode detectMode)
     {
         targetAreaPresenter.SetActiveTargetAreas(taskId, detectMode);
+    }
+
+    [ClientRpc]
+    public void RpcResetPosition()
+    {
+        StartCoroutine(InitHubPosition());
+    }
+
+    private IEnumerator InitHubPosition()
+    {
+        yield return null;
+        var xRRig = GameObject.FindGameObjectWithTag("XRRig");
+        Debug.Log($"InitHubPosition xRRig={xRRig.transform.position}");
+        var mainCameraPos = xRRig.GetComponentInChildren<Camera>().transform.position;
+        Debug.Log($"InitHubPosition mainCameraPos={mainCameraPos}");
+        var newPos = Vector3.zero - mainCameraPos + Vector3.zero;
+        xRRig.transform.position = new Vector3(newPos.x, 0, newPos.z);
     }
 
     //Event handlers

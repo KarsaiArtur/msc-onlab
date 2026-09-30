@@ -1,6 +1,7 @@
+using Mirror;
+using System.Collections;
 using System.Collections.Generic;
 using System.Threading.Tasks;
-using Mirror;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -105,6 +106,17 @@ public class MyNetworkManager : NetworkManager
         {
             ni.gameObject.SetActive(true);
         }
+
+        StartCoroutine(InitHubPosition());
+    }
+
+    private IEnumerator InitHubPosition()
+    {
+        yield return null;
+        var xRRig = GameObject.FindGameObjectWithTag("LobbyRig");
+        var mainCameraPos = xRRig.GetComponentInChildren<Camera>().transform.position;
+        var newPos = Vector3.zero - mainCameraPos + Vector3.zero;
+        xRRig.transform.position = new Vector3(newPos.x, 0, newPos.z);
     }
 
     public override void OnServerSceneChanged(string sceneName)
@@ -135,6 +147,8 @@ public class MyNetworkManager : NetworkManager
         if (loadedClients == partyMembers.Count)
         {
             await WaitForMirrorReady();
+
+            TutorialNetworkSync.RpcResetPosition();
 
             var selectedTutorial = TutorialEditorManager.Instance.Presenter.GetTutorial();
             TutorialNetworkSync.Instance.ChangeTutorialMode(mode);

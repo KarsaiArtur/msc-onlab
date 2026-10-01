@@ -95,7 +95,8 @@ public class ObjectGrabInteractable : UnityEngine.XR.Interaction.Toolkit.Interac
             _rigidbody.linearVelocity = Vector3.zero;
             _rigidbody.angularVelocity = Vector3.zero;
             _rigidbody.constraints = RigidbodyConstraints.FreezeAll;
-            transform.rotation = Quaternion.Euler(transform.rotation.eulerAngles.x, yRotation, transform.rotation.eulerAngles.z);
+            if (!TutorialPlayModeManager.Instance.IsInTutorialPlayMode)
+                transform.rotation = Quaternion.Euler(transform.rotation.eulerAngles.x, yRotation, transform.rotation.eulerAngles.z);
         }
         else if (useGravity && !isLocked && TutorialPlayModeManager.Instance.IsInTutorialPlayMode)
         {

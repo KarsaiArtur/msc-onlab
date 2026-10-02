@@ -201,9 +201,9 @@ public class TutorialObjectService : ITutorialObjectService
         return tutorialObject != null ? tutorialObject.showTargetAreas : false;
     }
 
-    public TutorialObjectNameChangedEventArgs SetTutorialObjectName(string name)
+    public TutorialObjectNameChangedEventArgs SetTutorialObjectName(string objectId, string name)
     {
-        var tutorialObject = _repository.GetItemsByFilter(item => item.isSelected).FirstOrDefault();
+        var tutorialObject = _repository.GetItemById(objectId);
         tutorialObject.name = name;
         tutorialObject.isEdited = true;
         var _newName = tutorialObject.name;
@@ -211,9 +211,9 @@ public class TutorialObjectService : ITutorialObjectService
         return new TutorialObjectNameChangedEventArgs(tutorialObject.id, _newName);
     }
 
-    public TutorialObjectTagChangedEventArgs SetTutorialObjectTag(string tag)
+    public TutorialObjectTagChangedEventArgs SetTutorialObjectTag(string objectId, string tag)
     {
-        var tutorialObject = _repository.GetItemsByFilter(item => item.isSelected).FirstOrDefault();
+        var tutorialObject = _repository.GetItemById(objectId);
         tutorialObject.tagName = tag;
         tutorialObject.isEdited = true;
         var _newTag = tutorialObject.tagName;

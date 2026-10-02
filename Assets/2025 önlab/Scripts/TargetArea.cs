@@ -106,6 +106,7 @@ public class TargetArea : InteractiveObject
     {
         base.Select();
         Presenter.SelectTargetArea(id);
+        EnableButtons(Presenter.GetTargetAreaById(id));
     }
 
     public override void Deselect()
@@ -161,7 +162,18 @@ public class TargetArea : InteractiveObject
 
     public void ToggleLocked()
     {
+        SelectTransformGizmo.Instance.DisableRuntimeTransformGameObj();
         TargetAreaNetworkSync.CmdToggleTargetAreaLocked(id);
+    }
+
+    public override void OnLockedChanged(LockedChangedEventArgs args)
+    {
+        if (args.objectId == id)
+        {
+            EnableButtons(Presenter.GetTargetAreaById(id));
+
+            base.OnLockedChanged(args);
+        }
     }
 
     public void ToggleVisible()
@@ -195,6 +207,12 @@ public class TargetArea : InteractiveObject
 
         SetMaterialAlpha(active ? 0.5f : 0f);
         _collider.isTrigger = !active;
+    }
+
+    void EnableButtons(TargetAreaDto targetAreaDto)
+    {
+        Debug.Log(targetAreaDto);
+        toggleTransformGizmoButton.interactable = !targetAreaDto.isLocked;
     }
 
     public void OnActiveTargetAreasChanged(ActiveTargetAreasChangedEventArgs args)
@@ -449,6 +467,8 @@ public class TargetArea : InteractiveObject
         grabInteractable.yRotation = targetAreaData.rotation.y;
         SetComponentValues();
 
+        EnableButtons(targetAreaData);
+
         var isTargetAreaVisible = tutorialObjectPresenter.GetShowTargetAreas();
         ShowCollider(isTargetAreaVisible);
 
@@ -527,6 +547,8 @@ public class TargetArea : InteractiveObject
     {
         if (targetAreaDto != null)
         {
+            EnableButtons(targetAreaDto);
+
             toggleLockImage.color = targetAreaDto.isLocked == true ? Color.green : Color.red;
             toggleVisibleImage.color = targetAreaDto.isVisible == true ? Color.green : Color.red;
         }

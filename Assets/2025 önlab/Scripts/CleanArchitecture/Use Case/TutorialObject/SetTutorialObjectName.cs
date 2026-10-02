@@ -9,9 +9,9 @@ public class SetTutorialObjectNameUsecase
         _service = service;
     }
 
-    public void SetTutorialObjectName(string name)
+    public void SetTutorialObjectName(string objectId, string name)
     {
-        var newValue = _service.SetTutorialObjectName(name);
+        var newValue = _service.SetTutorialObjectName(objectId, name);
         OnTutorialObjectNameChanged?.Invoke(newValue);
     }
     

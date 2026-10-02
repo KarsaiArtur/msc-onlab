@@ -23,7 +23,7 @@ public abstract class InteractiveObject : NetworkBehaviour
         }
     }
 
-    public void OnLockedChanged(LockedChangedEventArgs args)
+    public virtual void OnLockedChanged(LockedChangedEventArgs args)
     {
         if (args.objectId == id)
         {
@@ -39,6 +39,7 @@ public abstract class InteractiveObject : NetworkBehaviour
     [SerializeField] Image toggleProportionalScaleImage;
     public float uiYPosition = 0.35f;
     public ObjectGrabInteractable grabInteractable;
+    [SerializeField] protected Button toggleTransformGizmoButton;
     [SerializeField] protected Image toggleLockImage;
     [SerializeField] public GameObject childGameObject;
     Vector3 startScale;

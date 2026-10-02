@@ -2096,12 +2096,14 @@ MonoBehaviour:
         m_Flags: 0
       m_Flags: 0
     m_Reference: {fileID: 0}
+  _meshCollider: {fileID: 0}
   rotationSpeed: 1
   tutorialObject: {fileID: 4385401737501480899}
   isLocked: 0
   useGravity: 0
   phaseThrough: 1
   holdableByPlayer: 0
+  isConvex: 0
 --- !u!114 &4385401737501480899
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2123,11 +2125,14 @@ MonoBehaviour:
   toggleProportionalScaleImage: {fileID: 2254328898712285954}
   uiYPosition: 0.35
   grabInteractable: {fileID: 0}
+  toggleTransformGizmoButton: {fileID: 5614027096050163856}
   toggleLockImage: {fileID: 6129672864989991446}
   childGameObject: {fileID: 4845419839928131366}
   toggleVisibleImage: {fileID: 5809876289782099212}
   checkInterval: 0.5
-  vertexSampleRatio: 0.8
+  minVertexSamples: 30
+  maxVertexSamples: 600
+  insideThreshold: 0.85
 --- !u!114 &5949798844200890914
 MonoBehaviour:
   m_ObjectHideFlags: 0

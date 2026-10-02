@@ -190,7 +190,18 @@ public class TutorialObject : InteractiveObject
 
     public void ToggleLocked()
     {
+        SelectTransformGizmo.Instance.DisableRuntimeTransformGameObj();
         TutorialObjectNetworkSync.CmdToggleTutorialObjectLocked(id);
+    }
+
+    public override void OnLockedChanged(LockedChangedEventArgs args)
+    {
+        if (args.objectId == id)
+        {
+            EnableButtons(TutorialObjectPresenter.GetTutorialObjectById(id));
+
+            base.OnLockedChanged(args);
+        }
     }
 
     public override void DeleteObject()
@@ -337,6 +348,8 @@ public class TutorialObject : InteractiveObject
         createTargetAreaButton.interactable = !string.IsNullOrEmpty(tutorialObjectData.taskId);
         createCustomTargetAreaButton.interactable = !string.IsNullOrEmpty(tutorialObjectData.taskId);
         toggleTargetAreasButton.interactable = !string.IsNullOrEmpty(tutorialObjectData.taskId);
+        toggleTransformGizmoButton.interactable = !tutorialObjectData.isLocked;
+
         if (toggleUseGravityButton != null)
         {
             toggleUseGravityButton.interactable = tutorialObjectData.isConvex;

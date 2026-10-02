@@ -4393,6 +4393,7 @@ MonoBehaviour:
   toggleProportionalScaleImage: {fileID: 3116449954440913454}
   uiYPosition: 0.35
   grabInteractable: {fileID: 0}
+  toggleTransformGizmoButton: {fileID: 1033277589342086791}
   toggleLockImage: {fileID: 7759889294348891230}
   childGameObject: {fileID: 0}
   createTaskButton: {fileID: 1060360706104293534}

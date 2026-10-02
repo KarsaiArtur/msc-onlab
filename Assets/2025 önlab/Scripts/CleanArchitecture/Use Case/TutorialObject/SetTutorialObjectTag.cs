@@ -9,9 +9,9 @@ public class SetTutorialObjectTagUsecase
         _service = service;
     }
 
-    public void SetTutorialObjectTag(string tag)
+    public void SetTutorialObjectTag(string objectId, string tag)
     {
-        var newValue = _service.SetTutorialObjectTag(tag);
+        var newValue = _service.SetTutorialObjectTag(objectId, tag);
         OnTutorialObjectTagChanged?.Invoke(newValue);
     }
     

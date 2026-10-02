@@ -69,6 +69,14 @@ public class ObjectGrabInteractable : UnityEngine.XR.Interaction.Toolkit.Interac
             if (IsRotating(thumbstickValue))
             {
                 yRotation = transform.rotation.eulerAngles.y - rotationSpeed * thumbstickValue.x;
+                if (_rigidbody.interpolation != RigidbodyInterpolation.None)
+                {
+                    _rigidbody.interpolation = RigidbodyInterpolation.None;
+                }
+            }
+            else if (_rigidbody.interpolation != RigidbodyInterpolation.Interpolate && !phaseThrough)
+            {
+                _rigidbody.interpolation = RigidbodyInterpolation.Interpolate;
             }
         }
 

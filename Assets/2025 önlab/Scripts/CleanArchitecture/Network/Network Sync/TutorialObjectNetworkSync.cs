@@ -30,6 +30,8 @@ public class TutorialObjectNetworkSync : NetworkBehaviour
         tutorialObjectPresenter.AddListenerOnHoldableChanged(OnHoldableChanged);
         tutorialObjectPresenter.AddListenerOnIsConvexChanged(OnIsConvexChanged);
         tutorialObjectPresenter.AddListenerOnDeleted(OnTutorialObjectDeleted);
+        tutorialObjectPresenter.AddListenerOnTutorialObjectNameChanged(OnTutorialObjectNameChanged);
+        tutorialObjectPresenter.AddListenerOnTutorialObjectTagChanged(OnTutorialObjectTagChanged);
     }
 
     //Commands
@@ -64,8 +66,8 @@ public class TutorialObjectNetworkSync : NetworkBehaviour
             isLocked,
             useGravity,
             holdableByPlayer,
-            isConvex,
             phaseThrough,
+            isConvex,
             isCustomObjectPrefab,
             prefabId,
             true,
@@ -121,6 +123,18 @@ public class TutorialObjectNetworkSync : NetworkBehaviour
     public void CmdCreateTask(string newtaskId, string id, string tutorialId)
     {
         RpcCreateTask(newtaskId, id, tutorialId);
+    }
+
+    [Command(requiresAuthority = false)]
+    public void CmdSetTutorialObjectName(string objectId, string value)
+    {
+        tutorialObjectPresenter.SetTutorialObjectName(objectId, value);
+    }
+
+    [Command(requiresAuthority = false)]
+    public void CmdSetTutorialObjectTag(string objectId, string value)
+    {
+        tutorialObjectPresenter.SetTutorialObjectTag(objectId, value);
     }
 
     //ClientRpcs
@@ -225,6 +239,32 @@ public class TutorialObjectNetworkSync : NetworkBehaviour
         AppInit.Instance.TutorialTaskPresenter.CreateTutorialTask(newtaskId, id, tutorialId);
     }
 
+    [ClientRpc]
+    public void RpcSetTutorialObjectName(string objectId, string value)
+    {
+        if (isServer)
+            return;
+
+        suppressNetworkEvents = true;
+
+        tutorialObjectPresenter.SetTutorialObjectName(objectId, value);
+
+        suppressNetworkEvents = false;
+    }
+
+    [ClientRpc]
+    public void RpcSetTutorialObjectTag(string objectId, string value)
+    {
+        if (isServer)
+            return;
+
+        suppressNetworkEvents = true;
+
+        tutorialObjectPresenter.SetTutorialObjectTag(objectId, value);
+
+        suppressNetworkEvents = false;
+    }
+
     //Event handlers
     void OnTutorialObjectLockedChanged(LockedChangedEventArgs args)
     {
@@ -274,6 +314,22 @@ public class TutorialObjectNetworkSync : NetworkBehaviour
         RpcTutorialObjectDeleted(args.objectId);
     }
 
+    void OnTutorialObjectNameChanged(TutorialObjectNameChangedEventArgs args)
+    {
+        if (suppressNetworkEvents)
+            return;
+
+        RpcSetTutorialObjectName(args.objectId, args.newName);
+    }
+
+    void OnTutorialObjectTagChanged(TutorialObjectTagChangedEventArgs args)
+    {
+        if (suppressNetworkEvents)
+            return;
+
+        RpcSetTutorialObjectTag(args.objectId, args.newTag);
+    }
+
     public override void OnStopClient()
     {
         base.OnStopClient();
@@ -306,5 +362,7 @@ public class TutorialObjectNetworkSync : NetworkBehaviour
         tutorialObjectPresenter.RemoveListenerOnHoldableChanged(OnHoldableChanged);
         tutorialObjectPresenter.RemoveListenerOnIsConvexChanged(OnIsConvexChanged);
         tutorialObjectPresenter.RemoveListenerOnDeleted(OnTutorialObjectDeleted);
+        tutorialObjectPresenter.RemoveListenerOnTutorialObjectNameChanged(OnTutorialObjectNameChanged);
+        tutorialObjectPresenter.RemoveListenerOnTutorialObjectTagChanged(OnTutorialObjectTagChanged);
     }
 }

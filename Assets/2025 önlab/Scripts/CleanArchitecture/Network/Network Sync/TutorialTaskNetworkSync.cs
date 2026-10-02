@@ -108,7 +108,6 @@ public class TutorialTaskNetworkSync : NetworkBehaviour
         suppressNetworkEvents = false;
     }
     
-    
     [ClientRpc]
     public void RpcSetDetectMode(string taskId, DetectMode detectMode)
     {
@@ -121,7 +120,6 @@ public class TutorialTaskNetworkSync : NetworkBehaviour
 
         suppressNetworkEvents = false;
     }
-    
     
     [ClientRpc]
     public void RpcSetObjectDetectMode(string taskId, ObjectDetectMode objectDetectMode)
@@ -136,7 +134,6 @@ public class TutorialTaskNetworkSync : NetworkBehaviour
         suppressNetworkEvents = false;
     }
     
-    
     [ClientRpc]
     public void RpcSetCollisionDetectMode(string taskId, CollisionDetectMode collisionDetectMode)
     {
@@ -149,7 +146,6 @@ public class TutorialTaskNetworkSync : NetworkBehaviour
 
         suppressNetworkEvents = false;
     }
-    
     
     [ClientRpc]
     public void RpcSetTutorialTaskName(string taskId, string value)
@@ -164,7 +160,6 @@ public class TutorialTaskNetworkSync : NetworkBehaviour
         suppressNetworkEvents = false;
     }
     
-    
     [ClientRpc]
     public void RpcSetTutorialTaskTag(string taskId, string value)
     {
@@ -177,7 +172,6 @@ public class TutorialTaskNetworkSync : NetworkBehaviour
 
         suppressNetworkEvents = false;
     }
-    
     
     [ClientRpc]
     public void RpcSetTutorialTaskDescription(string taskId, string value)

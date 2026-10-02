@@ -25,8 +25,8 @@ public interface ITutorialObjectService
     TutorialObjectDto GetTutorialObjectById(string id);
     TargetAreaColliderChangedEventArgs ToggleTargetAreas();
     TargetAreaColliderChangedEventArgs SetTargetAreas(string objectId, bool showTargetAreas);
-    TutorialObjectNameChangedEventArgs SetTutorialObjectName(string name);
-    TutorialObjectTagChangedEventArgs SetTutorialObjectTag(string tag);
+    TutorialObjectNameChangedEventArgs SetTutorialObjectName(string objectId, string name);
+    TutorialObjectTagChangedEventArgs SetTutorialObjectTag(string objectId, string tag);
     void SetTaskId(string taskId, string objectId);
     GetSelectedTutorialObjectDto GetSelectedTutorialObject();
     TransformChangedEventArgs SetTutorialObjectTransform(string objectId, Vector3 position, Vector3 rotation, Vector3 scale, Vector3 childScale);

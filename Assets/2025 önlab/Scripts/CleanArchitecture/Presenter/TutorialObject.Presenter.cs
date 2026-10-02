@@ -156,14 +156,14 @@ public class TutorialObjectPresenter : MonoBehaviour
         _toggleTargetAreaUsecase.SetTargetAreas(objectId, showTargetAreas);
     }
 
-    public void SetTutorialObjectName(string name)
+    public void SetTutorialObjectName(string objectId, string name)
     {
-        _setTutorialObjectNameUsecase.SetTutorialObjectName(name);
+        _setTutorialObjectNameUsecase.SetTutorialObjectName(objectId, name);
     }
 
-    public void SetTutorialObjectTag(string tag)
+    public void SetTutorialObjectTag(string objectId, string tag)
     {
-        _setTutorialObjectTagUsecase.SetTutorialObjectTag(tag);
+        _setTutorialObjectTagUsecase.SetTutorialObjectTag(objectId, tag);
     }
 
     public void SetTaskId(string taskId, string objectId)

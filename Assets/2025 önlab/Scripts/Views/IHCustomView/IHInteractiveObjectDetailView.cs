@@ -16,51 +16,14 @@ public class IHInteractiveObjectDetailView : InfoHubView
             return AppInit.Instance.TutorialObjectPresenter;
         }
     }
-
-    public void ToggleHoldableByPlayer()
+    public TutorialObjectNetworkSync TutorialObjectNetworkSync
     {
-        Presenter.ToggleHoldableByPlayer(tutorialObjectId);
+        get
+        {
+            return TutorialObjectNetworkSync.Instance;
+        }
     }
 
-    private void OnHoldableChanged(HoldableChangedEventArgs args)
-    {
-        ChangeHoldableSwitch(args.holdableByPlayer);
-    }
-
-    public void ToggleIsConvex()
-    {
-        Presenter.ToggleIsConvex(tutorialObjectId);
-    }
-
-    private void OnIsConvexChanged(IsConvexChangedEventArgs args)
-    {
-        ChangeIsConvexSwitch(args.isConvex);
-    }
-
-    public void ToggleGravity()
-    {
-        Presenter.ToggleGravity(tutorialObjectId);
-    }
-
-    public void OnGravityChanged(GravityChangedEventArgs args)
-    {
-        ChangeGravitySwitch(args.useGravity);
-    }
-
-    public void OnTutorialObjectRemoved(TutorialObjectDeletedEventArgs args)
-    {
-        removeButton.ChangeView();
-    }
-
-    public void OnTutorialObjectNameChanged(TutorialObjectNameChangedEventArgs args)
-    {
-        taskNameField.text = args.newName;
-    }
-
-    public void OnTutorialObjectTagChanged(TutorialObjectTagChangedEventArgs args)
-    {
-        taskTagField.text = args.newTag;
-    }
     [SerializeField] TMP_InputField taskNameField;
     [SerializeField] TMP_InputField taskTagField;
     [SerializeField] SwitchViewButton removeButton;
@@ -80,19 +43,37 @@ public class IHInteractiveObjectDetailView : InfoHubView
 
     void Awake()
     {
-        removeButton.AddListener(Remove);
+        //removeButton.AddListener(Remove);
+        removeButton.AddListener(() =>
+        {
+            TutorialObjectNetworkSync.CmdDeleteTutorialObject(tutorialObjectId);
+        });
         taskNameField.onValueChanged.AddListener((value) =>
         {
-            Presenter.SetTutorialObjectName(value);
+            TutorialObjectNetworkSync.CmdSetTutorialObjectName(tutorialObjectId, value);
+            //Presenter.SetTutorialObjectName(value);
         });
         taskTagField.onValueChanged.AddListener((value) =>
         {
-            Presenter.SetTutorialObjectTag(value);
+            TutorialObjectNetworkSync.CmdSetTutorialObjectTag(tutorialObjectId, value);
+            //Presenter.SetTutorialObjectTag(value);
+        });
+        holdableModeSwitchButton.onClick.AddListener(() =>
+        {
+            TutorialObjectNetworkSync.CmdToggleHoldableByPlayer(tutorialObjectId);
+        });
+        isConvexModeSwitchButton.onClick.AddListener(() =>
+        {
+            TutorialObjectNetworkSync.CmdToggleIsConvex(tutorialObjectId);
+        });
+        gravityModeSwitchButton.onClick.AddListener(() =>
+        {
+            TutorialObjectNetworkSync.CmdToggleGravity(tutorialObjectId);
         });
 
-        holdableModeSwitchButton.onClick.AddListener(ToggleHoldableByPlayer);
-        isConvexModeSwitchButton.onClick.AddListener(ToggleIsConvex);
-        gravityModeSwitchButton.onClick.AddListener(ToggleGravity);
+        //holdableModeSwitchButton.onClick.AddListener(ToggleHoldableByPlayer);
+        //isConvexModeSwitchButton.onClick.AddListener(ToggleIsConvex);
+        //gravityModeSwitchButton.onClick.AddListener(ToggleGravity);
     }
 
     public override void BuildView(List<IHViewElement> elements)
@@ -119,10 +100,61 @@ public class IHInteractiveObjectDetailView : InfoHubView
         ChangeIsConvexSwitch(selectedTutorialObject.isConvex, false);
     }
 
-    void Remove()
+    /*public void ToggleHoldableByPlayer()
+    {
+        Presenter.ToggleHoldableByPlayer(tutorialObjectId);
+    }*/
+
+    private void OnHoldableChanged(HoldableChangedEventArgs args)
+    {
+        if (args.objectId == tutorialObjectId)
+            ChangeHoldableSwitch(args.holdableByPlayer);
+    }
+
+    /*public void ToggleIsConvex()
+    {
+        Presenter.ToggleIsConvex(tutorialObjectId);
+    }*/
+
+    private void OnIsConvexChanged(IsConvexChangedEventArgs args)
+    {
+        if (args.objectId == tutorialObjectId)
+            ChangeIsConvexSwitch(args.isConvex);
+    }
+
+    /*public void ToggleGravity()
+    {
+        Presenter.ToggleGravity(tutorialObjectId);
+    }*/
+
+    public void OnGravityChanged(GravityChangedEventArgs args)
+    {
+        if (args.objectId == tutorialObjectId)
+            ChangeGravitySwitch(args.useGravity);
+    }
+
+    public void OnTutorialObjectRemoved(TutorialObjectDeletedEventArgs args)
+    {
+        if (args.objectId == tutorialObjectId)
+            removeButton.ChangeView();
+    }
+
+    public void OnTutorialObjectNameChanged(TutorialObjectNameChangedEventArgs args)
+    {
+        if (args.objectId == tutorialObjectId)
+            taskNameField.text = args.newName;
+    }
+
+    public void OnTutorialObjectTagChanged(TutorialObjectTagChangedEventArgs args)
+    {
+        if (args.objectId == tutorialObjectId)
+            taskTagField.text = args.newTag;
+    }
+
+    /*void Remove()
     {
         Presenter.RemoveTutorialObject(tutorialObjectId);
-    }
+    }*/
 
     private void OnSelectedChanged(SelectedChangedEventArgs args)
     {

@@ -23,7 +23,6 @@ public class TutorialTaskNetworkSync : NetworkBehaviour
         tutorialTaskPresenter = AppInit.Instance.TutorialTaskPresenter;
 
         tutorialTaskPresenter.AddListenerOnDetectModeChanged(OnDetectModeToggled);
-        tutorialTaskPresenter.AddListenerOnObjectDetectModeChanged(OnObjectDetectModeToggled);
         tutorialTaskPresenter.AddListenerOnCollisionDetectModeChanged(OnCollisionDetectModeToggled);
         tutorialTaskPresenter.AddListenerOnTargetNumberChanged(OnTargetNumberChanged);
         tutorialTaskPresenter.AddListenerOnRemoved(OnTutorialTaskRemoved);
@@ -50,13 +49,7 @@ public class TutorialTaskNetworkSync : NetworkBehaviour
     {
         tutorialTaskPresenter.ToggleDetectMode(taskId);
     }
-    
-    [Command(requiresAuthority = false)]
-    public void CmdToggleObjectDetectMode(string taskId)
-    {
-        tutorialTaskPresenter.ToggleObjectDetectMode(taskId);
-    }
-    
+
     [Command(requiresAuthority = false)]
     public void CmdToggleCollisionDetectMode(string taskId)
     {
@@ -120,20 +113,7 @@ public class TutorialTaskNetworkSync : NetworkBehaviour
 
         suppressNetworkEvents = false;
     }
-    
-    [ClientRpc]
-    public void RpcSetObjectDetectMode(string taskId, ObjectDetectMode objectDetectMode)
-    {
-        if (isServer)
-            return;
 
-        suppressNetworkEvents = true;
-
-        tutorialTaskPresenter.SetObjectDetectMode(taskId, objectDetectMode);
-
-        suppressNetworkEvents = false;
-    }
-    
     [ClientRpc]
     public void RpcSetCollisionDetectMode(string taskId, CollisionDetectMode collisionDetectMode)
     {
@@ -211,14 +191,6 @@ public class TutorialTaskNetworkSync : NetworkBehaviour
         RpcSetDetectMode(args.taskId, args.detectMode);
     }
 
-    void OnObjectDetectModeToggled(ObjectDetectModeChangedEventArgs args)
-    {
-        if (suppressNetworkEvents)
-            return;
-
-        RpcSetObjectDetectMode(args.taskId, args.objectDetectMode);
-    }
-
     void OnCollisionDetectModeToggled(CollisionDetectModeChangedEventArgs args)
     {
         if (suppressNetworkEvents)
@@ -277,7 +249,6 @@ public class TutorialTaskNetworkSync : NetworkBehaviour
             return;
 
         tutorialTaskPresenter.RemoveListenerOnDetectModeChanged(OnDetectModeToggled);
-        tutorialTaskPresenter.RemoveListenerOnObjectDetectModeChanged(OnObjectDetectModeToggled);
         tutorialTaskPresenter.RemoveListenerOnCollisionDetectModeChanged(OnCollisionDetectModeToggled);
         tutorialTaskPresenter.RemoveListenerOnTargetNumberChanged(OnTargetNumberChanged);
         tutorialTaskPresenter.RemoveListenerOnRemoved(OnTutorialTaskRemoved);

@@ -38,7 +38,6 @@ public class TutorialNetworkSync : NetworkBehaviour
         tutorialPresenter.AddListenerOnTutorialModeChanged(OnTutorialModeChanged);
         tutorialTaskPresenter.AddListenerOnTaskCompletionChanged(OnTaskCompletionChanged);
         tutorialTaskPresenter.AddListenerOnActiveTaskChanged(OnActiveTaskChanged);
-        targetAreaPresenter.AddListenerOnStartingObjectsInsideChanged(OnStartingObjectsInsideChanged);
         targetAreaPresenter.AddListenerOnActiveTargetAreasChanged(OnActiveTargetAreasChanged);
         targetAreaPresenter.AddListenerOnObjectsInsideChanged(OnObjectsInsideChanged);
     }
@@ -55,15 +54,9 @@ public class TutorialNetworkSync : NetworkBehaviour
 
     //Commands
     [Command(requiresAuthority = false)]
-    public void CmdSetStartingObjectsInside(int startingObjectsInside, string taskId)
+    public void CmdChangeObjectsInside(string targetAreaId, int number, string objectTag, string objectId, TutorialObjectDto tutorialObjectData)
     {
-        RpcSetStartingObjectsInside(startingObjectsInside, taskId);
-    }
-
-    [Command(requiresAuthority = false)]
-    public void CmdChangeObjectsInside(string objectId, int number, string objectTag, TutorialObjectDto tutorialObjectData)
-    {
-        targetAreaPresenter.ChangeObjectsInside(objectId, number, objectTag, tutorialObjectData);
+        targetAreaPresenter.ChangeObjectsInside(targetAreaId, number, objectTag, objectId, tutorialObjectData);
     }
 
     [Command(requiresAuthority = false)]
@@ -101,12 +94,6 @@ public class TutorialNetworkSync : NetworkBehaviour
         tutorialTaskPresenter.AddTutorialTasks(tutorialTasks);
 
         suppressNetworkEvents = false;
-    }
-
-    [ClientRpc]
-    public void RpcSetStartingObjectsInside(int startingObjectsInside, string taskId)
-    {
-        tutorialTaskPresenter.SetStartingObjectsInside(startingObjectsInside, taskId);
     }
 
     [ClientRpc]
@@ -201,14 +188,6 @@ public class TutorialNetworkSync : NetworkBehaviour
         RpcTutorialModeChanged(args.tutorialMode);
     }
 
-    public void OnStartingObjectsInsideChanged(ObjectsInsideChangedEventArgs args)
-    {
-        if (suppressNetworkEvents || !isServer || args.objectId == null)
-            return;
-
-        CmdSetStartingObjectsInside(args.objectsInside.Count, args.taskId);
-    }
-
     public void OnObjectsInsideChanged(ObjectsInsideChangedEventArgs args)
     {
         if (suppressNetworkEvents || !isServer)
@@ -242,7 +221,7 @@ public class TutorialNetworkSync : NetworkBehaviour
         if (suppressNetworkEvents || !isServer)
             return;
 
-        CmdChangeObjectsInside("init", 0, null, null);
+        CmdChangeObjectsInside("init", 0, null, null, null);
     }
 
     public override void OnStopClient()
@@ -271,5 +250,9 @@ public class TutorialNetworkSync : NetworkBehaviour
 
         tutorialPresenter.RemoveListenerOnTutorialLoaded(OnTutorialLoaded);
         tutorialPresenter.RemoveListenerOnTutorialModeChanged(OnTutorialModeChanged);
+        tutorialTaskPresenter.RemoveListenerOnTaskCompletionChanged(OnTaskCompletionChanged);
+        tutorialTaskPresenter.RemoveListenerOnActiveTaskChanged(OnActiveTaskChanged);
+        targetAreaPresenter.RemoveListenerOnActiveTargetAreasChanged(OnActiveTargetAreasChanged);
+        targetAreaPresenter.RemoveListenerOnObjectsInsideChanged(OnObjectsInsideChanged);
     }
 }

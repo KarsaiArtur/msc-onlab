@@ -29,7 +29,6 @@ public class TargetAreaNetworkSync : NetworkBehaviour
         targetAreaPresenter.AddListenerOnLockedChanged(OnTargetAreaLockedChanged);
         targetAreaPresenter.AddListenerOnVisibleChanged(OnTargetAreaVisibleChanged);
         targetAreaPresenter.AddListenerOnDeleted(OnTargetAreaDeleted);
-        targetAreaPresenter.AddListenerOnStartingObjectsInsideChanged(OnStartingObjectsInsideChanged);
         targetAreaPresenter.AddListenerOnObjectsInsideChanged(OnObjectsInsideChanged);
     }
 
@@ -82,18 +81,6 @@ public class TargetAreaNetworkSync : NetworkBehaviour
     public void CmdDeleteTargetArea(string objectId)
     {
         targetAreaPresenter.RemoveTargetArea(objectId);
-    }
-
-    [Command(requiresAuthority = false)]
-    public void CmdSetStartingObjectsInside(string objectId)
-    {
-        targetAreaPresenter.SetStartingObjectsInside(objectId);
-    }
-
-    [Command(requiresAuthority = false)]
-    public void CmdSetStartingObjectsInsideForAll()
-    {
-        targetAreaPresenter.SetStartingObjectsInsideForAll();
     }
 
     //ClientRpcs
@@ -150,19 +137,6 @@ public class TargetAreaNetworkSync : NetworkBehaviour
     }
 
     [ClientRpc]
-    void RpcStartingObjectsInsideChanged(string objectId, HashSet<string> objectsInside)
-    {
-        if (isServer)
-            return;
-
-        suppressNetworkEvents = true;
-
-        targetAreaPresenter.SetObjectsInside(objectId, objectsInside, true);
-
-        suppressNetworkEvents = false;
-    }
-
-    [ClientRpc]
     void RpcObjectsInsideChanged(string objectId, HashSet<string> objectsInside)
     {
         if (isServer)
@@ -170,7 +144,7 @@ public class TargetAreaNetworkSync : NetworkBehaviour
 
         suppressNetworkEvents = true;
 
-        targetAreaPresenter.SetObjectsInside(objectId, objectsInside, false);
+        targetAreaPresenter.SetObjectsInside(objectId, objectsInside);
 
         suppressNetworkEvents = false;
     }
@@ -198,14 +172,6 @@ public class TargetAreaNetworkSync : NetworkBehaviour
             return;
 
         RpcTargetAreaDeleted(args.objectId);
-    }
-
-    void OnStartingObjectsInsideChanged(ObjectsInsideChangedEventArgs args)
-    {
-        if (suppressNetworkEvents || args.objectId == null)
-            return;
-
-        RpcStartingObjectsInsideChanged(args.objectId, args.objectsInside);
     }
 
     void OnObjectsInsideChanged(ObjectsInsideChangedEventArgs args)
@@ -243,7 +209,6 @@ public class TargetAreaNetworkSync : NetworkBehaviour
 
         targetAreaPresenter.RemoveListenerOnLockedChanged(OnTargetAreaLockedChanged);
         targetAreaPresenter.RemoveListenerOnVisibleChanged(OnTargetAreaVisibleChanged);
-        targetAreaPresenter.RemoveListenerOnStartingObjectsInsideChanged(OnStartingObjectsInsideChanged);
         targetAreaPresenter.RemoveListenerOnObjectsInsideChanged(OnObjectsInsideChanged);
         targetAreaPresenter.RemoveListenerOnDeleted(OnTargetAreaDeleted);
     }

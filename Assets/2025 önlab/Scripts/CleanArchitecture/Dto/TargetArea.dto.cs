@@ -18,7 +18,6 @@ public class TargetAreaDto: IData
     public bool isLocked;
     public bool isSelected;
     public HashSet<string> objectsInside = new HashSet<string>();
-    public HashSet<string> startingObjectsInside = new HashSet<string>();
     public bool isActive = false;
     public DetectMode detectMode = DetectMode.DETECT_OBJECTS;
     public CollisionDetectMode collisionDetectMode = CollisionDetectMode.COLLIDE;

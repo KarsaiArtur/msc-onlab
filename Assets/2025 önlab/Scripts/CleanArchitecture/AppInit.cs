@@ -99,10 +99,8 @@ public class AppInit : MonoBehaviour
         var newGetTutorialTaskUsecase = new GetTutorialTaskUsecase(newTutorialTaskService);
         var newSetActiveTaskUsecase = new SetActiveTaskUsecase(newTutorialTaskService);
         var newSetActiveTargetAreasUsecase = new SetActiveTargetAreasUsecase(newTargetAreaService);
-        var newSetStartingObjectsInsideUsecase = new SetStartingObjectsInsideUsecase(newTutorialTaskService);
         var newCheckTaskCompletionUsecase = new CheckTaskCompletionUsecase(newTutorialTaskService);
         var newToggleDetectModeUsecase = new ToggleDetectModeUsecase(newTutorialTaskService);
-        var newToggleObjectDetectModeUsecase = new ToggleObjectDetectModeUsecase(newTutorialTaskService);
         var newToggleCollisionDetectModeUsecase = new ToggleCollisionDetectModeUsecase(newTutorialTaskService);
         var newChangeTargetNumberUsecase = new ChangeTargetNumberUsecase(newTutorialTaskService);
         var newSetTutorialTaskNameUsecase = new SetTutorialTaskNameUsecase(newTutorialTaskService);
@@ -184,10 +182,8 @@ public class AppInit : MonoBehaviour
             newMoveTutorialTaskUsecase,
             newGetTutorialTaskUsecase,
             newSetActiveTaskUsecase,
-            newSetStartingObjectsInsideUsecase,
             newCheckTaskCompletionUsecase,
             newToggleDetectModeUsecase,
-            newToggleObjectDetectModeUsecase,
             newToggleCollisionDetectModeUsecase,
             newChangeTargetNumberUsecase,
             newSetTutorialTaskNameUsecase,

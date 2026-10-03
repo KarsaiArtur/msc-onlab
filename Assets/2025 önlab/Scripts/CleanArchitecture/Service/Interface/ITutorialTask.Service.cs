@@ -11,14 +11,11 @@ public interface ITutorialTaskService
     TutorialTaskDto GetTutorialTaskById(string id);
     ActiveTaskChangedEventArgs ChangeActiveTask();
     ActiveTaskChangedEventArgs SetActiveTask(string taskId);
-    void SetStartingObjectsInside(int objectsInside, string taskId);
     TaskCompletionChangedEventArgs CheckTaskCompletion(int objectsInside);
     TaskCompletionChangedEventArgs SetTaskCompletion(bool isCompleted, bool isChanged);
     void ClearTutorialTasks();
     DetectModeChangedEventArgs ToggleDetectMode(string taskId);
     DetectModeChangedEventArgs SetDetectMode(string taskId, DetectMode detectMode);
-    ObjectDetectModeChangedEventArgs ToggleObjectDetectMode(string taskId);
-    ObjectDetectModeChangedEventArgs SetObjectDetectMode(string taskId, ObjectDetectMode objectDetectMode);
     CollisionDetectModeChangedEventArgs ToggleCollisionDetectMode(string taskId);
     CollisionDetectModeChangedEventArgs SetCollisionDetectMode(string taskId, CollisionDetectMode collisionDetectMode);
     TargetNumberChangedEventArgs ChangeTargetNumber(string taskId, bool increment);

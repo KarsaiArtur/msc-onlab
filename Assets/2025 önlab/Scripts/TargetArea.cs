@@ -68,7 +68,6 @@ public class TargetArea : InteractiveObject
             {
                 targetAreaChild.gameObject.layer = LayerMask.NameToLayer("Ignore Raycast");
             }
-            SetStartingObjectsInside();
         }
     }
 
@@ -244,13 +243,17 @@ public class TargetArea : InteractiveObject
 
         var tutorialObject = other.GetComponentInParent<TutorialObject>();
 
+        if (!(other.tag == "PlayerCharacter" || (tutorialObject != null && tutorialObject.tag == "InteractiveObject")))
+            return;
+
         if (tutorialObject != null)
         {
-            Presenter.ChangeObjectsInside(id, 1, tutorialObject.tag, tutorialObjectPresenter.GetTutorialObjectById(tutorialObject.id));
+            Presenter.ChangeObjectsInside(id, 1, tutorialObject.tag, tutorialObject.id, tutorialObjectPresenter.GetTutorialObjectById(tutorialObject.id));
         }
         else
         {
-            Presenter.ChangeObjectsInside(id, 1, other.tag, tutorialObjectPresenter.GetTutorialObjectById(tutorialObject?.id));
+            var player = other.GetComponentInParent<TestPlayer>();
+            Presenter.ChangeObjectsInside(id, 1, other.tag, player.playerId, null);
         }
     }
 
@@ -283,11 +286,12 @@ public class TargetArea : InteractiveObject
 
             if (tutorialObject != null)
             {
-                Presenter.ChangeObjectsInside(id, 1, tutorialObject.tag, tutorialObjectData);
+                Presenter.ChangeObjectsInside(id, 1, tutorialObject.tag, tutorialObject.id, tutorialObjectData);
             }
             else
             {
-                Presenter.ChangeObjectsInside(id, 1, other.tag, null);
+                var player = other.GetComponentInParent<TestPlayer>();
+                Presenter.ChangeObjectsInside(id, 1, other.tag, player.playerId, null);
             }
         }
         else if (!isFullyInside && fullyInside.Contains(other))
@@ -296,11 +300,12 @@ public class TargetArea : InteractiveObject
 
             if (tutorialObject != null)
             {
-                Presenter.ChangeObjectsInside(id, -1, tutorialObject.tag, tutorialObjectData);
+                Presenter.ChangeObjectsInside(id, -1, tutorialObject.tag, tutorialObject.id, tutorialObjectData);
             }
             else
             {
-                Presenter.ChangeObjectsInside(id, -1, other.tag, null);
+                var player = other.GetComponentInParent<TestPlayer>();
+                Presenter.ChangeObjectsInside(id, -1, other.tag, player.playerId, null);
             }
         }
     }
@@ -312,15 +317,19 @@ public class TargetArea : InteractiveObject
 
         var tutorialObject = other.GetComponentInParent<TutorialObject>();
 
+        if (!(other.tag == "PlayerCharacter" || (tutorialObject != null && tutorialObject.tag == "InteractiveObject")))
+            return;
+
         if (_collisionDetectMode == CollisionDetectMode.COLLIDE)
         {
             if (tutorialObject != null)
             {
-                Presenter.ChangeObjectsInside(id, -1, tutorialObject.tag, tutorialObjectPresenter.GetTutorialObjectById(tutorialObject.id));
+                Presenter.ChangeObjectsInside(id, -1, tutorialObject.tag, tutorialObject.id, tutorialObjectPresenter.GetTutorialObjectById(tutorialObject.id));
             }
             else
             {
-                Presenter.ChangeObjectsInside(id, -1, other.tag, tutorialObjectPresenter.GetTutorialObjectById(tutorialObject?.id));
+                var player = other.GetComponentInParent<TestPlayer>();
+                Presenter.ChangeObjectsInside(id, -1, other.tag, player.playerId, null);
             }
         }
         else
@@ -332,11 +341,12 @@ public class TargetArea : InteractiveObject
 
             if (tutorialObject != null)
             {
-                Presenter.ChangeObjectsInside(id, -1, tutorialObject.tag, tutorialObjectPresenter.GetTutorialObjectById(tutorialObject.id));
+                Presenter.ChangeObjectsInside(id, -1, tutorialObject.tag, tutorialObject.id, tutorialObjectPresenter.GetTutorialObjectById(tutorialObject.id));
             }
             else
             {
-                Presenter.ChangeObjectsInside(id, -1, other.tag, null);
+                var player = other.GetComponentInParent<TestPlayer>();
+                Presenter.ChangeObjectsInside(id, -1, other.tag, player.playerId, null);
             }
         }
     }
@@ -408,10 +418,7 @@ public class TargetArea : InteractiveObject
             IsPointInsideCollider(outer, bounds.max, tolerance);
     }
 
-    private bool IsPointInsideCollider(
-        Collider collider,
-        Vector3 point,
-        float tolerance)
+    private bool IsPointInsideCollider(Collider collider, Vector3 point, float tolerance)
     {
         Vector3 closestPoint = collider.ClosestPoint(point);
 
@@ -497,7 +504,6 @@ public class TargetArea : InteractiveObject
             {
                 targetAreaChild.gameObject.layer = LayerMask.NameToLayer("Ignore Raycast");
             }
-            SetStartingObjectsInside();
         }
     }
 
@@ -511,20 +517,6 @@ public class TargetArea : InteractiveObject
     {
         base.OnRelease();
         _collider.isTrigger = false;
-    }
-
-    public void SetStartingObjectsInside()
-    {
-        if (!isServer)
-            return;
-
-        StartCoroutine(SetStartingObjectsInsideDelay());
-    }
-
-    public IEnumerator SetStartingObjectsInsideDelay()
-    {
-        yield return new WaitForFixedUpdate();
-        TargetAreaNetworkSync.CmdSetStartingObjectsInside(id);
     }
 
     public override void OnStartClient()

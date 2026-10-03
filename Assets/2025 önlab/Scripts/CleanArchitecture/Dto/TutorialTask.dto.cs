@@ -12,7 +12,6 @@ public class TutorialTaskDto : IData
     public string tagName;
     public int targetNumber = 0;
     public DetectMode detectMode = DetectMode.DETECT_OBJECTS;
-    public ObjectDetectMode objectDetectMode = ObjectDetectMode.PUT_IN_OBJECTS;
     public CollisionDetectMode collisionDetectMode = CollisionDetectMode.COLLIDE;
     public bool isActive = false;
     public int startingObjectsInside = 0;
@@ -20,7 +19,7 @@ public class TutorialTaskDto : IData
 
     public TutorialTaskDto() {}
 
-    public TutorialTaskDto(string id, string tutorialId, string objectId, string title, string description, string tagName, int targetNumber, DetectMode detectMode, ObjectDetectMode objectDetectMode, CollisionDetectMode collisionDetectMode, bool isEdited = false, bool isNew = false)
+    public TutorialTaskDto(string id, string tutorialId, string objectId, string title, string description, string tagName, int targetNumber, DetectMode detectMode, CollisionDetectMode collisionDetectMode, bool isEdited = false, bool isNew = false)
     {
         this.id = id;
         this.tutorialId = tutorialId;
@@ -30,7 +29,6 @@ public class TutorialTaskDto : IData
         this.tagName = tagName;
         this.targetNumber = targetNumber;
         this.detectMode = detectMode;
-        this.objectDetectMode = objectDetectMode;
         this.collisionDetectMode = collisionDetectMode;
         this.isEdited = isEdited;
         this.isNew = isNew;
@@ -48,7 +46,6 @@ public class TutorialTaskDto : IData
             tagName,
             targetNumber,
             detectMode,
-            objectDetectMode,
             collisionDetectMode
         );
     }
@@ -65,7 +62,6 @@ public class TutorialTaskDto : IData
             data.tagName,
             data.targetNumber,
             data.detectMode,
-            data.objectDetectMode,
             data.collisionDetectMode
         );
     }

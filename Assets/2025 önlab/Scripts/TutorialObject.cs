@@ -411,9 +411,6 @@ public class TutorialObject : InteractiveObject
         if (TutorialPlayModeManager.Instance.IsInTutorialPlayMode)
         {
             grabInteractable.trackRotation = true;
-
-            if (isServer)
-                TargetAreaNetworkSync.CmdSetStartingObjectsInsideForAll();
         }
     }
 
@@ -440,9 +437,6 @@ public class TutorialObject : InteractiveObject
         if (TutorialPlayModeManager.Instance.IsInTutorialPlayMode)
         {
             grabInteractable.trackRotation = true;
-
-            if (isServer)
-                TargetAreaNetworkSync.CmdSetStartingObjectsInsideForAll();
         }
     }
 }

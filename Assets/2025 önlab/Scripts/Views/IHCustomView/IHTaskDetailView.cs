@@ -26,7 +26,6 @@ public class IHTaskDetailView : InfoHubView
     [SerializeField] TMP_InputField taskDescriptionField;
     [SerializeField] TMP_InputField taskTagField;
     [SerializeField] GameObject detectModeSwitch;
-    [SerializeField] GameObject objectDetectModeSwitch;
     [SerializeField] GameObject collisionDetectModeSwitch;
     [SerializeField] Button decrementTargetButton;
     [SerializeField] Button incrementTargetButton;
@@ -35,12 +34,9 @@ public class IHTaskDetailView : InfoHubView
     [SerializeField] GameObject objectDetectModePanel;
     [SerializeField] TextMeshProUGUI objectModeText;
     [SerializeField] TextMeshProUGUI playerModeText;
-    [SerializeField] TextMeshProUGUI putInModeText;
-    [SerializeField] TextMeshProUGUI takeAwayModeText;
     [SerializeField] TextMeshProUGUI fullyInsideModeText;
     [SerializeField] TextMeshProUGUI collideModeText;
     [SerializeField] Button detectModeSwitchButton;
-    [SerializeField] Button objectDetectModeSwitchButton;
     [SerializeField] Button collisionDetectModeSwitchButton;
     private string selectedTaskId;
 
@@ -65,11 +61,6 @@ public class IHTaskDetailView : InfoHubView
         {
             TutorialTaskNetworkSync.CmdToggleDetectMode(selectedTaskId);
             //Presenter.ToggleDetectMode(selectedTaskId);
-        });
-        objectDetectModeSwitchButton.onClick.AddListener(() =>
-        {
-            TutorialTaskNetworkSync.CmdToggleObjectDetectMode(selectedTaskId);
-            //Presenter.ToggleObjectDetectMode(selectedTaskId);
         });
         collisionDetectModeSwitchButton.onClick.AddListener(() =>
         {
@@ -116,7 +107,6 @@ public class IHTaskDetailView : InfoHubView
         targetNumberText.text = selectedTutorialTask.targetNumber.ToString();
 
         ChangeDetectModeSwitch(selectedTutorialTask.detectMode, false);
-        ChangeObjectDetectModeSwitch(selectedTutorialTask.objectDetectMode, false);
         ChangeCollisionDetectModeSwitch(selectedTutorialTask.collisionDetectMode, false);
     }
 
@@ -132,21 +122,6 @@ public class IHTaskDetailView : InfoHubView
 
         objectModeText.color = isDetectObjects ? Color.green : Color.red;
         playerModeText.color = isDetectPlayers ? Color.green : Color.red;
-
-        putInModeText.text = isDetectObjects ? "Put In Objects" : "Enter Area";
-        takeAwayModeText.text = isDetectObjects ? "Take Away Objects" : "Exit Area";
-    }
-
-    void ChangeObjectDetectModeSwitch(ObjectDetectMode value, bool useAnimation = true)
-    {
-        var isTakeAwayMode = value == ObjectDetectMode.TAKE_AWAY_OBJECTS;
-        var isPutInMode = value == ObjectDetectMode.PUT_IN_OBJECTS;
-
-        var pos = isTakeAwayMode ? 48 : -48;
-        objectDetectModeSwitch.transform.DOLocalMoveX(pos, useAnimation ? 0.2f : 0f);
-
-        putInModeText.color = isPutInMode ? new Color(0.85f, 1f, 0.98f) : new Color(0.96f, 0.77f, 0.40f);
-        takeAwayModeText.color = isTakeAwayMode ? new Color(0.85f, 1f, 0.98f) : new Color(0.96f, 0.77f, 0.40f);
     }
 
     void ChangeCollisionDetectModeSwitch(CollisionDetectMode value, bool useAnimation = true)
@@ -168,14 +143,6 @@ public class IHTaskDetailView : InfoHubView
         if (args.taskId == selectedTaskId)
         {
             ChangeDetectModeSwitch(args.detectMode, true);
-        }
-    }
-
-    public void ToggleObjectDetectMode(ObjectDetectModeChangedEventArgs args)
-    {
-        if (args.taskId == selectedTaskId)
-        {
-            ChangeObjectDetectModeSwitch(args.objectDetectMode, true);
         }
     }
 
@@ -231,7 +198,6 @@ public class IHTaskDetailView : InfoHubView
     {
         base.InitListeners(infoHub);
         Presenter.AddListenerOnDetectModeChanged(OnDetectModeSwitched);
-        Presenter.AddListenerOnObjectDetectModeChanged(ToggleObjectDetectMode);
         Presenter.AddListenerOnCollisionDetectModeChanged(ToggleCollisionDetectMode);
         Presenter.AddListenerOnTargetNumberChanged(OnTargetNumberChanged);
         Presenter.AddListenerOnRemoved(OnTutorialTaskRemoved);
@@ -244,7 +210,6 @@ public class IHTaskDetailView : InfoHubView
     {
         base.DisposeListeners();
         Presenter.RemoveListenerOnDetectModeChanged(OnDetectModeSwitched);
-        Presenter.RemoveListenerOnObjectDetectModeChanged(ToggleObjectDetectMode);
         Presenter.RemoveListenerOnCollisionDetectModeChanged(ToggleCollisionDetectMode);
         Presenter.RemoveListenerOnTargetNumberChanged(OnTargetNumberChanged);
         Presenter.RemoveListenerOnRemoved(OnTutorialTaskRemoved);

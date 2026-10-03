@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using UnityEngine;
 using System.Linq;
 
 public class TutorialTaskService : ITutorialTaskService
@@ -172,18 +173,6 @@ public class TutorialTaskService : ITutorialTaskService
         return new ActiveTaskChangedEventArgs(null, DetectMode.DETECT_OBJECTS);
     }
 
-    public void SetStartingObjectsInside(int objectsInside, string taskId)
-    {
-        _repository.UpdateByFilter(item =>
-        {
-            if (item.id == taskId)
-            {
-                item.startingObjectsInside = objectsInside;
-            }
-            return item;
-        });
-    }
-
     public TaskCompletionChangedEventArgs CheckTaskCompletion(int objectsInside)
     {
         var task = _repository.GetItems().FirstOrDefault(item => item.isActive);
@@ -192,22 +181,10 @@ public class TutorialTaskService : ITutorialTaskService
             return new TaskCompletionChangedEventArgs(false, false);
         }
 
-        int currentnumber = objectsInside;
-        if (task.objectDetectMode == ObjectDetectMode.TAKE_AWAY_OBJECTS && task.detectMode == DetectMode.DETECT_OBJECTS)
-        {
-            currentnumber = task.startingObjectsInside - objectsInside;
-        }
-        
         var previousCompletionStatus = task.isCompleted;
-        var newCompletionStatus = currentnumber == task.targetNumber;
-
-        //ideiglenes
-        if (task.objectDetectMode == ObjectDetectMode.PUT_IN_OBJECTS && task.detectMode == DetectMode.DETECT_PLAYERS)
-        {
-            newCompletionStatus = currentnumber == 1;
-        }
-
+        var newCompletionStatus = objectsInside == task.targetNumber;
         var hasCompletionStatusChanged = previousCompletionStatus != newCompletionStatus;
+
         if (hasCompletionStatusChanged)
         {
             task.isCompleted = newCompletionStatus;
@@ -263,25 +240,6 @@ public class TutorialTaskService : ITutorialTaskService
         tutorialTask.detectMode = detectMode;
         _repository.UpdateItem(tutorialTask);
         return new DetectModeChangedEventArgs(tutorialTask.detectMode, tutorialTask.id);
-    }
-
-    public ObjectDetectModeChangedEventArgs ToggleObjectDetectMode(string taskId)
-    {
-        var tutorialTask = _repository.GetItemById(taskId);
-        tutorialTask.isEdited = true;
-        tutorialTask.objectDetectMode = tutorialTask.objectDetectMode == ObjectDetectMode.PUT_IN_OBJECTS ? ObjectDetectMode.TAKE_AWAY_OBJECTS : ObjectDetectMode.PUT_IN_OBJECTS;
-        var _objectDetectMode = tutorialTask.objectDetectMode;
-        _repository.UpdateItem(tutorialTask);
-        return new ObjectDetectModeChangedEventArgs(_objectDetectMode, tutorialTask.id);
-    }
-
-    public ObjectDetectModeChangedEventArgs SetObjectDetectMode(string taskId, ObjectDetectMode objectDetectMode)
-    {
-        var tutorialTask = _repository.GetItemById(taskId);
-        tutorialTask.isEdited = true;
-        tutorialTask.objectDetectMode = objectDetectMode;
-        _repository.UpdateItem(tutorialTask);
-        return new ObjectDetectModeChangedEventArgs(tutorialTask.objectDetectMode, tutorialTask.id);
     }
 
     public CollisionDetectModeChangedEventArgs ToggleCollisionDetectMode(string taskId)

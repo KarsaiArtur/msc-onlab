@@ -15,7 +15,6 @@ public class IHTask : IHViewElement
     public string tagName { get; set; }
     public int targetNumber { get; set; } = 0;
     public DetectMode detectMode { get; set; } = DetectMode.DETECT_OBJECTS;
-    public ObjectDetectMode objectDetectMode { get; set; } = ObjectDetectMode.PUT_IN_OBJECTS;
     public CollisionDetectMode collisionDetectMode { get; set; } = CollisionDetectMode.COLLIDE;
     // > 1 elágazó
     //public List<string> nextTaskIds { get; set; } = new List<string>();
@@ -32,7 +31,6 @@ public class IHTask : IHViewElement
             tagName,
             targetNumber,
             detectMode,
-            objectDetectMode,
             collisionDetectMode,
             false
         );
@@ -48,7 +46,6 @@ public class IHTask : IHViewElement
         tutorial.tagName = data.tagName;
         tutorial.targetNumber = data.targetNumber;
         tutorial.detectMode = data.detectMode;
-        tutorial.objectDetectMode = data.objectDetectMode;
         tutorial.collisionDetectMode = data.collisionDetectMode;
         return tutorial;
     }

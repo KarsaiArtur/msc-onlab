@@ -100,9 +100,9 @@ public class TargetAreaPresenter : MonoBehaviour
         return _getTargetAreaUsecase.GetTargetAreaById(id);
     }
 
-    public void ChangeObjectsInside(string objectId, int number, string objectTag, TutorialObjectDto tutorialObjectData)
+    public void ChangeObjectsInside(string targetAreaId, int number, string objectTag, string objectId, TutorialObjectDto tutorialObjectData)
     {
-        _changeObjectsInsideUsecase.ChangeObjectsInside(objectId, number, objectTag, tutorialObjectData);
+        _changeObjectsInsideUsecase.ChangeObjectsInside(targetAreaId, number, objectTag, objectId, tutorialObjectData);
     }
 
     public void SetTargetAreaTransform(string objectId, Vector3 position, Vector3 rotation, Vector3 scale, Vector3 childScale)
@@ -115,22 +115,9 @@ public class TargetAreaPresenter : MonoBehaviour
         GameObject.FindGameObjectWithTag("SelectTransformGizmo").GetComponent<SelectTransformGizmo>().EnableRuntimeTransformGameObj(transform);
     }
 
-    public void SetStartingObjectsInside(string objectId)
+    public void SetObjectsInside(string objectId, HashSet<string> objectsInside)
     {
-        _changeObjectsInsideUsecase.SetStartingObjectsInside(objectId);
-    }
-
-    public void SetStartingObjectsInsideForAll()
-    {
-        foreach (var targetArea in _getTargetAreaUsecase.GetAllTargetAreas())
-        {
-            _changeObjectsInsideUsecase.SetStartingObjectsInside(targetArea.id);
-        }
-    }
-
-    public void SetObjectsInside(string objectId, HashSet<string> objectsInside, bool starting)
-    {
-        _changeObjectsInsideUsecase.SetObjectsInside(objectId, objectsInside, starting);
+        _changeObjectsInsideUsecase.SetObjectsInside(objectId, objectsInside);
     }
 
     public void SetActiveTargetAreas(string taskId, DetectMode detectMode)
@@ -190,11 +177,6 @@ public class TargetAreaPresenter : MonoBehaviour
         _removeTargetAreaUsecase.OnChange(listener);
     }
 
-    public void AddListenerOnStartingObjectsInsideChanged(Action<ObjectsInsideChangedEventArgs> listener)
-    {
-        _changeObjectsInsideUsecase.OnStartingObjectsInsideChange(listener);
-    }
-
     //Remove Listeners
     public void RemoveListenerOnSelectedChanged(Action<SelectedChangedEventArgs> listener)
     {
@@ -239,10 +221,5 @@ public class TargetAreaPresenter : MonoBehaviour
     public void RemoveListenerOnTargetAreasCleared(Action<TargetAreaDeletedEventArgs> listener)
     {
         _removeTargetAreaUsecase.RemoveListener(listener);
-    }
-
-    public void RemoveListenerOnStartingObjectsInsideChanged(Action<ObjectsInsideChangedEventArgs> listener)
-    {
-        _changeObjectsInsideUsecase.RemoveStartingObjectsInsideListener(listener);
     }
 }

@@ -154,10 +154,9 @@ public class TestPlayer : NetworkBehaviour
 
     public override void OnStartLocalPlayer()
     {
+        var player = playerPresenter.GetCurrentPlayer();
         if (!isServer)
         {
-            var player = playerPresenter.GetCurrentPlayer();
-
             CmdRegisterPlayer(player);
         } else
         {
@@ -165,6 +164,8 @@ public class TestPlayer : NetworkBehaviour
             {
                 partyPresenter.CreateNewParty();
             }
+
+            playerId = player.id;
         }
 
         LocalPlayer = this;

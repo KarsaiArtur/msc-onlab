@@ -266,4 +266,9 @@ public class TutorialObjectService : ITutorialObjectService
         _repository.ClearItems();
         _repository.AddItems(tutorialObjects);
     }
+
+    public List<TutorialObjectDto> GetDeletedTutorialObjects()
+    {
+        return _repositoryDeleted.GetItems();
+    }
 }

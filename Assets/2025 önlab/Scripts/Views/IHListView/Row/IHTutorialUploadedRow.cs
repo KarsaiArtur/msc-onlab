@@ -12,7 +12,7 @@ public class IHTutorialUploadedRow : IHListViewRow
     [SerializeField] SwitchViewButton openDetailButton;
     [SerializeField] Image localOnlyTutorialIcon;
     string id;
-    public TutorialPresenter Presenter
+    public TutorialPresenter tutorialPresenter
     {
         get
         {
@@ -39,8 +39,8 @@ public class IHTutorialUploadedRow : IHListViewRow
 
     public override async Task<List<IHViewElement>> GetElements()
     {
-        var tutorials = await Presenter.GetUploadedTutorials();
-        return tutorials.Select((obj, index) => IHTutorial.FromData(obj) as IHViewElement).ToList();
+        var uploadedTutorials = await tutorialPresenter.GetUploadedTutorials();
+        return uploadedTutorials.Cast<IHViewElement>().ToList();
     }
 
     private void BuildRow(IHTutorial tutorial)
@@ -56,6 +56,6 @@ public class IHTutorialUploadedRow : IHListViewRow
 
     private async Task DownloadTutorial()
     {
-        await Presenter.DownloadTutorial(id);
+        await tutorialPresenter.DownloadTutorial(id);
     }
 }

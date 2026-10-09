@@ -6,4 +6,5 @@ public class LocalTutorialBundleDto
     public List<TutorialObjectData> tutorialObjects;
     public List<TutorialTaskData> tutorialTasks;
     public List<TargetAreaData> targetAreas;
+    public DeletedListsData deletedLists;
 }

@@ -1,9 +1,10 @@
 using System;
+using System.Threading.Tasks;
 using UnityEngine;
 
 public class UploadTutorialUsecase
 {
-    public event Action<EventArgs> OnTutorialUploaded;
+    public event Action<TutorialUploadedEventArgs> OnTutorialUploaded;
     private readonly ITutorialService _service;
     public UploadTutorialUsecase
     (
@@ -13,18 +14,18 @@ public class UploadTutorialUsecase
         _service = service;
     }
 
-    public void UploadTutorial()
+    public async Task UploadTutorial()
     {
-        _service.UploadTutorial();
-        OnTutorialUploaded?.Invoke(new EventArgs());
+        var tutorial = await _service.UploadTutorial();
+        OnTutorialUploaded?.Invoke(new TutorialUploadedEventArgs(tutorial));
     }
     
-    public void OnChange(Action<EventArgs> listener)
+    public void OnChange(Action<TutorialUploadedEventArgs> listener)
     {
         OnTutorialUploaded += listener;
     }
 
-    public void RemoveListener(Action<EventArgs> listener)
+    public void RemoveListener(Action<TutorialUploadedEventArgs> listener)
     {
         OnTutorialUploaded -= listener;
     }

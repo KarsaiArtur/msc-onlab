@@ -9,11 +9,16 @@ public interface IHttpClientService
     Task<byte[]> LoadGlb(string customObjectId);
     Task<IHCustomObject> EditScale(string customObjectId, Vector3Data editScale);
 
-    Task UploadTutorialZip(byte[] zipBytes);
+    Task<TutorialData> UploadTutorialZip(byte[] zipBytes);
     Task<string> Login(string username, string password);
     Task<GetLoggedInUserResponse> GetLoggedInUser();
 
-    Task<List<TutorialData>> GetUploadedTutorials();
+    Task<List<TutorialListItemDto>> GetUploadedTutorials();
+    Task<List<TutorialListItemDto>> ListTutorialsForUser();
+    Task<List<TutorialListItemDto>> ListAddedTutorialsForUser();
+    Task AddTutorialToLibrary(string tutorialId);
+    Task UnaddTutorialFromLibrary(string tutorialId);
+    Task<TutorialListItemDto> GetUploadedTutorial(string tutorialId);
     Task<byte[]> DownloadTutorialZip(string tutorialId);
 
     Task SendFriendInvite(string userName);
@@ -22,4 +27,5 @@ public interface IHttpClientService
     Task RemoveFriend(string friendInviteId);
     Task<GetFriendRequestsResponse> GetFriendRequests();
     Task<GetFriendsResponse> GetFriends();
+    Task<bool> ToggleTutorialPublished(string tutorialId);
 }

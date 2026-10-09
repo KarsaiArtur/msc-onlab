@@ -5,12 +5,16 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class IHBrowsedTutorialGrid : IHListViewRow
+public class IHMyTutorialLibraryGrid : IHListViewRow
 {
     [SerializeField] TextMeshProUGUI title;
     [SerializeField] TextMeshProUGUI description;
     [SerializeField] Image image;
-    [SerializeField] Button downloadTutorialButton;
+    [SerializeField] SwitchViewButton openTutorialDetailsButton;
+    [SerializeField] Image notUploadedIcon;
+    [SerializeField] Image notInstalledIcon;
+    [SerializeField] Image tutorialAddedIcon;
+    [SerializeField] Image myTutorialIcon;
 
     public TutorialPresenter tutorialPresenter
     {
@@ -35,20 +39,19 @@ public class IHBrowsedTutorialGrid : IHListViewRow
 
     public override async Task<List<IHViewElement>> GetElements()
     {
-        var tutorials = await tutorialPresenter.GetUploadedTutorials();
-        return tutorials.Select((obj, index) => IHTutorial.FromData(obj) as IHViewElement).ToList();
+        var usersTutorials = await tutorialPresenter.ListTutorialsForUser();
+        return usersTutorials.Select(tutorial => IHTutorial.FromDto(tutorial) as IHViewElement).ToList();
     }
 
     private void BuildRow(IHTutorial tutorial)
     {
         title.text = tutorial.title;
         description.text = tutorial.description;
+        notUploadedIcon?.gameObject.SetActive(!tutorial.isUploaded);
+        notInstalledIcon?.gameObject.SetActive(tutorial.isUploaded && !tutorial.isInstalled);
+        tutorialAddedIcon?.gameObject.SetActive(tutorial.isAdded);
+        myTutorialIcon?.gameObject.SetActive(tutorial.isOwned);
 
-        downloadTutorialButton.onClick.AddListener(async () => await DownloadTutorial(tutorial.id));
-    }
-
-    private async Task DownloadTutorial(string id)
-    {
-        await tutorialPresenter.DownloadTutorial(id);
+        openTutorialDetailsButton.SetparamElements(new List<IHViewElement>(){ tutorial });
     }
 }

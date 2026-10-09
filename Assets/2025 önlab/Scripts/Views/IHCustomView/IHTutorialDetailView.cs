@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using DG.Tweening;
 using Mirror;
 using TMPro;
 using UnityEditor;
@@ -10,22 +11,61 @@ using UnityEngine.UI;
 
 public class IHTutorialDetailView : InfoHubView
 {
-    [SerializeField] TextMeshProUGUI titleText;
-    [SerializeField] TMP_InputField tutorialNameField;
+    /// Details
+    [SerializeField] SwitchViewButton goBackButton;
+    [SerializeField] TextMeshProUGUI pageTitle;
+    [SerializeField] TextMeshProUGUI tutorialTitleText;
+    [SerializeField] Image tutorialPreviewImage;
+    [SerializeField] TextMeshProUGUI tutorialDescriptionText;
+    [SerializeField] TextMeshProUGUI tutorialMadeByText;
+    [SerializeField] TextMeshProUGUI tutorialLastUpdatedAtText;
+    [SerializeField] TextMeshProUGUI tutorialLocalLastUpdatedAtText;
+    [SerializeField] GameObject localVersionWidget;
+    [SerializeField] Button updateLocalButton;
+
+    /// Editing
+    [SerializeField] TMP_InputField tutorialTitleField;
     [SerializeField] TMP_InputField tutorialDescriptionField;
-    [SerializeField] Button saveButton;
-    [SerializeField] Button createButton;
-    [SerializeField] SwitchViewButton removeButton;
-    [SerializeField] SwitchViewButton startLobbyButton;
-    [SerializeField] Button startTutorialButton;
-    [SerializeField] VersionWidget versionWidget;
-    [SerializeField] Button setSpawnButton;
-    [SerializeField] GameObject setSpawnPanel;
+    [SerializeField] GameObject tutorialPreviewImageGameObject;
+    [SerializeField] Image tutorialPreviewImageField;
+    [SerializeField] Button takeScreenshotButton;
+
+    /// Actions
+    [SerializeField] Button addTutorialButton;
+    [SerializeField] Button startLobbyButton;
+    [SerializeField] Button startPlaymodeButton;
+    [SerializeField] Button installTutorialButton;
+    [SerializeField] Button uninstallTutorialButton;
+    [SerializeField] Button unaddTutorialButton;
+    [SerializeField] GameObject removeButtons;
+    [SerializeField] Button removeUnaddTutorialButton;
+    [SerializeField] Button removeUninstallTutorialButton;
+    [SerializeField] GameObject notAddedInfoPanel;
+    [SerializeField] GameObject notInstalledInfoPanel;
+    [SerializeField] GameObject installedInfoPanel;
+    [SerializeField] GameObject createTutorialInfoPanel;
+    [SerializeField] GameObject setPreviewInfoPanel;
+    [SerializeField] GameObject editableInfoPanel;
+    [SerializeField] TextMeshProUGUI editTutorialMadeByText;
+    [SerializeField] TextMeshProUGUI editTutorialLastUpdatedAtText;
+    [SerializeField] TextMeshProUGUI editTutorialLocalLastUpdatedAtText;
+    [SerializeField] TextMeshProUGUI editTutorialLocalLastUpdatedAtLabel;
+    [SerializeField] GameObject editLocalVersionWidget;
+    [SerializeField] Button editUploadLocalButton;
+    [SerializeField] Button editUpdateLocalButton;
+    [SerializeField] Button saveTutorialButton;
+    [SerializeField] GameObject editorSaveButtons;
+    [SerializeField] Button editorSaveButton;
     [SerializeField] Button saveAndExitButton;
     [SerializeField] Button exitButton;
-    [SerializeField] Button uploadButton;
-    private IHTutorial selectedTutorial;
-    private DateTime? serverLastModifiedAt;
+    [SerializeField] Button createButton;
+    [SerializeField] GameObject tutorialInfoPanel;
+    [SerializeField] GameObject tutorialEditPanel;
+    [SerializeField] Color canUploadColor;
+    [SerializeField] Color canUpdateLocalColor;
+    [SerializeField] GameObject tutorialPublishSwitch;
+    [SerializeField] Button tutorialPublishSwitchButton;
+    [SerializeField] GameObject publishWidget;
 
     public TutorialPresenter tutorialPresenter 
     {
@@ -41,28 +81,40 @@ public class IHTutorialDetailView : InfoHubView
             return AppInit.Instance.TutorialTaskPresenter;
         }
     }
+    public PlayerPresenter playerPresenter 
+    {
+        get
+        {
+            return AppInit.Instance.PlayerPresenter;
+        }
+    }
 
     void Awake()
     {
-        tutorialNameField.onValueChanged.AddListener((value) =>
+        tutorialTitleField.onValueChanged.AddListener((value) =>
         {
-            DisableButton(createButton, tutorialNameField.text.Length > 0);
+            DisableButton(createButton, tutorialTitleField.text.Length > 0);
+            DisableButton(saveTutorialButton, tutorialTitleField.text.Length > 0);
         });
 
         createButton.onClick.AddListener(Create);
-        versionWidget.SetUploadAction(UploadTutorial);
-        versionWidget.SetUpdateAction(UpdateTutorial);
-        saveButton.onClick.AddListener(Save);
+        editUploadLocalButton.onClick.AddListener(UploadTutorial);
+        updateLocalButton.onClick.AddListener(UpdateTutorial);
+        editUpdateLocalButton.onClick.AddListener(UpdateTutorial);
+        saveTutorialButton.onClick.AddListener(Save);
+        editorSaveButton.onClick.AddListener(Save);
         exitButton.onClick.AddListener(Exit);
         saveAndExitButton.onClick.AddListener(SaveAndExit);
-
-        startLobbyButton.AddListener(StartLobby);
-        startTutorialButton.onClick.AddListener(StartPlayMode);
-
-        setSpawnButton.onClick.AddListener(SetSpawnPoint);
-
-        removeButton.AddListener(Remove);
-        uploadButton.onClick.AddListener(UploadTutorial);
+        startLobbyButton.onClick.AddListener(StartLobby);
+        startPlaymodeButton.onClick.AddListener(StartPlayMode);
+        takeScreenshotButton.onClick.AddListener(TakeScreenshot);
+        addTutorialButton.onClick.AddListener(AddTutorial);
+        unaddTutorialButton.onClick.AddListener(UnAddTutorial);
+        removeUnaddTutorialButton.onClick.AddListener(UnAddTutorial);
+        installTutorialButton.onClick.AddListener(InstallTutorial);
+        uninstallTutorialButton.onClick.AddListener(UnInstallTutorial);
+        removeUninstallTutorialButton.onClick.AddListener(UnInstallTutorial);
+        tutorialPublishSwitchButton.onClick.AddListener(ToggleTutorialPublished);
     }
 
     public override void BuildView(List<IHViewElement> elements)
@@ -80,6 +132,14 @@ public class IHTutorialDetailView : InfoHubView
         base.InitListeners(infoHub);
         tutorialTaskPresenter.AddListenerOnAdded(OnTaskAdded);
         tutorialTaskPresenter.AddListenerOnRemoved(OnTaskRemoved);
+        tutorialPresenter.AddListenerOnTutorialSet(OnTutorialSet);
+        tutorialPresenter.AddListenerOnTutorialSaved(OnTutorialSaved);
+        tutorialPresenter.AddListenerOnTutorialUploaded(OnTutorialUploaded);
+        tutorialPresenter.AddListenerOnTutorialPublishedToggled(OnTutorialPublishedToggled);
+        tutorialPresenter.AddListenerOnTutorialAdded(OnTutorialAdded);
+        tutorialPresenter.AddListenerOnTutorialUnadded(OnTutorialUnadded);
+        tutorialPresenter.AddListenerOnTutorialDownloaded(OnTutorialDownloaded);
+        tutorialPresenter.AddListenerOnTutorialZipLocallyDeleted(OnTutorialZipLocallyDeleted);
     }
 
     public override void DisposeListeners()
@@ -87,49 +147,142 @@ public class IHTutorialDetailView : InfoHubView
         base.DisposeListeners();
         tutorialTaskPresenter.RemoveListenerOnAdded(OnTaskAdded);
         tutorialTaskPresenter.RemoveListenerOnRemoved(OnTaskRemoved);
+        tutorialPresenter.RemoveListenerOnTutorialSet(OnTutorialSet);
+        tutorialPresenter.RemoveListenerOnTutorialSaved(OnTutorialSaved);
+        tutorialPresenter.RemoveListenerOnTutorialUploaded(OnTutorialUploaded);
+        tutorialPresenter.RemoveListenerOnTutorialPublishedToggled(OnTutorialPublishedToggled);
+        tutorialPresenter.RemoveListenerOnTutorialAdded(OnTutorialAdded);
+        tutorialPresenter.RemoveListenerOnTutorialUnadded(OnTutorialUnadded);
+        tutorialPresenter.RemoveListenerOnTutorialDownloaded(OnTutorialDownloaded);
+        tutorialPresenter.RemoveListenerOnTutorialZipLocallyDeleted(OnTutorialZipLocallyDeleted);
+    }
+
+    public void OnTutorialSaved(TutorialSavedEventArgs args)
+    {
+        var selectedTutorial = args.tutorialDto;
+        ReBuildView(new List<IHViewElement>() { IHTutorial.FromDto(selectedTutorial) });
+    }
+
+    public void OnTutorialUploaded(TutorialUploadedEventArgs args)
+    {
+        var selectedTutorial = args.tutorialDto;
+        ReBuildView(new List<IHViewElement>() { IHTutorial.FromDto(selectedTutorial) });
     }
 
     public void OnTaskAdded(TutorialTaskAddedEventArgs args)
     {
-        ReBuildView(new List<IHViewElement>() { selectedTutorial });
+        var selectedTutorial = tutorialPresenter.GetTutorial();
+        ReBuildView(new List<IHViewElement>() { IHTutorial.FromDto(selectedTutorial) });
+    }
+
+    public void OnTutorialDownloaded(EventArgs args)
+    {
+        var selectedTutorial = tutorialPresenter.GetTutorial();
+        ReBuildView(new List<IHViewElement>() { IHTutorial.FromDto(selectedTutorial) });
+    }
+
+    public void OnTutorialZipLocallyDeleted(EventArgs args)
+    {
+        var selectedTutorial = tutorialPresenter.GetTutorial();
+        ReBuildView(new List<IHViewElement>() { IHTutorial.FromDto(selectedTutorial) });
+    }
+
+    public void OnTutorialAdded(EventArgs args)
+    {
+        var selectedTutorial = tutorialPresenter.GetTutorial();
+        ReBuildView(new List<IHViewElement>() { IHTutorial.FromDto(selectedTutorial) });
+    }
+
+    public void OnTutorialUnadded(EventArgs args)
+    {
+        var selectedTutorial = tutorialPresenter.GetTutorial();
+        ReBuildView(new List<IHViewElement>() { IHTutorial.FromDto(selectedTutorial) });
     }
 
     public void OnTaskRemoved(TutorialTaskRemovedEventArgs args)
     {
-        ReBuildView(new List<IHViewElement>() { selectedTutorial });
+        var selectedTutorial = tutorialPresenter.GetTutorial();
+        ReBuildView(new List<IHViewElement>() { IHTutorial.FromDto(selectedTutorial) });
+    }
+
+    public void OnTutorialSet(TutorialSetEventArgs args)
+    {
+        var selectedTutorial = args.tutorialDto;
+        ReBuildView(new List<IHViewElement>() { IHTutorial.FromDto(selectedTutorial) });
+    }
+
+    public void OnTutorialPublishedToggled(TutorialPublishToggledEventArgs args)
+    {
+        var isPublished = args.IsPublished;
+        ChangePublishedSwitch(!isPublished);
+    }
+
+    void ChangePublishedSwitch(bool isPrivate, bool useAnimation = true)
+    {
+        var pos = isPrivate ? 8 : -8;
+        tutorialPublishSwitch.transform.DOLocalMoveX(pos, useAnimation ? 0.2f : 0f);
+        
+        tutorialPublishSwitch.GetComponentInChildren<Image>().color = isPrivate ? Color.white : new Color(0.4f, 0.49f, 0.64f);
     }
 
     private void BuildEditorView()
     {
-        //selectedTutorial = TutorialEditorManager.Instance.currentTutorial;
-        selectedTutorial = IHTutorial.FromData(tutorialPresenter.GetTutorial());
-        tutorialNameField.text = selectedTutorial.title;
-        tutorialDescriptionField.text = selectedTutorial.description;
+        var tutorial = tutorialPresenter.GetTutorial();
 
+        if (tutorial == null)
+        {
+            Debug.LogError("BuildEditorView: No tutorial loaded.");
+            return;
+        }
+
+        DisableButton(saveTutorialButton, tutorialTitleField.text.Length > 0);
+        DisableButton(startPlaymodeButton, tutorial.isPlayable);
+
+        goBackButton.gameObject.SetActive(false);
+        pageTitle.text = "Edit Tutorial";
+
+        tutorialInfoPanel.SetActive(false);
+        tutorialEditPanel.SetActive(true);
+
+        tutorialTitleField.text = tutorial.title;
+        tutorialDescriptionField.text = tutorial.description;
+
+        tutorialPreviewImageGameObject.SetActive(true);
+        takeScreenshotButton.gameObject.SetActive(true);
+        setPreviewInfoPanel.SetActive(false);
+
+        addTutorialButton.gameObject.SetActive(false);
         startLobbyButton.gameObject.SetActive(false);
-        startTutorialButton.gameObject.SetActive(true);
-        saveButton.gameObject.SetActive(true);
-        saveAndExitButton.gameObject.SetActive(true);
+        installTutorialButton.gameObject.SetActive(false);
+        uninstallTutorialButton.gameObject.SetActive(false);
+        unaddTutorialButton.gameObject.SetActive(false);
+        removeButtons.SetActive(false);
+
+        notAddedInfoPanel.SetActive(false);
+        notInstalledInfoPanel.SetActive(false);
+        installedInfoPanel.SetActive(false);
+        createTutorialInfoPanel.SetActive(false);
+        editableInfoPanel.SetActive(false);
+
+        localVersionWidget.SetActive(false);
+        editLocalVersionWidget.SetActive(false);
+        publishWidget.SetActive(false);
+
+        startPlaymodeButton.gameObject.SetActive(true);
+        editorSaveButtons.SetActive(tutorial.isOwned);
+        saveTutorialButton.gameObject.SetActive(false);
         exitButton.gameObject.SetActive(true);
         createButton.gameObject.SetActive(false);
-        removeButton.gameObject.SetActive(false);
-        versionWidget.gameObject.SetActive(false);
-        setSpawnPanel.SetActive(true);
-
-        DisableButton(saveButton, tutorialNameField.text.Length > 0);
-        DisableButton(startTutorialButton, tutorialTaskPresenter.GetAllTutorialTasks().Count != 0);
-
-        titleText.text = "Edit tutorial";
     }
 
     private void BuildMainMenuView(List<IHViewElement> elements)
     {
+        IHTutorial selectedTutorial = null;
         if (elements.All(e => e is IHTutorial))
         {
             if (elements.Count != 0)
             {
                 selectedTutorial = elements[0] as IHTutorial;
-                serverLastModifiedAt = selectedTutorial?.lastModifiedAt;
             }
         }
         else
@@ -137,50 +290,220 @@ public class IHTutorialDetailView : InfoHubView
             Debug.LogError($"IHTutorialDetailView csak IHTutorial elemekkel használható! ${elements[0].GetType()}");
         }
 
-        if (selectedTutorial == null)
+        var isEditing = selectedTutorial?.id != null;
+
+        var currentPlayerId = playerPresenter.GetCurrentPlayer().id;
+
+        var hasEditorAccess = selectedTutorial?.isOwned ?? false;
+        var isTutorialInstalled = selectedTutorial?.isInstalled ?? false;
+        var isTutorialUploaded = selectedTutorial?.isUploaded ?? false;
+        var isTutorialAdded = selectedTutorial?.isAdded ?? false;
+        var canUpload = !isTutorialUploaded || isEditing && hasEditorAccess && isTutorialInstalled && selectedTutorial.localLastModifiedAt > selectedTutorial.serverLastModifiedAt;
+        var canUpdateLocal = isEditing && hasEditorAccess && isTutorialInstalled && selectedTutorial.localLastModifiedAt < selectedTutorial.serverLastModifiedAt;
+
+        var dateFormat = "yyyy. MM. dd. HH:mm";
+
+        ChangePublishedSwitch(selectedTutorial?.isPublic == false, false);
+        DisableButton(saveTutorialButton, tutorialTitleField.text.Length > 0);
+        DisableButton(createButton, tutorialTitleField.text.Length > 0);
+
+        if (!isEditing)
         {
-            selectedTutorial = new IHTutorial("", "", new());
-        }
+            selectedTutorial = new IHTutorial("", "", false);
 
-        tutorialNameField.text = selectedTutorial.title;
-        tutorialDescriptionField.text = selectedTutorial.description;
+            goBackButton.gameObject.SetActive(true);
+            pageTitle.text = "Create Tutorial";
+            tutorialInfoPanel.SetActive(false);
+            tutorialEditPanel.SetActive(true);
+            
+            tutorialTitleField.text = selectedTutorial.title;
+            tutorialDescriptionField.text = selectedTutorial.description;
+            tutorialPreviewImageGameObject.SetActive(false);
+            setPreviewInfoPanel.SetActive(true);
 
-        exitButton.gameObject.SetActive(false);
-        saveAndExitButton.gameObject.SetActive(false);
-        startLobbyButton.gameObject.SetActive(selectedTutorial.id != null);
-        startTutorialButton.gameObject.SetActive(false);
-        saveButton.gameObject.SetActive(!IsInPlayMode() && selectedTutorial.id != null);
-        createButton.gameObject.SetActive(!IsInTutorialEditor() && !IsInPlayMode() && selectedTutorial.id == null);
-        removeButton.gameObject.SetActive(!IsInTutorialEditor() && !IsInPlayMode() && selectedTutorial.id != null);
-        setSpawnPanel.SetActive(false);
-        var tutorialTaskCount = tutorialTaskPresenter.GetAllTutorialTasks().Count;
-        DisableButton(startTutorialButton, tutorialTaskCount != 0 && selectedTutorial.id != null);
-
-        if (!IsInPlayMode() && selectedTutorial.id != null)
+            addTutorialButton.gameObject.SetActive(false);
+            startLobbyButton.gameObject.SetActive(false);
+            startPlaymodeButton.gameObject.SetActive(false);
+            installTutorialButton.gameObject.SetActive(false);
+            uninstallTutorialButton.gameObject.SetActive(false);
+            unaddTutorialButton.gameObject.SetActive(false);
+            removeButtons.SetActive(false);
+            notAddedInfoPanel.SetActive(false);
+            notInstalledInfoPanel.SetActive(false);
+            installedInfoPanel.SetActive(false);
+            createTutorialInfoPanel.SetActive(true);
+            editableInfoPanel.SetActive(false);
+            editorSaveButtons.SetActive(false);
+            saveTutorialButton.gameObject.SetActive(false);
+            exitButton.gameObject.SetActive(false);
+            createButton.gameObject.SetActive(true);
+            publishWidget.SetActive(false);
+        } else if (isEditing && hasEditorAccess)
         {
-            versionWidget.BuildWidget(serverLastModifiedAt, selectedTutorial.lastModifiedAt);
+            goBackButton.gameObject.SetActive(true);
+            pageTitle.text = "Edit Tutorial";
+            tutorialInfoPanel.SetActive(false);
+            tutorialEditPanel.SetActive(true);
+            
+            tutorialTitleField.text = selectedTutorial.title;
+            tutorialDescriptionField.text = selectedTutorial.description;
+            tutorialPreviewImageGameObject.SetActive(true);
+            takeScreenshotButton.gameObject.SetActive(false);
+            setPreviewInfoPanel.SetActive(false);
+
+            addTutorialButton.gameObject.SetActive(false);
+            startLobbyButton.gameObject.SetActive(true);
+            startPlaymodeButton.gameObject.SetActive(false);
+            installTutorialButton.gameObject.SetActive(!isTutorialInstalled);
+            uninstallTutorialButton.gameObject.SetActive(isTutorialInstalled);
+            unaddTutorialButton.gameObject.SetActive(false);
+            removeButtons.SetActive(false);
+            notAddedInfoPanel.SetActive(false);
+            notInstalledInfoPanel.SetActive(!isTutorialInstalled);
+            installedInfoPanel.SetActive(false);
+            createTutorialInfoPanel.SetActive(false);
+            editableInfoPanel.SetActive(isTutorialInstalled);
+            editTutorialMadeByText.text = selectedTutorial.createdBy.name;
+            editTutorialLastUpdatedAtText.text = selectedTutorial.serverLastModifiedAt == null ? "Not uploaded yet" : selectedTutorial.serverLastModifiedAt?.ToString(dateFormat);
+
+            editLocalVersionWidget.SetActive(canUpdateLocal || canUpload);
+            editUploadLocalButton.gameObject.SetActive(canUpload);
+            editUpdateLocalButton.gameObject.SetActive(canUpdateLocal);
+            editTutorialLocalLastUpdatedAtText.text = canUpdateLocal || canUpload ? selectedTutorial.localLastModifiedAt?.ToString(dateFormat) : "Not installed yet";
+            editTutorialLocalLastUpdatedAtText.color = canUpdateLocal ? canUpdateLocalColor : canUploadColor;
+            editTutorialLocalLastUpdatedAtLabel.color = canUpdateLocal ? canUpdateLocalColor : canUploadColor;
+
+            saveTutorialButton.gameObject.SetActive(isTutorialInstalled);
+            editorSaveButtons.SetActive(false);
+            exitButton.gameObject.SetActive(false);
+            createButton.gameObject.SetActive(false);
+            publishWidget.SetActive(isTutorialUploaded);
         } else
         {
-            versionWidget.gameObject.SetActive(false);
+            goBackButton.gameObject.SetActive(true);
+            pageTitle.text = "Tutorial";
+
+            tutorialInfoPanel.SetActive(true);
+            tutorialEditPanel.SetActive(false);
+
+            tutorialTitleText.text = selectedTutorial.title;
+            tutorialDescriptionText.text = selectedTutorial.description;
+            tutorialMadeByText.text = selectedTutorial.createdBy?.name ?? "";
+
+            tutorialLastUpdatedAtText.text = selectedTutorial.serverLastModifiedAt?.ToString(dateFormat) ?? "";
+
+            tutorialPreviewImageGameObject.SetActive(false);
+            setPreviewInfoPanel.SetActive(false);
+            createTutorialInfoPanel.SetActive(false);
+            editableInfoPanel.SetActive(false);
+
+            saveTutorialButton.gameObject.SetActive(false);
+            editorSaveButtons.SetActive(false);
+            exitButton.gameObject.SetActive(false);
+            createButton.gameObject.SetActive(false);
+            publishWidget.SetActive(false);
+
+            if (!isTutorialAdded)
+            {
+                addTutorialButton.gameObject.SetActive(true);
+
+                startLobbyButton.gameObject.SetActive(false);
+                startPlaymodeButton.gameObject.SetActive(false);
+
+                installTutorialButton.gameObject.SetActive(false);
+                uninstallTutorialButton.gameObject.SetActive(false);
+                unaddTutorialButton.gameObject.SetActive(false);
+
+                removeButtons.SetActive(false);
+
+                notAddedInfoPanel.SetActive(true);
+                notInstalledInfoPanel.SetActive(false);
+                installedInfoPanel.SetActive(false);
+
+                localVersionWidget.SetActive(false);
+                updateLocalButton.gameObject.SetActive(false);
+            }
+            else if (!isTutorialInstalled)
+            {
+                addTutorialButton.gameObject.SetActive(false);
+
+                startLobbyButton.gameObject.SetActive(false);
+                startPlaymodeButton.gameObject.SetActive(false);
+
+                installTutorialButton.gameObject.SetActive(true);
+                uninstallTutorialButton.gameObject.SetActive(false);
+
+                unaddTutorialButton.gameObject.SetActive(true);
+
+                removeButtons.SetActive(false);
+
+                notAddedInfoPanel.SetActive(false);
+                notInstalledInfoPanel.SetActive(true);
+                installedInfoPanel.SetActive(false);
+
+                localVersionWidget.SetActive(false);
+                updateLocalButton.gameObject.SetActive(false);
+            }
+            else
+            {
+                addTutorialButton.gameObject.SetActive(false);
+
+                startLobbyButton.gameObject.SetActive(true);
+                startPlaymodeButton.gameObject.SetActive(false);
+
+                installTutorialButton.gameObject.SetActive(false);
+
+                removeButtons.SetActive(true);
+                removeUnaddTutorialButton.gameObject.SetActive(true);
+                removeUninstallTutorialButton.gameObject.SetActive(true);
+
+                unaddTutorialButton.gameObject.SetActive(false);
+                uninstallTutorialButton.gameObject.SetActive(false);
+
+                notAddedInfoPanel.SetActive(false);
+                notInstalledInfoPanel.SetActive(false);
+                installedInfoPanel.SetActive(true);
+
+                var hasLocalUpdate =
+                    selectedTutorial.serverLastModifiedAt != null &&
+                    selectedTutorial.localLastModifiedAt != null &&
+                    selectedTutorial.serverLastModifiedAt >
+                    selectedTutorial.localLastModifiedAt;
+
+                localVersionWidget.SetActive(hasLocalUpdate);
+                updateLocalButton.gameObject.SetActive(hasLocalUpdate);
+
+                if (hasLocalUpdate)
+                {
+                    tutorialLocalLastUpdatedAtText.text =
+                        selectedTutorial.localLastModifiedAt?.ToString(dateFormat);
+                }
+            }
         }
-
-        DisableButton(saveButton, tutorialNameField.text.Length > 0);
-        DisableButton(createButton, tutorialNameField.text.Length > 0);
-
-        titleText.text = selectedTutorial.id == null ? "Create tutorial" : "Edit tutorial";
+        tutorialPresenter.SetTutorial(TutorialDto.FromView(selectedTutorial));
     }
 
     private void DisableButton(Button button, bool enabled)
     {
+        var newColor = enabled ? Color.white : new Color(0.65f, 0.65f, 0.65f);
         button.enabled = enabled;
         var colors = button.colors;
-        colors.normalColor = enabled ? Color.white : new Color(0.7f, 0.7f, 0.7f);
+        colors.normalColor = newColor;
         button.colors = colors;
+
+        newColor = enabled ? Color.white : new Color(0.85f, 0.85f, 0.85f);
+        button.GetComponentInChildren<TextMeshProUGUI>().color = newColor;
+        var icon = button.GetComponentsInChildren<Image>().FirstOrDefault(t => t.name == "Icon");
+        if (icon != null)
+        {
+            icon.color = newColor;
+        }
     }
 
-    private void Remove()
+    private void ToggleTutorialPublished()
     {
-        tutorialPresenter.DeleteTutorialLocally(selectedTutorial.id);
+        var selectedTutorial = tutorialPresenter.GetTutorial();
+        tutorialPresenter.ToggleTutorialPublished(selectedTutorial.id);
     }
 
     private void UploadTutorial()
@@ -190,17 +513,27 @@ public class IHTutorialDetailView : InfoHubView
 
     private void UpdateTutorial()
     {
-        /*var updatedTutorial = HttpService.Instance.LoadTutorialFromJsonById(selectedTutorial.id);
-        HttpService.Instance.SaveTutorialLocal(updatedTutorial);
-        var updatedTutorialList = new IHTutorialList();
-        updatedTutorialList.downloadedTutorial = updatedTutorial;
-        updatedTutorialList.lastModifiedAt = updatedTutorial.lastModifiedAt;
-        ReBuildView(new List<IHViewElement>(){ updatedTutorialList });*/
+        InstallTutorial();
     }
 
     private void Create()
     {
-        var tutorial = new TutorialDto(tutorialNameField.text, tutorialDescriptionField.text, MongoIdGenerator.Generate(), DateTime.Now,  new Vector3Data(new Vector3(0, 0, 0)), false);
+        var currentPlayer = playerPresenter.GetCurrentPlayer();
+        var tutorial = new TutorialDto(
+            tutorialTitleField.text,
+            tutorialDescriptionField.text,
+            MongoIdGenerator.Generate(),
+            DateTime.Now,
+            null,
+            new Vector3Data(new Vector3(0, 0, 0)),
+            false,
+            currentPlayer,
+            true,
+            false,
+            true,
+            false,
+            false
+        );
 
         tutorialPresenter.SetTutorial(tutorial);
         Save();
@@ -209,7 +542,7 @@ public class IHTutorialDetailView : InfoHubView
     private void Save()
     {
         var currentTutorial = tutorialPresenter.GetTutorial();
-        var tutorial = new TutorialDto(currentTutorial, tutorialNameField.text, tutorialDescriptionField.text);
+        var tutorial = new TutorialDto(currentTutorial, tutorialTitleField.text, tutorialDescriptionField.text);
 
         tutorialPresenter.SetTutorial(tutorial);
         tutorialPresenter.SaveTutorialRequested();
@@ -241,6 +574,35 @@ public class IHTutorialDetailView : InfoHubView
         TutorialPlayModeManager.Instance.StartTutorialPlayMode();
     }
 
+    private void TakeScreenshot()
+    {
+        // Implementation for taking a screenshot
+    }
+
+    private void AddTutorial()
+    {
+        var selectedTutorial = tutorialPresenter.GetTutorial();
+        tutorialPresenter.AddTutorialToLibrary(selectedTutorial.id);
+    }
+
+    private void UnAddTutorial()
+    {
+        var selectedTutorial = tutorialPresenter.GetTutorial();
+        tutorialPresenter.UnaddTutorialFromLibrary(selectedTutorial.id);
+    }
+
+    private void InstallTutorial()
+    {
+        var selectedTutorial = tutorialPresenter.GetTutorial();
+        tutorialPresenter.DownloadTutorial(selectedTutorial.id);
+    }
+
+    private void UnInstallTutorial()
+    {
+        var selectedTutorial = tutorialPresenter.GetTutorial();
+        tutorialPresenter.DeleteTutorialLocally(selectedTutorial.id);
+    }
+
     public bool IsInTutorialEditor()
     {
         return tutorialPresenter.GetTutorialMode() == TutorialMode.Editor;
@@ -255,13 +617,6 @@ public class IHTutorialDetailView : InfoHubView
     public void SetSpawnPoint()
     {
         TutorialEditorManager.Instance.SetSpawnPoint();
-    }
-
-    private IHTutorial SetTutorialValues(IHTutorial tutorial)
-    {
-        tutorial.title = tutorialNameField.text;
-        tutorial.description = tutorialDescriptionField.text;
-        return tutorial;
     }
 
     public override void ReBuildView(List<IHViewElement> elements)

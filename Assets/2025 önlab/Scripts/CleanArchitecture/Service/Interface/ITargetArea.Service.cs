@@ -20,4 +20,5 @@ public interface ITargetAreaService
     List<TargetAreaDto> GetEditedTargetAreas();
     void ClearTargetAreas();
     void SetTargetAreas(List<TargetAreaDto> targetAreas);
+    List<TargetAreaDto> GetDeletedTargetAreas();
 }

@@ -39,7 +39,7 @@ public class IHTutorialPlayModeView : InfoHubView
         titleText.text = selectedTutorial.title;
         descriptionText.text = selectedTutorial.description;
         tasksCountText.text = tutorialTasks.Count.ToString();
-        lastModifiedText.text = selectedTutorial.lastModifiedAt.ToString("yyyy.MM.dd. HH:mm");
+        lastModifiedText.text = selectedTutorial.localLastModifiedAt?.ToString("yyyy.MM.dd. HH:mm");
     }
 
     private void Exit()

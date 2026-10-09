@@ -377,3 +377,5 @@ MonoBehaviour:
   button: {fileID: 1242195134225373302}
   icon: {fileID: 815707793588820830}
   title: {fileID: 5845337688903859513}
+  defaultColor: {r: 0.16470589, g: 0.21960784, b: 0.3137255, a: 1}
+  selectedColor: {r: 0.15686275, g: 0.36078432, b: 0.5686275, a: 1}

@@ -1,0 +1,57 @@
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+public class IHUploadedTutorialLibraryGrid : IHListViewRow
+{
+    [SerializeField] TextMeshProUGUI title;
+    [SerializeField] TextMeshProUGUI description;
+    [SerializeField] Image image;
+    [SerializeField] SwitchViewButton openTutorialDetailsButton;
+    [SerializeField] Image notUploadedIcon;
+    [SerializeField] Image notInstalledIcon;
+    [SerializeField] Image tutorialAddedIcon;
+    [SerializeField] Image myTutorialIcon;
+
+    public TutorialPresenter tutorialPresenter
+    {
+        get
+        {
+            return AppInit.Instance.TutorialPresenter;
+        }
+    }
+
+    public override void BuildRow(IHViewElement element)
+    {
+        if (element is IHTutorial tutorial)
+        {
+            BuildRow(tutorial);
+        }
+        else
+        {
+            Debug.LogError("IHTutorialRow csak IHTutorial elemekkel használható!");
+        }
+    }
+
+
+    public override async Task<List<IHViewElement>> GetElements()
+    {
+        var uploadedTutorials = await tutorialPresenter.GetUploadedTutorials();
+        return uploadedTutorials.Select(tutorial => IHTutorial.FromDto(tutorial) as IHViewElement).ToList();
+    }
+
+    private void BuildRow(IHTutorial tutorial)
+    {
+        title.text = tutorial.title;
+        description.text = tutorial.description;
+        notUploadedIcon?.gameObject.SetActive(!tutorial.isUploaded);
+        notInstalledIcon?.gameObject.SetActive(tutorial.isUploaded && !tutorial.isInstalled);
+        tutorialAddedIcon?.gameObject.SetActive(tutorial.isAdded);
+        myTutorialIcon?.gameObject.SetActive(tutorial.isOwned);
+
+        openTutorialDetailsButton.SetparamElements(new List<IHViewElement>(){ tutorial });
+    }
+}

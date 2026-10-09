@@ -25,7 +25,7 @@ public class LoadTutorialUsecase
     public void LoadTutorial(string tutorialId)
     {
         var loadTutorialDto = _service.LoadTutorial(tutorialId);
-        var tutorial = TutorialDto.FromData(loadTutorialDto.tutorial);
+        var tutorial = _service.GetTutorial();
         var tutorialObjects = loadTutorialDto.tutorialObjects.ConvertAll(obj => TutorialObjectDto.FromData(obj));
         var targetAreas = loadTutorialDto.targetAreas.ConvertAll(area => TargetAreaDto.FromData(area));
         var tutorialTasks = loadTutorialDto.tutorialTasks.ConvertAll(task => TutorialTaskDto.FromData(task));

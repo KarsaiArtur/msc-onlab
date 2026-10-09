@@ -1,4 +1,5 @@
 using System;
+using System.Threading.Tasks;
 
 public class DeleteTutorialLocallyUsecase
 {
@@ -10,9 +11,9 @@ public class DeleteTutorialLocallyUsecase
         _tutorialService = tutorialService;
     }
 
-    public void DeleteTutorialLocally(string tutorialId)
+    public async Task DeleteTutorialLocally(string tutorialId)
     {
-        _tutorialService.DeleteTutorialLocally(tutorialId);
+        await _tutorialService.DeleteTutorialLocally(tutorialId);
         OnTutorialZipLocallyDeleted?.Invoke(new EventArgs());
     }
     

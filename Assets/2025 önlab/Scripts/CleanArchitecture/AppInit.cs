@@ -37,8 +37,6 @@ public class AppInit : MonoBehaviour
         var deletedTutorialObjectRepository = new Repository<TutorialObjectDto>();
         var deletedTargetAreaRepository = new Repository<TargetAreaDto>();
         var deletedTutorialTaskRepository = new Repository<TutorialTaskDto>();
-        var tutorialLocalRepository = new Repository<TutorialDto>();
-        var tutorialUploadedRepository = new Repository<TutorialDto>();
         var partyRepository = new Repository<PartyMemberDto>();
         var friendRepository = new Repository<FriendDto>();
         var friendRequestRepository = new Repository<FriendRequestDto>();
@@ -49,24 +47,19 @@ public class AppInit : MonoBehaviour
         //Services
         var newApiService = new ApiService(newAuthTokenProvider);
         var newHttpClientService = new HttpClientService(newApiService);
+        var newPlayerService = new PlayerService(newHttpClientService, newAuthTokenProvider);
         var newLocalStorageService = new LocalStorageService();
         var newTutorialObjectService = new TutorialObjectService(tutorialObjectRepository, deletedTutorialObjectRepository);
         var newTutorialTaskService = new TutorialTaskService(tutorialTaskRepository, deletedTutorialTaskRepository);
         var newInteractiveObjectService = new InteractiveObjectService(tutorialObjectRepository, targetAreaRepository);
         var newTargetAreaService = new TargetAreaService(targetAreaRepository, deletedTargetAreaRepository);
         var newTutorialService = new TutorialService(
-            tutorialTaskRepository,
-            deletedTutorialTaskRepository,
-            tutorialObjectRepository,
-            deletedTutorialObjectRepository,
-            targetAreaRepository,
-            deletedTargetAreaRepository,
             newLocalStorageService,
-            newHttpClientService
+            newHttpClientService,
+            newPlayerService
         );
-        var newTutorialListService = new TutorialListService(tutorialLocalRepository, tutorialUploadedRepository, newLocalStorageService, newHttpClientService);
+        var newTutorialListService = new TutorialListService(newLocalStorageService, newHttpClientService, newPlayerService);
         var newPartyService = new PartyService(partyRepository);
-        var newPlayerService = new PlayerService(newHttpClientService, newAuthTokenProvider);
         var newFriendsService = new FriendsService(friendRepository, friendRequestRepository, newHttpClientService);
         var newCustomObjectService = new CustomObjectService(newHttpClientService);
 
@@ -109,7 +102,7 @@ public class AppInit : MonoBehaviour
         var newSaveTutorialUsecase = new SaveTutorialUsecase(newTutorialService, newTutorialTaskService, newTutorialObjectService, newTargetAreaService, newInteractiveObjectService);
         var newLoadTutorialUsecase = new LoadTutorialUsecase(newTutorialService, newTutorialTaskService, newTutorialObjectService, newTargetAreaService);
         var newSetTutorialUsecase = new SetTutorialUsecase(newTutorialService);
-        var newGetTutorialUsecase = new GetTutorialUsecase(newTutorialService, newTutorialListService);
+        var newGetTutorialUsecase = new GetTutorialUsecase(newTutorialService, newTutorialListService, newPlayerService);
         var newCreateNewPartyUsecase = new CreateNewPartyUsecase(newPartyService, newPlayerService, newTutorialService);
         var newAddPlayerUsecase = new AddPlayerUsecase(newPartyService, newPlayerService);
         var newRemovePlayerUsecase = new RemovePlayerUsecase(newPartyService);
@@ -131,11 +124,13 @@ public class AppInit : MonoBehaviour
         var newListCustomObjectsUsecase = new ListCustomObjectsUsecase(newCustomObjectService);
         var newLoadGlbUseCase = new LoadGlbUseCase(newCustomObjectService);
         var newDownloadTutorialUsecase = new DownloadTutorialUsecase(newTutorialService);
-        var newSaveTutorialZipLocallyUsecase = new SaveTutorialZipLocallyUsecase(newTutorialService);
         var newDeleteTutorialLocallyUsecase = new DeleteTutorialLocallyUsecase(newTutorialService);
         var newSetTutorialModeUsecase = new TutorialModeUsecase(newTutorialService);
         var newLoadedClientsUsecase = new LoadedClientsUsecase(newTutorialService);
         var newUploadTutorialUsecase = new UploadTutorialUsecase(newTutorialService);
+        var newAddTutorialToLibraryUsecase = new AddTutorialToLibraryUsecase(newTutorialService);
+        var newUnaddTutorialFromLibraryUsecase = new UnaddTutorialFromLibraryUsecase(newTutorialService);
+        var newToggleTutorialPublishedUsecase = new ToggleTutorialPublishedUsecase(newTutorialService);
 
         //Presenters
         GameObject tutorialObjectPresenterObj = new GameObject("TutorialObjectPresenter");
@@ -198,12 +193,14 @@ public class AppInit : MonoBehaviour
             newSetTutorialUsecase,
             newGetTutorialUsecase,
             newLoadTutorialUsecase,
-            newSaveTutorialZipLocallyUsecase,
             newDeleteTutorialLocallyUsecase,
             newSetTutorialModeUsecase,
             newDownloadTutorialUsecase,
             newLoadedClientsUsecase,
-            newUploadTutorialUsecase
+            newUploadTutorialUsecase,
+            newAddTutorialToLibraryUsecase,
+            newUnaddTutorialFromLibraryUsecase,
+            newToggleTutorialPublishedUsecase
         );
         GameObject partyPresenterObj = new GameObject("PartyPresenter");
         PartyPresenter = partyPresenterObj.AddComponent<PartyPresenter>();

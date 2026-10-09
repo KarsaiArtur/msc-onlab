@@ -33,4 +33,5 @@ public interface ITutorialObjectService
     List<TutorialObjectDto> GetEditedTutorialObjects();
     void ClearTutorialObjects();
     void SetTutorialObjects(List<TutorialObjectDto> tutorialObjects);
+    List<TutorialObjectDto> GetDeletedTutorialObjects();
 }

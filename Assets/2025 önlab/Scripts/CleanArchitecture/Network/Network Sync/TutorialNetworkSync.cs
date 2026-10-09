@@ -18,7 +18,6 @@ public class TutorialNetworkSync : NetworkBehaviour
         base.OnStartClient();
 
         Instance = this;
-        Debug.Log($"TutorialNetworkSync OnStartClient netId={netId}");
     }
 
     public override void OnStartServer()
@@ -81,14 +80,12 @@ public class TutorialNetworkSync : NetworkBehaviour
     [ClientRpc]
     public void RpcTutorialLoaded(TutorialDto tutorial, List<TutorialObjectDto> tutorialObjects, List<TargetAreaDto> targetAreas, List<TutorialTaskDto> tutorialTasks)
     {
-        Debug.Log("RpcTutorialLoaded called");
         if (isServer)
             return;
 
-        Debug.Log("RpcTutorialLoaded2");
         suppressNetworkEvents = true;
 
-        tutorialPresenter.SetTutorial(tutorial);
+        tutorialPresenter.SetTutorialAndNotify(tutorial);
         tutorialObjectPresenter.AddObjects(tutorialObjects);
         targetAreaPresenter.AddTargetAreas(targetAreas);
         tutorialTaskPresenter.AddTutorialTasks(tutorialTasks);
@@ -174,7 +171,6 @@ public class TutorialNetworkSync : NetworkBehaviour
     //Event handlers
     void OnTutorialLoaded(TutorialLoadedEventArgs args)
     {
-        Debug.Log("TutorialNetworkSync: OnTutorialLoaded called");
         if (suppressNetworkEvents || !isServer)
             return;
             

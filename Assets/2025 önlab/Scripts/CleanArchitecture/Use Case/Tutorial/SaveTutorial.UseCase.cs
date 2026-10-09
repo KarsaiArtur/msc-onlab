@@ -1,9 +1,11 @@
 using System;
+using System.Linq;
 using UnityEngine;
 
 public class SaveTutorialUsecase
 {
     public event Action<TutorialSaveRequestedEventArgs> OnTutorialSaveRequested;
+    public event Action<TutorialSavedEventArgs> OnTutorialSaved;
     private readonly ITutorialService _service;
     private readonly ITutorialTaskService _tutorialTaskService;
     private readonly ITutorialObjectService _tutorialObjectService;
@@ -41,6 +43,15 @@ public class SaveTutorialUsecase
         var objects = _tutorialObjectService.GetAllTutorialObjects();
         var tasks = _tutorialTaskService.GetAllTutorialTasks();
         var targetAreas = _targetAreaService.GetAllTargetAreas();
+        var deletedTutorialObjects = _tutorialObjectService.GetDeletedTutorialObjects();
+        var deletedTutorialTasks = _tutorialTaskService.GetDeletedTutorialTasks();
+        var deletedTargetAreas = _targetAreaService.GetDeletedTargetAreas();
+        var deletedListsData = new DeletedListsData
+        {
+            deletedTutorialObjectIds = deletedTutorialObjects.Select(obj => obj.id).ToList(),
+            deletedTutorialTaskIds = deletedTutorialTasks.Select(obj => obj.id).ToList(),
+            deletedTargetAreaIds = deletedTargetAreas.Select(obj => obj.id).ToList()
+        };
 
         if (saveDto != null)
         {
@@ -65,16 +76,28 @@ public class SaveTutorialUsecase
                 }
             }
         }
-        _service.SaveTutorial(objects, tasks, targetAreas);
+        var savedTutorial = _service.SaveTutorial(objects, tasks, targetAreas, deletedListsData);
+
+        OnTutorialSaved?.Invoke(new TutorialSavedEventArgs(savedTutorial));
     }
     
     public void OnChange(Action<TutorialSaveRequestedEventArgs> listener)
     {
         OnTutorialSaveRequested += listener;
     }
+    
+    public void OnSaved(Action<TutorialSavedEventArgs> listener)
+    {
+        OnTutorialSaved += listener;
+    }
 
     public void RemoveListener(Action<TutorialSaveRequestedEventArgs> listener)
     {
         OnTutorialSaveRequested -= listener;
+    }
+
+    public void RemoveSavedListener(Action<TutorialSavedEventArgs> listener)
+    {
+        OnTutorialSaved -= listener;
     }
 }

@@ -157,7 +157,6 @@ public class MyNetworkManager : NetworkManager
         tutorialPresenter.IncrementLoadedClientCount();
         var partyMembers = partyPresenter.GetPartyMembers();
         var loadedClients = tutorialPresenter.GetLoadedClientCount();
-        Debug.Log("Loaded Clients: " + loadedClients + " / Party Members: " + partyMembers.Count);
 
         if (loadedClients == partyMembers.Count)
         {

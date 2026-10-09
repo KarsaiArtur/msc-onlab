@@ -240,7 +240,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   views:
-  - {fileID: 6265655703955629044, guid: 86cb652448e1e434d811352ce5a06e5f, type: 3}
+  - {fileID: 2911614461995362946, guid: a84907ad5c76b1b48a9b7ccf9a250c80, type: 3}
   - {fileID: 7257469673921762483, guid: 302c2ed92daf91945b6b7e806ba64a79, type: 3}
   - {fileID: 2532557307938836271, guid: cbe8f5a59fc70f8489e3ebaf27322b68, type: 3}
   - {fileID: 2532557307938836271, guid: c52203384dc970e45964d2fbd9c7f579, type: 3}
@@ -788,7 +788,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   currentView: {fileID: 0}
   background: {fileID: 8892610922392810643}
-  defaultView: {fileID: 6265655703955629044, guid: 86cb652448e1e434d811352ce5a06e5f,
+  defaultView: {fileID: 2911614461995362946, guid: a84907ad5c76b1b48a9b7ccf9a250c80,
     type: 3}
   authenticationView: {fileID: 0}
 --- !u!1 &9205464738211315599

@@ -46,7 +46,9 @@ public class TutorialTaskDto : IData
             tagName,
             targetNumber,
             detectMode,
-            collisionDetectMode
+            collisionDetectMode,
+            isEdited,
+            isNew
         );
     }
 
@@ -62,7 +64,9 @@ public class TutorialTaskDto : IData
             data.tagName,
             data.targetNumber,
             data.detectMode,
-            data.collisionDetectMode
+            data.collisionDetectMode,
+            data.isEdited,
+            data.isNew
         );
     }
 }

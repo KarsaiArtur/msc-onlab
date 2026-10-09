@@ -63,7 +63,9 @@ public class TargetAreaDto: IData
             isLocked,
             isVisible,
             prefabId,
-            isCustomObjectPrefab
+            isCustomObjectPrefab,
+            isEdited,
+            isNew
         );
     }
 
@@ -83,8 +85,8 @@ public class TargetAreaDto: IData
             false,
             data.isCustomObjectPrefab,
             data.prefabId,
-            false,
-            false,
+            data.isEdited,
+            data.isNew,
             data.detectMode,
             data.collisionDetectMode,
             data.isVisible

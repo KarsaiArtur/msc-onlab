@@ -1,0 +1,34 @@
+using System;
+
+public class TutorialListItemDto : IData
+{
+    public string _id;
+    string IData.id => _id;
+    public string title;
+    public string description;
+    public DateTime? lastModifiedAt;
+    public Vector3Data spawnPosition;
+    public bool isPlayable;
+    public CachedUserData createdBy;
+    public bool isOwned;
+    public bool isAdded;
+    public bool isInstalled;
+    public bool isPublic;
+
+    public TutorialListItemDto() {}
+
+    public TutorialListItemDto(string title, string description, string _id, DateTime? lastModifiedAt, Vector3Data spawnPosition, bool isPlayable, CachedUserData createdBy, bool isOwned, bool isAdded, bool isInstalled, bool isPublic)
+    {
+        this.title = title;
+        this.description = description;
+        this._id = _id;
+        this.lastModifiedAt = lastModifiedAt;
+        this.spawnPosition = spawnPosition;
+        this.isPlayable = isPlayable;
+        this.createdBy = createdBy;
+        this.isOwned = isOwned;
+        this.isAdded = isAdded;
+        this.isInstalled = isInstalled;
+        this.isPublic = isPublic;
+    }
+}

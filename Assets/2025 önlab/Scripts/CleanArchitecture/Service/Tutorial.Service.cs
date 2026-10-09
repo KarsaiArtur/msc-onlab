@@ -16,37 +16,22 @@ public class TutorialService : ITutorialService
 {
     private readonly ILocalStorageService _localStorageService;
     private readonly IHttpClientService _httpClientService;
+    private readonly IPlayerService _playerService;
     TutorialDto tutorial;
-    private Repository<TutorialTaskDto> _tutorialTaskRepository;
-    private Repository<TutorialTaskDto> _deletedTutorialTasksRepository;
-    private Repository<TutorialObjectDto> _tutorialObjectsRepository;
-    private Repository<TutorialObjectDto> _deletedTutorialObjectsRepository;
-    private Repository<TargetAreaDto> _targetAreasRepository;
-    private Repository<TargetAreaDto> _deletedTargetAreasRepository;
     private TutorialMode _currentMode;
     private int _loadedClientCount = 0;
     
 
     public TutorialService
     (
-        Repository<TutorialTaskDto> tutorialTaskRepository,
-        Repository<TutorialTaskDto> deletedTutorialTasksRepository,
-        Repository<TutorialObjectDto> tutorialObjectsRepository,
-        Repository<TutorialObjectDto> deletedTutorialObjectsRepository,
-        Repository<TargetAreaDto> targetAreasRepository,
-        Repository<TargetAreaDto> deletedTargetAreasRepository,
         ILocalStorageService localStorageService,
-        IHttpClientService httpClientService
+        IHttpClientService httpClientService,
+        IPlayerService playerService
     )
     {
-        _tutorialTaskRepository = tutorialTaskRepository;
-        _deletedTutorialTasksRepository = deletedTutorialTasksRepository;
-        _tutorialObjectsRepository = tutorialObjectsRepository;
-        _deletedTutorialObjectsRepository = deletedTutorialObjectsRepository;
-        _targetAreasRepository = targetAreasRepository;
-        _deletedTargetAreasRepository = deletedTargetAreasRepository;
         _localStorageService = localStorageService;
         _httpClientService = httpClientService;
+        _playerService = playerService;
         _currentMode = TutorialMode.Hub;
     }
 
@@ -65,25 +50,26 @@ public class TutorialService : ITutorialService
         return _currentMode;
     }
 
-    public async void SaveTutorial(List<TutorialObjectDto> tutorialObjects, List<TutorialTaskDto> tutorialTasks, List<TargetAreaDto> targetAreas)
+    public TutorialDto SaveTutorial(List<TutorialObjectDto> tutorialObjects, List<TutorialTaskDto> tutorialTasks, List<TargetAreaDto> targetAreas, DeletedListsData deletedListsData)
     {
         var tutorialObjectDatas = tutorialObjects?.Select(obj => obj.ToData()).ToList();
         var targetAreaDatas = targetAreas?.Select(obj => obj.ToData()).ToList();
         var tutorialTaskDatas = tutorialTasks?.Select(obj => obj.ToData()).ToList();
         var tutorial = this.tutorial;
-        tutorial.lastModifiedAt = System.DateTime.Now;
+        tutorial.localLastModifiedAt = System.DateTime.Now;
+        var currentPlayer = _playerService.GetCurrentPlayer();
 
         var isInEditorMode = _currentMode == TutorialMode.Editor;
         if (!isInEditorMode)
         {
-            var result = _localStorageService.LoadLocalTutorialZip(tutorial.id);
-                Debug.Log("Load tutorial result " + result);
+            var result = _localStorageService.LoadLocalTutorialZip(tutorial.id, currentPlayer.id);
             
             if (result != null)
             {
                 tutorialObjectDatas = result.tutorialObjects.ToList();
                 targetAreaDatas = result.targetAreas.ToList();
                 tutorialTaskDatas = result.tutorialTasks.ToList();
+                deletedListsData = result.deletedLists;
             }
         }
         this.tutorial.isPlayable = tutorialTaskDatas.Count > 0;
@@ -93,108 +79,113 @@ public class TutorialService : ITutorialService
             tutorial = tutorial.ToData(),
             tutorialObjects = tutorialObjectDatas,
             targetAreas = targetAreaDatas,
-            tutorialTasks = tutorialTaskDatas
+            tutorialTasks = tutorialTaskDatas,
+            deletedLists = deletedListsData
         });
 
-        _localStorageService.SaveZipLocally(tutorialZip, tutorial.id);
+        _localStorageService.SaveZipLocally(tutorialZip, tutorial.id, currentPlayer.id);
+
+        SetTutorial(tutorial);
+        
+        return tutorial;
     }
 
     public LocalTutorialBundleDto LoadTutorial(string tutorialId)
     {
-        var result = _localStorageService.LoadLocalTutorialZip(tutorialId);
-        
-        tutorial = TutorialDto.FromData(result.tutorial);
-
-        return result;
+        var currentPlayer = _playerService.GetCurrentPlayer();
+        return _localStorageService.LoadLocalTutorialZip(tutorialId, currentPlayer.id);
     }
 
-    /*public async void UploadTutorial()
-    {
-        var tutorialObjects = _tutorialObjectsRepository.GetItems().Select(obj => obj.ToData()).ToList();
-        var targetAreas = _targetAreasRepository.GetItems().Select(obj => obj.ToData()).ToList();
-        var tutorialTasks = _tutorialTaskRepository.GetItems().Select(obj => obj.ToData()).ToList();
-        var deletedTutorialTasks = _deletedTutorialTasksRepository.GetItems().Select(obj => obj.id).ToList();
-        var deletedTargetAreas = _deletedTargetAreasRepository.GetItems().Select(obj => obj.id).ToList();
-        var deletedTutorialObjects = _deletedTutorialObjectsRepository.GetItems().Select(obj => obj.id).ToList();
-        var tutorial = this.tutorial;
-
-        var updatedTutorialObjectsDto = new UpdatedTutorialObjectsDto
-        {
-            updatedTutorialObjects = tutorialObjects,
-            removedTutorialObjects = deletedTutorialObjects
-        };
-        var updatedTargetAreasDto = new UpdatedTargetAreasDto
-        {
-            updatedTargetAreas = targetAreas,
-            removedTargetAreas = deletedTargetAreas
-        };
-        var updatedTutorialTasksDto = new UpdatedTutorialTasksDto
-        {
-            updatedTutorialTasks = tutorialTasks,
-            removedTutorialTasks = deletedTutorialTasks
-        };
-
-        var tutorialZip = ZipService.BuildZip(new UpdateTutorialRequest
-        {
-            tutorial = tutorial.ToData(),
-            tutorialObjects = updatedTutorialObjectsDto,
-            targetAreas = updatedTargetAreasDto,
-            tutorialTasks = updatedTutorialTasksDto
-        });
-
-        HttpService.SaveZipLocally(tutorialZip, tutorial.id);
-    }*/
-
-    //TODO: implement the upload tutorial method, which will send the tutorial zip to the server
-    public async Task UploadTutorial()
+    public async Task<TutorialDto> UploadTutorial()
     {
         if (tutorial == null)
         {
             Debug.LogError("UploadTutorial: tutorial is null");
-            return;
+            return null;
         }
-
-        var localTutorial = _localStorageService.LoadLocalTutorialZip(tutorial.id);
+        var currentPlayer = _playerService.GetCurrentPlayer();
+        var localTutorial = _localStorageService.LoadLocalTutorialZip(tutorial.id, currentPlayer.id);
 
         if (localTutorial == null)
         {
-            Debug.LogError(
-                $"UploadTutorial: local tutorial not found: {tutorial.id}"
-            );
-            return;
+            Debug.LogError($"UploadTutorial: local tutorial not found: {tutorial.id}");
+            return null;
         }
 
         var updatedTutorialObjectsDto = new UpdatedTutorialObjectsDto
         {
-            updatedTutorialObjects = localTutorial.tutorialObjects,
-            removedTutorialObjects = new List<string>()
+            updatedTutorialObjects = localTutorial.tutorialObjects.Where(obj => obj.isEdited || obj.isNew).ToList(),
+            removedTutorialObjects = localTutorial.deletedLists.deletedTutorialObjectIds
         };
 
         var updatedTargetAreasDto = new UpdatedTargetAreasDto
         {
-            updatedTargetAreas = localTutorial.targetAreas,
-            removedTargetAreas = new List<string>()
+            updatedTargetAreas = localTutorial.targetAreas.Where(area => area.isEdited || area.isNew).ToList(),
+            removedTargetAreas = localTutorial.deletedLists.deletedTargetAreaIds
         };
 
         var updatedTutorialTasksDto = new UpdatedTutorialTasksDto
         {
-            updatedTutorialTasks = localTutorial.tutorialTasks,
-            removedTutorialTasks = new List<string>()
+            updatedTutorialTasks = localTutorial.tutorialTasks.Where(task => task.isEdited || task.isNew).ToList(),
+            removedTutorialTasks = localTutorial.deletedLists.deletedTutorialTaskIds
         };
 
-        var tutorialZip = BuildZip(new BuildZipRequest
+        var uploadedTutorialZip = BuildZip(new BuildZipRequest
         {
             tutorial = tutorial.ToData(),
             tutorialObjects = updatedTutorialObjectsDto,
             targetAreas = updatedTargetAreasDto,
             tutorialTasks = updatedTutorialTasksDto
         });
-        Debug.Log("Upload tutorial button clicked1");
 
-        await _httpClientService.UploadTutorialZip(tutorialZip);
-        Debug.Log("Upload tutorial button clicked2");
+        var uploadedTutorial = await _httpClientService.UploadTutorialZip(uploadedTutorialZip);
 
         Debug.Log($"Tutorial uploaded successfully: {tutorial.id}");
+
+        var tutorialObjectDatas = localTutorial.tutorialObjects;
+        var targetAreaDatas = localTutorial.targetAreas;
+        var tutorialTaskDatas = localTutorial.tutorialTasks;
+        foreach (var obj in tutorialObjectDatas)
+        {
+            obj.isEdited = false;
+            obj.isNew = false;
+        }
+
+        foreach (var targetArea in targetAreaDatas)
+        {
+            targetArea.isEdited = false;
+            targetArea.isNew = false;
+        }
+
+        foreach (var task in tutorialTaskDatas)
+        {
+            task.isEdited = false;
+            task.isNew = false;
+        }
+
+        tutorial.serverLastModifiedAt = uploadedTutorial.lastModifiedAt;
+        tutorial.localLastModifiedAt = uploadedTutorial.lastModifiedAt;
+        tutorial.isUploaded = true;
+
+        var deletedListsData = new DeletedListsData
+        {
+            deletedTutorialObjectIds = new List<string>(),
+            deletedTargetAreaIds = new List<string>(),
+            deletedTutorialTaskIds = new List<string>()
+        };
+
+        var localTutorialZip = BuildZip(new BuildZipRequest
+        {
+            tutorial = tutorial.ToData(),
+            tutorialObjects = tutorialObjectDatas,
+            targetAreas = targetAreaDatas,
+            tutorialTasks = tutorialTaskDatas,
+            deletedLists = deletedListsData
+        });
+
+        _localStorageService.SaveZipLocally(localTutorialZip, tutorial.id, currentPlayer.id);
+
+        return tutorial;
     }
 
     public TutorialDto GetTutorial()
@@ -204,18 +195,35 @@ public class TutorialService : ITutorialService
 
     public async Task DownloadTutorialZip(string tutorialId)
     {
+        var currentPlayer = _playerService.GetCurrentPlayer();
         var tutorialData = await _httpClientService.DownloadTutorialZip(tutorialId);
-        _localStorageService.SaveZipLocally(tutorialData, tutorialId);
+        _localStorageService.SaveZipLocally(tutorialData, tutorialId, currentPlayer.id);
+        var downloadedTutorial = ParseZip(tutorialData).tutorial as TutorialData;
+        tutorial = new TutorialDto
+        {
+            id = downloadedTutorial._id,
+            title = downloadedTutorial.title,
+            description = downloadedTutorial.description,
+            isPlayable = downloadedTutorial.isPlayable,
+            isAdded = tutorial.isAdded,
+            isInstalled = true,
+            isUploaded = tutorial.isUploaded,
+            serverLastModifiedAt = downloadedTutorial.lastModifiedAt,
+            localLastModifiedAt = downloadedTutorial.lastModifiedAt,
+            spawnPosition = downloadedTutorial.spawnPosition,
+            createdBy = tutorial.createdBy,
+            isOwned = tutorial.isOwned,
+            isPublic = downloadedTutorial.isPublic
+        };
     }
 
-    public string SaveTutorialZipLocally(byte[] zipBytes, string tutorialId)
+    public async Task DeleteTutorialLocally(string tutorialId)
     {
-        return _localStorageService.SaveZipLocally(zipBytes, tutorialId);
-    }
-
-    public void DeleteTutorialLocally(string tutorialId)
-    {
-        _localStorageService.RemoveTutorialFromLocal(tutorialId);
+        var currentPlayer = _playerService.GetCurrentPlayer();
+        _localStorageService.RemoveTutorialFromLocal(tutorialId, currentPlayer.id);
+        
+        var uploadedTutorial = await _httpClientService.GetUploadedTutorial(tutorialId);
+        tutorial = TutorialDto.FromListItemDto(uploadedTutorial, null);
     }
 
     public void IncrementLoadedClientCount()
@@ -231,5 +239,27 @@ public class TutorialService : ITutorialService
     public void ClearLoadedClientCount()
     {
         _loadedClientCount = 0;
+    }
+
+    public async Task AddTutorialToLibrary(string tutorialId)
+    {
+        await _httpClientService.AddTutorialToLibrary(tutorialId);
+        tutorial.isAdded = true;
+    }
+
+    public async Task UnaddTutorialFromLibrary(string tutorialId)
+    {
+        await _httpClientService.UnaddTutorialFromLibrary(tutorialId);
+        tutorial.isAdded = false;
+
+        if (tutorial.isInstalled)
+        {
+            await DeleteTutorialLocally(tutorialId);
+        }
+    }
+
+    public async Task<bool> ToggleTutorialPublished(string tutorialId)
+    {
+        return await _httpClientService.ToggleTutorialPublished(tutorialId);
     }
 }

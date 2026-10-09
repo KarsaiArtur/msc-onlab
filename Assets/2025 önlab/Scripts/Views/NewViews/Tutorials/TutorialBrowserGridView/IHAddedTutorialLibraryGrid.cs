@@ -5,13 +5,16 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class IHMyTutorialLibraryGrid : IHListViewRow
+public class IHAddedTutorialLibraryGrid : IHListViewRow
 {
     [SerializeField] TextMeshProUGUI title;
     [SerializeField] TextMeshProUGUI description;
     [SerializeField] Image image;
     [SerializeField] SwitchViewButton openTutorialDetailsButton;
-    [SerializeField] Image localOnlyTutorialIcon;
+    [SerializeField] Image notUploadedIcon;
+    [SerializeField] Image notInstalledIcon;
+    [SerializeField] Image tutorialAddedIcon;
+    [SerializeField] Image myTutorialIcon;
 
     public TutorialPresenter tutorialPresenter
     {
@@ -35,20 +38,19 @@ public class IHMyTutorialLibraryGrid : IHListViewRow
 
     public async override Task<List<IHViewElement>> GetElements()
     {
-        var tutorials = tutorialPresenter.GetLocalTutorials();
-        return tutorials.Select((obj, index) => IHTutorial.FromData(obj) as IHViewElement).ToList();
+        var addedTutorials = await tutorialPresenter.ListAddedTutorialsForUser();
+        return addedTutorials.Select(tutorial => IHTutorial.FromDto(tutorial) as IHViewElement).ToList();
     }
 
     private void BuildRow(IHTutorial tutorial)
     {
         title.text = tutorial.title;
         description.text = tutorial.description;
-        localOnlyTutorialIcon?.gameObject.SetActive(false);//TODOARTUR: le van e töltve
+        notUploadedIcon?.gameObject.SetActive(!tutorial.isUploaded);
+        notInstalledIcon?.gameObject.SetActive(tutorial.isUploaded && !tutorial.isInstalled);
+        tutorialAddedIcon?.gameObject.SetActive(tutorial.isAdded);
+        myTutorialIcon?.gameObject.SetActive(tutorial.isOwned);
 
         openTutorialDetailsButton.SetparamElements(new List<IHViewElement>(){ tutorial });
-        openTutorialDetailsButton.AddListener(() =>
-        {
-            tutorialPresenter.SetTutorial(TutorialDto.FromView(tutorial));
-        });
     }
 }

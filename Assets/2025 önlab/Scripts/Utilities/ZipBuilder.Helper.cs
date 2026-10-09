@@ -13,6 +13,7 @@ public static class ZipBuilderHelper
         public object tutorialObjects;
         public object tutorialTasks;
         public object targetAreas;
+        public object deletedLists;
     }
     
     public static byte[] BuildZip(BuildZipRequest request)
@@ -25,6 +26,7 @@ public static class ZipBuilderHelper
             AddJsonEntry(archive, "tutorialObjects.json", request.tutorialObjects);
             AddJsonEntry(archive, "targetAreas.json", request.targetAreas);
             AddJsonEntry(archive, "tutorialTasks.json", request.tutorialTasks);
+            AddJsonEntry(archive, "deletedLists.json", request.deletedLists);
         }
 
         return ms.ToArray();
@@ -71,6 +73,10 @@ public static class ZipBuilderHelper
 
                 case "tutorialTasks.json":
                     request.tutorialTasks = JsonConvert.DeserializeObject<List<TutorialTaskData>>(json);
+                    break;
+                    
+                case "deletedLists.json":
+                    request.deletedLists = JsonConvert.DeserializeObject<DeletedListsData>(json);
                     break;
             }
         }

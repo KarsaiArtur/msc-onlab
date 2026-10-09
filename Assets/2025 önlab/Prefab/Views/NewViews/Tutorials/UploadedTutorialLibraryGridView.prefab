@@ -215,7 +215,7 @@ GameObject:
   - component: {fileID: 7662131058741394425}
   - component: {fileID: 6334506888670560773}
   m_Layer: 5
-  m_Name: TutorialBrowserGridView
+  m_Name: UploadedTutorialLibraryGridView
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

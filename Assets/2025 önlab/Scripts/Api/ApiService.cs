@@ -33,7 +33,7 @@ public class ApiService : IApiService
         await req.SendWebRequest();
 
         if (req.result != UnityWebRequest.Result.Success)
-            throw new Exception(req.error);
+            throw new Exception($"Error while fetching data: " + ApiUrl + endpoint + " " + req.error);
 
         return JsonConvert.DeserializeObject<T>(req.downloadHandler.text);
     }
@@ -55,6 +55,18 @@ public class ApiService : IApiService
             throw new Exception(req.error);
 
         return JsonConvert.DeserializeObject<T>(req.downloadHandler.text);
+    }
+
+    public async Task Delete(string endpoint)
+    {
+        using var req = UnityWebRequest.Delete(ApiUrl + endpoint);
+
+        SetAuthorizationHeader(req);
+
+        await req.SendWebRequest();
+
+        if (req.result != UnityWebRequest.Result.Success)
+            throw new Exception(req.error);
     }
 
     public async Task<byte[]> GetBytes(string endpoint)

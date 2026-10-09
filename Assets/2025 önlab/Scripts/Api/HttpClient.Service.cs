@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.IO.Compression;
@@ -115,8 +116,8 @@ public class HttpClientService : IHttpClientService
 
     public Task<IHCustomObject> EditScale(string customObjectId, Vector3Data editScale) => _apiService.Post<IHCustomObject>($"/model/edit-scale/{customObjectId}", editScale);
 
-    public Task UploadTutorialZip(byte[] zipBytes)
-        => _apiService.PostMultipart<object>(
+    public Task<TutorialData> UploadTutorialZip(byte[] zipBytes)
+        => _apiService.PostMultipart<TutorialData>(
             "/tutorial/update",
             new List<IMultipartFormSection>
             {
@@ -142,7 +143,50 @@ public class HttpClientService : IHttpClientService
 
     public Task<GetLoggedInUserResponse> GetLoggedInUser() => _apiService.Get<GetLoggedInUserResponse>("/user");
 
-    public Task<List<TutorialData>> GetUploadedTutorials() => _apiService.Get<List<TutorialData>>("/tutorial/get-tutorials");
+    public async Task<List<TutorialListItemDto>> GetUploadedTutorials()
+    {
+        try 
+        {
+            return await _apiService.Get<List<TutorialListItemDto>>("/tutorial/get-tutorials");
+        }
+        catch (Exception ex)
+        {
+            Debug.LogError($"Error fetching uploaded tutorials: {ex.Message}");
+            return await Task.FromResult(new List<TutorialListItemDto>());
+        }
+    }
+
+    public async Task<List<TutorialListItemDto>> ListTutorialsForUser()
+    {
+        try 
+        {
+            return await _apiService.Get<List<TutorialListItemDto>>("/tutorial/list-tutorials-for-user");
+        }
+        catch (Exception ex)
+        {
+            Debug.LogError($"Error fetching users tutorials: {ex.Message}");
+            return await Task.FromResult(new List<TutorialListItemDto>());
+        }
+    }
+
+    public async Task<List<TutorialListItemDto>> ListAddedTutorialsForUser()
+    {
+        try 
+        {
+            return await _apiService.Get<List<TutorialListItemDto>>("/tutorial/user-tutorial-library/list-added-tutorials");
+        }
+        catch (Exception ex)
+        {
+            Debug.LogError($"Error fetching added tutorials: {ex.Message}");
+            return await Task.FromResult(new List<TutorialListItemDto>());
+        }
+    }
+
+    public Task AddTutorialToLibrary(string tutorialId) => _apiService.Post<object>($"/tutorial/user-tutorial-library/add/{tutorialId}", null);
+
+    public Task UnaddTutorialFromLibrary(string tutorialId) => _apiService.Delete($"/tutorial/user-tutorial-library/unadd/{tutorialId}");
+
+    public Task<TutorialListItemDto> GetUploadedTutorial(string tutorialId) => _apiService.Get<TutorialListItemDto>($"/tutorial/get-tutorial/{tutorialId}");
 
     public Task<byte[]> DownloadTutorialZip(string tutorialId) => _apiService.GetBytes($"/tutorial/load/{tutorialId}");
 
@@ -157,4 +201,6 @@ public class HttpClientService : IHttpClientService
     public Task<GetFriendRequestsResponse> GetFriendRequests() => _apiService.Get<GetFriendRequestsResponse>("/friend/get-friend-requests");
 
     public Task<GetFriendsResponse> GetFriends() => _apiService.Get<GetFriendsResponse>("/friend/get-friends");
+
+    public Task<bool> ToggleTutorialPublished(string tutorialId) => _apiService.Post<bool>($"/tutorial/toggle-published/{tutorialId}", null);
 }

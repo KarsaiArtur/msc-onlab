@@ -10,7 +10,7 @@ public class LocalStorageService : ILocalStorageService
 {
     private static readonly string ApplicationPath = Application.persistentDataPath;
 
-    public string SaveZipLocally(byte[] zipBytes, string tutorialId)
+    public string SaveZipLocally(byte[] zipBytes, string tutorialId, string userId)
     {
         if (zipBytes == null || zipBytes.Length == 0)
         {
@@ -18,7 +18,7 @@ public class LocalStorageService : ILocalStorageService
             return null;
         }
 
-        string savesPath = Path.Combine(ApplicationPath, "saves");
+        string savesPath = Path.Combine(ApplicationPath, $"saves/{userId}");
 
         if (!Directory.Exists(savesPath))
             Directory.CreateDirectory(savesPath);
@@ -32,9 +32,9 @@ public class LocalStorageService : ILocalStorageService
         return fullPath;
     }
 
-    public List<TutorialData> GetAllLocalSavedTutorials()
+    public List<TutorialData> GetAllLocalSavedTutorials(string userId)
     {
-        string savesPath = Path.Combine(ApplicationPath, "saves");
+        string savesPath = Path.Combine(ApplicationPath, $"saves/{userId}");
 
         List<TutorialData> tutorials = new();
 
@@ -72,10 +72,14 @@ public class LocalStorageService : ILocalStorageService
 
         return tutorials;
     }
-
-    public LocalTutorialBundleDto LoadLocalTutorialZip(string tutorialId)
+    public bool IsTutorialInstalled(string tutorialId, string userId)
     {
-        string savesPath = Path.Combine(ApplicationPath, "saves");
+        return File.Exists(Path.Combine(ApplicationPath, $"saves/{userId}", $"{tutorialId}.zip"));
+    }
+
+    public LocalTutorialBundleDto LoadLocalTutorialZip(string tutorialId, string userId)
+    {
+        string savesPath = Path.Combine(ApplicationPath, $"saves/{userId}");
         string zipPath = Path.Combine(savesPath, $"{tutorialId}.zip");
 
         if (!File.Exists(zipPath))
@@ -95,7 +99,8 @@ public class LocalStorageService : ILocalStorageService
                 tutorial = parsed.tutorial as TutorialData,
                 tutorialObjects = parsed.tutorialObjects as List<TutorialObjectData> ?? new(),
                 tutorialTasks = parsed.tutorialTasks as List<TutorialTaskData> ?? new(),
-                targetAreas = parsed.targetAreas as List<TargetAreaData> ?? new()
+                targetAreas = parsed.targetAreas as List<TargetAreaData> ?? new(),
+                deletedLists = parsed.deletedLists as DeletedListsData ?? new(),
             };
         }
         catch (Exception ex)
@@ -105,33 +110,7 @@ public class LocalStorageService : ILocalStorageService
         }
     }
 
-    public IHTutorial LoadTutorialFromJsonById(string id)
-    {
-        string path = Path.Combine(ApplicationPath, "JSON", $"{id}.json");
-
-        if (!File.Exists(path))
-            throw new FileNotFoundException("A json fájl nem található!", path);
-
-        using StreamReader reader = new(path);
-
-        string json = reader.ReadToEnd();
-        return JsonConvert.DeserializeObject<IHTutorial>(json);
-    }
-
-    public void SaveTutorialJson(IHTutorial tutorial)
-    {
-        string dir = Path.Combine(ApplicationPath, "JSON");
-
-        if (!Directory.Exists(dir))
-            Directory.CreateDirectory(dir);
-
-        string path = Path.Combine(dir, $"{tutorial.id}.json");
-
-        string json = JsonConvert.SerializeObject(tutorial, Formatting.Indented);
-        File.WriteAllText(path, json);
-    }
-
-    public void RemoveTutorialFromLocal(string tutorialId)
+    public void RemoveTutorialFromLocal(string tutorialId, string userId)
     {
         if (string.IsNullOrWhiteSpace(tutorialId))
         {
@@ -139,7 +118,7 @@ public class LocalStorageService : ILocalStorageService
             return;
         }
 
-        string zipPath = Path.Combine(ApplicationPath, "saves", $"{tutorialId}.zip");
+        string zipPath = Path.Combine(ApplicationPath, $"saves/{userId}", $"{tutorialId}.zip");
 
         if (File.Exists(zipPath))
             File.Delete(zipPath);
@@ -147,28 +126,39 @@ public class LocalStorageService : ILocalStorageService
             Debug.LogWarning($"Nem található törlendő ZIP: {zipPath}");
     }
 
-    public IHTutorial SaveTutorialLocal(IHTutorial tutorial)
+    public TutorialData GetLocalTutorialData(string tutorialId, string userId)
     {
-        string savesPath = Path.Combine(ApplicationPath, "saves");
+        string savesPath = Path.Combine(ApplicationPath, $"saves/{userId}");
+        string zipFilePath = Path.Combine(savesPath, $"{tutorialId}.zip");
+
+        TutorialData tutorial = null;
 
         if (!Directory.Exists(savesPath))
-            Directory.CreateDirectory(savesPath);
+            return tutorial;
 
-        string jsonPath = Path.Combine(savesPath, $"{tutorial.id}.json");
-        string zipPath = Path.Combine(savesPath, $"{tutorial.id}.zip");
-
-        if (File.Exists(zipPath))
-            File.Delete(zipPath);
-
-        File.WriteAllText(jsonPath, JsonConvert.SerializeObject(tutorial));
-
-        using (FileStream zipToOpen = new(zipPath, FileMode.Create))
-        using (ZipArchive archive = new(zipToOpen, ZipArchiveMode.Create))
+        try
         {
-            archive.CreateEntryFromFile(jsonPath, Path.GetFileName(jsonPath));
-        }
+            using FileStream zipStream = new(zipFilePath, FileMode.Open);
+            using ZipArchive archive = new(zipStream, ZipArchiveMode.Read);
 
-        File.Delete(jsonPath);
+            ZipArchiveEntry jsonEntry = archive.Entries
+                .FirstOrDefault(e =>
+                    Path.GetFileName(e.FullName)
+                        .Equals("tutorial.json", StringComparison.OrdinalIgnoreCase));
+
+            if (jsonEntry != null)
+            {
+                using StreamReader reader = new(jsonEntry.Open());
+
+                string json = reader.ReadToEnd();
+                tutorial = JsonConvert.DeserializeObject<TutorialData>(json);
+            }
+        }
+        catch (Exception ex)
+        {
+            Debug.LogError($"Nem sikerült beolvasni a ZIP-et: {zipFilePath}\n{ex}");
+            return null;
+        }
 
         return tutorial;
     }

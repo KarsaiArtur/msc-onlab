@@ -18,16 +18,17 @@ public class IHTabsView : InfoHubView
             var tabButton = Instantiate(tabButtonPrefab, tabsPanel);
             Utilities.ResetTransform(tabButton.transform, tabsPanel);
 
-            tabButton.Initialize(tabView.buttonName, tabView.buttonIcon, () => _ = BuildEmbededView(tabView));
+            tabButton.Initialize(tabView.buttonName, tabView.buttonIcon, () => _ = BuildEmbededView(tabView, tabButton));
             tabButtons.Add(tabButton);
         }
 
 
-        await BuildEmbededView(tabViews[0]);
+        await BuildEmbededView(tabViews[0], tabButtons[0]);
     }
 
-    async Task BuildEmbededView(InfoHubView view)
+    async Task BuildEmbededView(InfoHubView view, IHTabButton tabButton)
     {
+        SelectTabButton(tabButton);
         EnableTabButtons(false);
         if (currentView != null)
         {
@@ -50,5 +51,15 @@ public class IHTabsView : InfoHubView
     private void EnableTabButtons(bool enable)
     {
         tabButtons.ForEach(b => b.SetInteractable(enable));
+    }
+
+    private void SelectTabButton(IHTabButton selectedButton)
+    {
+        if (selectedButton == null) return;
+
+        foreach (var button in tabButtons)
+        {
+            button.ToggleButton(button == selectedButton);
+        }
     }
 }

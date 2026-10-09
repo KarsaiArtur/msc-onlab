@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 
 public class TutorialDto : IData
 {
@@ -7,20 +6,34 @@ public class TutorialDto : IData
     string IData.id => id;
     public string title;
     public string description;
-    public DateTime lastModifiedAt;
+    public DateTime? localLastModifiedAt;
+    public DateTime? serverLastModifiedAt;
     public Vector3Data spawnPosition;
     public bool isPlayable;
+    public PlayerDto createdBy;
+    public bool isOwned;
+    public bool isAdded;
+    public bool isInstalled;
+    public bool isUploaded;
+    public bool isPublic;
 
     public TutorialDto() {}
 
-    public TutorialDto(string title, string description, string _id, DateTime lastModifiedAt, Vector3Data spawnPosition, bool isPlayable)
+    public TutorialDto(string title, string description, string _id, DateTime? localLastModifiedAt, DateTime? serverLastModifiedAt, Vector3Data spawnPosition, bool isPlayable, PlayerDto createdBy, bool isOwned, bool isAdded, bool isInstalled, bool isUploaded, bool isPublic)
     {
         this.title = title;
         this.description = description;
         this.id = _id;
-        this.lastModifiedAt = lastModifiedAt;
+        this.serverLastModifiedAt = serverLastModifiedAt;
+        this.localLastModifiedAt = localLastModifiedAt;
         this.spawnPosition = spawnPosition;
         this.isPlayable = isPlayable;
+        this.createdBy = createdBy;
+        this.isOwned = isOwned;
+        this.isAdded = isAdded;
+        this.isInstalled = isInstalled;
+        this.isUploaded = isUploaded;
+        this.isPublic = isPublic;
     }
 
     public TutorialDto(TutorialDto data, string title, string description)
@@ -28,22 +41,16 @@ public class TutorialDto : IData
         this.title = title;
         this.description = description;
         this.id = data.id;
-        this.lastModifiedAt = data.lastModifiedAt;
+        this.localLastModifiedAt = data.localLastModifiedAt;
+        this.serverLastModifiedAt = data.serverLastModifiedAt;
         this.spawnPosition = data.spawnPosition;
         this.isPlayable = data.isPlayable;
-    }
-
-    public static TutorialDto FromData(TutorialData data)
-    {
-        return new TutorialDto
-        (
-            data.title,
-            data.description,
-            data._id,
-            data.lastModifiedAt,
-            data.spawnPosition,
-            data.isPlayable
-        );
+        this.createdBy = data.createdBy;
+        this.isOwned = data.isOwned;
+        this.isAdded = data.isAdded;
+        this.isInstalled = data.isInstalled;
+        this.isUploaded = data.isUploaded;
+        this.isPublic = data.isPublic;
     }
     
     public TutorialData ToData()
@@ -53,22 +60,51 @@ public class TutorialDto : IData
             title,
             description,
             id,
-            lastModifiedAt,
+            localLastModifiedAt,
             spawnPosition,
-            isPlayable
+            isPlayable,
+            PlayerDto.ToData(createdBy),
+            isPublic
         );
     }
 
-    public static TutorialDto FromView(IHTutorial data)
+    public static TutorialDto FromView(IHTutorial viewData)
     {
         return new TutorialDto
         (
-            data.title,
-            data.description,
-            data.id,
-            data.lastModifiedAt,
-            data.spawnPosition,
-            data.isPlayable
+            viewData.title,
+            viewData.description,
+            viewData.id,
+            viewData.localLastModifiedAt,
+            viewData.serverLastModifiedAt,
+            viewData.spawnPosition,
+            viewData.isPlayable,
+            viewData.createdBy,
+            viewData.isOwned,
+            viewData.isAdded,
+            viewData.isInstalled,
+            viewData.isUploaded,
+            viewData.isPublic
         );
+    }
+
+    public static TutorialDto FromListItemDto(TutorialListItemDto serverData, TutorialData localData)
+    {
+        return new TutorialDto
+        {
+            id = localData?._id ?? serverData?._id,
+            title = localData?.title ?? serverData?.title,
+            description = localData?.description ?? serverData?.description,
+            serverLastModifiedAt = serverData?.lastModifiedAt,
+            localLastModifiedAt = localData?.lastModifiedAt,
+            spawnPosition = localData?.spawnPosition ?? serverData?.spawnPosition,
+            createdBy = PlayerDto.FromData(localData?.createdBy) ?? PlayerDto.FromData(serverData?.createdBy),
+            isPlayable = localData?.isPlayable ?? serverData?.isPlayable ?? false,
+            isAdded = serverData?.isAdded ?? false,
+            isInstalled = localData != null,
+            isUploaded = serverData != null,
+            isOwned = serverData?.isOwned ?? true,
+            isPublic = serverData?.isPublic ?? false,
+        };
     }
 }

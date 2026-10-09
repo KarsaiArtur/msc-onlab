@@ -423,8 +423,9 @@ MonoBehaviour:
   buttonIcon: {fileID: 21300000, guid: a0a1f15842bb3fc4c9f4efb2498fe17e, type: 3}
   buttonName: 
   tabViews:
-  - {fileID: 6334506888670560773, guid: 1338d45157d559040afb9b37f426e9cb, type: 3}
   - {fileID: 6334506888670560773, guid: fd438626cdbeb18459eb835e8205eed6, type: 3}
+  - {fileID: 6334506888670560773, guid: 819279276c973f246b2730672398eb21, type: 3}
+  - {fileID: 6334506888670560773, guid: 1338d45157d559040afb9b37f426e9cb, type: 3}
   tabButtonPrefab: {fileID: 4529710825949348452, guid: 321db530f911c294ba9078554e8c84f1,
     type: 3}
   tabsPanel: {fileID: 8574568037953318823}

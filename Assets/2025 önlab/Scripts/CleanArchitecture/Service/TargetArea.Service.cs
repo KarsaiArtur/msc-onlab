@@ -223,4 +223,9 @@ public class TargetAreaService : ITargetAreaService
         _repository.ClearItems();
         _repository.AddItems(targetAreas);
     }
+
+    public List<TargetAreaDto> GetDeletedTargetAreas()
+    {
+        return _repositoryDeleted.GetItems();
+    }
 }

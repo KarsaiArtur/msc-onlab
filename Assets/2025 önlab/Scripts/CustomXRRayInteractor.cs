@@ -35,11 +35,6 @@ public class CustomXRRayInteractor : UnityEngine.XR.Interaction.Toolkit.Interact
     {
         var interactable = args.interactableObject as XRBaseInteractable;
 
-        /*if (interactable != null && interactable.CompareTag("InteractiveObjectChild"))
-        {
-            Debug.Log("OKKKK");
-        }*/
-
         base.OnHoverEntered(args);
     }
 }

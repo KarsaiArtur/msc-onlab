@@ -6,6 +6,8 @@ public class TutorialTaskData
     public string _id { get; set; }
     public string tutorialId { get; set; }
     public string objectId { get; set; }
+    public bool isEdited { get; set; } = false;
+    public bool isNew { get; set; } = false;
     public string title { get; set; }
     public string description { get; set; }
     public string tagName { get; set; }
@@ -13,7 +15,7 @@ public class TutorialTaskData
     public DetectMode detectMode { get; set; } = DetectMode.DETECT_OBJECTS;
     public CollisionDetectMode collisionDetectMode { get; set; } = CollisionDetectMode.COLLIDE;
 
-    public TutorialTaskData(string id, string tutorialId, string objectId, string title, string description, string tagName, int targetNumber, DetectMode detectMode, CollisionDetectMode collisionDetectMode)
+    public TutorialTaskData(string id, string tutorialId, string objectId, string title, string description, string tagName, int targetNumber, DetectMode detectMode, CollisionDetectMode collisionDetectMode, bool isEdited, bool isNew)
     {
         this._id = id;
         this.tutorialId = tutorialId;
@@ -24,5 +26,7 @@ public class TutorialTaskData
         this.targetNumber = targetNumber;
         this.detectMode = detectMode;
         this.collisionDetectMode = collisionDetectMode;
+        this.isEdited = isEdited;
+        this.isNew = isNew;
     }
 }

@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 
 [Serializable]
 public class IHTutorial : IHViewElement
@@ -7,10 +6,17 @@ public class IHTutorial : IHViewElement
     public string title { get; set; }
     public string description { get; set; }
     public string id { get; set; }
-    public DateTime lastModifiedAt { get; set; }
-    public List<TutorialObjectDto> tutorialObjects { get; set; }
+    public DateTime? serverLastModifiedAt { get; set; }
+    public DateTime? localLastModifiedAt { get; set; }
     public Vector3Data spawnPosition;
     public bool isPlayable { get; set; }
+    public PlayerDto createdBy { get; set; }
+    public bool isNew { get; set; }
+    public bool isOwned { get; set; }
+    public bool isAdded { get; set; }
+    public bool isInstalled { get; set; }
+    public bool isUploaded { get; set; }
+    public bool isPublic { get; set; }
     public IHTutorial(string title, string description, bool isPlayable)
     {
         this.title = title;
@@ -18,27 +24,21 @@ public class IHTutorial : IHViewElement
         this.isPlayable = isPlayable;
     }
 
-    public TutorialDto ToTutorialData()
+    public static IHTutorial FromDto(TutorialDto tutorialDto)
     {
-        return new TutorialDto
-        (
-            title,
-            description,
-            id,
-            lastModifiedAt,
-            spawnPosition,
-            isPlayable
-        );
-    }
-
-    public static IHTutorial FromData(TutorialDto data)
-    {
-        var tutorial = new IHTutorial(data.title, data.description, data.isPlayable)
+        return new IHTutorial(tutorialDto.title, tutorialDto.description, tutorialDto.isPlayable)
         {
-            id = data.id,
-            lastModifiedAt = data.lastModifiedAt,
-            spawnPosition = data.spawnPosition
+            id = tutorialDto.id,
+            serverLastModifiedAt = tutorialDto?.serverLastModifiedAt,
+            localLastModifiedAt = tutorialDto?.localLastModifiedAt,
+            spawnPosition = tutorialDto.spawnPosition,
+            createdBy = tutorialDto.createdBy,
+            isOwned = tutorialDto.isOwned,
+            isAdded = tutorialDto.isAdded,
+            isNew = false,
+            isInstalled = tutorialDto.isInstalled,
+            isUploaded = tutorialDto.isUploaded,
+            isPublic = tutorialDto.isPublic
         };
-        return tutorial;
     }
 }

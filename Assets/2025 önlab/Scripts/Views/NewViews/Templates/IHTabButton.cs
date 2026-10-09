@@ -8,6 +8,8 @@ public class IHTabButton : MonoBehaviour
     [SerializeField] private Button button;
     [SerializeField] private Image icon;
     [SerializeField] private TextMeshProUGUI title;
+    [SerializeField] private Color defaultColor;
+    [SerializeField] private Color selectedColor;
 
     public Button Button => button;
 
@@ -24,5 +26,11 @@ public class IHTabButton : MonoBehaviour
     public void SetInteractable(bool interactable)
     {
         button.interactable = interactable;
+    }
+
+    public void ToggleButton(bool isSelected)
+    {
+        button.interactable = !isSelected;
+        GetComponent<Image>().color = isSelected ? selectedColor : defaultColor;
     }
 }

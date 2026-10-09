@@ -314,4 +314,9 @@ public class TutorialTaskService : ITutorialTaskService
         var editedTutorialTasks = _repository.GetItemsByFilter(item => item.isEdited == true).ToArray();
         return new List<TutorialTaskDto>(editedTutorialTasks);
     }
+
+    public List<TutorialTaskDto> GetDeletedTutorialTasks()
+    {
+        return _repositoryDeleted.GetItems();
+    }
 }

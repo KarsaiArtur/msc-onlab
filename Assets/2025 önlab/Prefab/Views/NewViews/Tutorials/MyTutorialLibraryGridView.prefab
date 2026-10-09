@@ -317,10 +317,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b034b857297852543b604d5d9c565adf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::IHListView
-  buttonIcon: {fileID: 21300000, guid: fc36bbbfc588b9648b4007ba9efc573a, type: 3}
-  buttonName: My Library
+  buttonIcon: {fileID: 21300000, guid: 91a4cfd454b18fd43af8362f770a29bf, type: 3}
+  buttonName: My Tutorials
   title: 
-  rowPrefab: {fileID: 3396116184140568448, guid: e20b25ab489cf0542b241136f7272562,
+  rowPrefab: {fileID: 5340209965987980912, guid: fd23b947ceebacc4f8f0bb8d029dd5d8,
     type: 3}
   listPanel: {fileID: 4501956281824866509}
   scrollRect: {fileID: 0}

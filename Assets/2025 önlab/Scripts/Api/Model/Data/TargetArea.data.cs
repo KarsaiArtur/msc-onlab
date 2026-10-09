@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class TargetAreaData
@@ -10,6 +8,8 @@ public class TargetAreaData
     public Vector3Data rotation;
     public Vector3Data scale;
     public Vector3Data childScale;
+    public bool isEdited = false;
+    public bool isNew = false;
     public string taskId;
     public string tagName;
     public bool isLocked;
@@ -19,7 +19,7 @@ public class TargetAreaData
     public bool isCustomObjectPrefab;
     public string prefabId;
 
-    public TargetAreaData(string id, string tutorialId, Vector3 position, Vector3 rotation, Vector3 scale, Vector3 childScale, string taskId, string tagName, bool isLocked, bool isVisible, string prefabId, bool isCustomObjectPrefab)
+    public TargetAreaData(string id, string tutorialId, Vector3 position, Vector3 rotation, Vector3 scale, Vector3 childScale, string taskId, string tagName, bool isLocked, bool isVisible, string prefabId, bool isCustomObjectPrefab, bool isEdited, bool isNew)
     {
         this._id = id;
         this.tutorialId = tutorialId;
@@ -33,5 +33,7 @@ public class TargetAreaData
         this.isVisible = isVisible;
         this.prefabId = prefabId;
         this.isCustomObjectPrefab = isCustomObjectPrefab;
+        this.isEdited = isEdited;
+        this.isNew = isNew;
     }
 }

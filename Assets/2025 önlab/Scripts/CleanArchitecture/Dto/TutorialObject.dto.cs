@@ -70,7 +70,9 @@ public class TutorialObjectDto : IData
             phaseThrough,
             isConvex,
             isCustomObjectPrefab,
-            prefabId
+            prefabId,
+            isEdited,
+            isNew
         );
     }
 
@@ -93,7 +95,9 @@ public class TutorialObjectDto : IData
             data.phaseThrough,
             data.isConvex,
             data.isCustomObjectPrefab,
-            data.prefabId
+            data.prefabId,
+            data.isEdited,
+            data.isNew
         );
     }
 }

@@ -76,7 +76,7 @@ public class ObjectManager : NetworkBehaviour
         var tutorialObjects = args.tutorialObjects;
         var targetAreas = args.targetAreas;
         var tutorialTasks = args.tutorialTasks;
-        var tutorial = IHTutorial.FromData(args.tutorial);
+        var tutorial = args.tutorial;
 
         if (TutorialEditorManager.Instance.IsInTutorialEditor)
         {
@@ -103,7 +103,6 @@ public class ObjectManager : NetworkBehaviour
 
     public void SpawnObjects(List<TutorialObjectDto> tutorialObjects, List<TargetAreaDto> targetAreas, List<TutorialTaskDto> tutorialTasks)
     {
-        Debug.Log("Spawning objects and target areas" + tutorialObjects.Count);
         foreach (var obj in tutorialObjects)
         {
             CreateTutorialObjectFromData(obj, obj.childScale);

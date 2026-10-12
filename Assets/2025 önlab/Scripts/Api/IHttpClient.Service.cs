@@ -5,6 +5,7 @@ using UnityEngine;
 public interface IHttpClientService
 {
     Task<List<IHCustomObject>> ListCustomObjects();
+    Task<Sprite> LoadCustomObjectPreview(string customObjectId);
     Task<IHCustomObject> GetCustomObjectData(string customObjectId);
     Task<byte[]> LoadGlb(string customObjectId);
     Task<IHCustomObject> EditScale(string customObjectId, Vector3Data editScale);
@@ -16,6 +17,8 @@ public interface IHttpClientService
     Task<List<TutorialListItemDto>> GetUploadedTutorials();
     Task<List<TutorialListItemDto>> ListTutorialsForUser();
     Task<List<TutorialListItemDto>> ListAddedTutorialsForUser();
+    Task<Sprite> LoadTutorialPreview(string tutorialId);
+    Task<byte[]> LoadTutorialPreviewBytes(string tutorialId);
     Task AddTutorialToLibrary(string tutorialId);
     Task UnaddTutorialFromLibrary(string tutorialId);
     Task<TutorialListItemDto> GetUploadedTutorial(string tutorialId);

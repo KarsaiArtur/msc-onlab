@@ -39,6 +39,8 @@ public class IHListView : InfoHubView
             instance.gameObject.SetActive(false);
             listenerRow.BuildFinished(this);
         }
+
+        listenerRow.RowsLoaded(elementList);
     }
 
     public void BuildRow(IHViewElement element)

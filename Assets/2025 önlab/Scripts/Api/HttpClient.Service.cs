@@ -18,7 +18,8 @@ public class HttpClientService : IHttpClientService
         _apiService = apiService;
     }
 
-    public async Task<List<IHCustomObject>> ListCustomObjects()
+    //can delete
+    public async Task<List<IHCustomObject>> ListCustomObjects2()
     {
         var body = new PageRequest { page = 1 };
 
@@ -57,7 +58,7 @@ public class HttpClientService : IHttpClientService
 
         foreach (var obj in metadata)
         {
-            if (previews.TryGetValue(obj.id, out var preview))
+            if (previews.TryGetValue(obj._id, out var preview))
             {
                 obj.imageSprite = Sprite.Create(
                     preview,
@@ -67,6 +68,21 @@ public class HttpClientService : IHttpClientService
         }
 
         return metadata;
+    }
+
+    public Task<List<IHCustomObject>> ListCustomObjects() => _apiService.Get<List<IHCustomObject>>("/model/list/custom-objects");
+
+    public async Task<Sprite> LoadCustomObjectPreview(string customObjectId)
+    {
+        var texture = await _apiService.GetTexture(
+            $"/model/custom-object/{customObjectId}/photo"
+        );
+
+        return Sprite.Create(
+            texture,
+            new Rect(0, 0, texture.width, texture.height),
+            new Vector2(0.5f, 0.5f)
+        );
     }
 
     public async Task<IHCustomObject> GetCustomObjectData(string customObjectId)
@@ -203,4 +219,36 @@ public class HttpClientService : IHttpClientService
     public Task<GetFriendsResponse> GetFriends() => _apiService.Get<GetFriendsResponse>("/friend/get-friends");
 
     public Task<bool> ToggleTutorialPublished(string tutorialId) => _apiService.Post<bool>($"/tutorial/toggle-published/{tutorialId}", null);
+
+    public async Task<Sprite> LoadTutorialPreview(string tutorialId)
+    {
+        
+        try 
+        {
+            var texture = await _apiService.GetTexture($"/tutorial/{tutorialId}/preview-image");
+            return Sprite.Create(
+                texture,
+                new Rect(0, 0, texture.width, texture.height),
+                new Vector2(0.5f, 0.5f)
+            );
+        }
+        catch (Exception ex)
+        {
+            Debug.LogError($"Error fetching added tutorials: {ex.Message}");
+            return null;
+        }
+    }
+
+    public async Task<byte[]> LoadTutorialPreviewBytes(string tutorialId)
+    {
+        try 
+        {
+            return await _apiService.GetBytes($"/tutorial/{tutorialId}/preview-image");
+        }
+        catch (Exception ex)
+        {
+            Debug.LogError($"Error fetching added tutorials: {ex.Message}");
+            return null;
+        }
+    }
 }

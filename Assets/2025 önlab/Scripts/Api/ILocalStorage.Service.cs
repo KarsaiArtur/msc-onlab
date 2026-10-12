@@ -8,4 +8,5 @@ public interface ILocalStorageService
     void RemoveTutorialFromLocal(string tutorialId, string userId);
     bool IsTutorialInstalled(string tutorialId, string userId);
     TutorialData GetLocalTutorialData(string tutorialId, string userId);
+    byte[] GetLocalTutorialPreviewImage(string tutorialId, string userId);
 }

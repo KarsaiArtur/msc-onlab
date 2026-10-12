@@ -68,7 +68,7 @@ public class CustomObjectEditorManager : MonoBehaviour
         var scale = spawnedCustomObject.transform.localScale;
         var editScale = new Vector3Data{ x = scale.x, y = scale.y, z = scale.z };
 
-        await customObjectPresenter.EditCustomObjectScale(currentCustomObject.id, editScale);
+        await customObjectPresenter.EditCustomObjectScale(currentCustomObject._id, editScale);
 
         /*currentTutorial.tutorialObjects = new List<TutorialObjectData>();
         foreach (var tutorialObject in ObjectManager.Instance.GetAllPlacedObjects())

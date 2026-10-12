@@ -28,7 +28,6 @@ public class SwitchViewButton : MonoBehaviour
         if (linkedView == null) return;
         
         var infoHub = transform.GetComponentInParent<InfoHub>();
-        Debug.Log("Switching to view: " + infoHub);
         await infoHub.ChangeView(linkedView, paramElements);
     }
 

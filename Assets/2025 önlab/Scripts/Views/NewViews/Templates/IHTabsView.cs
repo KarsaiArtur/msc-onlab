@@ -62,4 +62,10 @@ public class IHTabsView : InfoHubView
             button.ToggleButton(button == selectedButton);
         }
     }
+    
+    public override void DestroyView()
+    {
+        currentView?.DestroyView();
+        base.DestroyView();
+    }
 }

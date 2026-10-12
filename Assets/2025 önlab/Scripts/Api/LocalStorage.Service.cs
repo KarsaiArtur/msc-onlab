@@ -162,4 +162,35 @@ public class LocalStorageService : ILocalStorageService
 
         return tutorial;
     }
+
+    public byte[] GetLocalTutorialPreviewImage(string tutorialId, string userId)
+    {
+        string zipPath = Path.Combine(ApplicationPath, "saves", userId, $"{tutorialId}.zip");
+
+        if (!File.Exists(zipPath))
+            return null;
+
+        using FileStream zipStream = new(
+            zipPath,
+            FileMode.Open,
+            FileAccess.Read
+        );
+
+        using ZipArchive archive = new(
+            zipStream,
+            ZipArchiveMode.Read
+        );
+
+        var entry = archive.GetEntry("preview.png");
+
+        if (entry == null)
+            return null;
+
+        using Stream stream = entry.Open();
+        using MemoryStream memory = new();
+
+        stream.CopyTo(memory);
+
+        return memory.ToArray();
+    }
 }

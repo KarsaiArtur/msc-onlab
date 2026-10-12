@@ -1,4 +1,5 @@
 using System;
+using UnityEngine;
 
 [Serializable]
 public class IHTutorial : IHViewElement
@@ -17,6 +18,7 @@ public class IHTutorial : IHViewElement
     public bool isInstalled { get; set; }
     public bool isUploaded { get; set; }
     public bool isPublic { get; set; }
+    public Sprite previewImage { get; set; }
     public IHTutorial(string title, string description, bool isPlayable)
     {
         this.title = title;
@@ -35,6 +37,7 @@ public class IHTutorial : IHViewElement
             createdBy = tutorialDto.createdBy,
             isOwned = tutorialDto.isOwned,
             isAdded = tutorialDto.isAdded,
+            previewImage = null,
             isNew = false,
             isInstalled = tutorialDto.isInstalled,
             isUploaded = tutorialDto.isUploaded,

@@ -20,6 +20,7 @@ public class TutorialService : ITutorialService
     TutorialDto tutorial;
     private TutorialMode _currentMode;
     private int _loadedClientCount = 0;
+    private byte[] pendingPreviewImage;
     
 
     public TutorialService
@@ -48,6 +49,21 @@ public class TutorialService : ITutorialService
     public TutorialMode GetMode()
     {
         return _currentMode;
+    }
+
+    public void SetPreviewImage(byte[] imageBytes)
+    {
+        pendingPreviewImage = imageBytes;
+    }
+
+    public byte[] GetPendingPreviewImage()
+    {
+        return pendingPreviewImage;
+    }
+
+    public void ClearPendingPreviewImage()
+    {
+        pendingPreviewImage = null;
     }
 
     public TutorialDto SaveTutorial(List<TutorialObjectDto> tutorialObjects, List<TutorialTaskDto> tutorialTasks, List<TargetAreaDto> targetAreas, DeletedListsData deletedListsData)
@@ -80,6 +96,7 @@ public class TutorialService : ITutorialService
             tutorialObjects = tutorialObjectDatas,
             targetAreas = targetAreaDatas,
             tutorialTasks = tutorialTaskDatas,
+            previewImage = pendingPreviewImage,
             deletedLists = deletedListsData
         });
 
@@ -135,7 +152,8 @@ public class TutorialService : ITutorialService
             tutorial = tutorial.ToData(),
             tutorialObjects = updatedTutorialObjectsDto,
             targetAreas = updatedTargetAreasDto,
-            tutorialTasks = updatedTutorialTasksDto
+            tutorialTasks = updatedTutorialTasksDto,
+            previewImage = pendingPreviewImage
         });
 
         var uploadedTutorial = await _httpClientService.UploadTutorialZip(uploadedTutorialZip);
@@ -180,6 +198,7 @@ public class TutorialService : ITutorialService
             tutorialObjects = tutorialObjectDatas,
             targetAreas = targetAreaDatas,
             tutorialTasks = tutorialTaskDatas,
+            previewImage = pendingPreviewImage,
             deletedLists = deletedListsData
         });
 
@@ -199,6 +218,8 @@ public class TutorialService : ITutorialService
         var tutorialData = await _httpClientService.DownloadTutorialZip(tutorialId);
         _localStorageService.SaveZipLocally(tutorialData, tutorialId, currentPlayer.id);
         var downloadedTutorial = ParseZip(tutorialData).tutorial as TutorialData;
+        var previewImage = ParseZip(tutorialData).previewImage;
+        Debug.Log($"Tutorial downloaded successfully: {previewImage}");
         tutorial = new TutorialDto
         {
             id = downloadedTutorial._id,
@@ -223,6 +244,7 @@ public class TutorialService : ITutorialService
         _localStorageService.RemoveTutorialFromLocal(tutorialId, currentPlayer.id);
         
         var uploadedTutorial = await _httpClientService.GetUploadedTutorial(tutorialId);
+        pendingPreviewImage = await _httpClientService.LoadTutorialPreviewBytes(tutorialId);
         tutorial = TutorialDto.FromListItemDto(uploadedTutorial, null);
     }
 
@@ -261,5 +283,52 @@ public class TutorialService : ITutorialService
     public async Task<bool> ToggleTutorialPublished(string tutorialId)
     {
         return await _httpClientService.ToggleTutorialPublished(tutorialId);
+    }
+
+    public async Task<Sprite> LoadTutorialPreview(TutorialDto tutorialDto, string playerId, bool setPreviewImage = false)
+    {
+        if (tutorialDto == null)
+            return null;
+
+        if (tutorialDto.isInstalled)
+        {
+            var previewImage = _localStorageService.GetLocalTutorialPreviewImage(tutorialDto.id, playerId);
+
+            if (previewImage == null || previewImage.Length == 0)
+                return null;
+
+            var texture = new Texture2D(2, 2);
+
+            if (!texture.LoadImage(previewImage, true))
+            {
+                Object.Destroy(texture);
+                return null;
+            }
+
+            if (setPreviewImage)
+            {
+                SetPreviewImage(previewImage);
+            }
+
+            return Sprite.Create(
+                texture,
+                new Rect(0, 0, texture.width, texture.height),
+                new Vector2(0.5f, 0.5f)
+            );
+        }
+
+        if (tutorialDto.isUploaded)
+        {
+            var previewImage = await _httpClientService.LoadTutorialPreview(tutorialDto.id);
+
+            if (setPreviewImage)
+            {
+                SetPreviewImage(previewImage.texture.EncodeToPNG());
+            }
+
+            return previewImage;
+        }
+
+        return null;
     }
 }

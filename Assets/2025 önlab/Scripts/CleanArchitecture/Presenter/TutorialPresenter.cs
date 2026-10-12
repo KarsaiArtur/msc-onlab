@@ -22,6 +22,8 @@ public class TutorialPresenter : MonoBehaviour
     private AddTutorialToLibraryUsecase _addTutorialToLibraryUsecase;
     private UnaddTutorialFromLibraryUsecase _unaddTutorialFromLibraryUsecase;
     private ToggleTutorialPublishedUsecase _toggleTutorialPublishedUsecase;
+    private TakeTutorialScreenshotUseCase _takeTutorialScreenshotUseCase;
+    private LoadTutorialPreviewPhotoUsecase _loadTutorialPreviewPhotoUsecase;
 
     public void SetUsecases
     (
@@ -36,7 +38,9 @@ public class TutorialPresenter : MonoBehaviour
         UploadTutorialUsecase uploadTutorialUsecase,
         AddTutorialToLibraryUsecase addTutorialToLibraryUsecase,
         UnaddTutorialFromLibraryUsecase unaddTutorialFromLibraryUsecase,
-        ToggleTutorialPublishedUsecase toggleTutorialPublishedUsecase
+        ToggleTutorialPublishedUsecase toggleTutorialPublishedUsecase,
+        TakeTutorialScreenshotUseCase takeTutorialScreenshotUseCase,
+        LoadTutorialPreviewPhotoUsecase loadTutorialPreviewUsecase
     )
     {
         _saveTutorialUsecase = saveUsecase;
@@ -51,6 +55,8 @@ public class TutorialPresenter : MonoBehaviour
         _addTutorialToLibraryUsecase = addTutorialToLibraryUsecase;
         _unaddTutorialFromLibraryUsecase = unaddTutorialFromLibraryUsecase;
         _toggleTutorialPublishedUsecase = toggleTutorialPublishedUsecase;
+        _takeTutorialScreenshotUseCase = takeTutorialScreenshotUseCase;
+        _loadTutorialPreviewPhotoUsecase = loadTutorialPreviewUsecase;
     }
 
     public void SaveTutorialRequested()
@@ -153,6 +159,27 @@ public class TutorialPresenter : MonoBehaviour
         await _toggleTutorialPublishedUsecase.ToggleTutorialPublished(tutorialId);
     }
 
+    public async Task TakeTutorialScreenshot(Camera camera)
+    {
+        await _takeTutorialScreenshotUseCase.TakeTutorialScreenshot(camera);
+    }
+
+    public async Task LoadTutorialPreviewPhotos(List<TutorialDto> tutorialDtos)
+    {
+        await _loadTutorialPreviewPhotoUsecase.LoadTutorialPreviews(tutorialDtos);
+    }
+
+    public void LoadTutorialPreviewPhoto(TutorialDto tutorialDto)
+    {
+        _loadTutorialPreviewPhotoUsecase.LoadTutorialPreview(tutorialDto);
+    }
+
+    public byte[] GetTutorialPreviewImage()
+    {
+        return _getTutorialUsecase.GetTutorialPreviewImage();
+    }
+
+
     //Add Listeners
 
     public void AddListenerOnTutorialLoaded(Action<TutorialLoadedEventArgs> listener)
@@ -208,6 +235,26 @@ public class TutorialPresenter : MonoBehaviour
     public void AddListenerOnTutorialUnadded(Action<EventArgs> listener)
     {
         _unaddTutorialFromLibraryUsecase.OnChange(listener);
+    }
+
+    public void AddListenerOnTutorialScreenshotTaken(Action<TutorialScreenshotTakenEventArgs> listener)
+    {
+        _takeTutorialScreenshotUseCase.OnChange(listener);
+    }
+
+    public void AddListenerOnTutorialTakeScreenshotRequested(Action<EventArgs> listener)
+    {
+        _takeTutorialScreenshotUseCase.OnTutorialTakeScreenshotRequestedChanged(listener);
+    }
+
+    public void AddListenerOnTutorialPreviewPhotoLoaded(Action<TutorialPreviewPhotoLoadedEventArgs> listener)
+    {
+        _loadTutorialPreviewPhotoUsecase.OnChange(listener);
+    }
+
+    public void AddListenerOnSelectedTutorialPreviewPhotoLoaded(Action<TutorialPreviewPhotoLoadedEventArgs> listener)
+    {
+        _loadTutorialPreviewPhotoUsecase.OnSelectedTutorialPreviewPhotoChanged(listener);
     }
     
     //Remove Listeners
@@ -265,5 +312,25 @@ public class TutorialPresenter : MonoBehaviour
     public void RemoveListenerOnTutorialUnadded(Action<EventArgs> listener)
     {
         _unaddTutorialFromLibraryUsecase.RemoveListener(listener);
+    }
+
+    public void RemoveListenerOnTutorialScreenshotTaken(Action<TutorialScreenshotTakenEventArgs> listener)
+    {
+        _takeTutorialScreenshotUseCase.RemoveListener(listener);
+    }
+
+    public void RemoveListenerOnTutorialTakeScreenshotRequested(Action<EventArgs> listener)
+    {
+        _takeTutorialScreenshotUseCase.RemoveTutorialTakeScreenshotRequestedListener(listener);
+    }
+
+    public void RemoveListenerOnTutorialPreviewPhotoLoaded(Action<TutorialPreviewPhotoLoadedEventArgs> listener)
+    {
+        _loadTutorialPreviewPhotoUsecase.RemoveListener(listener);
+    }
+
+    public void RemoveListenerOnSelectedTutorialPreviewPhotoLoaded(Action<TutorialPreviewPhotoLoadedEventArgs> listener)
+    {
+        _loadTutorialPreviewPhotoUsecase.RemoveSelectedTutorialPreviewPhotoLoadedListener(listener);
     }
 }

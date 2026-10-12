@@ -15,6 +15,7 @@ public class IHAddedTutorialLibraryGrid : IHListViewRow
     [SerializeField] Image notInstalledIcon;
     [SerializeField] Image tutorialAddedIcon;
     [SerializeField] Image myTutorialIcon;
+    IHTutorial tutorial;
 
     public TutorialPresenter tutorialPresenter
     {
@@ -36,6 +37,14 @@ public class IHAddedTutorialLibraryGrid : IHListViewRow
         }
     }
 
+    void Awake()
+    {
+        openTutorialDetailsButton.AddListener(() =>
+        {
+            tutorialPresenter.LoadTutorialPreviewPhoto(TutorialDto.FromView(tutorial));
+        });
+    }
+
     public async override Task<List<IHViewElement>> GetElements()
     {
         var addedTutorials = await tutorialPresenter.ListAddedTutorialsForUser();
@@ -44,6 +53,7 @@ public class IHAddedTutorialLibraryGrid : IHListViewRow
 
     private void BuildRow(IHTutorial tutorial)
     {
+        this.tutorial = tutorial;
         title.text = tutorial.title;
         description.text = tutorial.description;
         notUploadedIcon?.gameObject.SetActive(!tutorial.isUploaded);
@@ -52,5 +62,36 @@ public class IHAddedTutorialLibraryGrid : IHListViewRow
         myTutorialIcon?.gameObject.SetActive(tutorial.isOwned);
 
         openTutorialDetailsButton.SetparamElements(new List<IHViewElement>(){ tutorial });
+    }
+
+    public override void RowsLoaded(List<IHViewElement> elements)
+    {
+        var tutorialDtos = elements.OfType<IHTutorial>().Select((t) => TutorialDto.FromView(t)).ToList();
+
+        tutorialPresenter.LoadTutorialPreviewPhotos(tutorialDtos);
+    }
+
+    public override void InitListeners() {
+        tutorialPresenter.AddListenerOnTutorialPreviewPhotoLoaded(OnTutorialPreviewPhotoLoaded);
+    }
+
+    public override void DisposeListeners() {
+        tutorialPresenter.RemoveListenerOnTutorialPreviewPhotoLoaded(OnTutorialPreviewPhotoLoaded);
+    }
+
+    public void OnTutorialPreviewPhotoLoaded(TutorialPreviewPhotoLoadedEventArgs args)
+    {
+        if (this == null)
+        {
+            return;
+        }
+
+        if (args.tutorialId != tutorial.id)
+            return;
+
+        if (image == null || args.preview == null)
+            return;
+
+        image.sprite = args.preview;
     }
 }

@@ -18,7 +18,6 @@ public class TTS : MonoBehaviour
         {
             Debug.Log("TTS FINISHED");
         });
-        Debug.Log("LEFUT");
         Debug.Log("speaker: " + speaker);
     }
 

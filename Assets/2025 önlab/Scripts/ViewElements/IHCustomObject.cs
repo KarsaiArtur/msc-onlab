@@ -6,7 +6,7 @@ using UnityEngine;
 [Serializable]
 public class IHCustomObject : IHViewElement
 {
-    public string id;
+    public string _id;
     public string name;
     public string glbId;
     public Sprite imageSprite;

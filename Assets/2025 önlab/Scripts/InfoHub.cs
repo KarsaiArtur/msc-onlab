@@ -11,6 +11,15 @@ public class InfoHub : MonoBehaviour
     public UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable xRGrabInteractable;
     [SerializeField] InfoHubViewHandler viewHandler;
     [SerializeField] RectTransform menuPanel;
+    [SerializeField] GameObject tablet;
+    bool isGrabbed = false;
+    public TutorialPresenter tutorialPresenter
+    {
+        get
+        {
+            return AppInit.Instance.TutorialPresenter;
+        }
+    }
 
     public void OnGrab(SelectEnterEventArgs args)
     {
@@ -38,6 +47,43 @@ public class InfoHub : MonoBehaviour
     void Awake()
     {
         xRGrabInteractable = GetComponentInParent<UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable>();
+
+        tutorialPresenter.AddListenerOnTutorialTakeScreenshotRequested(OnTutorialTakeScreenshotRequested);
+        tutorialPresenter.AddListenerOnTutorialScreenshotTaken(OnTutorialScreenshotTaken);
+    }
+
+    void OnDestroy()
+    {
+        tutorialPresenter.RemoveListenerOnTutorialTakeScreenshotRequested(OnTutorialTakeScreenshotRequested);
+        tutorialPresenter.RemoveListenerOnTutorialScreenshotTaken(OnTutorialScreenshotTaken);
+    }
+
+    public void OnTutorialTakeScreenshotRequested(System.EventArgs args)
+    {
+        gameObject.SetActive(false);
+        tablet.SetActive(false);
+    }
+
+    public void OnTutorialScreenshotTaken(System.EventArgs args)
+    {
+        var xRGrabInteractable = GetComponentInParent<UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable>();
+
+        var isGrabbed = IsInfoHubGrabbed(xRGrabInteractable);
+        gameObject.SetActive(isGrabbed);
+        tablet.SetActive(true);
+    }
+
+    public bool IsInfoHubGrabbed(UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable xRGrabInteractable)
+    {
+        if (xRGrabInteractable == null || xRGrabInteractable.interactorsSelecting.Count == 0)
+        {
+            return false;
+        }
+        if (xRGrabInteractable.interactorsSelecting[0].transform.CompareTag("LeftController") || xRGrabInteractable.interactorsSelecting[0].transform.CompareTag("RightController"))
+        {
+            return true;
+        }
+        return false;
     }
 
     public async Task ChangeView(InfoHubView view, List<IHViewElement> paramElements)

@@ -14,5 +14,6 @@ public abstract class IHListViewRow : MonoBehaviour
         Destroy(gameObject); 
     }
     public virtual void DisposeListeners() {}
+    public virtual void RowsLoaded(List<IHViewElement> elements) {}
     public virtual void BuildFinished(IHListView listView) {}
 }

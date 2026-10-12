@@ -484,7 +484,7 @@ public class ObjectManager : NetworkBehaviour
     public async Task<GameObject> LoadCustomObject(IHCustomObject customObject)
     {
         return await CreateCustomObjectGameObject(
-            customObject.id,
+            customObject._id,
             customObject.scale,
             false
         );

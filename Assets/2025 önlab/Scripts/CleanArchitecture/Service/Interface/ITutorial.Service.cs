@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using UnityEngine;
 
 public interface ITutorialService
 {
@@ -19,4 +20,8 @@ public interface ITutorialService
     Task AddTutorialToLibrary(string tutorialId);
     Task UnaddTutorialFromLibrary(string tutorialId);
     Task<bool> ToggleTutorialPublished(string tutorialId);
+    void SetPreviewImage(byte[] imageBytes);
+    byte[] GetPendingPreviewImage();
+    void ClearPendingPreviewImage();
+    public Task<Sprite> LoadTutorialPreview(TutorialDto tutorialDto, string playerId, bool setPreviewImage = false);
 }

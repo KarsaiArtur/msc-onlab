@@ -13,6 +13,7 @@ public static class ZipBuilderHelper
         public object tutorialObjects;
         public object tutorialTasks;
         public object targetAreas;
+        public byte[] previewImage;
         public object deletedLists;
     }
     
@@ -27,9 +28,21 @@ public static class ZipBuilderHelper
             AddJsonEntry(archive, "targetAreas.json", request.targetAreas);
             AddJsonEntry(archive, "tutorialTasks.json", request.tutorialTasks);
             AddJsonEntry(archive, "deletedLists.json", request.deletedLists);
+            AddPngEntry(archive, "preview.png", request.previewImage);
         }
 
         return ms.ToArray();
+    }
+
+    private static void AddPngEntry(ZipArchive archive, string fileName, byte[] data)
+    {
+        if (data != null && data.Length > 0)
+        {
+            ZipArchiveEntry entry = archive.CreateEntry(fileName, CompressionLevel.NoCompression);
+
+            using Stream stream = entry.Open();
+            stream.Write(data, 0, data.Length);
+        }
     }
 
     private static void AddJsonEntry(ZipArchive archive, string fileName, object data)
@@ -52,6 +65,17 @@ public static class ZipBuilderHelper
 
         foreach (var entry in archive.Entries)
         {
+            if (entry.Name == "preview.png")
+            {
+                using Stream imageStream = entry.Open();
+                using MemoryStream imageMemory = new MemoryStream();
+
+                imageStream.CopyTo(imageMemory);
+                request.previewImage = imageMemory.ToArray();
+
+                continue;
+            }
+            
             using Stream entryStream = entry.Open();
             using StreamReader reader = new StreamReader(entryStream, Encoding.UTF8);
 

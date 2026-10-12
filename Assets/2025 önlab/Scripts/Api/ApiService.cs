@@ -115,4 +115,21 @@ public class ApiService : IApiService
 
         return JsonConvert.DeserializeObject<T>(req.downloadHandler.text);
     }
+
+    public async Task<Texture2D> GetTexture(string endpoint)
+    {
+        using var req = UnityWebRequestTexture.GetTexture(
+            ApiUrl + endpoint,
+            nonReadable: false
+        );
+
+        SetAuthorizationHeader(req);
+
+        await req.SendWebRequest();
+
+        if (req.result != UnityWebRequest.Result.Success)
+            throw new Exception(req.error);
+
+        return DownloadHandlerTexture.GetContent(req);
+    }
 }

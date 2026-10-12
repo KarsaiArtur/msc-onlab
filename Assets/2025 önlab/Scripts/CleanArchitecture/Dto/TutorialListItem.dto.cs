@@ -14,10 +14,11 @@ public class TutorialListItemDto : IData
     public bool isAdded;
     public bool isInstalled;
     public bool isPublic;
+    public bool hasPreviewImage;
 
     public TutorialListItemDto() {}
 
-    public TutorialListItemDto(string title, string description, string _id, DateTime? lastModifiedAt, Vector3Data spawnPosition, bool isPlayable, CachedUserData createdBy, bool isOwned, bool isAdded, bool isInstalled, bool isPublic)
+    public TutorialListItemDto(string title, string description, string _id, DateTime? lastModifiedAt, Vector3Data spawnPosition, bool isPlayable, CachedUserData createdBy, bool isOwned, bool isAdded, bool isInstalled, bool isPublic, bool hasPreviewImage)
     {
         this.title = title;
         this.description = description;
@@ -30,5 +31,6 @@ public class TutorialListItemDto : IData
         this.isAdded = isAdded;
         this.isInstalled = isInstalled;
         this.isPublic = isPublic;
+        this.hasPreviewImage = hasPreviewImage;
     }
 }

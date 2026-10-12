@@ -36,22 +36,30 @@ public class InfoHubViewHandler : MonoBehaviour
         }
     }
     
+    private int viewVersion = 0;
+
     public async Task SetView(InfoHubView view, List<IHViewElement> paramElements)
     {
+        int version = ++viewVersion;
+
         previousViewPrefab = currentViewPrefab;
         currentViewPrefab = view;
-
+        
         currentView?.DestroyView();
 
-        currentView = Instantiate(view, background);
-        
-        var transformCopy = Utilities.CopyTransform(currentView.transform);
-        Utilities.ResetTransformFromCopy(currentView.transform, transformCopy);
-        
-        //view.InitListeners(infoHub);
-        var elements = await view.GetElements();
-        currentView.BuildView(paramElements ?? elements);
-        currentView.InitListeners(infoHub);
+        var newView = Instantiate(view, background);
+        currentView = newView;
+
+        var transformCopy = Utilities.CopyTransform(newView.transform);
+        Utilities.ResetTransformFromCopy(newView.transform, transformCopy);
+
+        var elements = paramElements ?? await newView.GetElements();
+
+        if (version != viewVersion || newView == null)
+            return;
+
+        newView.BuildView(elements);
+        newView.InitListeners(infoHub);
     }
 
     public async Task GoBackView()
@@ -97,6 +105,7 @@ public class InfoHubViewHandler : MonoBehaviour
 
     void OnDestroy()
     {
+        currentView?.DestroyView();
         playerPresenter.RemoveListenerOnUserLoggedin(OnUserLoggedin);
     }
 }

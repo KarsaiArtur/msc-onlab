@@ -19,6 +19,11 @@ public class GetTutorialUsecase
         return _tutorialService.GetTutorial();
     }
 
+    public byte[] GetTutorialPreviewImage()
+    {
+        return _tutorialService.GetPendingPreviewImage();
+    }
+
     public Task<List<TutorialDto>> GetUploadedTutorials()
     {
         var currentUserId = _playerService.GetCurrentPlayer().id;

@@ -6,6 +6,8 @@ using UnityEngine.XR.Interaction.Toolkit.Interactables;
 using System.Linq;
 using System.Threading.Tasks;
 using UnityEngine.SceneManagement;
+using UnityEngine.XR.Interaction.Toolkit.Interactors.Visuals;
+using UnityEngine.XR.Interaction.Toolkit;
 
 public class TestPlayer : NetworkBehaviour
 {
@@ -46,6 +48,16 @@ public class TestPlayer : NetworkBehaviour
         get
         {
             return AppInit.Instance.TutorialTaskPresenter;
+        }
+    }
+    [SerializeField] ActionBasedController leftController;
+    [SerializeField] ActionBasedController rightController;
+
+    public TutorialPresenter tutorialPresenter
+    {
+        get
+        {
+            return AppInit.Instance.TutorialPresenter;
         }
     }
 
@@ -137,6 +149,50 @@ public class TestPlayer : NetworkBehaviour
             selectedGrabInteractableLeft = null;
             selectedGrabInteractableRight = null;
         }
+
+        tutorialPresenter.AddListenerOnTutorialTakeScreenshotRequested(OnTutorialTakeScreenshotRequested);
+        tutorialPresenter.AddListenerOnTutorialScreenshotTaken(OnTutorialScreenshotTaken);
+    }
+
+    void OnDestroy()
+    {
+        tutorialPresenter.RemoveListenerOnTutorialTakeScreenshotRequested(OnTutorialTakeScreenshotRequested);
+        tutorialPresenter.RemoveListenerOnTutorialScreenshotTaken(OnTutorialScreenshotTaken);
+    }
+
+    public void OnTutorialTakeScreenshotRequested(System.EventArgs args)
+    {
+        var leftControllerLineVisuals = leftController.GetComponentsInChildren<XRInteractorLineVisual>();
+        var rightControllerLineVisuals = rightController.GetComponentsInChildren<XRInteractorLineVisual>();
+
+        foreach (var visual in leftControllerLineVisuals)
+        {
+            visual.enabled = false;
+        }
+        foreach (var visual in rightControllerLineVisuals)
+        {
+            visual.enabled = false;
+        }
+
+        leftController.modelParent.gameObject.SetActive(false);
+        rightController.modelParent.gameObject.SetActive(false);
+    }
+
+    public void OnTutorialScreenshotTaken(System.EventArgs args)
+    {
+        var leftControllerLineVisuals = leftController.GetComponentsInChildren<XRInteractorLineVisual>();
+        var rightControllerLineVisuals = rightController.GetComponentsInChildren<XRInteractorLineVisual>();
+        
+        foreach (var visual in leftControllerLineVisuals)
+        {
+            visual.enabled = true;
+        }
+        foreach (var visual in rightControllerLineVisuals)
+        {
+            visual.enabled = true;
+        }
+        leftController.modelParent.gameObject.SetActive(true);
+        rightController.modelParent.gameObject.SetActive(true);
     }
 
     XRGrabInteractable selectedGrabInteractableLeft;

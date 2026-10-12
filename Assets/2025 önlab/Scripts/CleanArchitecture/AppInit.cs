@@ -62,6 +62,7 @@ public class AppInit : MonoBehaviour
         var newPartyService = new PartyService(partyRepository);
         var newFriendsService = new FriendsService(friendRepository, friendRequestRepository, newHttpClientService);
         var newCustomObjectService = new CustomObjectService(newHttpClientService);
+        var newScreenshotService = new ScreenshotService();
 
         //Usecases
         var newToggleGravityUsecase = new ToggleGravityUsecase(newTutorialObjectService);
@@ -133,6 +134,9 @@ public class AppInit : MonoBehaviour
         var newToggleTutorialPublishedUsecase = new ToggleTutorialPublishedUsecase(newTutorialService);
         var newAddNextTaskIdUsecase = new AddNextTaskIdUsecase(newTutorialTaskService);
         var newSetTutorialTaskIsFirstUsecase = new SetTutorialTaskIsFirstUsecase(newTutorialTaskService);
+        var newLoadCustomObjectPreviewPhotoUsecase = new LoadCustomObjectPreviewPhotoUsecase(newCustomObjectService);
+        var newTakeTutorialScreenshotUseCase = new TakeTutorialScreenshotUseCase(newScreenshotService, newTutorialService);
+        var newLoadTutorialPreviewUsecase = new LoadTutorialPreviewPhotoUsecase(newTutorialService, newPlayerService);
 
         //Presenters
         GameObject tutorialObjectPresenterObj = new GameObject("TutorialObjectPresenter");
@@ -204,7 +208,9 @@ public class AppInit : MonoBehaviour
             newUploadTutorialUsecase,
             newAddTutorialToLibraryUsecase,
             newUnaddTutorialFromLibraryUsecase,
-            newToggleTutorialPublishedUsecase
+            newToggleTutorialPublishedUsecase,
+            newTakeTutorialScreenshotUseCase,
+            newLoadTutorialPreviewUsecase
         );
         GameObject partyPresenterObj = new GameObject("PartyPresenter");
         PartyPresenter = partyPresenterObj.AddComponent<PartyPresenter>();
@@ -244,7 +250,8 @@ public class AppInit : MonoBehaviour
             newEditCustomObjectScaleUsecase,
             newGetCustomObjectDataUsecase,
             newListCustomObjectsUsecase,
-            newLoadGlbUseCase
+            newLoadGlbUseCase,
+            newLoadCustomObjectPreviewPhotoUsecase
         );
         PlayerPresenter.AutoLogin();
     }

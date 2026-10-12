@@ -88,6 +88,7 @@ public class IHTutorialDetailView : InfoHubView
             return AppInit.Instance.PlayerPresenter;
         }
     }
+    private Sprite currentPreviewSprite;
 
     void Awake()
     {
@@ -119,6 +120,9 @@ public class IHTutorialDetailView : InfoHubView
 
     public override void BuildView(List<IHViewElement> elements)
     {
+        var previewImageBytes = tutorialPresenter.GetTutorialPreviewImage();
+        Debug.Log("LEFUT");
+        SetPreviewImage(previewImageBytes);
         if (!IsInPlayMode() && !IsInTutorialEditor()) {
             BuildMainMenuView(elements);
         } else if (IsInTutorialEditor())
@@ -140,6 +144,8 @@ public class IHTutorialDetailView : InfoHubView
         tutorialPresenter.AddListenerOnTutorialUnadded(OnTutorialUnadded);
         tutorialPresenter.AddListenerOnTutorialDownloaded(OnTutorialDownloaded);
         tutorialPresenter.AddListenerOnTutorialZipLocallyDeleted(OnTutorialZipLocallyDeleted);
+        tutorialPresenter.AddListenerOnTutorialScreenshotTaken(OnTutorialScreenshotTaken);
+        tutorialPresenter.AddListenerOnSelectedTutorialPreviewPhotoLoaded(OnSelectedTutorialPreviewPhotoLoaded);
     }
 
     public override void DisposeListeners()
@@ -155,6 +161,71 @@ public class IHTutorialDetailView : InfoHubView
         tutorialPresenter.RemoveListenerOnTutorialUnadded(OnTutorialUnadded);
         tutorialPresenter.RemoveListenerOnTutorialDownloaded(OnTutorialDownloaded);
         tutorialPresenter.RemoveListenerOnTutorialZipLocallyDeleted(OnTutorialZipLocallyDeleted);
+        tutorialPresenter.RemoveListenerOnTutorialScreenshotTaken(OnTutorialScreenshotTaken);
+        tutorialPresenter.RemoveListenerOnSelectedTutorialPreviewPhotoLoaded(OnSelectedTutorialPreviewPhotoLoaded);
+    }
+    public void OnTutorialScreenshotTaken(TutorialScreenshotTakenEventArgs args)
+    {
+        SetPreviewImage(args.previewImage);
+    }
+
+    public void OnSelectedTutorialPreviewPhotoLoaded(TutorialPreviewPhotoLoadedEventArgs args)
+    {
+        var selectedTutorial = tutorialPresenter.GetTutorial();;
+        if (selectedTutorial != null && selectedTutorial.id == args.tutorialId)
+        {
+            SetPreviewImage(args.preview);
+        }
+    }
+
+    void SetPreviewImage(Sprite sprite)
+    {
+        if (sprite == null)
+        {
+            return;
+        }
+        
+        if (currentPreviewSprite != null)
+        {
+            Destroy(currentPreviewSprite.texture);
+            Destroy(currentPreviewSprite);
+        }
+
+        currentPreviewSprite = sprite;
+
+        tutorialPreviewImage.sprite = currentPreviewSprite;
+        tutorialPreviewImageField.sprite = currentPreviewSprite;
+    }
+
+    void SetPreviewImage(byte[] imageBytes)
+    {
+        if (imageBytes == null || imageBytes.Length == 0)
+        {
+            return;
+        }
+        
+        if (currentPreviewSprite != null)
+        {
+            Destroy(currentPreviewSprite.texture);
+            Destroy(currentPreviewSprite);
+        }
+
+        var texture = new Texture2D(2, 2);
+
+        if (!texture.LoadImage(imageBytes, true))
+        {
+            Destroy(texture);
+            return;
+        }
+
+        currentPreviewSprite = Sprite.Create(
+            texture,
+            new Rect(0, 0, texture.width, texture.height),
+            new Vector2(0.5f, 0.5f)
+        );
+
+        tutorialPreviewImage.sprite = currentPreviewSprite;
+        tutorialPreviewImageField.sprite = currentPreviewSprite;
     }
 
     public void OnTutorialSaved(TutorialSavedEventArgs args)
@@ -352,7 +423,7 @@ public class IHTutorialDetailView : InfoHubView
             setPreviewInfoPanel.SetActive(false);
 
             addTutorialButton.gameObject.SetActive(false);
-            startLobbyButton.gameObject.SetActive(true);
+            startLobbyButton.gameObject.SetActive(isTutorialInstalled);
             startPlaymodeButton.gameObject.SetActive(false);
             installTutorialButton.gameObject.SetActive(!isTutorialInstalled);
             uninstallTutorialButton.gameObject.SetActive(isTutorialInstalled);
@@ -576,7 +647,7 @@ public class IHTutorialDetailView : InfoHubView
 
     private void TakeScreenshot()
     {
-        // Implementation for taking a screenshot
+        tutorialPresenter.TakeTutorialScreenshot(Camera.main);
     }
 
     private void AddTutorial()

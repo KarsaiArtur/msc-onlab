@@ -24,9 +24,34 @@ public class GetTutorialTaskUsecase
         return _service.GetTutorialTaskAndIndex(id);
     }
 
-    public string GetActiveTaskId()
+    public TutorialTaskDto GetCurrentTask()
     {
-        return _service.GetActiveTaskId();
+        return _service.GetCurrentTask();
+    }
+
+    public void SetCurrentTask(string id)
+    {
+        _service.SetCurrentTask(id);
+    }
+
+    public void IncrementCurrentTask()
+    {
+        _service.IncrementCurrentTask();
+    }
+
+    public List<string> GetActiveTaskIds()
+    {
+        return _service.GetActiveTaskIds();
+    }
+
+    public List<TutorialTaskDto> GetActiveTasks()
+    {
+        return _service.GetActiveTasks();
+    }
+    
+    public List<TutorialTaskDto> GetCompletedTasks()
+    {
+        return _service.GetCompletedTasks();
     }
 
     public string GetAdjacentTaskId(string id, int step)

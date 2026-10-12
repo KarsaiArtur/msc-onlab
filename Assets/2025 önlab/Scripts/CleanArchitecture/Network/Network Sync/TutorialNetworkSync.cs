@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit.Interactors;
+using static UnityEngine.Rendering.GPUSort;
 
 public class TutorialNetworkSync : NetworkBehaviour
 {
@@ -53,27 +54,27 @@ public class TutorialNetworkSync : NetworkBehaviour
 
     //Commands
     [Command(requiresAuthority = false)]
-    public void CmdChangeObjectsInside(string targetAreaId, int number, string objectTag, string objectId, TutorialObjectDto tutorialObjectData)
+    public void CmdChangeObjectsInside(string targetAreaId, int number, string objectTag, string objectId, TutorialObjectDto tutorialObjectData, string taskId)
     {
-        targetAreaPresenter.ChangeObjectsInside(targetAreaId, number, objectTag, objectId, tutorialObjectData);
+        targetAreaPresenter.ChangeObjectsInside(targetAreaId, number, objectTag, objectId, tutorialObjectData, taskId);
     }
 
     [Command(requiresAuthority = false)]
-    public void CmdCheckTaskCompletion(int objectsInside)
+    public void CmdCheckTaskCompletion(string taskId, int objectsInside)
     {
-        tutorialTaskPresenter.CheckTaskCompletion(objectsInside);
+        tutorialTaskPresenter.CheckTaskCompletion(taskId, objectsInside);
     }
 
     [Command(requiresAuthority = false)]
-    public void CmdSetActiveTargetAreas(string taskId, DetectMode detectMode)
+    public void CmdSetActiveTargetAreas(List<string> taskIds)
     {
-        RpcSetActiveTargetAreas(taskId, detectMode);
+        RpcSetActiveTargetAreas(taskIds);
     }
     
     [Command(requiresAuthority = false)]
-    public void CmdChangeActiveTask()
+    public void CmdChangeActiveTask(string taskId)
     {
-        tutorialTaskPresenter.ChangeActiveTask();
+        tutorialTaskPresenter.ChangeActiveTask(taskId);
     }
 
     //ClientRpcs
@@ -107,35 +108,35 @@ public class TutorialNetworkSync : NetworkBehaviour
     }
 
     [ClientRpc]
-    public void RpcSetTaskCompletion(bool isCompleted, bool isChanged)
+    public void RpcSetTaskCompletion(string taskId, bool isReady, bool isChanged)
     {
         if (isServer)
             return;
 
         suppressNetworkEvents = true;
 
-        tutorialTaskPresenter.SetTaskCompletion(isCompleted, isChanged);
+        tutorialTaskPresenter.SetTaskCompletion(taskId, isReady, isChanged);
 
         suppressNetworkEvents = false; 
     }
 
     [ClientRpc]
-    public void RpcSetActiveTask(string taskId)
+    public void RpcSetActiveTask(List<string> taskIds, string prevTaskId)
     {
         if (isServer)
             return;
 
         suppressNetworkEvents = true;
 
-        tutorialTaskPresenter.SetActiveTask(taskId);
+        tutorialTaskPresenter.SetActiveTask(taskIds, prevTaskId);
 
         suppressNetworkEvents = false; 
     }
 
     [ClientRpc]
-    public void RpcSetActiveTargetAreas(string taskId, DetectMode detectMode)
+    public void RpcSetActiveTargetAreas(List<string> taskIds)
     {
-        targetAreaPresenter.SetActiveTargetAreas(taskId, detectMode);
+        targetAreaPresenter.SetActiveTargetAreas(taskIds);
     }
 
     [ClientRpc]
@@ -173,7 +174,11 @@ public class TutorialNetworkSync : NetworkBehaviour
     {
         if (suppressNetworkEvents || !isServer)
             return;
-            
+        
+        foreach (var task in args.tutorialTasks)
+        {
+            Debug.Log($"Task: {task.id}, {task.nextTaskIds.Count}");
+        }
         RpcTutorialLoaded(args.tutorial, args.tutorialObjects, args.targetAreas, args.tutorialTasks);
     }
 
@@ -191,7 +196,7 @@ public class TutorialNetworkSync : NetworkBehaviour
 
         if (args.activeChanged)
         {
-            CmdCheckTaskCompletion(args.objectsInside.Count);
+            CmdCheckTaskCompletion(args.taskId, args.objectsInside.Count);
         }
     }
 
@@ -200,7 +205,7 @@ public class TutorialNetworkSync : NetworkBehaviour
         if (suppressNetworkEvents)
             return;
 
-        RpcSetTaskCompletion(args.isCompleted, args.isChanged);
+        RpcSetTaskCompletion(args.taskId, args.isReady, args.isChanged);
     }
 
     void OnActiveTaskChanged(ActiveTaskChangedEventArgs args)
@@ -208,8 +213,8 @@ public class TutorialNetworkSync : NetworkBehaviour
         if (suppressNetworkEvents || !isServer)
             return;
 
-        RpcSetActiveTask(args.taskId);
-        CmdSetActiveTargetAreas(args.taskId, args.detectMode);
+        RpcSetActiveTask(args.taskIds, args.prevTaskId);
+        CmdSetActiveTargetAreas(args.taskIds);
     }
 
     public void OnActiveTargetAreasChanged(ActiveTargetAreasChangedEventArgs args)
@@ -217,7 +222,10 @@ public class TutorialNetworkSync : NetworkBehaviour
         if (suppressNetworkEvents || !isServer)
             return;
 
-        CmdChangeObjectsInside("init", 0, null, null, null);
+        foreach(var taskId in args.taskIds)
+        {
+            CmdChangeObjectsInside("init", 0, null, null, null, taskId);
+        }
     }
 
     public override void OnStopClient()

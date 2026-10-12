@@ -8,6 +8,8 @@ public class TutorialTaskService : ITutorialTaskService
     private Repository<TutorialTaskDto> _repository;
     private Repository<TutorialTaskDto> _repositoryDeleted;
 
+    private TutorialTaskDto currentTaskDto;
+
     public TutorialTaskService(Repository<TutorialTaskDto> repository, Repository<TutorialTaskDto> repositoryDeleted)
     {
         _repository = repository;
@@ -110,115 +112,216 @@ public class TutorialTaskService : ITutorialTaskService
 
     public GetTutorialTaskAndIndexDto GetTutorialTaskAndIndex(string id)
     {
+        if (string.IsNullOrEmpty(id))
+        {
+            return new GetTutorialTaskAndIndexDto(0, 0, false, false, true, "", "", true);
+        }
+
+        var activeTasks = _repository.GetItems().Where(item => item.isActive).ToList();
         var activeTask = _repository.GetItemById(id);
+        var isTutorialCompleted = false;
+        if (activeTasks == null || activeTasks.Count == 0)
+        {
+            isTutorialCompleted = true;
+            activeTasks = _repository.GetItems().Where(item => item.isCompleted).ToList();
+            activeTask = activeTasks.FirstOrDefault();
+        }
 
         return new GetTutorialTaskAndIndexDto
         (
-            _repository.GetItems().FindIndex(item => item.id == id),
-            _repository.GetItems().Count,
+            activeTasks.FindIndex(item => item.id == id),
+            activeTasks.Count,
             activeTask.isActive,
+            activeTask.isReady,
             activeTask.isCompleted,
             activeTask.title,
-            activeTask.description
+            activeTask.description,
+            isTutorialCompleted
         );
     }
 
-    public string GetActiveTaskId()
+    public TutorialTaskDto GetCurrentTask()
     {
-        var activeTask = _repository.GetItems().FirstOrDefault(item => item.isActive);
-        return activeTask?.id;
+        if (currentTaskDto == null)
+        {
+            currentTaskDto = _repository.GetItemsByFilter(item => item.isActive).FirstOrDefault();
+
+            if (currentTaskDto == null)
+            {
+                currentTaskDto = _repository.GetItemsByFilter(item => item.isCompleted).FirstOrDefault();
+
+            }
+        }
+        return currentTaskDto;
+    }
+
+    public void SetCurrentTask(string id)
+    {
+        if (!string.IsNullOrEmpty(id))
+        {
+            currentTaskDto = _repository.GetItemById(id);
+        }
+    }
+
+    public void IncrementCurrentTask()
+    {
+        var activeTasks = _repository.GetItems().Where(item => item.isActive).ToList();
+        if (activeTasks != null && activeTasks.Count > 0)
+        {
+            var currentIndex = activeTasks.FindIndex(item => item.id == GetCurrentTask().id);
+            currentTaskDto = activeTasks[(currentIndex + 1) % activeTasks.Count];
+        }
+    }
+
+    public List<string> GetActiveTaskIds()
+    {
+        var activeTasks = _repository.GetItems().Where(item => item.isActive).ToList();
+        return activeTasks.Select(task => task.id).ToList();
+    }
+
+    public List<TutorialTaskDto> GetActiveTasks()
+    {
+        return _repository.GetItems().Where(item => item.isActive).ToList();
+    }
+
+    public List<TutorialTaskDto> GetCompletedTasks()
+    {
+        return _repository.GetItems().Where(item => item.isCompleted).ToList();
     }
 
     public string GetAdjacentTaskId(string id, int step)
     {
-        var index = _repository.GetItems().FindIndex(item => item.id == id);
-        return _repository.GetItems().ElementAtOrDefault(index + step)?.id;
+        var activeTasks = _repository.GetItems().Where(item => item.isActive).ToList();
+        if (activeTasks == null || activeTasks.Count == 0)
+        {
+            activeTasks = _repository.GetItems().Where(item => item.isCompleted).ToList();
+        }
+        var index = activeTasks.FindIndex(item => item.id == id);
+        return activeTasks.ElementAtOrDefault((index + step) % activeTasks.Count)?.id;
     }
 
-    public ActiveTaskChangedEventArgs ChangeActiveTask()
+    public ActiveTaskChangedEventArgs ChangeActiveTask(string taskId)
     {
+        List<string> newActiveTaskIds = new();
+
+        if (taskId == null)
+        {
+            foreach (var task in _repository.GetItems())
+            {
+                if (task.isFirst)
+                {
+                    task.isActive = true;
+                    _repository.UpdateItem(task);
+                    newActiveTaskIds.Add(task.id);
+                }
+            }
+        }
+        else
+        {
+            var currentTask = _repository.GetItemById(taskId);
+            currentTask.isCompleted = true;
+            _repository.UpdateItem(currentTask);
+
+            foreach (var task in _repository.GetItems())
+            {
+                if (currentTask.nextTaskIds.Contains(task.id) && !task.isCompleted)
+                {
+                    task.isActive = true;
+                    _repository.UpdateItem(task);
+                    newActiveTaskIds.Add(task.id);
+                }
+                else
+                {
+                    task.isActive = false;
+                    _repository.UpdateItem(task);
+                }
+            }
+        }
+
+        currentTaskDto = _repository.GetItemsByFilter(item => item.isActive).FirstOrDefault();
+        return new ActiveTaskChangedEventArgs(newActiveTaskIds, taskId);
+    }
+
+    public ActiveTaskChangedEventArgs SetActiveTask(List<string> taskIds, string prevTaskId)
+    {
+        if (prevTaskId != null)
+        {
+            var prevTask = _repository.GetItemById(prevTaskId);
+            prevTask.isCompleted = true;
+            _repository.UpdateItem(prevTask);
+        }
+
+        List<string> newActiveTaskIds = new();
+
         foreach (var task in _repository.GetItems())
         {
-            if (task.isCompleted)
+            if (taskIds.Contains(task.id))
+            {
+                task.isActive = true;
+                _repository.UpdateItem(task);
+                newActiveTaskIds.Add(task.id);
+            }
+            else if (taskIds != null)
             {
                 task.isActive = false;
                 _repository.UpdateItem(task);
             }
-            else
-            {
-                task.isActive = true;
-                _repository.UpdateItem(task);
-                return new ActiveTaskChangedEventArgs(task.id, task.detectMode);
-            }
         }
-        return new ActiveTaskChangedEventArgs(null, DetectMode.DETECT_OBJECTS);
+
+        currentTaskDto = _repository.GetItemsByFilter(item => item.isActive).FirstOrDefault();
+        return new ActiveTaskChangedEventArgs(newActiveTaskIds, prevTaskId);
     }
 
-    public ActiveTaskChangedEventArgs SetActiveTask(string taskId)
+    public TaskCompletionChangedEventArgs CheckTaskCompletion(string taskId, int objectsInside)
     {
-        foreach (var task in _repository.GetItems())
-        {
-            if (task.id != taskId)
-            {
-                task.isActive = false;
-                _repository.UpdateItem(task);
-            }
-            else if (taskId != null)
-            {
-                task.isActive = true;
-                _repository.UpdateItem(task);
-                return new ActiveTaskChangedEventArgs(task.id, task.detectMode);
-            }
-        }
-        return new ActiveTaskChangedEventArgs(null, DetectMode.DETECT_OBJECTS);
-    }
-
-    public TaskCompletionChangedEventArgs CheckTaskCompletion(int objectsInside)
-    {
-        var task = _repository.GetItems().FirstOrDefault(item => item.isActive);
+        var task = _repository.GetItems().FirstOrDefault(item => item.id == taskId);
         if (task == null)
         {
-            return new TaskCompletionChangedEventArgs(false, false);
+            return new TaskCompletionChangedEventArgs(false, false, null);
         }
 
-        var previousCompletionStatus = task.isCompleted;
-        var newCompletionStatus = objectsInside == task.targetNumber;
-        var hasCompletionStatusChanged = previousCompletionStatus != newCompletionStatus;
+        var previousReadyStatus = task.isReady;
+        var newReadyStatus = objectsInside == task.targetNumber;
+        var hasReadyStatusChanged = previousReadyStatus != newReadyStatus;
 
-        if (hasCompletionStatusChanged)
+        if (hasReadyStatusChanged)
         {
-            task.isCompleted = newCompletionStatus;
+            task.isReady = newReadyStatus;
             _repository.UpdateItem(task);
+            currentTaskDto = task;
         }
 
-        return new TaskCompletionChangedEventArgs(hasCompletionStatusChanged, newCompletionStatus);
+        return new TaskCompletionChangedEventArgs(hasReadyStatusChanged, newReadyStatus, task.id);
     }
 
-    public TaskCompletionChangedEventArgs SetTaskCompletion(bool isCompleted, bool isChanged)
+    public TaskCompletionChangedEventArgs SetTaskCompletion(string taskId, bool isReady, bool isChanged)
     {
-        var task = _repository.GetItems().FirstOrDefault(item => item.isActive);
+        var task = _repository.GetItemById(taskId);
 
         if (task == null)
         {
-            return new TaskCompletionChangedEventArgs(false, false);
+            return new TaskCompletionChangedEventArgs(false, false, null);
         }
 
         if (isChanged)
         {
-            task.isCompleted = isCompleted;
+            task.isReady = isReady;
             _repository.UpdateItem(task);
+            currentTaskDto = task;
         }
 
-        return new TaskCompletionChangedEventArgs(isChanged, isCompleted);
+        return new TaskCompletionChangedEventArgs(isChanged, isReady, task.id);
     }
 
     public void ClearTutorialTasks()
     {
+        currentTaskDto = null;
         _repository.ClearItems();
     }
 
     public void SetTutorialTasks(List<TutorialTaskDto> tutorialTasks)
     {
+        currentTaskDto = null;
         _repository.ClearItems();
         _repository.AddItems(tutorialTasks);
     }
@@ -307,6 +410,42 @@ public class TutorialTaskService : ITutorialTaskService
         var _newDescription = tutorialTask.description;
         _repository.UpdateItem(tutorialTask);
         return new TutorialTaskDescriptionChangedEventArgs(tutorialTask.id, _newDescription);
+    }
+
+    public NextTaskIdsChangedEventArgs AddNextTaskId(string taskId, string nextTaskId)
+    {
+        var tutorialTask = _repository.GetItemById(taskId);
+        tutorialTask.nextTaskIds.Add(nextTaskId);
+        tutorialTask.isEdited = true;
+        _repository.UpdateItem(tutorialTask);
+        return new NextTaskIdsChangedEventArgs(tutorialTask.id, tutorialTask.nextTaskIds);
+    }
+
+    public NextTaskIdsChangedEventArgs RemoveNextTaskId(string taskId, string nextTaskId)
+    {
+        var tutorialTask = _repository.GetItemById(taskId);
+        tutorialTask.nextTaskIds.Remove(nextTaskId);
+        tutorialTask.isEdited = true;
+        _repository.UpdateItem(tutorialTask);
+        return new NextTaskIdsChangedEventArgs(tutorialTask.id, tutorialTask.nextTaskIds);
+    }
+
+    public NextTaskIdsChangedEventArgs SetNextTaskIds(string taskId, HashSet<string> nextTaskIds)
+    {
+        var tutorialTask = _repository.GetItemById(taskId);
+        tutorialTask.nextTaskIds = nextTaskIds;
+        tutorialTask.isEdited = true;
+        _repository.UpdateItem(tutorialTask);
+        return new NextTaskIdsChangedEventArgs(tutorialTask.id, tutorialTask.nextTaskIds);
+    }
+
+    public TaskIsFirstChangedEventArgs SetTutorialTaskIsFirst(string taskId, bool isFirst)
+    {
+        var tutorialTask = _repository.GetItemById(taskId);
+        tutorialTask.isFirst = isFirst;
+        tutorialTask.isEdited = true;
+        _repository.UpdateItem(tutorialTask);
+        return new TaskIsFirstChangedEventArgs(tutorialTask.id, isFirst);
     }
 
     public List<TutorialTaskDto> GetEditedTutorialTasks()

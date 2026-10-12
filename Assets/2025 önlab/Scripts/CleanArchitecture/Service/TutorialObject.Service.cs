@@ -142,7 +142,6 @@ public class TutorialObjectService : ITutorialObjectService
         return new HoldableChangedEventArgs(_holdableByPlayer, tutorialObject.id);
     }
 
-
     public IsConvexChangedEventArgs ToggleIsConvex(string objectId)
     {
         var tutorialObject = _repository.GetItemById(objectId);

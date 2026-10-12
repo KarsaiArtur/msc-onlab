@@ -120,9 +120,9 @@ public class TutorialObjectNetworkSync : NetworkBehaviour
     }
 
     [Command(requiresAuthority = false)]
-    public void CmdCreateTask(string newtaskId, string id, string tutorialId)
+    public void CmdCreateTask(string newtaskId, string id, string tutorialId, string objectName)
     {
-        RpcCreateTask(newtaskId, id, tutorialId);
+        RpcCreateTask(newtaskId, id, tutorialId, objectName);
     }
 
     [Command(requiresAuthority = false)]
@@ -233,10 +233,10 @@ public class TutorialObjectNetworkSync : NetworkBehaviour
     }
 
     [ClientRpc]
-    void RpcCreateTask(string newtaskId, string id, string tutorialId)
+    void RpcCreateTask(string newtaskId, string id, string tutorialId, string objectName)
     {
         tutorialObjectPresenter.SetTaskId(newtaskId, id);
-        AppInit.Instance.TutorialTaskPresenter.CreateTutorialTask(newtaskId, id, tutorialId);
+        AppInit.Instance.TutorialTaskPresenter.CreateTutorialTask(newtaskId, id, tutorialId, objectName);
     }
 
     [ClientRpc]

@@ -11,12 +11,12 @@ public interface ITargetAreaService
     VisibleChangedEventArgs ToggleVisible(string objectId);
     VisibleChangedEventArgs SetVisible(string objectId, bool isVisible);
     List<string> GetTargetAreasByTaskId(string taskId);
-    ObjectsInsideChangedEventArgs ChangeObjectsInside(string targetAreaId, int number, string objectTag, string objectId, TutorialObjectDto tutorialObjectData);
+    ObjectsInsideChangedEventArgs ChangeObjectsInside(string targetAreaId, int number, string objectTag, string objectId, TutorialObjectDto tutorialObjectData, string taskId);
     TransformChangedEventArgs SetTargetAreaTransform(string objectId, Vector3 position, Vector3 rotation, Vector3 scale, Vector3 childScale);
     TargetAreaDto GetTargetAreaById(string id);
     List<TargetAreaDto> GetAllTargetAreas();
     void SetObjectsInside(string objectId, HashSet<string> objectsInside);
-    ActiveTargetAreasChangedEventArgs SetActiveTargetAreas(string taskId, DetectMode detectMode);
+    ActiveTargetAreasChangedEventArgs SetActiveTargetAreas(List<string> taskIds);
     List<TargetAreaDto> GetEditedTargetAreas();
     void ClearTargetAreas();
     void SetTargetAreas(List<TargetAreaDto> targetAreas);

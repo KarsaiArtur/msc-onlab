@@ -170,7 +170,7 @@ public class MyNetworkManager : NetworkManager
 
             if (mode == TutorialMode.Play)
             {
-                TutorialNetworkSync.CmdChangeActiveTask();
+                TutorialNetworkSync.CmdChangeActiveTask(null);
             }
         }
     }

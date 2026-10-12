@@ -1,13 +1,14 @@
 using System;
+using System.Collections.Generic;
 
 public class ActiveTaskChangedEventArgs : EventArgs
 {
-    public string taskId;
-    public DetectMode detectMode;
+    public List<string> taskIds;
+    public string prevTaskId;
 
-    public ActiveTaskChangedEventArgs(string taskId, DetectMode detectMode)
+    public ActiveTaskChangedEventArgs(List<string> taskIds, string prevTaskId)
     {
-        this.taskId = taskId;
-        this.detectMode = detectMode;
+        this.taskIds = taskIds;
+        this.prevTaskId = prevTaskId;
     }
 }

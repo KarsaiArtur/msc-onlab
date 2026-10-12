@@ -3,11 +3,13 @@ using System;
 public class TaskCompletionChangedEventArgs : EventArgs
 {
     public bool isChanged;
-    public bool isCompleted;
+    public bool isReady;
+    public string taskId;
 
-    public TaskCompletionChangedEventArgs(bool isChanged, bool isCompleted)
+    public TaskCompletionChangedEventArgs(bool isChanged, bool isReady, string taskId)
     {
         this.isChanged = isChanged;
-        this.isCompleted = isCompleted;
+        this.isReady = isReady;
+        this.taskId = taskId;
     }
 }

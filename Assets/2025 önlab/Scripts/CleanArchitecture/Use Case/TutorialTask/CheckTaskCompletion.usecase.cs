@@ -11,15 +11,15 @@ public class CheckTaskCompletionUsecase
         _service = service;
     }
 
-    public void CheckTaskCompletion(int objectsInside)
+    public void CheckTaskCompletion(string taskId, int objectsInside)
     {
-        var newValue = _service.CheckTaskCompletion(objectsInside);
+        var newValue = _service.CheckTaskCompletion(taskId, objectsInside);
         OnTaskCompletionChanged?.Invoke(newValue);
     }
 
-    public void SetTaskCompletion(bool isCompleted, bool isChanged)
+    public void SetTaskCompletion(string taskId, bool isReady, bool isChanged)
     {
-        var newValue = _service.SetTaskCompletion(isCompleted, isChanged);
+        var newValue = _service.SetTaskCompletion(taskId, isReady, isChanged);
         OnTaskCompletionChanged?.Invoke(newValue);
     }
 

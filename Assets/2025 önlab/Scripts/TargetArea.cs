@@ -248,12 +248,12 @@ public class TargetArea : InteractiveObject
 
         if (tutorialObject != null)
         {
-            Presenter.ChangeObjectsInside(id, 1, tutorialObject.tag, tutorialObject.id, tutorialObjectPresenter.GetTutorialObjectById(tutorialObject.id));
+            Presenter.ChangeObjectsInside(id, 1, tutorialObject.tag, tutorialObject.id, tutorialObjectPresenter.GetTutorialObjectById(tutorialObject.id), null);
         }
         else
         {
             var player = other.GetComponentInParent<TestPlayer>();
-            Presenter.ChangeObjectsInside(id, 1, other.tag, player.playerId, null);
+            Presenter.ChangeObjectsInside(id, 1, other.tag, player.playerId, null, null);
         }
     }
 
@@ -286,12 +286,12 @@ public class TargetArea : InteractiveObject
 
             if (tutorialObject != null)
             {
-                Presenter.ChangeObjectsInside(id, 1, tutorialObject.tag, tutorialObject.id, tutorialObjectData);
+                Presenter.ChangeObjectsInside(id, 1, tutorialObject.tag, tutorialObject.id, tutorialObjectData, null);
             }
             else
             {
                 var player = other.GetComponentInParent<TestPlayer>();
-                Presenter.ChangeObjectsInside(id, 1, other.tag, player.playerId, null);
+                Presenter.ChangeObjectsInside(id, 1, other.tag, player.playerId, null, null);
             }
         }
         else if (!isFullyInside && fullyInside.Contains(other))
@@ -300,12 +300,12 @@ public class TargetArea : InteractiveObject
 
             if (tutorialObject != null)
             {
-                Presenter.ChangeObjectsInside(id, -1, tutorialObject.tag, tutorialObject.id, tutorialObjectData);
+                Presenter.ChangeObjectsInside(id, -1, tutorialObject.tag, tutorialObject.id, tutorialObjectData, null);
             }
             else
             {
                 var player = other.GetComponentInParent<TestPlayer>();
-                Presenter.ChangeObjectsInside(id, -1, other.tag, player.playerId, null);
+                Presenter.ChangeObjectsInside(id, -1, other.tag, player.playerId, null, null);
             }
         }
     }
@@ -324,12 +324,12 @@ public class TargetArea : InteractiveObject
         {
             if (tutorialObject != null)
             {
-                Presenter.ChangeObjectsInside(id, -1, tutorialObject.tag, tutorialObject.id, tutorialObjectPresenter.GetTutorialObjectById(tutorialObject.id));
+                Presenter.ChangeObjectsInside(id, -1, tutorialObject.tag, tutorialObject.id, tutorialObjectPresenter.GetTutorialObjectById(tutorialObject.id), null);
             }
             else
             {
                 var player = other.GetComponentInParent<TestPlayer>();
-                Presenter.ChangeObjectsInside(id, -1, other.tag, player.playerId, null);
+                Presenter.ChangeObjectsInside(id, -1, other.tag, player.playerId, null, null);
             }
         }
         else
@@ -341,12 +341,12 @@ public class TargetArea : InteractiveObject
 
             if (tutorialObject != null)
             {
-                Presenter.ChangeObjectsInside(id, -1, tutorialObject.tag, tutorialObject.id, tutorialObjectPresenter.GetTutorialObjectById(tutorialObject.id));
+                Presenter.ChangeObjectsInside(id, -1, tutorialObject.tag, tutorialObject.id, tutorialObjectPresenter.GetTutorialObjectById(tutorialObject.id), null);
             }
             else
             {
                 var player = other.GetComponentInParent<TestPlayer>();
-                Presenter.ChangeObjectsInside(id, -1, other.tag, player.playerId, null);
+                Presenter.ChangeObjectsInside(id, -1, other.tag, player.playerId, null, null);
             }
         }
     }

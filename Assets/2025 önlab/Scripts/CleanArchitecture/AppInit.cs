@@ -131,6 +131,8 @@ public class AppInit : MonoBehaviour
         var newAddTutorialToLibraryUsecase = new AddTutorialToLibraryUsecase(newTutorialService);
         var newUnaddTutorialFromLibraryUsecase = new UnaddTutorialFromLibraryUsecase(newTutorialService);
         var newToggleTutorialPublishedUsecase = new ToggleTutorialPublishedUsecase(newTutorialService);
+        var newAddNextTaskIdUsecase = new AddNextTaskIdUsecase(newTutorialTaskService);
+        var newSetTutorialTaskIsFirstUsecase = new SetTutorialTaskIsFirstUsecase(newTutorialTaskService);
 
         //Presenters
         GameObject tutorialObjectPresenterObj = new GameObject("TutorialObjectPresenter");
@@ -183,7 +185,9 @@ public class AppInit : MonoBehaviour
             newChangeTargetNumberUsecase,
             newSetTutorialTaskNameUsecase,
             newSetTutorialTaskTagUsecase,
-            newSetTutorialTaskDescriptionUsecase
+            newSetTutorialTaskDescriptionUsecase,
+            newAddNextTaskIdUsecase,
+            newSetTutorialTaskIsFirstUsecase
         );
         GameObject tutorialPresenterObj = new GameObject("TutorialPresenter");
         TutorialPresenter = tutorialPresenterObj.AddComponent<TutorialPresenter>();
@@ -242,6 +246,6 @@ public class AppInit : MonoBehaviour
             newListCustomObjectsUsecase,
             newLoadGlbUseCase
         );
-        //PlayerPresenter.AutoLogin();
+        PlayerPresenter.AutoLogin();
     }
 }

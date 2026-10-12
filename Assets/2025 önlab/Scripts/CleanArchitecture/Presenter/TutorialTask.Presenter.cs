@@ -21,6 +21,8 @@ public class TutorialTaskPresenter : MonoBehaviour
     private SetTutorialTaskNameUsecase _setTutorialTaskNameUsecase;
     private SetTutorialTaskTagUsecase _setTutorialTaskTagUsecase;
     private SetTutorialTaskDescriptionUsecase _setTutorialTaskDescriptionUsecase;
+    private AddNextTaskIdUsecase _addNextTaskIdUsecase;
+    private SetTutorialTaskIsFirstUsecase _setTutorialTaskIsFirstUsecase;
 
     public void SetUsecases(
         AddTutorialTaskUsecase addUsecase,
@@ -34,7 +36,9 @@ public class TutorialTaskPresenter : MonoBehaviour
         ChangeTargetNumberUsecase changeTargetNumberUsecase,
         SetTutorialTaskNameUsecase setTutorialTaskNameUsecase,
         SetTutorialTaskTagUsecase setTutorialTaskTagUsecase,
-        SetTutorialTaskDescriptionUsecase setTutorialTaskDescriptionUsecase
+        SetTutorialTaskDescriptionUsecase setTutorialTaskDescriptionUsecase,
+        AddNextTaskIdUsecase addNextTaskIdUsecase,
+        SetTutorialTaskIsFirstUsecase setTutorialTaskIsFirstUsecase
     ) {
         _addTutorialTaskUsecase = addUsecase;
         _removeTutorialTaskUsecase = removeTutorialTaskUsecase;
@@ -48,21 +52,25 @@ public class TutorialTaskPresenter : MonoBehaviour
         _setTutorialTaskNameUsecase = setTutorialTaskNameUsecase;
         _setTutorialTaskTagUsecase = setTutorialTaskTagUsecase;
         _setTutorialTaskDescriptionUsecase = setTutorialTaskDescriptionUsecase;
+        _addNextTaskIdUsecase = addNextTaskIdUsecase;
+        _setTutorialTaskIsFirstUsecase = setTutorialTaskIsFirstUsecase;
     }
 
-    public void CreateTutorialTask(string taskId, string objectId, string tutorialId)
+    public void CreateTutorialTask(string taskId, string objectId, string tutorialId, string objectName)
     {
         var tutorialTask = new TutorialTaskDto
         (
             taskId,
             tutorialId,
             objectId,
-            DateTime.Now.ToString(),
+            objectName + " task",
             "Task Description",
             "",
             0,
             DetectMode.DETECT_OBJECTS,
             CollisionDetectMode.COLLIDE,
+            new HashSet<string>(),
+            false,
             true,
             true
         );
@@ -110,9 +118,34 @@ public class TutorialTaskPresenter : MonoBehaviour
         return _getTutorialTaskUsecase.GetTutorialTaskAndIndex(id);
     }
 
-    public string GetActiveTaskId()
+    public TutorialTaskDto GetCurrentTask()
     {
-        return _getTutorialTaskUsecase.GetActiveTaskId();
+        return _getTutorialTaskUsecase.GetCurrentTask();
+    }
+    
+    public void SetCurrentTask(string id)
+    {
+        _getTutorialTaskUsecase.SetCurrentTask(id);
+    }
+
+    public void IncrementCurrentTask()
+    {
+        _getTutorialTaskUsecase.IncrementCurrentTask();
+    }
+
+    public List<string> GetActiveTaskIds()
+    {
+        return _getTutorialTaskUsecase.GetActiveTaskIds();
+    }
+
+    public List<TutorialTaskDto> GetActiveTasks()
+    {
+        return _getTutorialTaskUsecase.GetActiveTasks();
+    }
+    
+    public List<TutorialTaskDto> GetCompletedTasks()
+    {
+        return _getTutorialTaskUsecase.GetCompletedTasks();
     }
 
     public string GetAdjacentTaskId(string id, int step)
@@ -120,24 +153,24 @@ public class TutorialTaskPresenter : MonoBehaviour
         return _getTutorialTaskUsecase.GetAdjacentTaskId(id, step);
     }
 
-    public void ChangeActiveTask()
+    public void ChangeActiveTask(string taskId)
     {
-        _setActiveTaskUsecase.ChangeActiveTask();
+        _setActiveTaskUsecase.ChangeActiveTask(taskId);
     }
 
-    public void SetActiveTask(string taskId)
+    public void SetActiveTask(List<string> taskIds, string prevTaskId)
     {
-        _setActiveTaskUsecase.SetActiveTask(taskId);
+        _setActiveTaskUsecase.SetActiveTask(taskIds, prevTaskId);
     }
 
-    public void CheckTaskCompletion(int objectsInside)
+    public void CheckTaskCompletion(string taskId, int objectsInside)
     {
-        _checkTaskCompletionUsecase.CheckTaskCompletion(objectsInside);
+        _checkTaskCompletionUsecase.CheckTaskCompletion(taskId, objectsInside);
     }
 
-    public void SetTaskCompletion(bool isCompleted, bool isChanged)
+    public void SetTaskCompletion(string taskId, bool isReady, bool isChanged)
     {
-        _checkTaskCompletionUsecase.SetTaskCompletion(isCompleted, isChanged);
+        _checkTaskCompletionUsecase.SetTaskCompletion(taskId, isReady, isChanged);
     }
 
     public void ClearTutorialTasks()
@@ -193,6 +226,26 @@ public class TutorialTaskPresenter : MonoBehaviour
     public List<TutorialTaskDto> GetEditedTutorialTasks()
     {
         return _getTutorialTaskUsecase.GetEditedTutorialTasks();
+    }
+
+    public void AddNextTaskId(string taskId, string nextTaskId)
+    {
+        _addNextTaskIdUsecase.AddNextTaskId(taskId, nextTaskId);
+    }
+    
+    public void RemoveNextTaskId(string taskId, string nextTaskId)
+    {
+        _addNextTaskIdUsecase.RemoveNextTaskId(taskId, nextTaskId);
+    }
+
+    public void SetNextTaskIds(string taskId, HashSet<string> nextTaskIds)
+    {
+        _addNextTaskIdUsecase.SetNextTaskIds(taskId, nextTaskIds);
+    }
+
+    public void SetTutorialTaskIsFirst(string taskId, bool isFirst)
+    {
+        _setTutorialTaskIsFirstUsecase.SetTutorialTaskIsFirst(taskId, isFirst);
     }
 
     //Add Listeners
@@ -251,6 +304,16 @@ public class TutorialTaskPresenter : MonoBehaviour
         _setTutorialTaskDescriptionUsecase.OnChange(listener);
     }
     
+    public void AddListenerOnNextTaskIdsChanged(Action<NextTaskIdsChangedEventArgs> listener)
+    {
+        _addNextTaskIdUsecase.OnChange(listener);
+    }
+
+    public void AddListenerOnTutorialTaskIsFirstChanged(Action<TaskIsFirstChangedEventArgs> listener)
+    {
+        _setTutorialTaskIsFirstUsecase.OnChange(listener);
+    }
+
     //Remove Listeners
     public void RemoveListenerOnAdded(Action<TutorialTaskAddedEventArgs> listener)
     {
@@ -305,5 +368,15 @@ public class TutorialTaskPresenter : MonoBehaviour
     public void RemoveListenerOnTutorialTaskDescriptionChanged(Action<TutorialTaskDescriptionChangedEventArgs> listener)
     {
         _setTutorialTaskDescriptionUsecase.RemoveListener(listener);
+    }
+
+    public void RemoveListenerOnNextTaskIdsChanged(Action<NextTaskIdsChangedEventArgs> listener)
+    {
+        _addNextTaskIdUsecase.RemoveListener(listener);
+    }
+
+    public void RemoveListenerOnTutorialTaskIsFirstChanged(Action<TaskIsFirstChangedEventArgs> listener)
+    {
+        _setTutorialTaskIsFirstUsecase.RemoveListener(listener);
     }
 }

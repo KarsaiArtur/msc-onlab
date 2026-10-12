@@ -242,6 +242,7 @@ MonoBehaviour:
   views:
   - {fileID: 774779175076106420, guid: 19496fdea3b57e34fa05ce61c023a64d, type: 3}
   - {fileID: 2228505608163915149, guid: b3a16b24611b3294f8cd2d329d6fe246, type: 3}
+  - {fileID: 1919259983661206753, guid: c386ebe9c8a2fd1498ca429477de9dd9, type: 3}
   infoHub: {fileID: 6130593371054000778}
   menuButtonPrefab: {fileID: 6385546258066934485, guid: 832fb0f3daf63d74caedb871c974a6ef,
     type: 3}

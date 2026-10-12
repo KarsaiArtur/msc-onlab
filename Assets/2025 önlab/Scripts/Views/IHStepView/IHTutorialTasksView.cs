@@ -40,14 +40,7 @@ public class IHTutorialTasksView : IHStepView
         if (elements.Count > 0 && elements.All(e => e is IHTask))
         {
             this.elements = elements;
-            allStepText.text = (lastTaskIndex + 1).ToString();
 
-            currentTaskId = TutorialTaskPresenter.GetActiveTaskId();
-
-            tutorialCompletedIcon.gameObject.SetActive(currentTaskId == null);
-
-            currentTaskId = currentTaskId ?? TutorialTaskPresenter.GetAllTutorialTasks().LastOrDefault()?.id;
-            
             BuildStep();
         }
         else
@@ -74,6 +67,14 @@ public class IHTutorialTasksView : IHStepView
         });*/
     }
 
+    public override void DisposeListeners()
+    {
+        base.DisposeListeners();
+
+        TutorialTaskPresenter.RemoveListenerOnTaskCompletionChanged(OnTaskCompletionChanged);
+        TutorialTaskPresenter.RemoveListenerOnActiveTaskChanged(OnActiveTaskChanged);
+    }
+
     public void OnTaskCompletionChanged(TaskCompletionChangedEventArgs args)
     {
         if (args.isChanged)
@@ -84,9 +85,9 @@ public class IHTutorialTasksView : IHStepView
 
     public void OnActiveTaskChanged(ActiveTaskChangedEventArgs args)
     {
-        if (args.taskId != null)
+        if (args.taskIds != null && args.taskIds.Any())
         {
-            currentTaskId = args.taskId;
+            currentTaskId = TutorialTaskPresenter.GetCurrentTask()?.id;
         }
         else
         {
@@ -99,6 +100,7 @@ public class IHTutorialTasksView : IHStepView
     void Step(int stepCount)
     {
         currentTaskId = TutorialTaskPresenter.GetAdjacentTaskId(currentTaskId, stepCount);
+        TutorialTaskPresenter.SetCurrentTask(currentTaskId);
 
         //currentTaskIndex += stepCount;
         BuildStep();
@@ -106,7 +108,7 @@ public class IHTutorialTasksView : IHStepView
 
     void TaskDone()
     {
-        TutorialPlayModeManager.Instance.TaskDone();
+        TutorialPlayModeManager.Instance.TaskDone(currentTaskId);
     }
 
     private void DisableButton(Button button, bool enabled)
@@ -118,17 +120,20 @@ public class IHTutorialTasksView : IHStepView
     
     void BuildStep()
     {
+        currentTaskId = TutorialTaskPresenter.GetCurrentTask()?.id;
         var currentTask = TutorialTaskPresenter.GetTutorialTaskAndIndex(currentTaskId);
 
         titleText.text = currentTask.title;
         descriptionText.text = currentTask.description;
         currentStepText.text = (currentTask.index + 1).ToString();
+        allStepText.text = currentTask.count.ToString();
 
-        backwardButton.gameObject.SetActive(currentTask.index > 0);
-        forwardButton.gameObject.SetActive(currentTask.index < currentTask.count - 1);
+        backwardButton.gameObject.SetActive(currentTask.count > 1);
+        forwardButton.gameObject.SetActive(currentTask.count > 1);
         doneButton.gameObject.SetActive(currentTask.isActive);
         completedIcon.gameObject.SetActive(currentTask.isCompleted && !currentTask.isActive);
-        DisableButton(doneButton, currentTask.isCompleted);
+        tutorialCompletedIcon.gameObject.SetActive(currentTask.isTutorialCompleted);
+        DisableButton(doneButton, (currentTask.isReady && !currentTask.isCompleted));
 
 
 
@@ -199,7 +204,11 @@ public class IHTutorialTasksView : IHStepView
         //return TutorialPlayModeManager.Instance.currentTutorial.tasks.Cast<IHViewElement>().ToList();
         //return TutorialTaskPresenter.GetAllTutorialTasks().Cast<IHViewElement>().ToList();
         
-        var tutorialTasks = TutorialTaskPresenter.GetAllTutorialTasks().ConvertAll(task => IHTask.FromData(task));
+        var tutorialTasks = TutorialTaskPresenter.GetActiveTasks().ConvertAll(task => IHTask.FromData(task));
+        if (tutorialTasks.Count == 0)
+        {
+            tutorialTasks = TutorialTaskPresenter.GetCompletedTasks().ConvertAll(task => IHTask.FromData(task));
+        }
         return tutorialTasks.Cast<IHViewElement>().ToList();
     }
 }

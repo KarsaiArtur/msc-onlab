@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 
 public class SetActiveTargetAreasUsecase
 {
@@ -9,9 +10,9 @@ public class SetActiveTargetAreasUsecase
         _service = service;
     }
 
-    public void SetActiveTargetAreas(string taskId, DetectMode detectMode)
+    public void SetActiveTargetAreas(List<string> taskIds)
     {
-        var newValue = _service.SetActiveTargetAreas(taskId, detectMode);
+        var newValue = _service.SetActiveTargetAreas(taskIds);
         OnActiveTargetAreasChanged?.Invoke(newValue);
     }
     

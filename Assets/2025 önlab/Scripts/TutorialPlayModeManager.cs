@@ -52,9 +52,9 @@ public class TutorialPlayModeManager : NetworkBehaviour
         instance = this;
     }
 
-    public void TaskDone()
+    public void TaskDone(string taskId)
     {
-        TutorialNetworkSync.CmdChangeActiveTask();
+        TutorialNetworkSync.CmdChangeActiveTask(taskId);
     }
 
     public async void StartTutorialPlayMode()

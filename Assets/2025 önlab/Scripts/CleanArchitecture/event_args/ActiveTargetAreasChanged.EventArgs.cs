@@ -3,12 +3,12 @@ using System.Collections.Generic;
 
 public class ActiveTargetAreasChangedEventArgs : EventArgs
 {
-    public int startingObjectsInside;
     public List<string> targetAreaIds;
+    public List<string> taskIds;
 
-    public ActiveTargetAreasChangedEventArgs(int startingObjectsInside, List<string> targetAreaIds)
+    public ActiveTargetAreasChangedEventArgs(List<string> targetAreaIds, List<string> taskIds)
     {
-        this.startingObjectsInside = startingObjectsInside;
         this.targetAreaIds = targetAreaIds;
+        this.taskIds = taskIds;
     }
 }

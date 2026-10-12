@@ -1,4 +1,6 @@
 
+using System.Collections.Generic;
+
 public class TutorialTaskDto : IData
 {
     public string id;
@@ -14,12 +16,14 @@ public class TutorialTaskDto : IData
     public DetectMode detectMode = DetectMode.DETECT_OBJECTS;
     public CollisionDetectMode collisionDetectMode = CollisionDetectMode.COLLIDE;
     public bool isActive = false;
-    public int startingObjectsInside = 0;
     public bool isCompleted = false;
+    public bool isReady = false;
+    public HashSet<string> nextTaskIds = new HashSet<string>();
+    public bool isFirst = false;
 
     public TutorialTaskDto() {}
 
-    public TutorialTaskDto(string id, string tutorialId, string objectId, string title, string description, string tagName, int targetNumber, DetectMode detectMode, CollisionDetectMode collisionDetectMode, bool isEdited = false, bool isNew = false)
+    public TutorialTaskDto(string id, string tutorialId, string objectId, string title, string description, string tagName, int targetNumber, DetectMode detectMode, CollisionDetectMode collisionDetectMode, HashSet<string> nextTaskIds, bool isFirst, bool isEdited = false, bool isNew = false)
     {
         this.id = id;
         this.tutorialId = tutorialId;
@@ -30,6 +34,8 @@ public class TutorialTaskDto : IData
         this.targetNumber = targetNumber;
         this.detectMode = detectMode;
         this.collisionDetectMode = collisionDetectMode;
+        this.nextTaskIds = nextTaskIds == null ? new HashSet<string>() : nextTaskIds;
+        this.isFirst = isFirst;
         this.isEdited = isEdited;
         this.isNew = isNew;
     }
@@ -47,6 +53,8 @@ public class TutorialTaskDto : IData
             targetNumber,
             detectMode,
             collisionDetectMode,
+            nextTaskIds,
+            isFirst,
             isEdited,
             isNew
         );
@@ -65,6 +73,8 @@ public class TutorialTaskDto : IData
             data.targetNumber,
             data.detectMode,
             data.collisionDetectMode,
+            data.nextTaskIds,
+            data.isFirst,
             data.isEdited,
             data.isNew
         );

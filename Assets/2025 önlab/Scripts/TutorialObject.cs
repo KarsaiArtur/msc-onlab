@@ -310,7 +310,7 @@ public class TutorialObject : InteractiveObject
         var tutorialId = TutorialPresenter.GetTutorial().id;
         var newtaskId = MongoIdGenerator.Generate();
 
-        TutorialObjectNetworkSync.CmdCreateTask(newtaskId, id, tutorialId);
+        TutorialObjectNetworkSync.CmdCreateTask(newtaskId, id, tutorialId, name);
     }
 
     public void OnTaskAdded(EventArgs args)

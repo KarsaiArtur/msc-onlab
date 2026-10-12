@@ -104,17 +104,17 @@ public class TargetAreaService : ITargetAreaService
         return targetArea.isLocked;
     }
 
-    public ObjectsInsideChangedEventArgs ChangeObjectsInside(string targetAreaId, int number, string objectTag, string objectId, TutorialObjectDto tutorialObjectData)
+    public ObjectsInsideChangedEventArgs ChangeObjectsInside(string targetAreaId, int number, string objectTag, string objectId, TutorialObjectDto tutorialObjectData, string taskId)
     {
         if (targetAreaId == "init")
         {
-            var targetAreas = _repository.GetItemsByFilter(item => item.isActive).ToList();
+            var targetAreas = _repository.GetItemsByFilter(item => item.taskId == taskId).ToList();
             HashSet<string> allObjectsInsideInit = new HashSet<string>();
             foreach (var item in targetAreas)
             {
                 allObjectsInsideInit.UnionWith(item.objectsInside);
             }
-            return new ObjectsInsideChangedEventArgs(null, null, allObjectsInsideInit, true);
+            return new ObjectsInsideChangedEventArgs(null, taskId, allObjectsInsideInit, true);
         }
 
         var targetArea = _repository.GetItemById(targetAreaId);
@@ -184,14 +184,13 @@ public class TargetAreaService : ITargetAreaService
         _repository.UpdateItem(targetArea);
     }
 
-    public ActiveTargetAreasChangedEventArgs SetActiveTargetAreas(string taskId, DetectMode detectMode)
+    public ActiveTargetAreasChangedEventArgs SetActiveTargetAreas(List<string> taskIds)
     {
         _repository.UpdateByFilter(item =>
         {
-            if (item.taskId == taskId)
+            if (taskIds.Contains(item.taskId))
             {
                 item.isActive = true;
-                item.detectMode = detectMode;
             }
             else
             {
@@ -199,12 +198,10 @@ public class TargetAreaService : ITargetAreaService
             }
             return item;
         });
-        
-        int startingObjectsInside = 0;
 
         var activeTargetAreas = _repository.GetItemsByFilter(item => item.isActive).ToList();
 
-        return new ActiveTargetAreasChangedEventArgs(startingObjectsInside, activeTargetAreas.Select(x => x.id).ToList());
+        return new ActiveTargetAreasChangedEventArgs(activeTargetAreas.Select(x => x.id).ToList(), taskIds);
     }
     
     public List<TargetAreaDto> GetEditedTargetAreas()

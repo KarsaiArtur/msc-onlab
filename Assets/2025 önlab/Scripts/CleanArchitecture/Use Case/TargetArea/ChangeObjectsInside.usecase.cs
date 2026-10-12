@@ -10,9 +10,9 @@ public class ChangeObjectsInsideUsecase
         _service = service;
     }
 
-    public void ChangeObjectsInside(string targetAreaId, int number, string objectTag, string objectId, TutorialObjectDto tutorialObjectData)
+    public void ChangeObjectsInside(string targetAreaId, int number, string objectTag, string objectId, TutorialObjectDto tutorialObjectData, string taskId)
     {
-        var newValue = _service.ChangeObjectsInside(targetAreaId, number, objectTag, objectId, tutorialObjectData);
+        var newValue = _service.ChangeObjectsInside(targetAreaId, number, objectTag, objectId, tutorialObjectData, taskId);
         OnObjectsInsideChanged?.Invoke(newValue);
     }
 

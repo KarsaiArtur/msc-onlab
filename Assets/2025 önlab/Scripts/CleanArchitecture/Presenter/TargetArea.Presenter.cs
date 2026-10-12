@@ -100,9 +100,9 @@ public class TargetAreaPresenter : MonoBehaviour
         return _getTargetAreaUsecase.GetTargetAreaById(id);
     }
 
-    public void ChangeObjectsInside(string targetAreaId, int number, string objectTag, string objectId, TutorialObjectDto tutorialObjectData)
+    public void ChangeObjectsInside(string targetAreaId, int number, string objectTag, string objectId, TutorialObjectDto tutorialObjectData, string taskId)
     {
-        _changeObjectsInsideUsecase.ChangeObjectsInside(targetAreaId, number, objectTag, objectId, tutorialObjectData);
+        _changeObjectsInsideUsecase.ChangeObjectsInside(targetAreaId, number, objectTag, objectId, tutorialObjectData, taskId);
     }
 
     public void SetTargetAreaTransform(string objectId, Vector3 position, Vector3 rotation, Vector3 scale, Vector3 childScale)
@@ -120,9 +120,9 @@ public class TargetAreaPresenter : MonoBehaviour
         _changeObjectsInsideUsecase.SetObjectsInside(objectId, objectsInside);
     }
 
-    public void SetActiveTargetAreas(string taskId, DetectMode detectMode)
+    public void SetActiveTargetAreas(List<string> taskIds)
     {
-        _setActiveTargetAreasUsecase.SetActiveTargetAreas(taskId, detectMode);
+        _setActiveTargetAreasUsecase.SetActiveTargetAreas(taskIds);
     }
 
     public List<TargetAreaDto> GetEditedTargetAreas()

@@ -1,4 +1,5 @@
 ﻿using Mirror;
+using System.Collections.Generic;
 
 public class TutorialTaskNetworkSync : NetworkBehaviour
 {
@@ -29,6 +30,8 @@ public class TutorialTaskNetworkSync : NetworkBehaviour
         tutorialTaskPresenter.AddListenerOnTutorialTaskNameChanged(OnTutorialTaskNameChanged);
         tutorialTaskPresenter.AddListenerOnTutorialTaskTagChanged(OnTutorialTaskTagChanged);
         tutorialTaskPresenter.AddListenerOnTutorialTaskDescriptionChanged(OnTutorialTaskDescriptionChanged);
+        tutorialTaskPresenter.AddListenerOnNextTaskIdsChanged(OnNextTaskIdsChanged);
+        tutorialTaskPresenter.AddListenerOnTutorialTaskIsFirstChanged(OnTutorialTaskIsFirstChanged);
     }
 
     //Commands
@@ -72,6 +75,24 @@ public class TutorialTaskNetworkSync : NetworkBehaviour
     public void CmdSetTutorialTaskDescription(string taskId, string value)
     {
         tutorialTaskPresenter.SetTutorialTaskDescription(taskId, value);
+    }
+    
+    [Command(requiresAuthority = false)]
+    public void CmdAddNextTaskId(string taskId, string nextTaskId)
+    {
+        tutorialTaskPresenter.AddNextTaskId(taskId, nextTaskId);
+    }
+    
+    [Command(requiresAuthority = false)]
+    public void CmdRemoveNextTaskId(string taskId, string nextTaskId)
+    {
+        tutorialTaskPresenter.RemoveNextTaskId(taskId, nextTaskId);
+    }
+    
+    [Command(requiresAuthority = false)]
+    public void CmdSetTutorialTaskIsFirst(string taskId, bool isFirst)
+    {
+        tutorialTaskPresenter.SetTutorialTaskIsFirst(taskId, isFirst);
     }
 
     //ClientRpcs
@@ -166,6 +187,34 @@ public class TutorialTaskNetworkSync : NetworkBehaviour
         suppressNetworkEvents = false;
     }
     
+    
+    [ClientRpc]
+    public void RpcSetNextTaskIds(string taskId, HashSet<string> nextTaskIds)
+    {
+        if (isServer)
+            return;
+
+        suppressNetworkEvents = true;
+
+        tutorialTaskPresenter.SetNextTaskIds(taskId, nextTaskIds);
+
+        suppressNetworkEvents = false;
+    }
+    
+    
+    [ClientRpc]
+    public void RpcSetTutorialTaskIsFirst(string taskId, bool isFirst)
+    {
+        if (isServer)
+            return;
+
+        suppressNetworkEvents = true;
+
+        tutorialTaskPresenter.SetTutorialTaskIsFirst(taskId, isFirst);
+
+        suppressNetworkEvents = false;
+    }
+    
     //Event handlers
     void OnTargetNumberChanged(TargetNumberChangedEventArgs args)
     {
@@ -223,6 +272,22 @@ public class TutorialTaskNetworkSync : NetworkBehaviour
         RpcSetTutorialTaskDescription(args.taskId, args.newDescription);
     }
 
+    void OnNextTaskIdsChanged(NextTaskIdsChangedEventArgs args)
+    {
+        if (suppressNetworkEvents)
+            return;
+
+        RpcSetNextTaskIds(args.taskId, args.nextTaskIds);
+    }
+
+    void OnTutorialTaskIsFirstChanged(TaskIsFirstChangedEventArgs args)
+    {
+        if (suppressNetworkEvents)
+            return;
+
+        RpcSetTutorialTaskIsFirst(args.taskId, args.isFirst);
+    }
+
     public override void OnStopClient()
     {
         base.OnStopClient();
@@ -255,5 +320,7 @@ public class TutorialTaskNetworkSync : NetworkBehaviour
         tutorialTaskPresenter.RemoveListenerOnTutorialTaskNameChanged(OnTutorialTaskNameChanged);
         tutorialTaskPresenter.RemoveListenerOnTutorialTaskTagChanged(OnTutorialTaskTagChanged);
         tutorialTaskPresenter.RemoveListenerOnTutorialTaskDescriptionChanged(OnTutorialTaskDescriptionChanged);
+        tutorialTaskPresenter.RemoveListenerOnNextTaskIdsChanged(OnNextTaskIdsChanged);
+        tutorialTaskPresenter.RemoveListenerOnTutorialTaskIsFirstChanged(OnTutorialTaskIsFirstChanged);
     }
 }

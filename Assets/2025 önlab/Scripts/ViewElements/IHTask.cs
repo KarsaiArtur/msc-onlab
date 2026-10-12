@@ -16,8 +16,8 @@ public class IHTask : IHViewElement
     public int targetNumber { get; set; } = 0;
     public DetectMode detectMode { get; set; } = DetectMode.DETECT_OBJECTS;
     public CollisionDetectMode collisionDetectMode { get; set; } = CollisionDetectMode.COLLIDE;
-    // > 1 elágazó
-    //public List<string> nextTaskIds { get; set; } = new List<string>();
+    public HashSet<string> nextTaskIds { get; set; } = new HashSet<string>();
+    public bool isFirst = false;
 
     public TutorialTaskDto ToData()
     {
@@ -32,21 +32,25 @@ public class IHTask : IHViewElement
             targetNumber,
             detectMode,
             collisionDetectMode,
+            nextTaskIds,
+            isFirst,
             false
         );
     }
 
     public static IHTask FromData(TutorialTaskDto data)
     {
-        var tutorial = new IHTask();
-        tutorial.tutorialId = data.tutorialId;
-        tutorial.objectId = data.objectId;
-        tutorial.title = data.title;
-        tutorial.description = data.description;
-        tutorial.tagName = data.tagName;
-        tutorial.targetNumber = data.targetNumber;
-        tutorial.detectMode = data.detectMode;
-        tutorial.collisionDetectMode = data.collisionDetectMode;
-        return tutorial;
+        var task = new IHTask();
+        task.tutorialId = data.tutorialId;
+        task.objectId = data.objectId;
+        task.title = data.title;
+        task.description = data.description;
+        task.tagName = data.tagName;
+        task.targetNumber = data.targetNumber;
+        task.detectMode = data.detectMode;
+        task.collisionDetectMode = data.collisionDetectMode;
+        task.nextTaskIds = data.nextTaskIds;
+        task.isFirst = data.isFirst;
+        return task;
     }
 }

@@ -217,9 +217,9 @@ public class TutorialService : ITutorialService
         var currentPlayer = _playerService.GetCurrentPlayer();
         var tutorialData = await _httpClientService.DownloadTutorialZip(tutorialId);
         _localStorageService.SaveZipLocally(tutorialData, tutorialId, currentPlayer.id);
-        var downloadedTutorial = ParseZip(tutorialData).tutorial as TutorialData;
-        var previewImage = ParseZip(tutorialData).previewImage;
-        Debug.Log($"Tutorial downloaded successfully: {previewImage}");
+        var parsedZip = ParseZip(tutorialData);
+        var downloadedTutorial = parsedZip.tutorial as TutorialData;
+        pendingPreviewImage = parsedZip.previewImage;
         tutorial = new TutorialDto
         {
             id = downloadedTutorial._id,

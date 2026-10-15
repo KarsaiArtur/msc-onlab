@@ -12,6 +12,7 @@ using UnityEngine.UI;
 public class IHTutorialDetailView : InfoHubView
 {
     /// Details
+    [SerializeField] SwitchViewButton shareManagerViewButton;
     [SerializeField] SwitchViewButton goBackButton;
     [SerializeField] TextMeshProUGUI pageTitle;
     [SerializeField] TextMeshProUGUI tutorialTitleText;
@@ -29,6 +30,7 @@ public class IHTutorialDetailView : InfoHubView
     [SerializeField] GameObject tutorialPreviewImageGameObject;
     [SerializeField] Image tutorialPreviewImageField;
     [SerializeField] Button takeScreenshotButton;
+    [SerializeField] Button deleteScreenshotButton;
 
     /// Actions
     [SerializeField] Button addTutorialButton;
@@ -48,6 +50,7 @@ public class IHTutorialDetailView : InfoHubView
     [SerializeField] GameObject editableInfoPanel;
     [SerializeField] TextMeshProUGUI editTutorialMadeByText;
     [SerializeField] TextMeshProUGUI editTutorialLastUpdatedAtText;
+    [SerializeField] TextMeshProUGUI editTutorialLastUpdatedAtLabel;
     [SerializeField] TextMeshProUGUI editTutorialLocalLastUpdatedAtText;
     [SerializeField] TextMeshProUGUI editTutorialLocalLastUpdatedAtLabel;
     [SerializeField] GameObject editLocalVersionWidget;
@@ -66,6 +69,7 @@ public class IHTutorialDetailView : InfoHubView
     [SerializeField] GameObject tutorialPublishSwitch;
     [SerializeField] Button tutorialPublishSwitchButton;
     [SerializeField] GameObject publishWidget;
+    [SerializeField] Sprite defaultPreviewSprite;
 
     public TutorialPresenter tutorialPresenter 
     {
@@ -109,6 +113,7 @@ public class IHTutorialDetailView : InfoHubView
         startLobbyButton.onClick.AddListener(StartLobby);
         startPlaymodeButton.onClick.AddListener(StartPlayMode);
         takeScreenshotButton.onClick.AddListener(TakeScreenshot);
+        deleteScreenshotButton.onClick.AddListener(DeleteScreenshot);
         addTutorialButton.onClick.AddListener(AddTutorial);
         unaddTutorialButton.onClick.AddListener(UnAddTutorial);
         removeUnaddTutorialButton.onClick.AddListener(UnAddTutorial);
@@ -120,9 +125,6 @@ public class IHTutorialDetailView : InfoHubView
 
     public override void BuildView(List<IHViewElement> elements)
     {
-        var previewImageBytes = tutorialPresenter.GetTutorialPreviewImage();
-        Debug.Log("LEFUT");
-        SetPreviewImage(previewImageBytes);
         if (!IsInPlayMode() && !IsInTutorialEditor()) {
             BuildMainMenuView(elements);
         } else if (IsInTutorialEditor())
@@ -146,6 +148,7 @@ public class IHTutorialDetailView : InfoHubView
         tutorialPresenter.AddListenerOnTutorialZipLocallyDeleted(OnTutorialZipLocallyDeleted);
         tutorialPresenter.AddListenerOnTutorialScreenshotTaken(OnTutorialScreenshotTaken);
         tutorialPresenter.AddListenerOnSelectedTutorialPreviewPhotoLoaded(OnSelectedTutorialPreviewPhotoLoaded);
+        tutorialPresenter.AddListenerOnTutorialScreenshotDeleted(OnTutorialScreenshotDeleted);
     }
 
     public override void DisposeListeners()
@@ -163,10 +166,12 @@ public class IHTutorialDetailView : InfoHubView
         tutorialPresenter.RemoveListenerOnTutorialZipLocallyDeleted(OnTutorialZipLocallyDeleted);
         tutorialPresenter.RemoveListenerOnTutorialScreenshotTaken(OnTutorialScreenshotTaken);
         tutorialPresenter.RemoveListenerOnSelectedTutorialPreviewPhotoLoaded(OnSelectedTutorialPreviewPhotoLoaded);
+        tutorialPresenter.RemoveListenerOnTutorialScreenshotDeleted(OnTutorialScreenshotDeleted);
     }
     public void OnTutorialScreenshotTaken(TutorialScreenshotTakenEventArgs args)
     {
         SetPreviewImage(args.previewImage);
+        deleteScreenshotButton.gameObject.SetActive(true);
     }
 
     public void OnSelectedTutorialPreviewPhotoLoaded(TutorialPreviewPhotoLoadedEventArgs args)
@@ -199,16 +204,18 @@ public class IHTutorialDetailView : InfoHubView
 
     void SetPreviewImage(byte[] imageBytes)
     {
-        if (imageBytes == null || imageBytes.Length == 0)
-        {
-            return;
-        }
-        
         if (currentPreviewSprite != null)
         {
             Destroy(currentPreviewSprite.texture);
             Destroy(currentPreviewSprite);
+            currentPreviewSprite = null;
         }
+
+        tutorialPreviewImage.sprite = defaultPreviewSprite;
+        tutorialPreviewImageField.sprite = defaultPreviewSprite;
+
+        if (imageBytes == null || imageBytes.Length == 0)
+            return;
 
         var texture = new Texture2D(2, 2);
 
@@ -226,6 +233,11 @@ public class IHTutorialDetailView : InfoHubView
 
         tutorialPreviewImage.sprite = currentPreviewSprite;
         tutorialPreviewImageField.sprite = currentPreviewSprite;
+    }
+
+    public void OnTutorialScreenshotDeleted(EventArgs args)
+    {
+        SetPreviewImage((byte[])null);
     }
 
     public void OnTutorialSaved(TutorialSavedEventArgs args)
@@ -305,6 +317,8 @@ public class IHTutorialDetailView : InfoHubView
             Debug.LogError("BuildEditorView: No tutorial loaded.");
             return;
         }
+        var previewImageBytes = tutorialPresenter.GetTutorialPreviewImage();
+        SetPreviewImage(previewImageBytes);
 
         DisableButton(saveTutorialButton, tutorialTitleField.text.Length > 0);
         DisableButton(startPlaymodeButton, tutorial.isPlayable);
@@ -320,6 +334,7 @@ public class IHTutorialDetailView : InfoHubView
 
         tutorialPreviewImageGameObject.SetActive(true);
         takeScreenshotButton.gameObject.SetActive(true);
+        deleteScreenshotButton.gameObject.SetActive(previewImageBytes != null && previewImageBytes.Length > 0);
         setPreviewInfoPanel.SetActive(false);
 
         addTutorialButton.gameObject.SetActive(false);
@@ -360,6 +375,8 @@ public class IHTutorialDetailView : InfoHubView
         {
             Debug.LogError($"IHTutorialDetailView csak IHTutorial elemekkel használható! ${elements[0].GetType()}");
         }
+        var previewImageBytes = tutorialPresenter.GetTutorialPreviewImage();
+        SetPreviewImage(previewImageBytes);
 
         var isEditing = selectedTutorial?.id != null;
 
@@ -369,8 +386,8 @@ public class IHTutorialDetailView : InfoHubView
         var isTutorialInstalled = selectedTutorial?.isInstalled ?? false;
         var isTutorialUploaded = selectedTutorial?.isUploaded ?? false;
         var isTutorialAdded = selectedTutorial?.isAdded ?? false;
-        var canUpload = !isTutorialUploaded || isEditing && hasEditorAccess && isTutorialInstalled && selectedTutorial.localLastModifiedAt > selectedTutorial.serverLastModifiedAt;
-        var canUpdateLocal = isEditing && hasEditorAccess && isTutorialInstalled && selectedTutorial.localLastModifiedAt < selectedTutorial.serverLastModifiedAt;
+        var canUpload = !isTutorialUploaded || isEditing && hasEditorAccess && isTutorialInstalled && selectedTutorial.localLastModifiedAt != selectedTutorial.serverLastModifiedAt;
+        var canUpdateLocal = isEditing && hasEditorAccess && isTutorialInstalled && selectedTutorial.localLastModifiedAt != selectedTutorial.serverLastModifiedAt;
 
         var dateFormat = "yyyy. MM. dd. HH:mm";
 
@@ -386,6 +403,7 @@ public class IHTutorialDetailView : InfoHubView
             pageTitle.text = "Create Tutorial";
             tutorialInfoPanel.SetActive(false);
             tutorialEditPanel.SetActive(true);
+            shareManagerViewButton.gameObject.SetActive(false);
             
             tutorialTitleField.text = selectedTutorial.title;
             tutorialDescriptionField.text = selectedTutorial.description;
@@ -415,10 +433,12 @@ public class IHTutorialDetailView : InfoHubView
             pageTitle.text = "Edit Tutorial";
             tutorialInfoPanel.SetActive(false);
             tutorialEditPanel.SetActive(true);
+            shareManagerViewButton.gameObject.SetActive(true);
             
             tutorialTitleField.text = selectedTutorial.title;
             tutorialDescriptionField.text = selectedTutorial.description;
             tutorialPreviewImageGameObject.SetActive(true);
+            deleteScreenshotButton.gameObject.SetActive(false);
             takeScreenshotButton.gameObject.SetActive(false);
             setPreviewInfoPanel.SetActive(false);
 
@@ -435,14 +455,16 @@ public class IHTutorialDetailView : InfoHubView
             createTutorialInfoPanel.SetActive(false);
             editableInfoPanel.SetActive(isTutorialInstalled);
             editTutorialMadeByText.text = selectedTutorial.createdBy.name;
-            editTutorialLastUpdatedAtText.text = selectedTutorial.serverLastModifiedAt == null ? "Not uploaded yet" : selectedTutorial.serverLastModifiedAt?.ToString(dateFormat);
+            editTutorialLastUpdatedAtText.text = selectedTutorial.serverLastModifiedAt == null ? "Not uploaded yet" : selectedTutorial.serverLastModifiedAt?.ToLocalTime().ToString(dateFormat);
 
-            editLocalVersionWidget.SetActive(canUpdateLocal || canUpload);
+            editLocalVersionWidget.SetActive(canUpload);
             editUploadLocalButton.gameObject.SetActive(canUpload);
             editUpdateLocalButton.gameObject.SetActive(canUpdateLocal);
-            editTutorialLocalLastUpdatedAtText.text = canUpdateLocal || canUpload ? selectedTutorial.localLastModifiedAt?.ToString(dateFormat) : "Not installed yet";
-            editTutorialLocalLastUpdatedAtText.color = canUpdateLocal ? canUpdateLocalColor : canUploadColor;
-            editTutorialLocalLastUpdatedAtLabel.color = canUpdateLocal ? canUpdateLocalColor : canUploadColor;
+            editTutorialLocalLastUpdatedAtText.text = canUpdateLocal || canUpload ? selectedTutorial.localLastModifiedAt?.ToLocalTime().ToString(dateFormat) : "Not installed yet";
+            editTutorialLastUpdatedAtLabel.color = canUpdateLocal ? canUpdateLocalColor : Color.white;
+            editTutorialLastUpdatedAtText.color = canUpdateLocal ? canUpdateLocalColor : Color.white;
+            editTutorialLocalLastUpdatedAtText.color = canUpload ? canUploadColor : Color.white;
+            editTutorialLocalLastUpdatedAtLabel.color = canUpload ? canUploadColor : Color.white;
 
             saveTutorialButton.gameObject.SetActive(isTutorialInstalled);
             editorSaveButtons.SetActive(false);
@@ -453,6 +475,7 @@ public class IHTutorialDetailView : InfoHubView
         {
             goBackButton.gameObject.SetActive(true);
             pageTitle.text = "Tutorial";
+            shareManagerViewButton.gameObject.SetActive(false);
 
             tutorialInfoPanel.SetActive(true);
             tutorialEditPanel.SetActive(false);
@@ -461,7 +484,7 @@ public class IHTutorialDetailView : InfoHubView
             tutorialDescriptionText.text = selectedTutorial.description;
             tutorialMadeByText.text = selectedTutorial.createdBy?.name ?? "";
 
-            tutorialLastUpdatedAtText.text = selectedTutorial.serverLastModifiedAt?.ToString(dateFormat) ?? "";
+            tutorialLastUpdatedAtText.text = selectedTutorial.serverLastModifiedAt?.ToLocalTime().ToString(dateFormat) ?? "";
 
             tutorialPreviewImageGameObject.SetActive(false);
             setPreviewInfoPanel.SetActive(false);
@@ -547,7 +570,7 @@ public class IHTutorialDetailView : InfoHubView
                 if (hasLocalUpdate)
                 {
                     tutorialLocalLastUpdatedAtText.text =
-                        selectedTutorial.localLastModifiedAt?.ToString(dateFormat);
+                        selectedTutorial.localLastModifiedAt?.ToLocalTime().ToString(dateFormat);
                 }
             }
         }
@@ -648,6 +671,11 @@ public class IHTutorialDetailView : InfoHubView
     private void TakeScreenshot()
     {
         tutorialPresenter.TakeTutorialScreenshot(Camera.main);
+    }
+
+    private void DeleteScreenshot()
+    {
+        tutorialPresenter.DeleteTutorialScreenshot();
     }
 
     private void AddTutorial()

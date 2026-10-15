@@ -54,7 +54,21 @@ public class ApiService : IApiService
         if (req.result != UnityWebRequest.Result.Success)
             throw new Exception(req.error);
 
-        return JsonConvert.DeserializeObject<T>(req.downloadHandler.text);
+            var response = req.downloadHandler.text;
+
+        if (typeof(T) == typeof(string))
+        {
+            try
+            {
+                return JsonConvert.DeserializeObject<T>(response);
+            }
+            catch (JsonReaderException)
+            {
+                return (T)(object)response;
+            }
+        }
+
+        return JsonConvert.DeserializeObject<T>(response);
     }
 
     public async Task Delete(string endpoint)

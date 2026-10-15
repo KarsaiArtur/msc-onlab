@@ -24,6 +24,7 @@ public class TutorialPresenter : MonoBehaviour
     private ToggleTutorialPublishedUsecase _toggleTutorialPublishedUsecase;
     private TakeTutorialScreenshotUseCase _takeTutorialScreenshotUseCase;
     private LoadTutorialPreviewPhotoUsecase _loadTutorialPreviewPhotoUsecase;
+    private DeleteTutorialScreenshotUsecase _deleteTutorialScreenshotUsecase;
 
     public void SetUsecases
     (
@@ -40,7 +41,8 @@ public class TutorialPresenter : MonoBehaviour
         UnaddTutorialFromLibraryUsecase unaddTutorialFromLibraryUsecase,
         ToggleTutorialPublishedUsecase toggleTutorialPublishedUsecase,
         TakeTutorialScreenshotUseCase takeTutorialScreenshotUseCase,
-        LoadTutorialPreviewPhotoUsecase loadTutorialPreviewUsecase
+        LoadTutorialPreviewPhotoUsecase loadTutorialPreviewUsecase,
+        DeleteTutorialScreenshotUsecase deleteTutorialScreenshotUsecase
     )
     {
         _saveTutorialUsecase = saveUsecase;
@@ -57,6 +59,7 @@ public class TutorialPresenter : MonoBehaviour
         _toggleTutorialPublishedUsecase = toggleTutorialPublishedUsecase;
         _takeTutorialScreenshotUseCase = takeTutorialScreenshotUseCase;
         _loadTutorialPreviewPhotoUsecase = loadTutorialPreviewUsecase;
+        _deleteTutorialScreenshotUsecase = deleteTutorialScreenshotUsecase;
     }
 
     public void SaveTutorialRequested()
@@ -179,6 +182,11 @@ public class TutorialPresenter : MonoBehaviour
         return _getTutorialUsecase.GetTutorialPreviewImage();
     }
 
+    public void DeleteTutorialScreenshot()
+    {
+        _deleteTutorialScreenshotUsecase.DeleteTutorialScreenshot();
+    }
+
 
     //Add Listeners
 
@@ -256,6 +264,11 @@ public class TutorialPresenter : MonoBehaviour
     {
         _loadTutorialPreviewPhotoUsecase.OnSelectedTutorialPreviewPhotoChanged(listener);
     }
+
+    public void AddListenerOnTutorialScreenshotDeleted(Action<EventArgs> listener)
+    {
+        _deleteTutorialScreenshotUsecase.OnChange(listener);
+    }
     
     //Remove Listeners
 
@@ -332,5 +345,10 @@ public class TutorialPresenter : MonoBehaviour
     public void RemoveListenerOnSelectedTutorialPreviewPhotoLoaded(Action<TutorialPreviewPhotoLoadedEventArgs> listener)
     {
         _loadTutorialPreviewPhotoUsecase.RemoveSelectedTutorialPreviewPhotoLoadedListener(listener);
+    }
+
+    public void RemoveListenerOnTutorialScreenshotDeleted(Action<EventArgs> listener)
+    {
+        _deleteTutorialScreenshotUsecase.RemoveListener(listener);
     }
 }

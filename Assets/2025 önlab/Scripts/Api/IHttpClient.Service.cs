@@ -31,4 +31,10 @@ public interface IHttpClientService
     Task<GetFriendRequestsResponse> GetFriendRequests();
     Task<GetFriendsResponse> GetFriends();
     Task<bool> ToggleTutorialPublished(string tutorialId);
+
+    Task ShareTutorialWithUser(string tutorialId, string userId);
+    Task<TutorialAccessLevel> ToggleTutorialAccessLevel(string tutorialId, string userId);
+    Task<List<TutorialSharedUserDto>> ListSharedUsersForTutorial(string tutorialId);
+    Task RemoveTutorialShare(string tutorialId, string userId);
+    Task<List<CachedUserData>> SearchFriends(string searchText);
 }

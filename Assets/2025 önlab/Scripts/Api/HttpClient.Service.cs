@@ -222,7 +222,6 @@ public class HttpClientService : IHttpClientService
 
     public async Task<Sprite> LoadTutorialPreview(string tutorialId)
     {
-        
         try 
         {
             var texture = await _apiService.GetTexture($"/tutorial/{tutorialId}/preview-image");
@@ -249,6 +248,36 @@ public class HttpClientService : IHttpClientService
         {
             Debug.LogError($"Error fetching added tutorials: {ex.Message}");
             return null;
+        }
+    }
+
+    public Task ShareTutorialWithUser(string tutorialId, string userId) => _apiService.Post<object>($"/tutorial-sharing/{tutorialId}/share/{userId}", null);
+    public async Task<TutorialAccessLevel> ToggleTutorialAccessLevel(string tutorialId, string userId)
+    {
+        try 
+        {
+            var accessLevel = await _apiService.Post<string>($"/tutorial-sharing/{tutorialId}/access-level/{userId}", null);
+            return Enum.Parse<TutorialAccessLevel>(accessLevel);
+        }
+        catch (Exception ex)
+        {
+            Debug.LogError($"Error toggling tutorial access level: {ex.Message}");
+            throw; // Rethrow the exception to let the caller handle it if needed
+        }
+    }
+    public Task<List<TutorialSharedUserDto>> ListSharedUsersForTutorial(string tutorialId) => _apiService.Get<List<TutorialSharedUserDto>>($"/tutorial-sharing/{tutorialId}/users");
+    public Task RemoveTutorialShare(string tutorialId, string userId) => _apiService.Delete($"/tutorial-sharing/{tutorialId}/share/{userId}");
+    public async Task<List<CachedUserData>> SearchFriends(string searchText)
+    {
+        try
+        {
+            var encodedSearchText = UnityWebRequest.EscapeURL(searchText);
+            return await _apiService.Get<List<CachedUserData>>($"/friend/search?searchText={encodedSearchText}");
+        }
+        catch (Exception ex)
+        {
+            Debug.LogError($"Error searching friends: {ex.Message}");
+            throw;
         }
     }
 }

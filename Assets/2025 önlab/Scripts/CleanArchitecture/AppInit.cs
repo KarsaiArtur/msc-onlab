@@ -13,6 +13,7 @@ public class AppInit : MonoBehaviour
     public PlayerPresenter PlayerPresenter { get; private set; }
     public FriendsPresenter FriendsPresenter { get; private set; }
     public CustomObjectPresenter CustomObjectPresenter { get; private set; }
+    public TutorialSharePresenter TutorialSharePresenter { get; private set; }
 
     void Awake()
     {
@@ -40,6 +41,7 @@ public class AppInit : MonoBehaviour
         var partyRepository = new Repository<PartyMemberDto>();
         var friendRepository = new Repository<FriendDto>();
         var friendRequestRepository = new Repository<FriendRequestDto>();
+        var tutorialSharedUserRepository = new Repository<TutorialSharedUserDto>();
 
         //Providers
         var newAuthTokenProvider = new AuthTokenProvider();
@@ -63,6 +65,7 @@ public class AppInit : MonoBehaviour
         var newFriendsService = new FriendsService(friendRepository, friendRequestRepository, newHttpClientService);
         var newCustomObjectService = new CustomObjectService(newHttpClientService);
         var newScreenshotService = new ScreenshotService();
+        var newTutorialShareService = new TutorialShareService(newHttpClientService, tutorialSharedUserRepository);
 
         //Usecases
         var newToggleGravityUsecase = new ToggleGravityUsecase(newTutorialObjectService);
@@ -137,6 +140,13 @@ public class AppInit : MonoBehaviour
         var newLoadCustomObjectPreviewPhotoUsecase = new LoadCustomObjectPreviewPhotoUsecase(newCustomObjectService);
         var newTakeTutorialScreenshotUseCase = new TakeTutorialScreenshotUseCase(newScreenshotService, newTutorialService);
         var newLoadTutorialPreviewUsecase = new LoadTutorialPreviewPhotoUsecase(newTutorialService, newPlayerService);
+        var newDeleteTutorialScreenshotUsecase = new DeleteTutorialScreenshotUsecase(newTutorialService);
+        var newShareTutorialWithUserUsecase = new ShareTutorialUsecase(newTutorialShareService, newTutorialService);
+        var newToggleTutorialAccessLevelUsecase = new ToggleTutorialAccessLevelUsecase(newTutorialShareService, newTutorialService);
+        var newListSharedUsersForTutorialUsecase = new ListSharedUsersForTutorialUsecase(newTutorialShareService);
+        var newRemoveTutorialShareUsecase = new RemoveTutorialShareUsecase(newTutorialShareService, newTutorialService);
+        var newSearchFriendsUsecase = new SearchFriendsUsecase(newTutorialShareService);
+
 
         //Presenters
         GameObject tutorialObjectPresenterObj = new GameObject("TutorialObjectPresenter");
@@ -210,7 +220,8 @@ public class AppInit : MonoBehaviour
             newUnaddTutorialFromLibraryUsecase,
             newToggleTutorialPublishedUsecase,
             newTakeTutorialScreenshotUseCase,
-            newLoadTutorialPreviewUsecase
+            newLoadTutorialPreviewUsecase,
+            newDeleteTutorialScreenshotUsecase
         );
         GameObject partyPresenterObj = new GameObject("PartyPresenter");
         PartyPresenter = partyPresenterObj.AddComponent<PartyPresenter>();
@@ -253,6 +264,16 @@ public class AppInit : MonoBehaviour
             newLoadGlbUseCase,
             newLoadCustomObjectPreviewPhotoUsecase
         );
-        PlayerPresenter.AutoLogin();
+        GameObject tutorialSharePresenterObj = new GameObject("TutorialSharePresenter");
+        TutorialSharePresenter = tutorialSharePresenterObj.AddComponent<TutorialSharePresenter>();
+        TutorialSharePresenter.SetUsecases
+        (
+            newShareTutorialWithUserUsecase,
+            newToggleTutorialAccessLevelUsecase,
+            newListSharedUsersForTutorialUsecase,
+            newRemoveTutorialShareUsecase,
+            newSearchFriendsUsecase
+        );
+        //PlayerPresenter.AutoLogin();
     }
 }

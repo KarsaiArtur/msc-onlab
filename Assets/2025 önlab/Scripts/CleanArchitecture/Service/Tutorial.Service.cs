@@ -72,7 +72,7 @@ public class TutorialService : ITutorialService
         var targetAreaDatas = targetAreas?.Select(obj => obj.ToData()).ToList();
         var tutorialTaskDatas = tutorialTasks?.Select(obj => obj.ToData()).ToList();
         var tutorial = this.tutorial;
-        tutorial.localLastModifiedAt = System.DateTime.Now;
+        tutorial.localLastModifiedAt = System.DateTime.UtcNow;
         var currentPlayer = _playerService.GetCurrentPlayer();
 
         var isInEditorMode = _currentMode == TutorialMode.Editor;
@@ -205,6 +205,34 @@ public class TutorialService : ITutorialService
         _localStorageService.SaveZipLocally(localTutorialZip, tutorial.id, currentPlayer.id);
 
         return tutorial;
+    }
+
+    public void DeleteTutorialScreenshot()
+    {
+        if (tutorial == null)
+            return;
+
+        pendingPreviewImage = null;
+
+        var playerId = _playerService.GetCurrentPlayer().id;
+        var localTutorial = _localStorageService.LoadLocalTutorialZip(
+            tutorial.id, playerId
+        );
+
+        if (localTutorial == null)
+            return;
+
+        var zip = BuildZip(new BuildZipRequest
+        {
+            tutorial = tutorial.ToData(),
+            tutorialObjects = localTutorial.tutorialObjects,
+            tutorialTasks = localTutorial.tutorialTasks,
+            targetAreas = localTutorial.targetAreas,
+            deletedLists = localTutorial.deletedLists,
+            previewImage = null
+        });
+
+        _localStorageService.SaveZipLocally(zip, tutorial.id, playerId);
     }
 
     public TutorialDto GetTutorial()

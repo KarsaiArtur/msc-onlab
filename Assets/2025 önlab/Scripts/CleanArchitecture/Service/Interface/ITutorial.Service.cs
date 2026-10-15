@@ -17,6 +17,7 @@ public interface ITutorialService
     int GetLoadedClientCount();
     void ClearLoadedClientCount();
     Task<TutorialDto> UploadTutorial();
+    void DeleteTutorialScreenshot();
     Task AddTutorialToLibrary(string tutorialId);
     Task UnaddTutorialFromLibrary(string tutorialId);
     Task<bool> ToggleTutorialPublished(string tutorialId);

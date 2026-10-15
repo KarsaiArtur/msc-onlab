@@ -664,6 +664,7 @@ MonoBehaviour:
   xRGrabInteractable: {fileID: 0}
   viewHandler: {fileID: 6549604321845167629}
   menuPanel: {fileID: 4753876048736920367}
+  tablet: {fileID: 233109119271634652}
 --- !u!65 &4880820044638530706
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -853,6 +854,12 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 2d8d670394b8fad40b4c125f41247670, type: 3}
+--- !u!1 &233109119271634652 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 2d8d670394b8fad40b4c125f41247670,
+    type: 3}
+  m_PrefabInstance: {fileID: 1152150006813834125}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &610232453053242470 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 2d8d670394b8fad40b4c125f41247670,

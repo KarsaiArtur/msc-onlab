@@ -8130,7 +8130,7 @@ MonoBehaviour:
   removeButtons: {fileID: 119788239101027738}
   removeUnaddTutorialButton: {fileID: 4038887966710627977}
   removeUninstallTutorialButton: {fileID: 2722974371715452336}
-  removeInstallTutorialButton: {fileID: 0}
+  removeInstallTutorialButton: {fileID: 2751977055794299927}
   notAddedInfoPanel: {fileID: 6433214329274916567}
   notInstalledInfoPanel: {fileID: 5535708545545598697}
   installedInfoPanel: {fileID: 6261459669065412720}

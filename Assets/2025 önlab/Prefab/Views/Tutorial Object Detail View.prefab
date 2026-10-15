@@ -1269,6 +1269,7 @@ MonoBehaviour:
   holdableModeSwitchButton: {fileID: 965748496977988337}
   isConvexModeSwitchButton: {fileID: 4712291791073448172}
   gravityModeSwitchButton: {fileID: 3792947093260079104}
+  isConvexPanel: {fileID: 3552802114637212394}
 --- !u!1 &4209079848999013359
 GameObject:
   m_ObjectHideFlags: 0

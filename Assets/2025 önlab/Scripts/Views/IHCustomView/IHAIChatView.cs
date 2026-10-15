@@ -29,6 +29,7 @@ public class IHAIChatView : InfoHubView
     private LLMAgent llmAgent;
     public RAG rag;
     private bool micOn = false;
+    private bool isReady = false;
 
     void Awake()
     {
@@ -39,11 +40,16 @@ public class IHAIChatView : InfoHubView
 
     async void Start()
     {
+        enterButton.interactable = false;
+
         llmAgent = GameObject.FindGameObjectWithTag("LLMAgent").GetComponent<LLMAgent>();
         rag = GameObject.FindGameObjectWithTag("RAG").GetComponent<RAG>();
 
         rag.ReturnChunks(true);
         await LoadDocument(Application.streamingAssetsPath + "/manual.pdf");
+
+        isReady = true;
+        enterButton.interactable = true;
     }
 
     public override void BuildView(List<IHViewElement> elements)
@@ -91,6 +97,12 @@ public class IHAIChatView : InfoHubView
 
     private async void EnterButtonpressedAsync()
     {
+        if (!isReady)
+        {
+            Debug.LogWarning("Az AI még nem áll készen.");
+            return;
+        }
+
         question = questionField.text;
         (string[] results, float[] distances) = await rag.Search(question, 3);
         /*for(int i = 0; i < results.Length; i++)

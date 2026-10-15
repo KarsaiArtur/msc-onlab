@@ -20,6 +20,9 @@ public interface ITutorialObjectService
     HoldableChangedEventArgs SetHoldableByPlayer(string objectId, bool holdableByPlayer);
     IsConvexChangedEventArgs ToggleIsConvex(string objectId);
     IsConvexChangedEventArgs SetIsConvex(string objectId, bool isConvex);
+    ProportionalScaleChangedEventArgs ToggleProportionalScale(string objectId);
+    ProportionalScaleChangedEventArgs SetProportionalScale(string objectId, bool proportionalScale);
+    bool GetProportionalScale(string objectId);
     bool GetHoldableByPlayer(string objectId);
     List<TutorialObjectDto> GetAllTutorialObjects();
     TutorialObjectDto GetTutorialObjectById(string id);

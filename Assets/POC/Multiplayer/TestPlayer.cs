@@ -42,7 +42,6 @@ public class TestPlayer : NetworkBehaviour
             return AppInit.Instance.PartyPresenter;
         }
     }
-
     public TutorialTaskPresenter tutorialTaskPresenter 
     {
         get
@@ -216,7 +215,7 @@ public class TestPlayer : NetworkBehaviour
             CmdRegisterPlayer(player);
         } else
         {
-            if (!TutorialEditorManager.Instance.IsInTutorialEditor && !TutorialPlayModeManager.Instance.IsInTutorialPlayMode)
+            if (tutorialPresenter.GetTutorialMode() != TutorialMode.Editor && tutorialPresenter.GetTutorialMode() != TutorialMode.Play)
             {
                 partyPresenter.CreateNewParty();
             }
@@ -371,6 +370,7 @@ public class TestPlayer : NetworkBehaviour
             false,
             false,
             true,
+            false,
             false,
             prefabName
         );

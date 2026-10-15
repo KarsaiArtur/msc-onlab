@@ -22,6 +22,13 @@ public class IHTaskNode : MonoBehaviour, IDragHandler
             return AppInit.Instance.TutorialTaskPresenter;
         }
     }
+    public TutorialNetworkSync TutorialNetworkSync
+    {
+        get
+        {
+            return TutorialNetworkSync.Instance;
+        }
+    }
 
     [SerializeField] private Button inButton;
     [SerializeField] private Button outButton;
@@ -120,7 +127,7 @@ public class IHTaskNode : MonoBehaviour, IDragHandler
 
     void TaskDone()
     {
-        TutorialPlayModeManager.Instance.TaskDone(Task.TaskId);
+        TutorialNetworkSync.CmdChangeActiveTask(Task.TaskId);
     }
 
     private void OnInClicked()

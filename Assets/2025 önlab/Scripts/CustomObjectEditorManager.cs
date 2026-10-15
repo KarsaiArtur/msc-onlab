@@ -60,7 +60,7 @@ public class CustomObjectEditorManager : MonoBehaviour
         isInEditor = false;
         currentCustomObject = null;
         SceneManager.LoadScene("TutorialMakerHub");
-        SpawnPointManager.Instance.SetPositions(Camera.main.transform.localPosition, new Vector3Data(Vector3.zero));
+        //SpawnPointManager.Instance.SetPositions(Camera.main.transform.localPosition, new Vector3Data(Vector3.zero));
     }
 
     public async Task EditCustomObjectScale()

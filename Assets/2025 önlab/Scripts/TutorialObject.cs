@@ -73,6 +73,7 @@ public class TutorialObject : InteractiveObject
         TutorialObjectPresenter.AddListenerOnDeleted(OnDeleted);
         TutorialObjectPresenter.AddListenerOnHoldableChanged(OnHoldableChanged);
         TutorialObjectPresenter.AddListenerOnIsConvexChanged(OnIsConvexChanged);
+        TutorialObjectPresenter.AddListenerOnProportionalScaleChanged(OnTransformGizmoProportionalScaleChanged);
         TutorialObjectPresenter.AddListenerOnTargetAreaToggled(OnTargetAreaToggled);
         TutorialObjectPresenter.AddListenerOnTransformChanged(OnTransformChanged);
         TutorialTaskPresenter.AddListenerOnRemoved(OnTutorialTaskRemoved);
@@ -93,6 +94,7 @@ public class TutorialObject : InteractiveObject
         TutorialObjectPresenter.RemoveListenerOnPhaseThroughChanged(OnPhaseTroughChanged);
         TutorialObjectPresenter.RemoveListenerOnHoldableChanged(OnHoldableChanged);
         TutorialObjectPresenter.RemoveListenerOnIsConvexChanged(OnIsConvexChanged);
+        TutorialObjectPresenter.RemoveListenerOnProportionalScaleChanged(OnTransformGizmoProportionalScaleChanged);
         TutorialObjectPresenter.RemoveListenerOnTargetAreaToggled(OnTargetAreaToggled);
         TutorialObjectPresenter.RemoveListenerOnTransformChanged(OnTransformChanged);
         TutorialTaskPresenter.RemoveListenerOnRemoved(OnTutorialTaskRemoved);
@@ -336,6 +338,7 @@ public class TutorialObject : InteractiveObject
             tutorialObjectData.holdableByPlayer,
             tutorialObjectData.phaseThrough,
             tutorialObjectData.isConvex,
+            tutorialObjectData.proportionalScale,
             tutorialObjectData.isCustomObjectPrefab,
             tutorialObjectData.prefabId
         );
@@ -367,11 +370,36 @@ public class TutorialObject : InteractiveObject
 
         grabInteractable.ResetObject();
     }
-    
+
+    public override void ToggleTransformGizmoProportionalScale()
+    {
+        TutorialObjectNetworkSync.CmdToggleProportionalScale(id);
+    }
+
+    public override void OnTransformGizmoProportionalScaleChanged(ProportionalScaleChangedEventArgs args)
+    {
+        if (args.objectId == id)
+        {
+            base.OnTransformGizmoProportionalScaleChanged(args);
+            toggleProportionalScaleImage.color = args.proportionalScale ? Color.green : Color.red;
+
+            if (isGizmoEnabled)
+            {
+                GameObject.FindGameObjectWithTag("SelectTransformGizmo").GetComponent<SelectTransformGizmo>().SetProportionalScale(args.proportionalScale);
+            }
+        }
+    }
+
     public override void ToggleTransformGizmo()
     {
         base.ToggleTransformGizmo();
         TutorialObjectPresenter.ToggleTransformGizmo(transform);
+
+        if (isGizmoEnabled)
+        {
+            var proportionalScale = TutorialObjectPresenter.GetProportionalScale(id);
+            GameObject.FindGameObjectWithTag("SelectTransformGizmo").GetComponent<SelectTransformGizmo>().SetProportionalScale(proportionalScale);
+        }
     }
 
     public override void OnStartClient()
@@ -408,7 +436,7 @@ public class TutorialObject : InteractiveObject
         SetGrabInteractableOptions(tutorialObjectDto);
 
         childGameObject.transform.localScale = new Vector3(tutorialObjectDto.childScale.x, tutorialObjectDto.childScale.y, tutorialObjectDto.childScale.z);
-        if (TutorialPlayModeManager.Instance.IsInTutorialPlayMode)
+        if (TutorialPresenter.GetTutorialMode() == TutorialMode.Play)
         {
             grabInteractable.trackRotation = true;
         }
@@ -434,7 +462,7 @@ public class TutorialObject : InteractiveObject
         grabInteractable = GetComponent<ObjectGrabInteractable>();
         grabInteractable._meshCollider = GetComponentInChildren<MeshCollider>();
         SetGrabInteractableOptions(tutorialObjectDto);
-        if (TutorialPlayModeManager.Instance.IsInTutorialPlayMode)
+        if (TutorialPresenter.GetTutorialMode() == TutorialMode.Play)
         {
             grabInteractable.trackRotation = true;
         }

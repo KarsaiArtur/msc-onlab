@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using TMPro;
+using UnityEditor.VersionControl;
 using UnityEngine;
 using UnityEngine.Rendering.Universal.Internal;
 using UnityEngine.UI;
@@ -14,6 +15,13 @@ public class IHTutorialTasksView : IHStepView
         get
         {
             return AppInit.Instance.TutorialTaskPresenter;
+        }
+    }
+    public TutorialNetworkSync TutorialNetworkSync
+    {
+        get
+        {
+            return TutorialNetworkSync.Instance;
         }
     }
 
@@ -108,7 +116,7 @@ public class IHTutorialTasksView : IHStepView
 
     void TaskDone()
     {
-        TutorialPlayModeManager.Instance.TaskDone(currentTaskId);
+        TutorialNetworkSync.CmdChangeActiveTask(currentTaskId);
     }
 
     private void DisableButton(Button button, bool enabled)

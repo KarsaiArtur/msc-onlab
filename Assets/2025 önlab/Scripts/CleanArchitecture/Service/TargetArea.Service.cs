@@ -85,6 +85,30 @@ public class TargetAreaService : ITargetAreaService
         return new VisibleChangedEventArgs(targetArea.isVisible, targetArea.id);
     }
 
+    public ProportionalScaleChangedEventArgs ToggleProportionalScale(string objectId)
+    {
+        var targetArea = _repository.GetItemById(objectId);
+        targetArea.proportionalScale = !targetArea.proportionalScale;
+        targetArea.isEdited = true;
+        _repository.UpdateItem(targetArea);
+        return new ProportionalScaleChangedEventArgs(targetArea.proportionalScale, targetArea.id);
+    }
+
+    public ProportionalScaleChangedEventArgs SetProportionalScale(string objectId, bool proportionalScale)
+    {
+        var targetArea = _repository.GetItemById(objectId);
+        targetArea.proportionalScale = proportionalScale;
+        targetArea.isEdited = true;
+        _repository.UpdateItem(targetArea);
+        return new ProportionalScaleChangedEventArgs(targetArea.proportionalScale, targetArea.id);
+    }
+
+    public bool GetProportionalScale(string objectId)
+    {
+        var targetArea = _repository.GetItemById(objectId);
+        return targetArea.proportionalScale;
+    }
+
     public List<string> GetTargetAreasByTaskId(string taskId)
     {
         var targetAreas = _repository.GetItemsByFilter(item => item.taskId == taskId).ToArray();

@@ -10,8 +10,9 @@ public class TutorialData
     public bool isPlayable { get; set; }
     public CachedUserData createdBy { get; set; }
     public bool isPublic { get; set; }
+    public bool isCoop { get; set; }
 
-    public TutorialData(string title, string description, string _id, DateTime? lastModifiedAt, Vector3Data spawnPosition, bool isPlayable, CachedUserData createdBy, bool isPublic)
+    public TutorialData(string title, string description, string _id, DateTime? lastModifiedAt, Vector3Data spawnPosition, bool isPlayable, CachedUserData createdBy, bool isPublic, bool isCoop)
     {
         this.title = title;
         this.description = description;
@@ -21,5 +22,6 @@ public class TutorialData
         this.isPlayable = isPlayable;
         this.createdBy = createdBy;
         this.isPublic = isPublic;
+        this.isCoop = isCoop;
     }
 }

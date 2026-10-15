@@ -39,6 +39,7 @@ public class IHInteractiveObjectDetailView : InfoHubView
     [SerializeField] Button holdableModeSwitchButton;
     [SerializeField] Button isConvexModeSwitchButton;
     [SerializeField] Button gravityModeSwitchButton;
+    [SerializeField] RectTransform isConvexPanel;
     private string tutorialObjectId;
 
     void Awake()
@@ -98,6 +99,11 @@ public class IHInteractiveObjectDetailView : InfoHubView
         ChangeGravitySwitch(selectedTutorialObject.useGravity, false);
         ChangeHoldableSwitch(selectedTutorialObject.holdableByPlayer, false);
         ChangeIsConvexSwitch(selectedTutorialObject.isConvex, false);
+
+        if (!selectedTutorialObject.isCustomObjectPrefab)
+        {
+            isConvexPanel.gameObject.SetActive(false);
+        }
     }
 
     /*public void ToggleHoldableByPlayer()

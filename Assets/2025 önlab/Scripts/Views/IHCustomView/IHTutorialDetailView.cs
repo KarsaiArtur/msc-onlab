@@ -626,6 +626,7 @@ public class IHTutorialDetailView : InfoHubView
             false,
             true,
             false,
+            false,
             false
         );
 
@@ -711,11 +712,6 @@ public class IHTutorialDetailView : InfoHubView
     public bool IsInPlayMode()
     {
         return tutorialPresenter.GetTutorialMode() == TutorialMode.Play;
-    }
-
-    public void SetSpawnPoint()
-    {
-        TutorialEditorManager.Instance.SetSpawnPoint();
     }
 
     public override void ReBuildView(List<IHViewElement> elements)

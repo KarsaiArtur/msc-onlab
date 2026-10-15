@@ -21,12 +21,13 @@ public class TutorialObjectDto : IData
     public bool holdableByPlayer;
     public bool phaseThrough;
     public bool isConvex;
+    public bool proportionalScale;
     public bool isSelected;
     public bool showTargetAreas;
     public bool isCustomObjectPrefab;
     public string prefabId;
 
-    public TutorialObjectDto(string id, string tutorialId, string name, Vector3 position, Vector3 rotation, Vector3 scale, Vector3 childScale, string taskId, string tagName, bool isLocked, bool useGravity, bool holdableByPlayer, bool phaseThrough, bool isConvex, bool isCustomObjectPrefab, string prefabId, bool isEdited = false, bool isNew = false)
+    public TutorialObjectDto(string id, string tutorialId, string name, Vector3 position, Vector3 rotation, Vector3 scale, Vector3 childScale, string taskId, string tagName, bool isLocked, bool useGravity, bool holdableByPlayer, bool phaseThrough, bool isConvex, bool proportionalScale, bool isCustomObjectPrefab, string prefabId, bool isEdited = false, bool isNew = false)
     {
         this.id = id;
         this.tutorialId = tutorialId;
@@ -42,11 +43,12 @@ public class TutorialObjectDto : IData
         this.holdableByPlayer = holdableByPlayer;
         this.phaseThrough = phaseThrough;
         this.isConvex = isConvex;
+        this.proportionalScale = proportionalScale;
         this.isCustomObjectPrefab = isCustomObjectPrefab;
         this.prefabId = prefabId;
         this.isEdited = isEdited;
-        showTargetAreas = false;
         this.isNew = isNew;
+        showTargetAreas = false;
     }
 
     public TutorialObjectDto() {}
@@ -69,6 +71,7 @@ public class TutorialObjectDto : IData
             holdableByPlayer,
             phaseThrough,
             isConvex,
+            proportionalScale,
             isCustomObjectPrefab,
             prefabId,
             isEdited,
@@ -94,6 +97,7 @@ public class TutorialObjectDto : IData
             data.holdableByPlayer,
             data.phaseThrough,
             data.isConvex,
+            data.proportionalScale,
             data.isCustomObjectPrefab,
             data.prefabId,
             data.isEdited,

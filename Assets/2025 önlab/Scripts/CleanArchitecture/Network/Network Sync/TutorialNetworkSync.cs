@@ -36,6 +36,8 @@ public class TutorialNetworkSync : NetworkBehaviour
 
         tutorialPresenter.AddListenerOnTutorialLoaded(OnTutorialLoaded);
         tutorialPresenter.AddListenerOnTutorialModeChanged(OnTutorialModeChanged);
+        tutorialPresenter.AddListenerOnSpawnPointChanged(OnSpawnPointChanged);
+        tutorialPresenter.AddListenerOnIsCoopChanged(OnIsCoopChanged);
         tutorialTaskPresenter.AddListenerOnTaskCompletionChanged(OnTaskCompletionChanged);
         tutorialTaskPresenter.AddListenerOnActiveTaskChanged(OnActiveTaskChanged);
         targetAreaPresenter.AddListenerOnActiveTargetAreasChanged(OnActiveTargetAreasChanged);
@@ -75,6 +77,18 @@ public class TutorialNetworkSync : NetworkBehaviour
     public void CmdChangeActiveTask(string taskId)
     {
         tutorialTaskPresenter.ChangeActiveTask(taskId);
+    }
+    
+    [Command(requiresAuthority = false)]
+    public void CmdSetSpawnPoint(Vector3 spawnPoint)
+    {
+        tutorialPresenter.SetSpawnPoint(new Vector3Data(spawnPoint));
+    }
+    
+    [Command(requiresAuthority = false)]
+    public void CmdToggleIsCoop()
+    {
+        tutorialPresenter.ToggleIsCoop();
     }
 
     //ClientRpcs
@@ -140,33 +154,35 @@ public class TutorialNetworkSync : NetworkBehaviour
     }
 
     [ClientRpc]
-    public void RpcResetXROrigin()
+    public void RpcSetSpawnPoint(Vector3Data spawnPoint)
     {
-        StartCoroutine(ResetXROrigin());
+        if (isServer)
+            return;
+
+        suppressNetworkEvents = true;
+
+        tutorialPresenter.SetSpawnPoint(spawnPoint);
+
+        suppressNetworkEvents = false;
     }
 
-    private IEnumerator ResetXROrigin()
+    [ClientRpc]
+    public void RpcResetXROrigin()
     {
-        yield return null;
+        tutorialPresenter.ChangeSpawnPosition(Vector3.zero, false, true);
+    }
 
-        var xRRig = GameObject.FindGameObjectWithTag("XRRig");
-        var mainCameraPos = xRRig.GetComponentInChildren<Camera>().transform.position;
-        var newPos = Vector3.zero - mainCameraPos + Vector3.zero;
-        xRRig.transform.position = new Vector3(newPos.x, 0, newPos.z);
+    [ClientRpc]
+    public void RpcSetIsCoop(bool isCoop)
+    {
+        if (isServer)
+            return;
 
-        var leftControllerParent = GameObject.FindGameObjectWithTag("LeftControllerRoot").transform.parent;
-        var rightControllerParent = GameObject.FindGameObjectWithTag("RightControllerRoot").transform.parent;
+        suppressNetworkEvents = true;
 
-        if (tutorialPresenter.GetTutorialMode() == TutorialMode.Play)
-        {
-            leftControllerParent.GetComponentInChildren<XRDirectInteractor>().gameObject.SetActive(true);
-            rightControllerParent.GetComponentInChildren<XRDirectInteractor>().gameObject.SetActive(true);
-        }
-        else
-        {
-            leftControllerParent.GetComponentInChildren<XRDirectInteractor>().gameObject.SetActive(false);
-            rightControllerParent.GetComponentInChildren<XRDirectInteractor>().gameObject.SetActive(false);
-        }
+        tutorialPresenter.SetIsCoop(isCoop);
+
+        suppressNetworkEvents = false;
     }
 
     //Event handlers
@@ -228,6 +244,22 @@ public class TutorialNetworkSync : NetworkBehaviour
         }
     }
 
+    public void OnSpawnPointChanged(Vector3Data spawnPoint)
+    {
+        if (suppressNetworkEvents)
+            return;
+
+        RpcSetSpawnPoint(spawnPoint);
+    }
+
+    public void OnIsCoopChanged(bool isCoop)
+    {
+        if (suppressNetworkEvents)
+            return;
+
+        RpcSetIsCoop(isCoop);
+    }
+
     public override void OnStopClient()
     {
         base.OnStopClient();
@@ -254,6 +286,8 @@ public class TutorialNetworkSync : NetworkBehaviour
 
         tutorialPresenter.RemoveListenerOnTutorialLoaded(OnTutorialLoaded);
         tutorialPresenter.RemoveListenerOnTutorialModeChanged(OnTutorialModeChanged);
+        tutorialPresenter.RemoveListenerOnSpawnPointChanged(OnSpawnPointChanged);
+        tutorialPresenter.RemoveListenerOnIsCoopChanged(OnIsCoopChanged);
         tutorialTaskPresenter.RemoveListenerOnTaskCompletionChanged(OnTaskCompletionChanged);
         tutorialTaskPresenter.RemoveListenerOnActiveTaskChanged(OnActiveTaskChanged);
         targetAreaPresenter.RemoveListenerOnActiveTargetAreasChanged(OnActiveTargetAreasChanged);

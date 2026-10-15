@@ -5,7 +5,7 @@ using UnityEngine.SceneManagement;
 
 public class SpawnPointManager : MonoBehaviour
 {
-    static private SpawnPointManager instance;
+    /*static private SpawnPointManager instance;
     static public SpawnPointManager Instance
     {
         get
@@ -42,5 +42,5 @@ public class SpawnPointManager : MonoBehaviour
         }
         var newPos = Vector3.zero - mainCameraPos + desiredPosition;
         xRRig.transform.position = new Vector3(newPos.x, 0, newPos.z);
-    }
+    }*/
 }

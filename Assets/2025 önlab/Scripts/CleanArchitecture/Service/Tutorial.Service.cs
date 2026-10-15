@@ -359,4 +359,34 @@ public class TutorialService : ITutorialService
 
         return null;
     }
+
+    public Vector3Data SetSpawnpoint(Vector3Data spawnpoint)
+    {
+        if (tutorial != null)
+        {
+            tutorial.spawnPosition = spawnpoint;
+            return tutorial.spawnPosition;
+        }
+        return null;
+    }
+
+    public bool ToggleIsCoop()
+    {
+        if (tutorial != null)
+        {
+            tutorial.isCoop = !tutorial.isCoop;
+            return tutorial.isCoop;
+        }
+        return false;
+    }
+
+    public bool SetIsCoop(bool isCoop)
+    {
+        if (tutorial != null)
+        {
+            tutorial.isCoop = isCoop;
+            return tutorial.isCoop;
+        }
+        return false;
+    }
 }

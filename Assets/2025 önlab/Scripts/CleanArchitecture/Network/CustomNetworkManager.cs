@@ -108,30 +108,7 @@ public class MyNetworkManager : NetworkManager
             ni.gameObject.SetActive(true);
         }
 
-        StartCoroutine(ResetXROrigin());
-    }
-
-    private IEnumerator ResetXROrigin()
-    {
-        yield return null;
-        var xRRig = GameObject.FindGameObjectWithTag("LobbyRig");
-        var mainCameraPos = xRRig.GetComponentInChildren<Camera>().transform.position;
-        var newPos = Vector3.zero - mainCameraPos + Vector3.zero;
-        xRRig.transform.position = new Vector3(newPos.x, 0, newPos.z);
-
-        var leftControllerParent = GameObject.FindGameObjectWithTag("LeftControllerRoot").transform.parent;
-        var rightControllerParent = GameObject.FindGameObjectWithTag("RightControllerRoot").transform.parent;
-
-        if (tutorialPresenter.GetTutorialMode() == TutorialMode.Play)
-        {
-            leftControllerParent.GetComponentInChildren<XRDirectInteractor>().gameObject.SetActive(true);
-            rightControllerParent.GetComponentInChildren<XRDirectInteractor>().gameObject.SetActive(true);
-        }
-        else
-        {
-            leftControllerParent.GetComponentInChildren<XRDirectInteractor>().gameObject.SetActive(false);
-            rightControllerParent.GetComponentInChildren<XRDirectInteractor>().gameObject.SetActive(false);
-        }
+        tutorialPresenter.ChangeSpawnPosition(Vector3.zero, true, false);
     }
 
     public override void OnServerSceneChanged(string sceneName)
@@ -164,7 +141,7 @@ public class MyNetworkManager : NetworkManager
 
             TutorialNetworkSync.RpcResetXROrigin();
 
-            var selectedTutorial = TutorialEditorManager.Instance.Presenter.GetTutorial();
+            var selectedTutorial = tutorialPresenter.GetTutorial();
             TutorialNetworkSync.Instance.ChangeTutorialMode(mode);
             TutorialNetworkSync.Instance.LoadTutorial(selectedTutorial.id);
 

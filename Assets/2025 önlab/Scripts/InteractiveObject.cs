@@ -35,15 +35,14 @@ public abstract class InteractiveObject : NetworkBehaviour
     //********************************************************************************
     [SyncVar] public string id;
     [SerializeField] protected GameObject ui;
-    public bool proportionalScale = false;
-    [SerializeField] Image toggleProportionalScaleImage;
-    public float uiYPosition = 0.35f;
-    public ObjectGrabInteractable grabInteractable;
+    [SerializeField] protected Image toggleProportionalScaleImage;
     [SerializeField] protected Button toggleTransformGizmoButton;
     [SerializeField] protected Image toggleLockImage;
     [SerializeField] public GameObject childGameObject;
+    public float uiYPosition = 0.35f;
+    public ObjectGrabInteractable grabInteractable;
     Vector3 startScale;
-    bool isGizmoEnabled = false;
+    protected bool isGizmoEnabled = false;
 
     protected void Start()
     {
@@ -107,13 +106,19 @@ public abstract class InteractiveObject : NetworkBehaviour
         SetTransform(childGameObject.transform.localScale);
     }
 
-    public virtual void SetTransform(Vector3 childScale) {}
-
-    public void ToggleTransformGizmoProportionalScale()
+    public virtual void SetTransform(Vector3 childScale)
     {
-        proportionalScale = !proportionalScale;
-        GameObject.FindGameObjectWithTag("SelectTransformGizmo").GetComponent<SelectTransformGizmo>().SetProportionalScale(proportionalScale);
-        toggleProportionalScaleImage.color = proportionalScale ? Color.green : Color.red;
+
+    }
+
+    public virtual void ToggleTransformGizmoProportionalScale()
+    {
+
+    }
+
+    public virtual void OnTransformGizmoProportionalScaleChanged(ProportionalScaleChangedEventArgs args)
+    {
+        toggleProportionalScaleImage.color = args.proportionalScale ? Color.green : Color.red;
     }
 
     public void OnTransformChanged(TransformChangedEventArgs args)
@@ -142,7 +147,6 @@ public abstract class InteractiveObject : NetworkBehaviour
         var childScale = childGameObject.transform.localScale;
         childScale = CalculateChildScale(childScale);
         transform.localScale = startScale;
-        
         SetTransform(childScale);
     }
 }

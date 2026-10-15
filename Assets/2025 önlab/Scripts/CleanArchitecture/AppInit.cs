@@ -146,7 +146,10 @@ public class AppInit : MonoBehaviour
         var newListSharedUsersForTutorialUsecase = new ListSharedUsersForTutorialUsecase(newTutorialShareService);
         var newRemoveTutorialShareUsecase = new RemoveTutorialShareUsecase(newTutorialShareService, newTutorialService);
         var newSearchFriendsUsecase = new SearchFriendsUsecase(newTutorialShareService);
-
+        var newToggleTutorialObjectProportionalScaleUsecase = new ToggleTutorialobjectProportionalScaleUsecase(newTutorialObjectService);
+        var newToggleTargetAreaProportionalScaleUsecase = new ToggleTargetAreaProportionalScaleUsecase(newTargetAreaService);
+        var newSetSpawnPointUsecase = new SetSpawnPointUsecase(newTutorialService);
+        var newToggleTutorialIsCoopUsecase = new ToggleTutorialIsCoopUsecase(newTutorialService);
 
         //Presenters
         GameObject tutorialObjectPresenterObj = new GameObject("TutorialObjectPresenter");
@@ -167,7 +170,8 @@ public class AppInit : MonoBehaviour
             newSetTutorialObjectTagUsecase,
             newSetTaskIdUsecase,
             newSetTutorialObjectTransformUsecase,
-            newGetShowTargetAreasUsecase
+            newGetShowTargetAreasUsecase,
+            newToggleTutorialObjectProportionalScaleUsecase
         );
         GameObject targetAreaPresenterObj = new GameObject("TargetAreaPresenter");
         TargetAreaPresenter = targetAreaPresenterObj.AddComponent<TargetAreaPresenter>();
@@ -182,7 +186,8 @@ public class AppInit : MonoBehaviour
             newGetTargetAreaUsecase,
             newChangeObjectsInsideUsecase,
             newSetTargetAreaTransformUsecase,
-            newSetActiveTargetAreasUsecase
+            newSetActiveTargetAreasUsecase,
+            newToggleTargetAreaProportionalScaleUsecase
         );
         GameObject tutorialTaskPresenterObj = new GameObject("TutorialTaskPresenter");
         TutorialTaskPresenter = tutorialTaskPresenterObj.AddComponent<TutorialTaskPresenter>();
@@ -221,7 +226,9 @@ public class AppInit : MonoBehaviour
             newToggleTutorialPublishedUsecase,
             newTakeTutorialScreenshotUseCase,
             newLoadTutorialPreviewUsecase,
-            newDeleteTutorialScreenshotUsecase
+            newDeleteTutorialScreenshotUsecase,
+            newSetSpawnPointUsecase,
+            newToggleTutorialIsCoopUsecase
         );
         GameObject partyPresenterObj = new GameObject("PartyPresenter");
         PartyPresenter = partyPresenterObj.AddComponent<PartyPresenter>();

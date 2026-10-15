@@ -24,6 +24,7 @@ public class TutorialObjectPresenter : MonoBehaviour
     private SetTaskIdUsecase _setTaskIdUsecase;
     private SetTutorialObjectTransformUsecase _setTutorialObjectTransformUsecase;
     private SetTutorialObjectTagUsecase _setTutorialObjectTagUsecase;
+    private ToggleTutorialobjectProportionalScaleUsecase _toggleTutorialobjectProportionalScaleUsecase;
 
     public void SetUsecases
     (
@@ -41,7 +42,8 @@ public class TutorialObjectPresenter : MonoBehaviour
         SetTutorialObjectTagUsecase setTutorialObjectTagUsecase,
         SetTaskIdUsecase setTaskIdUsecase,
         SetTutorialObjectTransformUsecase setTutorialObjectTransformUsecase,
-        GetShowTargetAreasUsecase getShowTargetAreasUsecase
+        GetShowTargetAreasUsecase getShowTargetAreasUsecase,
+        ToggleTutorialobjectProportionalScaleUsecase toggleTutorialobjectProportionalScaleUsecase
     )
     {
         _toggleGravityUsecase = toggleGravityUsecase;
@@ -59,6 +61,7 @@ public class TutorialObjectPresenter : MonoBehaviour
         _setTutorialObjectTransformUsecase = setTutorialObjectTransformUsecase;
         _setTutorialObjectTagUsecase = setTutorialObjectTagUsecase;
         _getShowTargetAreasUsecase = getShowTargetAreasUsecase;
+        _toggleTutorialobjectProportionalScaleUsecase = toggleTutorialobjectProportionalScaleUsecase;
     }
 
     public void ToggleGravity(string objectId)
@@ -129,6 +132,21 @@ public class TutorialObjectPresenter : MonoBehaviour
     public void SetIsConvex(string objectId, bool isConvex)
     {
         _toggleIsConvexUsecase.SetIsConvex(objectId, isConvex);
+    }
+
+    public void ToggleProportionalScale(string objectId)
+    {
+        _toggleTutorialobjectProportionalScaleUsecase.ToggleProportionalScale(objectId);
+    }
+
+    public void SetProportionalScale(string objectId, bool proportionalScale)
+    {
+        _toggleTutorialobjectProportionalScaleUsecase.SetProportionalScale(objectId, proportionalScale);
+    }
+
+    public bool GetProportionalScale(string objectId)
+    {
+        return _toggleTutorialobjectProportionalScaleUsecase.GetProportionalScale(objectId);
     }
 
     public List<TutorialObjectDto> GetAllTutorialObjects()
@@ -232,6 +250,11 @@ public class TutorialObjectPresenter : MonoBehaviour
         _toggleIsConvexUsecase.OnChange(listener);
     }
 
+    public void AddListenerOnProportionalScaleChanged(Action<ProportionalScaleChangedEventArgs> listener)
+    {
+        _toggleTutorialobjectProportionalScaleUsecase.OnChange(listener);
+    }
+
     public void AddListenerAdded(Action<EventArgs> listener)
     {
         _addTutorialObjectUsecase.OnChange(listener);
@@ -295,6 +318,11 @@ public class TutorialObjectPresenter : MonoBehaviour
     public void RemoveListenerOnIsConvexChanged(Action<IsConvexChangedEventArgs> listener)
     {
         _toggleIsConvexUsecase.RemoveListener(listener);
+    }
+
+    public void RemoveListenerOnProportionalScaleChanged(Action<ProportionalScaleChangedEventArgs> listener)
+    {
+        _toggleTutorialobjectProportionalScaleUsecase.RemoveListener(listener);
     }
 
     public void RemoveListenerOnAdded(Action<EventArgs> listener)

@@ -1,6 +1,5 @@
 using Mirror;
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -56,7 +55,7 @@ public class TargetArea : InteractiveObject
         gameObject.SetActive(false);
         gameObject.SetActive(true);
 
-        if (TutorialPlayModeManager.Instance.IsInTutorialPlayMode)
+        if (tutorialPresenter.GetTutorialMode() == TutorialMode.Play)
         {
             var targetAreaData = Presenter.GetTargetAreaById(id);
             _collisionDetectMode = targetAreaData.collisionDetectMode;
@@ -77,6 +76,7 @@ public class TargetArea : InteractiveObject
         Presenter.AddListenerOnSelectedChanged(OnSelectedChanged);
         Presenter.AddListenerOnLockedChanged(OnLockedChanged);
         Presenter.AddListenerOnVisibleChanged(OnVisibleChanged);
+        Presenter.AddListenerOnProportionalScaleChanged(OnTransformGizmoProportionalScaleChanged);
         Presenter.AddListenerOnTargetAreasToggled(OnToggleCollider);
         Presenter.AddListenerOnTransformChanged(OnTransformChanged);
         Presenter.AddListenerOnTargetAreasCleared(OnDeleted);
@@ -93,6 +93,7 @@ public class TargetArea : InteractiveObject
         Presenter.RemoveListenerOnSelectedChanged(OnSelectedChanged);
         Presenter.RemoveListenerOnLockedChanged(OnLockedChanged);
         Presenter.RemoveListenerOnVisibleChanged(OnVisibleChanged);
+        Presenter.RemoveListenerOnProportionalScaleChanged(OnTransformGizmoProportionalScaleChanged);
         Presenter.RemoveListenerOnTargetAreasToggled(OnToggleCollider);
         Presenter.RemoveListenerOnTransformChanged(OnTransformChanged);
         Presenter.RemoveListenerOnTargetAreasCleared(OnDeleted);
@@ -238,7 +239,7 @@ public class TargetArea : InteractiveObject
 
     void OnTriggerEnter(Collider other)
     {
-        if (!isServer || _collisionDetectMode == CollisionDetectMode.FULLY_INSIDE || !TutorialPlayModeManager.Instance.IsInTutorialPlayMode)
+        if (!isServer || _collisionDetectMode == CollisionDetectMode.FULLY_INSIDE || tutorialPresenter.GetTutorialMode() != TutorialMode.Play)
             return;
 
         var tutorialObject = other.GetComponentInParent<TutorialObject>();
@@ -259,7 +260,7 @@ public class TargetArea : InteractiveObject
 
     private void OnTriggerStay(Collider other)
     {
-        if (!isServer || _collisionDetectMode == CollisionDetectMode.COLLIDE || !TutorialPlayModeManager.Instance.IsInTutorialPlayMode)
+        if (!isServer || _collisionDetectMode == CollisionDetectMode.COLLIDE || tutorialPresenter.GetTutorialMode() != TutorialMode.Play)
             return;
 
         if (Time.time < nextCheckTime.GetValueOrDefault(other, 0f))
@@ -312,7 +313,7 @@ public class TargetArea : InteractiveObject
 
     private void OnTriggerExit(Collider other)
     {
-        if (!isServer || !TutorialPlayModeManager.Instance.IsInTutorialPlayMode)
+        if (!isServer || tutorialPresenter.GetTutorialMode() != TutorialMode.Play)
             return;
 
         var tutorialObject = other.GetComponentInParent<TutorialObject>();
@@ -429,6 +430,31 @@ public class TargetArea : InteractiveObject
     {
         base.ToggleTransformGizmo();
         Presenter.ToggleTransformGizmo(transform);
+
+        if (isGizmoEnabled)
+        {
+            var proportionalScale = Presenter.GetProportionalScale(id);
+            GameObject.FindGameObjectWithTag("SelectTransformGizmo").GetComponent<SelectTransformGizmo>().SetProportionalScale(proportionalScale);
+        }
+    }
+
+    public override void ToggleTransformGizmoProportionalScale()
+    {
+        TargetAreaNetworkSync.CmdToggleProportionalScale(id);
+    }
+
+    public override void OnTransformGizmoProportionalScaleChanged(ProportionalScaleChangedEventArgs args)
+    {
+        if (args.objectId == id)
+        {
+            base.OnTransformGizmoProportionalScaleChanged(args);
+            toggleProportionalScaleImage.color = args.proportionalScale ? Color.green : Color.red;
+
+            if (isGizmoEnabled)
+            {
+                GameObject.FindGameObjectWithTag("SelectTransformGizmo").GetComponent<SelectTransformGizmo>().SetProportionalScale(args.proportionalScale);
+            }
+        }
     }
 
     public bool SetComponentValues()
@@ -479,7 +505,7 @@ public class TargetArea : InteractiveObject
         var isTargetAreaVisible = tutorialObjectPresenter.GetShowTargetAreas();
         ShowCollider(isTargetAreaVisible);
 
-        if (TutorialPlayModeManager.Instance.IsInTutorialPlayMode)
+        if (tutorialPresenter.GetTutorialMode() == TutorialMode.Play)
         {
             _collisionDetectMode = targetAreaData.collisionDetectMode;
             /*

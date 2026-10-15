@@ -12,7 +12,6 @@ public interface ITutorialService
     TutorialDto GetTutorial();
     Task DownloadTutorialZip(string tutorialId);
     Task DeleteTutorialLocally(string tutorialId);
-
     void IncrementLoadedClientCount();
     int GetLoadedClientCount();
     void ClearLoadedClientCount();
@@ -25,4 +24,7 @@ public interface ITutorialService
     byte[] GetPendingPreviewImage();
     void ClearPendingPreviewImage();
     public Task<Sprite> LoadTutorialPreview(TutorialDto tutorialDto, string playerId, bool setPreviewImage = false);
+    Vector3Data SetSpawnpoint(Vector3Data spawnpoint);
+    bool ToggleIsCoop();
+    bool SetIsCoop(bool isCoop);
 }

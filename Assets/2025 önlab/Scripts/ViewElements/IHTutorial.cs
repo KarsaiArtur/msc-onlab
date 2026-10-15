@@ -19,6 +19,8 @@ public class IHTutorial : IHViewElement
     public bool isUploaded { get; set; }
     public bool isPublic { get; set; }
     public Sprite previewImage { get; set; }
+    public bool isCoop { get; set; }
+
     public IHTutorial(string title, string description, bool isPlayable)
     {
         this.title = title;
@@ -41,7 +43,8 @@ public class IHTutorial : IHViewElement
             isNew = false,
             isInstalled = tutorialDto.isInstalled,
             isUploaded = tutorialDto.isUploaded,
-            isPublic = tutorialDto.isPublic
+            isPublic = tutorialDto.isPublic,
+            isCoop = tutorialDto.isCoop
         };
     }
 }

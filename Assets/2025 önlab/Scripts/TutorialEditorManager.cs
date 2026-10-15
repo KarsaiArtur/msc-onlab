@@ -1,7 +1,4 @@
-using System.Threading.Tasks;
 using Mirror;
-using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public class TutorialEditorManager : NetworkBehaviour
 {
@@ -20,19 +17,10 @@ public class TutorialEditorManager : NetworkBehaviour
             return AppInit.Instance.TutorialPresenter;
         }
     }
-    public TutorialTaskPresenter TutorialTaskPresenter
+
+    private void Start()
     {
-        get
-        {
-            return AppInit.Instance.TutorialTaskPresenter;
-        }
-    }
-    public TutorialNetworkSync TutorialNetworkSync
-    {
-        get
-        {
-            return TutorialNetworkSync.Instance;
-        }
+        instance = this;
     }
 
     public void StartTutorialEditor()
@@ -40,7 +28,7 @@ public class TutorialEditorManager : NetworkBehaviour
         Presenter.SetTutorialMode(TutorialMode.Editor);
         NetworkManager.singleton.ServerChangeScene("TutorialEditor");
     }
-
+    /*
     public bool IsInTutorialEditor
     {
         get
@@ -48,7 +36,7 @@ public class TutorialEditorManager : NetworkBehaviour
             return Presenter.GetTutorialMode() == TutorialMode.Editor;
         }
     }
-
+    */
     /*public List<IHTask> GetAllTutorialTasks()
     {
         return TutorialTasks;
@@ -79,18 +67,6 @@ public class TutorialEditorManager : NetworkBehaviour
         currentTutorial.tasks = tutorialTasks;
         return currentTutorial;
     }*/
-
-    public void SetSpawnPoint()
-    {
-        var position = Camera.main.transform.localPosition + GameObject.FindGameObjectWithTag("XRRig").transform.position;
-        Presenter.GetTutorial().spawnPosition = new Vector3Data(position);
-        ObjectManager.Instance.SetSpawnPointCube(position);
-    }
-
-    private void Start()
-    {
-        instance = this;
-    }
 
     /*public void AddTutorialTasksChangedAction(UnityAction action)
     {

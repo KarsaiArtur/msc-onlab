@@ -1,7 +1,9 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using UnityEngine;
+using UnityEngine.XR.Interaction.Toolkit.Interactors;
 
 public class TutorialPresenter : MonoBehaviour
 {
@@ -25,6 +27,8 @@ public class TutorialPresenter : MonoBehaviour
     private TakeTutorialScreenshotUseCase _takeTutorialScreenshotUseCase;
     private LoadTutorialPreviewPhotoUsecase _loadTutorialPreviewPhotoUsecase;
     private DeleteTutorialScreenshotUsecase _deleteTutorialScreenshotUsecase;
+    private SetSpawnPointUsecase _setSpawnPointUsecase;
+    private ToggleTutorialIsCoopUsecase _toggleTutorialIsCoopUsecase;
 
     public void SetUsecases
     (
@@ -42,7 +46,9 @@ public class TutorialPresenter : MonoBehaviour
         ToggleTutorialPublishedUsecase toggleTutorialPublishedUsecase,
         TakeTutorialScreenshotUseCase takeTutorialScreenshotUseCase,
         LoadTutorialPreviewPhotoUsecase loadTutorialPreviewUsecase,
-        DeleteTutorialScreenshotUsecase deleteTutorialScreenshotUsecase
+        DeleteTutorialScreenshotUsecase deleteTutorialScreenshotUsecase,
+        SetSpawnPointUsecase setSpawnPointUsecase,
+        ToggleTutorialIsCoopUsecase toggleTutorialIsCoopUsecase
     )
     {
         _saveTutorialUsecase = saveUsecase;
@@ -60,6 +66,8 @@ public class TutorialPresenter : MonoBehaviour
         _takeTutorialScreenshotUseCase = takeTutorialScreenshotUseCase;
         _loadTutorialPreviewPhotoUsecase = loadTutorialPreviewUsecase;
         _deleteTutorialScreenshotUsecase = deleteTutorialScreenshotUsecase;
+        _setSpawnPointUsecase = setSpawnPointUsecase;
+        _toggleTutorialIsCoopUsecase = toggleTutorialIsCoopUsecase;
     }
 
     public void SaveTutorialRequested()
@@ -187,9 +195,69 @@ public class TutorialPresenter : MonoBehaviour
         _deleteTutorialScreenshotUsecase.DeleteTutorialScreenshot();
     }
 
+    public void SetSpawnPoint(Vector3Data spawnPoint)
+    {
+        _setSpawnPointUsecase.SetSpawnPoint(spawnPoint);
+    }
+
+    public void ChangeSpawnPosition(Vector3 desiredPosition, bool isLobby, bool useSpawnPoint)
+    {
+        StartCoroutine(ResetXROrigin(desiredPosition, isLobby, useSpawnPoint));
+    }
+
+    private IEnumerator ResetXROrigin(Vector3 desiredPosition, bool isLobby, bool useSpawnPoint)
+    {
+        yield return null;
+
+        GameObject xRRig;
+        if (isLobby)
+        {
+            xRRig = GameObject.FindGameObjectWithTag("LobbyRig");
+        }
+        else
+        {
+            xRRig = GameObject.FindGameObjectWithTag("XRRig");
+        }
+
+        if (useSpawnPoint)
+        {
+            var tutorial = GetTutorial();
+            if (tutorial != null && tutorial.spawnPosition != null)
+            {
+                desiredPosition = tutorial.spawnPosition.ToVector3();
+            }
+        }
+
+        var mainCameraPos = xRRig.GetComponentInChildren<Camera>().transform.position;
+        var newPos = Vector3.zero - mainCameraPos + desiredPosition;
+        xRRig.transform.position = new Vector3(newPos.x, 0, newPos.z);
+
+        var leftControllerParent = GameObject.FindGameObjectWithTag("LeftControllerRoot").transform.parent;
+        var rightControllerParent = GameObject.FindGameObjectWithTag("RightControllerRoot").transform.parent;
+
+        if (GetTutorialMode() == TutorialMode.Play)
+        {
+            leftControllerParent.GetComponentInChildren<XRDirectInteractor>().gameObject.SetActive(true);
+            rightControllerParent.GetComponentInChildren<XRDirectInteractor>().gameObject.SetActive(true);
+        }
+        else
+        {
+            leftControllerParent.GetComponentInChildren<XRDirectInteractor>().gameObject.SetActive(false);
+            rightControllerParent.GetComponentInChildren<XRDirectInteractor>().gameObject.SetActive(false);
+        }
+    }
+
+    public void ToggleIsCoop()
+    {
+        _toggleTutorialIsCoopUsecase.ToggleTutorialIsCoop();
+    }
+
+    public void SetIsCoop(bool isCoop)
+    {
+        _toggleTutorialIsCoopUsecase.SetTutorialIsCoop(isCoop);
+    }
 
     //Add Listeners
-
     public void AddListenerOnTutorialLoaded(Action<TutorialLoadedEventArgs> listener)
     {
         _loadTutorialUsecase.OnChange(listener);
@@ -270,8 +338,17 @@ public class TutorialPresenter : MonoBehaviour
         _deleteTutorialScreenshotUsecase.OnChange(listener);
     }
     
+    public void AddListenerOnSpawnPointChanged(Action<Vector3Data> listener)
+    {
+        _setSpawnPointUsecase.OnChange(listener);
+    }
+    
+    public void AddListenerOnIsCoopChanged(Action<bool> listener)
+    {
+        _toggleTutorialIsCoopUsecase.OnChange(listener);
+    }
+    
     //Remove Listeners
-
     public void RemoveListenerOnTutorialLoaded(Action<TutorialLoadedEventArgs> listener)
     {
         _loadTutorialUsecase.RemoveListener(listener);
@@ -350,5 +427,15 @@ public class TutorialPresenter : MonoBehaviour
     public void RemoveListenerOnTutorialScreenshotDeleted(Action<EventArgs> listener)
     {
         _deleteTutorialScreenshotUsecase.RemoveListener(listener);
+    }
+    
+    public void RemoveListenerOnSpawnPointChanged(Action<Vector3Data> listener)
+    {
+        _setSpawnPointUsecase.RemoveListener(listener);
+    }
+
+    public void RemoveListenerOnIsCoopChanged(Action<bool> listener)
+    {
+        _toggleTutorialIsCoopUsecase.RemoveListener(listener);
     }
 }

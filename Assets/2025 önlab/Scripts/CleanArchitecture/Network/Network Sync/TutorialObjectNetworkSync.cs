@@ -29,6 +29,7 @@ public class TutorialObjectNetworkSync : NetworkBehaviour
         tutorialObjectPresenter.AddListenerOnPhaseThroughChanged(OnPhaseThroughChanged);
         tutorialObjectPresenter.AddListenerOnHoldableChanged(OnHoldableChanged);
         tutorialObjectPresenter.AddListenerOnIsConvexChanged(OnIsConvexChanged);
+        tutorialObjectPresenter.AddListenerOnProportionalScaleChanged(OnProportionalScaleChanged);
         tutorialObjectPresenter.AddListenerOnDeleted(OnTutorialObjectDeleted);
         tutorialObjectPresenter.AddListenerOnTutorialObjectNameChanged(OnTutorialObjectNameChanged);
         tutorialObjectPresenter.AddListenerOnTutorialObjectTagChanged(OnTutorialObjectTagChanged);
@@ -48,6 +49,7 @@ public class TutorialObjectNetworkSync : NetworkBehaviour
         bool holdableByPlayer,
         bool phaseThrough,
         bool isConvex,
+        bool proportionalScale,
         bool isCustomObjectPrefab,
         string prefabId
     )
@@ -68,6 +70,7 @@ public class TutorialObjectNetworkSync : NetworkBehaviour
             holdableByPlayer,
             phaseThrough,
             isConvex,
+            proportionalScale,
             isCustomObjectPrefab,
             prefabId,
             true,
@@ -105,6 +108,12 @@ public class TutorialObjectNetworkSync : NetworkBehaviour
     public void CmdToggleIsConvex(string objectId)
     {
         tutorialObjectPresenter.ToggleIsConvex(objectId);
+    }
+
+    [Command(requiresAuthority = false)]
+    public void CmdToggleProportionalScale(string objectId)
+    {
+        tutorialObjectPresenter.ToggleProportionalScale(objectId);
     }
 
     [Command(requiresAuthority = false)]
@@ -199,6 +208,19 @@ public class TutorialObjectNetworkSync : NetworkBehaviour
         suppressNetworkEvents = true;
 
         tutorialObjectPresenter.SetIsConvex(objectId, isConvex);
+
+        suppressNetworkEvents = false;
+    }
+
+    [ClientRpc]
+    public void RpcProportionalScaleChanged(string objectId, bool proportionalScale)
+    {
+        if (isServer)
+            return;
+
+        suppressNetworkEvents = true;
+
+        tutorialObjectPresenter.SetProportionalScale(objectId, proportionalScale);
 
         suppressNetworkEvents = false;
     }
@@ -306,6 +328,14 @@ public class TutorialObjectNetworkSync : NetworkBehaviour
         RpcIsConvexChanged(args.objectId, args.isConvex);
     }
 
+    void OnProportionalScaleChanged(ProportionalScaleChangedEventArgs args)
+    {
+        if (suppressNetworkEvents || !isServer)
+            return;
+
+        RpcProportionalScaleChanged(args.objectId, args.proportionalScale);
+    }
+
     void OnTutorialObjectDeleted(TutorialObjectDeletedEventArgs args)
     {
         if (suppressNetworkEvents || !isServer)
@@ -361,6 +391,7 @@ public class TutorialObjectNetworkSync : NetworkBehaviour
         tutorialObjectPresenter.RemoveListenerOnPhaseThroughChanged(OnPhaseThroughChanged);
         tutorialObjectPresenter.RemoveListenerOnHoldableChanged(OnHoldableChanged);
         tutorialObjectPresenter.RemoveListenerOnIsConvexChanged(OnIsConvexChanged);
+        tutorialObjectPresenter.RemoveListenerOnProportionalScaleChanged(OnProportionalScaleChanged);
         tutorialObjectPresenter.RemoveListenerOnDeleted(OnTutorialObjectDeleted);
         tutorialObjectPresenter.RemoveListenerOnTutorialObjectNameChanged(OnTutorialObjectNameChanged);
         tutorialObjectPresenter.RemoveListenerOnTutorialObjectTagChanged(OnTutorialObjectTagChanged);

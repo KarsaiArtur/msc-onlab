@@ -22,12 +22,13 @@ public class TargetAreaDto: IData
     public DetectMode detectMode = DetectMode.DETECT_OBJECTS;
     public CollisionDetectMode collisionDetectMode = CollisionDetectMode.COLLIDE;
     public bool isVisible = false;
+    public bool proportionalScale;
     public bool isCustomObjectPrefab;
     public string prefabId;
 
     public TargetAreaDto() {}
 
-    public TargetAreaDto(string id, string tutorialId, Vector3 position, Vector3 rotation, Vector3 scale, Vector3 childScale, string taskId, string tagName, bool isLocked, bool isSelected, bool isCustomObjectPrefab, string prefabId, bool isEdited = false, bool isNew = false, DetectMode detectMode = DetectMode.DETECT_OBJECTS, CollisionDetectMode collisionDetectMode = CollisionDetectMode.COLLIDE, bool isVisible = false)
+    public TargetAreaDto(string id, string tutorialId, Vector3 position, Vector3 rotation, Vector3 scale, Vector3 childScale, string taskId, string tagName, bool isLocked, bool isSelected, bool isCustomObjectPrefab, string prefabId, bool isEdited = false, bool isNew = false, DetectMode detectMode = DetectMode.DETECT_OBJECTS, CollisionDetectMode collisionDetectMode = CollisionDetectMode.COLLIDE, bool isVisible = false, bool proportionalScale = false)
     {
         this.id = id;
         this.tutorialId = tutorialId;
@@ -46,6 +47,7 @@ public class TargetAreaDto: IData
         this.isVisible = isVisible;
         this.isCustomObjectPrefab = isCustomObjectPrefab;
         this.prefabId = prefabId;
+        this.proportionalScale = proportionalScale;
     }
 
     public TargetAreaData ToData()
@@ -62,6 +64,7 @@ public class TargetAreaDto: IData
             tagName,
             isLocked,
             isVisible,
+            proportionalScale,
             prefabId,
             isCustomObjectPrefab,
             isEdited,
@@ -89,7 +92,8 @@ public class TargetAreaDto: IData
             data.isNew,
             data.detectMode,
             data.collisionDetectMode,
-            data.isVisible
+            data.isVisible,
+            data.proportionalScale
         );
     }
 }

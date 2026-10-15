@@ -16,10 +16,11 @@ public class TargetAreaData
     public DetectMode detectMode = DetectMode.DETECT_OBJECTS;
     public CollisionDetectMode collisionDetectMode = CollisionDetectMode.COLLIDE;
     public bool isVisible;
+    public bool proportionalScale;
     public bool isCustomObjectPrefab;
     public string prefabId;
 
-    public TargetAreaData(string id, string tutorialId, Vector3 position, Vector3 rotation, Vector3 scale, Vector3 childScale, string taskId, string tagName, bool isLocked, bool isVisible, string prefabId, bool isCustomObjectPrefab, bool isEdited, bool isNew)
+    public TargetAreaData(string id, string tutorialId, Vector3 position, Vector3 rotation, Vector3 scale, Vector3 childScale, string taskId, string tagName, bool isLocked, bool isVisible, bool proportionalScale, string prefabId, bool isCustomObjectPrefab, bool isEdited, bool isNew)
     {
         this._id = id;
         this.tutorialId = tutorialId;
@@ -31,6 +32,7 @@ public class TargetAreaData
         this.tagName = tagName;
         this.isLocked = isLocked;
         this.isVisible = isVisible;
+        this.proportionalScale = proportionalScale;
         this.prefabId = prefabId;
         this.isCustomObjectPrefab = isCustomObjectPrefab;
         this.isEdited = isEdited;

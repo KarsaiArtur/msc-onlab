@@ -28,6 +28,7 @@ public class TargetAreaNetworkSync : NetworkBehaviour
 
         targetAreaPresenter.AddListenerOnLockedChanged(OnTargetAreaLockedChanged);
         targetAreaPresenter.AddListenerOnVisibleChanged(OnTargetAreaVisibleChanged);
+        targetAreaPresenter.AddListenerOnProportionalScaleChanged(OnTargetAreaProportionalScaleChanged);
         targetAreaPresenter.AddListenerOnDeleted(OnTargetAreaDeleted);
         targetAreaPresenter.AddListenerOnObjectsInsideChanged(OnObjectsInsideChanged);
     }
@@ -72,6 +73,12 @@ public class TargetAreaNetworkSync : NetworkBehaviour
     }
 
     [Command(requiresAuthority = false)]
+    public void CmdToggleProportionalScale(string objectId)
+    {
+        targetAreaPresenter.ToggleProportionalScale(objectId);
+    }
+
+    [Command(requiresAuthority = false)]
     public void CmdSetTargetAreaTransform(string objectId, Vector3 position, Vector3 rotation, Vector3 scale, Vector3 childScale)
     {
         RpcSetTargetAreaTransform(objectId, position, rotation, scale, childScale);
@@ -106,6 +113,19 @@ public class TargetAreaNetworkSync : NetworkBehaviour
         suppressNetworkEvents = true;
 
         targetAreaPresenter.SetTargetAreaVisible(objectId, isVisible);
+
+        suppressNetworkEvents = false;
+    }
+    
+    [ClientRpc]
+    public void RpcTargetAreaProportionalScaleChanged(string objectId, bool proportionalScale)
+    {
+        if (isServer)
+            return;
+
+        suppressNetworkEvents = true;
+
+        targetAreaPresenter.SetProportionalScale(objectId, proportionalScale);
 
         suppressNetworkEvents = false;
     }
@@ -165,6 +185,14 @@ public class TargetAreaNetworkSync : NetworkBehaviour
 
         RpcTargetAreaVisibleChanged(args.objectId, args.isVisible);
     }
+    
+    void OnTargetAreaProportionalScaleChanged(ProportionalScaleChangedEventArgs args)
+    {
+        if (suppressNetworkEvents)
+            return;
+
+        RpcTargetAreaProportionalScaleChanged(args.objectId, args.proportionalScale);
+    }
 
     void OnTargetAreaDeleted(TargetAreaDeletedEventArgs args)
     {
@@ -209,6 +237,7 @@ public class TargetAreaNetworkSync : NetworkBehaviour
 
         targetAreaPresenter.RemoveListenerOnLockedChanged(OnTargetAreaLockedChanged);
         targetAreaPresenter.RemoveListenerOnVisibleChanged(OnTargetAreaVisibleChanged);
+        targetAreaPresenter.RemoveListenerOnProportionalScaleChanged(OnTargetAreaProportionalScaleChanged);
         targetAreaPresenter.RemoveListenerOnObjectsInsideChanged(OnObjectsInsideChanged);
         targetAreaPresenter.RemoveListenerOnDeleted(OnTargetAreaDeleted);
     }

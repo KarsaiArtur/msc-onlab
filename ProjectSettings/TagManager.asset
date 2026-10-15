@@ -24,6 +24,7 @@ TagManager:
   - PlayerCharacter
   - LeftControllerRoot
   - RightControllerRoot
+  - SpawnPointCube
   layers:
   - Default
   - TransparentFX

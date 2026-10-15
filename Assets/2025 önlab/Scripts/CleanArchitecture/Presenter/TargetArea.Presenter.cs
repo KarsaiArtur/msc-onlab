@@ -19,6 +19,7 @@ public class TargetAreaPresenter : MonoBehaviour
     private ChangeObjectsInsideUsecase _changeObjectsInsideUsecase;
     private SetTargetAreaTransformUsecase _setTargetAreaTransformUsecase;
     private SetActiveTargetAreasUsecase _setActiveTargetAreasUsecase;
+    private ToggleTargetAreaProportionalScaleUsecase _toggleTargetAreaProportionalScaleUsecase;
 
     public void SetUsecases(
         SelectInteractiveObjectUsecase selectInteractiveObjectUsecase,
@@ -30,7 +31,8 @@ public class TargetAreaPresenter : MonoBehaviour
         GetTargetAreaUsecase getTargetAreaUsecase,
         ChangeObjectsInsideUsecase changeObjectsInsideUsecase,
         SetTargetAreaTransformUsecase setTargetAreaTransformUsecase,
-        SetActiveTargetAreasUsecase setActiveTargetAreasUsecase
+        SetActiveTargetAreasUsecase setActiveTargetAreasUsecase,
+        ToggleTargetAreaProportionalScaleUsecase toggleTargetAreaProportionalScaleUsecase
     )
     {
         _selectInteractiveObjectUsecase = selectInteractiveObjectUsecase;
@@ -43,6 +45,7 @@ public class TargetAreaPresenter : MonoBehaviour
         _changeObjectsInsideUsecase = changeObjectsInsideUsecase;
         _setTargetAreaTransformUsecase = setTargetAreaTransformUsecase;
         _setActiveTargetAreasUsecase = setActiveTargetAreasUsecase;
+        _toggleTargetAreaProportionalScaleUsecase = toggleTargetAreaProportionalScaleUsecase;
     }
 
     public void SelectTargetArea(string objectId)
@@ -78,6 +81,21 @@ public class TargetAreaPresenter : MonoBehaviour
     public void SetTargetAreaVisible(string objectId, bool isVisible)
     {
         _toggleTargetAreaVisibleUsecase.SetVisible(objectId, isVisible);
+    }
+
+    public void ToggleProportionalScale(string objectId)
+    {
+        _toggleTargetAreaProportionalScaleUsecase.ToggleProportionalScale(objectId);
+    }
+
+    public void SetProportionalScale(string objectId, bool proportionalScale)
+    {
+        _toggleTargetAreaProportionalScaleUsecase.SetProportionalScale(objectId, proportionalScale);
+    }
+
+    public bool GetProportionalScale(string objectId)
+    {
+        return _toggleTargetAreaProportionalScaleUsecase.GetProportionalScale(objectId);
     }
 
     public void RemoveTargetArea(string objectId)
@@ -147,6 +165,11 @@ public class TargetAreaPresenter : MonoBehaviour
         _toggleTargetAreaVisibleUsecase.OnChange(listener);
     }
 
+    public void AddListenerOnProportionalScaleChanged(Action<ProportionalScaleChangedEventArgs> listener)
+    {
+        _toggleTargetAreaProportionalScaleUsecase.OnChange(listener);
+    }
+
     public void AddListenerOnDeleted(Action<TargetAreaDeletedEventArgs> listener)
     {
         _removeTargetAreaUsecase.OnChange(listener);
@@ -192,7 +215,12 @@ public class TargetAreaPresenter : MonoBehaviour
     {
         _toggleTargetAreaVisibleUsecase.RemoveListener(listener);
     }
-    
+
+    public void RemoveListenerOnProportionalScaleChanged(Action<ProportionalScaleChangedEventArgs> listener)
+    {
+        _toggleTargetAreaProportionalScaleUsecase.RemoveListener(listener);
+    }
+
     public void RemoveListenerOnDeleted(Action<TargetAreaDeletedEventArgs> listener)
     {
         _removeTargetAreaUsecase.RemoveListener(listener);

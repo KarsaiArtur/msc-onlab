@@ -45,6 +45,7 @@ public class ObjectManager : NetworkBehaviour
 
         tutorialPresenter.RemoveListenerOnTutorialLoaded(OnTutorialLoaded);
         tutorialPresenter.AddListenerOnTutorialLoaded(OnTutorialLoaded);
+        tutorialPresenter.AddListenerOnSpawnPointChanged(OnSpawnPointChanged);
         
         //tutorialObjectPresenter.AddListenerOnTargetAreaCreated(CreateNewTargetArea);
 
@@ -69,6 +70,7 @@ public class ObjectManager : NetworkBehaviour
     public void DisposeListeners()
     {
         tutorialPresenter.RemoveListenerOnTutorialLoaded(OnTutorialLoaded);
+        tutorialPresenter.RemoveListenerOnSpawnPointChanged(OnSpawnPointChanged);
     }
 
     public void OnTutorialLoaded(TutorialLoadedEventArgs args)
@@ -78,22 +80,27 @@ public class ObjectManager : NetworkBehaviour
         var tutorialTasks = args.tutorialTasks;
         var tutorial = args.tutorial;
 
-        if (TutorialEditorManager.Instance.IsInTutorialEditor)
+        if (tutorialPresenter.GetTutorialMode() == TutorialMode.Editor)
         {
             SpawnObjects(tutorialObjects, targetAreas, tutorialTasks);
 
             var spawnPosition = tutorial.spawnPosition;
             spawnPointCube = Instantiate(spawnPointCubePrefab, new Vector3(spawnPosition.x, -0.2f, spawnPosition.z), Quaternion.identity);
+            NetworkServer.Spawn(spawnPointCube.gameObject);
         }
-        else if (TutorialPlayModeManager.Instance.IsInTutorialPlayMode)
+        else if (tutorialPresenter.GetTutorialMode() == TutorialMode.Play)
         {
             SpawnObjects(tutorialObjects, targetAreas, tutorialTasks);
         }
     }
 
-    public void SetSpawnPointCube(Vector3 position)
+    public void OnSpawnPointChanged(Vector3Data spawnPoint)
     {
-        spawnPointCube.transform.position = new Vector3(position.x, -0.25f, position.z);
+        if (spawnPointCube == null)
+        {
+            spawnPointCube = GameObject.FindGameObjectWithTag("SpawnPointCube");
+        }
+        spawnPointCube.transform.position = new Vector3(spawnPoint.x, -0.25f, spawnPoint.z);
     }
 
     bool isScaleEmpty(Vector3Data scale)
@@ -186,6 +193,7 @@ public class ObjectManager : NetworkBehaviour
             objData.holdableByPlayer,
             objData.phaseThrough,
             objData.isConvex,
+            objData.proportionalScale,
             objData.isCustomObjectPrefab,
             objData.prefabId
         );
@@ -264,6 +272,7 @@ public class ObjectManager : NetworkBehaviour
             targetAreaDto.isEdited,
             targetAreaDto.isNew,
             targetAreaDto.isVisible,
+            targetAreaDto.proportionalScale,
             targetAreaDto.prefabId,
             targetAreaDto.isCustomObjectPrefab
         );
@@ -286,6 +295,7 @@ public class ObjectManager : NetworkBehaviour
         bool holdableByPlayer,
         bool phaseThrough,
         bool isConvex,
+        bool proportionalScale,
         bool isCustomObjectPrefab,
         string prefabId
     )
@@ -309,6 +319,7 @@ public class ObjectManager : NetworkBehaviour
             holdableByPlayer,
             phaseThrough,
             isConvex,
+            proportionalScale,
             isCustomObjectPrefab,
             prefabId
 
@@ -337,6 +348,7 @@ public class ObjectManager : NetworkBehaviour
         bool isEdited,
         bool isNew,
         bool isVisible,
+        bool proportionalScale,
         string prefabId,
         bool isCustomObjectPrefab
     )
@@ -362,7 +374,8 @@ public class ObjectManager : NetworkBehaviour
             isNew,
             detectMode,
             collisionDetectMode,
-            isVisible
+            isVisible,
+            proportionalScale
         );
 
         targetAreaPresenter.AddTargetArea(dto);
@@ -422,6 +435,7 @@ public class ObjectManager : NetworkBehaviour
             false,
             false,
             true,
+            false,
             true,
             customObjectId,
             true,
@@ -459,6 +473,7 @@ public class ObjectManager : NetworkBehaviour
             objData.holdableByPlayer,
             objData.phaseThrough,
             objData.isConvex,
+            objData.proportionalScale,
             objData.isCustomObjectPrefab,
             objData.prefabId
         );

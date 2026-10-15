@@ -160,6 +160,30 @@ public class TutorialObjectService : ITutorialObjectService
         return new IsConvexChangedEventArgs(tutorialObject.isConvex, tutorialObject.id);
     }
 
+    public ProportionalScaleChangedEventArgs ToggleProportionalScale(string objectId)
+    {
+        var tutorialObject = _repository.GetItemById(objectId);
+        tutorialObject.proportionalScale = !tutorialObject.proportionalScale;
+        tutorialObject.isEdited = true;
+        _repository.UpdateItem(tutorialObject);
+        return new ProportionalScaleChangedEventArgs(tutorialObject.proportionalScale, tutorialObject.id);
+    }
+
+    public ProportionalScaleChangedEventArgs SetProportionalScale(string objectId, bool proportionalScale)
+    {
+        var tutorialObject = _repository.GetItemById(objectId);
+        tutorialObject.proportionalScale = proportionalScale;
+        tutorialObject.isEdited = true;
+        _repository.UpdateItem(tutorialObject);
+        return new ProportionalScaleChangedEventArgs(tutorialObject.proportionalScale, tutorialObject.id);
+    }
+
+    public bool GetProportionalScale(string objectId)
+    {
+        var tutorialObject = _repository.GetItemById(objectId);
+        return tutorialObject.proportionalScale;
+    }
+
     public bool GetHoldableByPlayer(string objectId)
     {
         var tutorialObject = _repository.GetItemById(objectId);

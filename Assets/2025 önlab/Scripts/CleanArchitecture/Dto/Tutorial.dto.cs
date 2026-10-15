@@ -16,10 +16,11 @@ public class TutorialDto : IData
     public bool isInstalled;
     public bool isUploaded;
     public bool isPublic;
+    public bool isCoop;
 
     public TutorialDto() {}
 
-    public TutorialDto(string title, string description, string _id, DateTime? localLastModifiedAt, DateTime? serverLastModifiedAt, Vector3Data spawnPosition, bool isPlayable, PlayerDto createdBy, bool isOwned, bool isAdded, bool isInstalled, bool isUploaded, bool isPublic)
+    public TutorialDto(string title, string description, string _id, DateTime? localLastModifiedAt, DateTime? serverLastModifiedAt, Vector3Data spawnPosition, bool isPlayable, PlayerDto createdBy, bool isOwned, bool isAdded, bool isInstalled, bool isUploaded, bool isPublic, bool isCoop)
     {
         this.title = title;
         this.description = description;
@@ -34,6 +35,7 @@ public class TutorialDto : IData
         this.isInstalled = isInstalled;
         this.isUploaded = isUploaded;
         this.isPublic = isPublic;
+        this.isCoop = isCoop;
     }
 
     public TutorialDto(TutorialDto data, string title, string description)
@@ -51,6 +53,7 @@ public class TutorialDto : IData
         this.isInstalled = data.isInstalled;
         this.isUploaded = data.isUploaded;
         this.isPublic = data.isPublic;
+        this.isCoop = data.isCoop;
     }
     
     public TutorialData ToData()
@@ -64,7 +67,8 @@ public class TutorialDto : IData
             spawnPosition,
             isPlayable,
             PlayerDto.ToData(createdBy),
-            isPublic
+            isPublic,
+            isCoop
         );
     }
 
@@ -84,7 +88,8 @@ public class TutorialDto : IData
             viewData.isAdded,
             viewData.isInstalled,
             viewData.isUploaded,
-            viewData.isPublic
+            viewData.isPublic,
+            viewData.isCoop
         );
     }
 
@@ -105,6 +110,7 @@ public class TutorialDto : IData
             isUploaded = serverData != null,
             isOwned = serverData?.isOwned ?? true,
             isPublic = serverData?.isPublic ?? false,
+            isCoop = serverData?.isCoop ?? false,
         };
     }
 }

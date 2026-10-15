@@ -1,6 +1,4 @@
 using Mirror;
-using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public class TutorialPlayModeManager : NetworkBehaviour
 {
@@ -12,13 +10,6 @@ public class TutorialPlayModeManager : NetworkBehaviour
             return instance;
         }
     }
-    public TutorialTaskPresenter TutorialTaskPresenter
-    {
-        get
-        {
-            return AppInit.Instance.TutorialTaskPresenter;
-        }
-    }
     public TutorialPresenter Presenter
     {
         get
@@ -26,22 +17,7 @@ public class TutorialPlayModeManager : NetworkBehaviour
             return AppInit.Instance.TutorialPresenter;
         }
     }
-    public TutorialNetworkSync TutorialNetworkSync
-    {
-        get
-        {
-            return TutorialNetworkSync.Instance;
-        }
-    }
 
-    public bool IsInTutorialPlayMode
-    {
-        get
-        {
-            return Presenter.GetTutorialMode() == TutorialMode.Play;
-        }
-    }
-    
     void Start()
     {
         if (instance != null && instance != this)
@@ -52,11 +28,6 @@ public class TutorialPlayModeManager : NetworkBehaviour
         instance = this;
     }
 
-    public void TaskDone(string taskId)
-    {
-        TutorialNetworkSync.CmdChangeActiveTask(taskId);
-    }
-
     public async void StartTutorialPlayMode()
     {
         Presenter.SetTutorialMode(TutorialMode.Play);
@@ -65,4 +36,13 @@ public class TutorialPlayModeManager : NetworkBehaviour
 
         NetworkManager.singleton.ServerChangeScene("TutorialPlayMode");
     }
+    /*
+    public bool IsInTutorialPlayMode
+    {
+        get
+        {
+            return Presenter.GetTutorialMode() == TutorialMode.Play;
+        }
+    }
+    */
 }

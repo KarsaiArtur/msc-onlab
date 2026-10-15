@@ -159,8 +159,6 @@ public class SelectTransformGizmo : MonoBehaviour
                     var parent = actualTarget.transform.GetComponentsInParent<Transform>().FirstOrDefault(t => t.CompareTag("InteractiveObject"));
                     actualTarget = parent;
                 }
-
-
                 ActionPressed(rayLeft, ref actualTarget, ActionLeft, XrRayInteractorLeft, true);
             }
 

@@ -1475,8 +1475,6 @@ MonoBehaviour:
   objectDetectModePanel: {fileID: 5978876491778691703}
   objectModeText: {fileID: 2031244597082998014}
   playerModeText: {fileID: 2605464111644809465}
-  putInModeText: {fileID: 0}
-  takeAwayModeText: {fileID: 0}
   fullyInsideModeText: {fileID: 3101823945248109495}
   collideModeText: {fileID: 8401936443224147495}
   detectModeSwitchButton: {fileID: 4591392215093806543}

@@ -6,6 +6,14 @@ using System.Linq;
 
 public class ObjectGrabInteractable : UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable
 {
+    public TutorialPresenter TutorialPresenter
+    {
+        get
+        {
+            return AppInit.Instance.TutorialPresenter;
+        }
+    }
+
     public float yRotation = 0;
     public InputActionProperty leftThumbstickAction;
     public InputActionProperty rightThumbstickAction;
@@ -80,7 +88,7 @@ public class ObjectGrabInteractable : UnityEngine.XR.Interaction.Toolkit.Interac
             }
         }
 
-        if (TutorialEditorManager.Instance.IsInTutorialEditor)
+        if (TutorialPresenter.GetTutorialMode() == TutorialMode.Editor)
         {
             transform.rotation = Quaternion.Euler(transform.rotation.eulerAngles.x, yRotation, transform.rotation.eulerAngles.z);
         }
@@ -97,22 +105,22 @@ public class ObjectGrabInteractable : UnityEngine.XR.Interaction.Toolkit.Interac
         if (_rigidbody == null)
             return;
 
-        if (!useGravity || TutorialEditorManager.Instance.IsInTutorialEditor)
+        if (!useGravity || TutorialPresenter.GetTutorialMode() == TutorialMode.Editor)
         {
             _rigidbody.isKinematic = true;
             _rigidbody.linearVelocity = Vector3.zero;
             _rigidbody.angularVelocity = Vector3.zero;
             _rigidbody.constraints = RigidbodyConstraints.FreezeAll;
-            if (!TutorialPlayModeManager.Instance.IsInTutorialPlayMode)
+            if (TutorialPresenter.GetTutorialMode() != TutorialMode.Play)
                 transform.rotation = Quaternion.Euler(transform.rotation.eulerAngles.x, yRotation, transform.rotation.eulerAngles.z);
         }
-        else if (useGravity && !isLocked && TutorialPlayModeManager.Instance.IsInTutorialPlayMode)
+        else if (useGravity && !isLocked && TutorialPresenter.GetTutorialMode() == TutorialMode.Play)
         {
             _rigidbody.isKinematic = !useGravity;
             _rigidbody.constraints = RigidbodyConstraints.None;
         }
 
-        if (TutorialPlayModeManager.Instance.IsInTutorialPlayMode && !isLocked)
+        if (TutorialPresenter.GetTutorialMode() == TutorialMode.Play && !isLocked)
         {
             interactionLayers = holdableByPlayer ? InteractionLayerMask.GetMask("InteractiveObject") : InteractionLayerMask.GetMask("Nothing");
         }
@@ -152,7 +160,7 @@ public class ObjectGrabInteractable : UnityEngine.XR.Interaction.Toolkit.Interac
             if (!isLocked)
             {
                 _rigidbody.isKinematic = false;
-                if (TutorialEditorManager.Instance.IsInTutorialEditor)
+                if (TutorialPresenter.GetTutorialMode() == TutorialMode.Editor)
                 {
                     _rigidbody.constraints = RigidbodyConstraints.FreezeRotation;
                 }
@@ -163,7 +171,7 @@ public class ObjectGrabInteractable : UnityEngine.XR.Interaction.Toolkit.Interac
             }
             yRotation = transform.rotation.eulerAngles.y;
 
-            if (!TutorialPlayModeManager.Instance.IsInTutorialPlayMode)
+            if (TutorialPresenter.GetTutorialMode() != TutorialMode.Play)
             {
                 tutorialObject.OnGrab();
                 GameObject.FindGameObjectWithTag("SelectTransformGizmo").GetComponent<SelectTransformGizmo>().DisableRuntimeTransformGameObj();

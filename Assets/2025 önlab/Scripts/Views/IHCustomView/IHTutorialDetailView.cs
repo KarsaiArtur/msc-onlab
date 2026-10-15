@@ -42,6 +42,7 @@ public class IHTutorialDetailView : InfoHubView
     [SerializeField] GameObject removeButtons;
     [SerializeField] Button removeUnaddTutorialButton;
     [SerializeField] Button removeUninstallTutorialButton;
+    [SerializeField] Button removeInstallTutorialButton;
     [SerializeField] GameObject notAddedInfoPanel;
     [SerializeField] GameObject notInstalledInfoPanel;
     [SerializeField] GameObject installedInfoPanel;
@@ -382,12 +383,13 @@ public class IHTutorialDetailView : InfoHubView
 
         var currentPlayerId = playerPresenter.GetCurrentPlayer().id;
 
-        var hasEditorAccess = selectedTutorial?.isOwned ?? false;
+        var isOwned = selectedTutorial?.isOwned ?? false;
+        var hasEditAccess = (selectedTutorial?.hasEditAccess ?? false) || isOwned;
         var isTutorialInstalled = selectedTutorial?.isInstalled ?? false;
         var isTutorialUploaded = selectedTutorial?.isUploaded ?? false;
         var isTutorialAdded = selectedTutorial?.isAdded ?? false;
-        var canUpload = !isTutorialUploaded || isEditing && hasEditorAccess && isTutorialInstalled && selectedTutorial.localLastModifiedAt != selectedTutorial.serverLastModifiedAt;
-        var canUpdateLocal = isEditing && hasEditorAccess && isTutorialInstalled && selectedTutorial.localLastModifiedAt != selectedTutorial.serverLastModifiedAt;
+        var canUpload = !isTutorialUploaded || isEditing && hasEditAccess && isTutorialInstalled && selectedTutorial.localLastModifiedAt != selectedTutorial.serverLastModifiedAt;
+        var canUpdateLocal = isEditing && hasEditAccess && isTutorialInstalled && selectedTutorial.localLastModifiedAt != selectedTutorial.serverLastModifiedAt;
 
         var dateFormat = "yyyy. MM. dd. HH:mm";
 
@@ -427,13 +429,13 @@ public class IHTutorialDetailView : InfoHubView
             exitButton.gameObject.SetActive(false);
             createButton.gameObject.SetActive(true);
             publishWidget.SetActive(false);
-        } else if (isEditing && hasEditorAccess)
+        } else if (isEditing && hasEditAccess)
         {
             goBackButton.gameObject.SetActive(true);
             pageTitle.text = "Edit Tutorial";
             tutorialInfoPanel.SetActive(false);
             tutorialEditPanel.SetActive(true);
-            shareManagerViewButton.gameObject.SetActive(true);
+            shareManagerViewButton.gameObject.SetActive(isOwned);
             
             tutorialTitleField.text = selectedTutorial.title;
             tutorialDescriptionField.text = selectedTutorial.description;
@@ -445,10 +447,13 @@ public class IHTutorialDetailView : InfoHubView
             addTutorialButton.gameObject.SetActive(false);
             startLobbyButton.gameObject.SetActive(isTutorialInstalled);
             startPlaymodeButton.gameObject.SetActive(false);
-            installTutorialButton.gameObject.SetActive(!isTutorialInstalled);
-            uninstallTutorialButton.gameObject.SetActive(isTutorialInstalled);
+            installTutorialButton.gameObject.SetActive(!isTutorialInstalled && isOwned);
+            uninstallTutorialButton.gameObject.SetActive(isTutorialInstalled && isOwned);
             unaddTutorialButton.gameObject.SetActive(false);
-            removeButtons.SetActive(false);
+            removeButtons.SetActive(!isOwned);
+            removeUnaddTutorialButton.gameObject.SetActive(!isOwned);
+            removeUninstallTutorialButton.gameObject.SetActive(!isOwned && isTutorialInstalled);
+            removeInstallTutorialButton.gameObject.SetActive(!isOwned && !isTutorialInstalled);
             notAddedInfoPanel.SetActive(false);
             notInstalledInfoPanel.SetActive(!isTutorialInstalled);
             installedInfoPanel.SetActive(false);
@@ -550,6 +555,7 @@ public class IHTutorialDetailView : InfoHubView
                 removeButtons.SetActive(true);
                 removeUnaddTutorialButton.gameObject.SetActive(true);
                 removeUninstallTutorialButton.gameObject.SetActive(true);
+                removeInstallTutorialButton.gameObject.SetActive(false);
 
                 unaddTutorialButton.gameObject.SetActive(false);
                 uninstallTutorialButton.gameObject.SetActive(false);
@@ -622,6 +628,7 @@ public class IHTutorialDetailView : InfoHubView
             new Vector3Data(new Vector3(0, 0, 0)),
             false,
             currentPlayer,
+            true,
             true,
             false,
             true,

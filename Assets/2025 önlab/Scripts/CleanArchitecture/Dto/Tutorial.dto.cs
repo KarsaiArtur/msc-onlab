@@ -13,6 +13,7 @@ public class TutorialDto : IData
     public PlayerDto createdBy;
     public bool isOwned;
     public bool isAdded;
+    public bool hasEditAccess;
     public bool isInstalled;
     public bool isUploaded;
     public bool isPublic;
@@ -20,7 +21,8 @@ public class TutorialDto : IData
 
     public TutorialDto() {}
 
-    public TutorialDto(string title, string description, string _id, DateTime? localLastModifiedAt, DateTime? serverLastModifiedAt, Vector3Data spawnPosition, bool isPlayable, PlayerDto createdBy, bool isOwned, bool isAdded, bool isInstalled, bool isUploaded, bool isPublic, bool isCoop)
+
+    public TutorialDto(string title, string description, string _id, DateTime? localLastModifiedAt, DateTime? serverLastModifiedAt, Vector3Data spawnPosition, bool isPlayable, PlayerDto createdBy, bool isOwned, bool hasEditAccess, bool isAdded, bool isInstalled, bool isUploaded, bool isPublic, bool isCoop)
     {
         this.title = title;
         this.description = description;
@@ -32,6 +34,7 @@ public class TutorialDto : IData
         this.createdBy = createdBy;
         this.isOwned = isOwned;
         this.isAdded = isAdded;
+        this.hasEditAccess = hasEditAccess;
         this.isInstalled = isInstalled;
         this.isUploaded = isUploaded;
         this.isPublic = isPublic;
@@ -50,6 +53,7 @@ public class TutorialDto : IData
         this.createdBy = data.createdBy;
         this.isOwned = data.isOwned;
         this.isAdded = data.isAdded;
+        this.hasEditAccess = data.hasEditAccess;
         this.isInstalled = data.isInstalled;
         this.isUploaded = data.isUploaded;
         this.isPublic = data.isPublic;
@@ -85,6 +89,7 @@ public class TutorialDto : IData
             viewData.isPlayable,
             viewData.createdBy,
             viewData.isOwned,
+            viewData.hasEditAccess,
             viewData.isAdded,
             viewData.isInstalled,
             viewData.isUploaded,
@@ -108,6 +113,7 @@ public class TutorialDto : IData
             isAdded = serverData?.isAdded ?? false,
             isInstalled = localData != null,
             isUploaded = serverData != null,
+            hasEditAccess = serverData?.hasEditAccess ?? false,
             isOwned = serverData?.isOwned ?? true,
             isPublic = serverData?.isPublic ?? false,
             isCoop = serverData?.isCoop ?? false,

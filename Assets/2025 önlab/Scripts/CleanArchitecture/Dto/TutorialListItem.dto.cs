@@ -12,6 +12,7 @@ public class TutorialListItemDto : IData
     public CachedUserData createdBy;
     public bool isOwned;
     public bool isAdded;
+    public bool hasEditAccess;
     public bool isInstalled;
     public bool isPublic;
     public bool hasPreviewImage;
@@ -19,7 +20,8 @@ public class TutorialListItemDto : IData
 
     public TutorialListItemDto() {}
 
-    public TutorialListItemDto(string title, string description, string _id, DateTime? lastModifiedAt, Vector3Data spawnPosition, bool isPlayable, CachedUserData createdBy, bool isOwned, bool isAdded, bool isInstalled, bool isPublic, bool hasPreviewImage, bool isCoop)
+
+    public TutorialListItemDto(string title, string description, string _id, DateTime? lastModifiedAt, Vector3Data spawnPosition, bool isPlayable, CachedUserData createdBy, bool isOwned, bool isAdded, bool hasEditAccess, bool isInstalled, bool isPublic, bool hasPreviewImage, bool isCoop)
     {
         this.title = title;
         this.description = description;
@@ -30,6 +32,7 @@ public class TutorialListItemDto : IData
         this.createdBy = createdBy;
         this.isOwned = isOwned;
         this.isAdded = isAdded;
+        this.hasEditAccess = hasEditAccess;
         this.isInstalled = isInstalled;
         this.isPublic = isPublic;
         this.hasPreviewImage = hasPreviewImage;

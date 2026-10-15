@@ -14,6 +14,7 @@ public class IHTutorial : IHViewElement
     public PlayerDto createdBy { get; set; }
     public bool isNew { get; set; }
     public bool isOwned { get; set; }
+    public bool hasEditAccess { get; set; }
     public bool isAdded { get; set; }
     public bool isInstalled { get; set; }
     public bool isUploaded { get; set; }
@@ -39,6 +40,7 @@ public class IHTutorial : IHViewElement
             createdBy = tutorialDto.createdBy,
             isOwned = tutorialDto.isOwned,
             isAdded = tutorialDto.isAdded,
+            hasEditAccess = tutorialDto.hasEditAccess,
             previewImage = null,
             isNew = false,
             isInstalled = tutorialDto.isInstalled,

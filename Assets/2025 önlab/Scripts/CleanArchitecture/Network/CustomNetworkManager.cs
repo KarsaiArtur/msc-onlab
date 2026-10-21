@@ -16,7 +16,6 @@ public class MyNetworkManager : NetworkManager
             return AppInit.Instance.TutorialPresenter;
         }
     }
-
     public PartyPresenter partyPresenter
     {
         get
@@ -24,12 +23,18 @@ public class MyNetworkManager : NetworkManager
             return AppInit.Instance.PartyPresenter;
         }
     }
-
     public TutorialNetworkSync TutorialNetworkSync
     {
         get
         {
             return TutorialNetworkSync.Instance;
+        }
+    }
+    public TutorialTimeNetworkSync TutorialTimerNetworkSync
+    {
+        get
+        {
+            return TutorialTimeNetworkSync.Instance;
         }
     }
 
@@ -148,6 +153,12 @@ public class MyNetworkManager : NetworkManager
             if (mode == TutorialMode.Play)
             {
                 TutorialNetworkSync.CmdChangeActiveTask(null);
+                List<string> playerIds = new List<string>();
+                foreach (var member in partyMembers)
+                {
+                    playerIds.Add(member.id);
+                }
+                TutorialTimerNetworkSync.CmdStartTimer(new TutorialTimeDto(MongoIdGenerator.Generate(), selectedTutorial.id, playerIds, 0, new List<TaskTimeDto>(), 0));
             }
         }
     }

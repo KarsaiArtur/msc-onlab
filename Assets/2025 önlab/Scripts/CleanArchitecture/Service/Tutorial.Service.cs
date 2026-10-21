@@ -1,4 +1,3 @@
-
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -22,7 +21,6 @@ public class TutorialService : ITutorialService
     private int _loadedClientCount = 0;
     private byte[] pendingPreviewImage;
     
-
     public TutorialService
     (
         ILocalStorageService localStorageService,

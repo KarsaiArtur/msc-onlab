@@ -2,14 +2,11 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using TMPro;
-using UnityEditor.VersionControl;
 using UnityEngine;
-using UnityEngine.Rendering.Universal.Internal;
 using UnityEngine.UI;
 
 public class IHTutorialTasksView : IHStepView
 {
-    string currentTaskId;
     public TutorialTaskPresenter TutorialTaskPresenter
     {
         get
@@ -24,21 +21,29 @@ public class IHTutorialTasksView : IHStepView
             return TutorialNetworkSync.Instance;
         }
     }
+    public TutorialTimePresenter TutorialTimePresenter
+    {
+        get
+        {
+            return AppInit.Instance.TutorialTimePresenter;
+        }
+    }
 
     [SerializeField] Image targetImage;
     [SerializeField] Color disabledButtonColor;
     [SerializeField] Color disabledTextColor;
     [SerializeField] Color enabledButtonColor;
     [SerializeField] Image tutorialCompletedIcon;
+    [SerializeField] TextMeshProUGUI timerText;
+
+    string currentTaskId;
+    double startTime = -1;
 
     void Awake()
     {
         doneButton.onClick.AddListener(() => TaskDone());
         backwardButton.onClick.AddListener(() => Step(-1));
         forwardButton.onClick.AddListener(() => Step(1));
-
-        //extraButton.onClick.AddListener(() => LoadImage());
-        //extraButton.transform.GetChild(0).GetComponent<TextMeshProUGUI>().text = "Help";
     }
 
     public override void BuildView(List<IHViewElement> elements)
@@ -63,16 +68,6 @@ public class IHTutorialTasksView : IHStepView
 
         TutorialTaskPresenter.AddListenerOnTaskCompletionChanged(OnTaskCompletionChanged);
         TutorialTaskPresenter.AddListenerOnActiveTaskChanged(OnActiveTaskChanged);
-
-        /*TutorialPlayModeManager.Instance.AddCurrentTaskCompletedChangedAction((bool isCompleted) =>
-        {
-            infoHub?.ReBuildView();
-        });
-        
-        TutorialPlayModeManager.Instance.AddTutorialCompletedChangedAction((bool isCompleted) =>
-        {
-            infoHub?.ReBuildView();
-        });*/
     }
 
     public override void DisposeListeners()
@@ -99,10 +94,33 @@ public class IHTutorialTasksView : IHStepView
         }
         else
         {
+            StopTimer();
             tutorialCompletedIcon.gameObject.SetActive(true);
         }
 
         BuildStep();
+    }
+
+    private void Update()
+    {
+        if (startTime != -1)
+        {
+            ChangeTimer(Time.timeAsDouble - startTime);
+        }
+    }
+
+    void ChangeTimer(double time)
+    {
+        int minutes = (int)(time / 60);
+        int seconds = (int)(time % 60);
+        int milliseconds = (int)((time % 1) * 1000);
+        timerText.text = $"{minutes:D2}:{seconds:D2}.{milliseconds:D3}";
+    }
+
+    void StopTimer()
+    {
+        startTime = -1;
+        ChangeTimer(TutorialTimePresenter.GetTaskTimeById(currentTaskId));
     }
 
     void Step(int stepCount)
@@ -110,7 +128,6 @@ public class IHTutorialTasksView : IHStepView
         currentTaskId = TutorialTaskPresenter.GetAdjacentTaskId(currentTaskId, stepCount);
         TutorialTaskPresenter.SetCurrentTask(currentTaskId);
 
-        //currentTaskIndex += stepCount;
         BuildStep();
     }
 
@@ -143,75 +160,18 @@ public class IHTutorialTasksView : IHStepView
         tutorialCompletedIcon.gameObject.SetActive(currentTask.isTutorialCompleted);
         DisableButton(doneButton, (currentTask.isReady && !currentTask.isCompleted));
 
-
-
-        /*currentElement = elements[currentTaskIndex] as IHTask;
-        titleText.text = currentElement.title;
-        descriptionText.text = currentElement.description;
-        currentStepText.text = (currentTaskIndex + 1).ToString();
-
-        backwardButton.gameObject.SetActive(currentTaskIndex > 0);
-        forwardButton.gameObject.SetActive(!isLastElement());
-
-        var isTaskCompleted = TutorialPlayModeManager.Instance.IsCompleted(currentElement);
-
-        var currentTask = TutorialPlayModeManager.Instance.CurrentTask;
-        
-        var isCurrentElementTheCurrentTask = currentTask != null ? currentTask.id.Equals(currentElement.id) : false;
-
-        doneButton.gameObject.SetActive(!isTaskCompleted && isCurrentElementTheCurrentTask);
-        completedIcon.gameObject.SetActive(isTaskCompleted);
-
-
-        
-        var isCurrentTaskCompleted = TutorialPlayModeManager.Instance.isCurrentTaskCompleted.Value;
-        DisableButton(doneButton, isCurrentTaskCompleted);
-        //extraButton.interactable = currentElement.imagePath != null;*/
-
-        //tutorialCompletedIcon.gameObject.SetActive(TutorialPlayModeManager.Instance.isTutorialCompleted.Value);
-    }
-
-    /*bool isLastElement()
-    {
-        return currentTaskIndex == lastTaskIndex;
-    }*/
-
-    /*void LoadImage()
-    {
-        StartCoroutine(DownloadImage(currentElement.imagePath));
-    }
-
-    private IEnumerator DownloadImage(string url)
-    {
-        UnityWebRequest request = UnityWebRequestTexture.GetTexture(url);
-        yield return request.SendWebRequest();
-
-        if (request.result != UnityWebRequest.Result.Success)
+        if (currentTask.isActive)
         {
-            Debug.LogError("Error: " + request.error);
+            startTime = TutorialTimePresenter.GetLatestTaskStartTime();
         }
         else
         {
-            Texture2D texture = DownloadHandlerTexture.GetContent(request);
-            Sprite sprite = Sprite.Create(
-                texture,
-                new Rect(0, 0, texture.width, texture.height),
-                new Vector2(0.5f, 0.5f)
-            );
-
-            targetImage.sprite = sprite;
+            StopTimer();
         }
-    }*/
-    
-    /*public override Task<List<IHViewElement>> GetElements()
-    {
-        return Task.FromResult(TutorialPlayModeManager.Instance.currentTutorial.tasks.Cast<IHViewElement>().ToList());
-    }*/
+    }
+
     public override async Task<List<IHViewElement>> GetElements()
     {
-        //return TutorialPlayModeManager.Instance.currentTutorial.tasks.Cast<IHViewElement>().ToList();
-        //return TutorialTaskPresenter.GetAllTutorialTasks().Cast<IHViewElement>().ToList();
-        
         var tutorialTasks = TutorialTaskPresenter.GetActiveTasks().ConvertAll(task => IHTask.FromData(task));
         if (tutorialTasks.Count == 0)
         {

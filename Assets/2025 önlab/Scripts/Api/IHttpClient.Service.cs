@@ -37,4 +37,10 @@ public interface IHttpClientService
     Task<List<TutorialSharedUserDto>> ListSharedUsersForTutorial(string tutorialId);
     Task RemoveTutorialShare(string tutorialId, string userId);
     Task<List<CachedUserData>> SearchFriends(string searchText);
+
+    Task<TutorialTimeData> UploadTutorialTime(TutorialTimeData tutorialTime);
+    Task<TutorialTimeData> GetTutorialTime(string tutorialTimeId);
+    Task<TaskTimeData> UploadTaskTime(TaskTimeData taskTime);
+    Task<TaskTimeData> GetTaskTime(string taskTimeId);
+    Task<List<IHTutorialTimeLeaderboardItem>> GetTutorialTimeLeaderboard(string tutorialId);
 }

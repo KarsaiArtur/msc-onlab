@@ -12,6 +12,8 @@ public class TutorialNetworkSync : NetworkBehaviour
     TutorialObjectPresenter tutorialObjectPresenter;
     TargetAreaPresenter targetAreaPresenter;
     TutorialTaskPresenter tutorialTaskPresenter;
+    TutorialTimePresenter tutorialTimePresenter;
+
     public static bool suppressNetworkEvents = false;
 
     public override void OnStartClient()
@@ -33,6 +35,7 @@ public class TutorialNetworkSync : NetworkBehaviour
         tutorialObjectPresenter = AppInit.Instance.TutorialObjectPresenter;
         targetAreaPresenter = AppInit.Instance.TargetAreaPresenter;
         tutorialTaskPresenter = AppInit.Instance.TutorialTaskPresenter;
+        tutorialTimePresenter = AppInit.Instance.TutorialTimePresenter;
 
         tutorialPresenter.AddListenerOnTutorialLoaded(OnTutorialLoaded);
         tutorialPresenter.AddListenerOnTutorialModeChanged(OnTutorialModeChanged);
@@ -76,6 +79,7 @@ public class TutorialNetworkSync : NetworkBehaviour
     [Command(requiresAuthority = false)]
     public void CmdChangeActiveTask(string taskId)
     {
+        tutorialTimePresenter.SaveTaskTime(taskId);
         tutorialTaskPresenter.ChangeActiveTask(taskId);
     }
     

@@ -280,4 +280,14 @@ public class HttpClientService : IHttpClientService
             throw;
         }
     }
+
+    public Task<TutorialTimeData> UploadTutorialTime(TutorialTimeData tutorialTime) => _apiService.Post<TutorialTimeData>("/tutorial-time/upload", tutorialTime);
+
+    public Task<TutorialTimeData> GetTutorialTime(string tutorialTimeId) => _apiService.Get<TutorialTimeData>($"/tutorial-time/{tutorialTimeId}");
+
+    public Task<TaskTimeData> UploadTaskTime(TaskTimeData taskTime) => _apiService.Post<TaskTimeData>("/task-time/upload", taskTime);
+
+    public Task<TaskTimeData> GetTaskTime(string taskTimeId) => _apiService.Get<TaskTimeData>($"/task-time/{taskTimeId}");
+
+    public Task<List<IHTutorialTimeLeaderboardItem>> GetTutorialTimeLeaderboard(string tutorialId) => _apiService.Get<List<IHTutorialTimeLeaderboardItem>>($"/tutorial-time/leaderboard/{tutorialId}");
 }

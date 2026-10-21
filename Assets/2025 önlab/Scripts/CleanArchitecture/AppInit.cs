@@ -14,6 +14,7 @@ public class AppInit : MonoBehaviour
     public FriendsPresenter FriendsPresenter { get; private set; }
     public CustomObjectPresenter CustomObjectPresenter { get; private set; }
     public TutorialSharePresenter TutorialSharePresenter { get; private set; }
+    public TutorialTimePresenter TutorialTimePresenter { get; private set; }
 
     void Awake()
     {
@@ -66,6 +67,7 @@ public class AppInit : MonoBehaviour
         var newCustomObjectService = new CustomObjectService(newHttpClientService);
         var newScreenshotService = new ScreenshotService();
         var newTutorialShareService = new TutorialShareService(newHttpClientService, tutorialSharedUserRepository);
+        var newTutorialTimeService = new TutorialTimeService(newHttpClientService);
 
         //Usecases
         var newToggleGravityUsecase = new ToggleGravityUsecase(newTutorialObjectService);
@@ -150,6 +152,9 @@ public class AppInit : MonoBehaviour
         var newToggleTargetAreaProportionalScaleUsecase = new ToggleTargetAreaProportionalScaleUsecase(newTargetAreaService);
         var newSetSpawnPointUsecase = new SetSpawnPointUsecase(newTutorialService);
         var newToggleTutorialIsCoopUsecase = new ToggleTutorialIsCoopUsecase(newTutorialService);
+        var newStartTutorialTimeUsecase = new StartTutorialTimeUsecase(newTutorialTimeService);
+        var newSaveTaskTimeUsecase = new SaveTaskTimeUsecase(newTutorialTimeService);
+        var newGetTaskTimeUsecase = new GetTutorialTimeUsecase(newTutorialTimeService);
 
         //Presenters
         GameObject tutorialObjectPresenterObj = new GameObject("TutorialObjectPresenter");
@@ -281,6 +286,14 @@ public class AppInit : MonoBehaviour
             newRemoveTutorialShareUsecase,
             newSearchFriendsUsecase
         );
-        //PlayerPresenter.AutoLogin();
+        GameObject tutorialTimePresenterObj = new GameObject("TutorialTimePresenter");
+        TutorialTimePresenter = tutorialTimePresenterObj.AddComponent<TutorialTimePresenter>();
+        TutorialTimePresenter.SetUsecases
+        (
+            newStartTutorialTimeUsecase,
+            newSaveTaskTimeUsecase,
+            newGetTaskTimeUsecase
+        );
+        PlayerPresenter.AutoLogin();
     }
 }

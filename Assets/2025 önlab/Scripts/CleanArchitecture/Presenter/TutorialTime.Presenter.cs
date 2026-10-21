@@ -1,0 +1,99 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+using UnityEngine;
+
+public class TutorialTimePresenter : MonoBehaviour
+{
+    void Start()
+    {
+        DontDestroyOnLoad(gameObject);
+    }
+
+    private StartTutorialTimeUsecase _startTutorialTimeUsecase;
+    private SaveTaskTimeUsecase _saveTaskTimeUsecase;
+    private GetTutorialTimeUsecase _getTutorialTimeUsecase;
+
+    public void SetUsecases
+    (
+        StartTutorialTimeUsecase startTutorialTimerUsecase,
+        SaveTaskTimeUsecase saveTaskTimeUsecase,
+        GetTutorialTimeUsecase getTutorialTimeUsecase
+    )
+    {
+        _startTutorialTimeUsecase = startTutorialTimerUsecase;
+        _saveTaskTimeUsecase = saveTaskTimeUsecase;
+        _getTutorialTimeUsecase = getTutorialTimeUsecase;
+    }
+
+    public void StartTimer(TutorialTimeDto tutorialTime)
+    {
+        _startTutorialTimeUsecase.StartTimer(tutorialTime);
+    }
+
+    public void SetStartTime(TutorialTimeDto tutorialTime)
+    {
+        _startTutorialTimeUsecase.SetStartTime(tutorialTime);
+    }
+
+    public void SaveTaskTime(string taskId)
+    {
+        _saveTaskTimeUsecase.SaveTaskTime(taskId);
+    }
+
+    public void AddTaskTime(TaskTimeDto taskTime, double timeInSeconds)
+    {
+        _saveTaskTimeUsecase.AddTaskTime(taskTime, timeInSeconds);
+    }
+
+    public double GetStartTime()
+    {
+        return _getTutorialTimeUsecase.GetStartTime();
+    }
+
+    public double GetFinishTime()
+    {
+        return _getTutorialTimeUsecase.GetFinishTime();
+    }
+
+    public double GetLatestTaskStartTime()
+    {
+        return _getTutorialTimeUsecase.GetLatestTaskStartTime();
+    }
+
+    public double GetTaskTimeById(string taskId)
+    {
+        return _getTutorialTimeUsecase.GetTaskTimeById(taskId);
+    }
+
+    public void UploadTime()
+    {
+        _getTutorialTimeUsecase.UploadTime();
+    }
+
+    public async Task<List<IHTutorialTimeLeaderboardItem>> GetTutorialTimeLeaderboard(string tutorialId)
+    {
+        return await _getTutorialTimeUsecase.GetTutorialTimeLeaderboard(tutorialId);
+    }
+
+    //Add Listeners
+    public void AddListenerOnTutorialTimerStarted(Action<TutorialTimeDto> listener)
+    {
+        _startTutorialTimeUsecase.OnChange(listener);
+    }
+    
+    public void AddListenerOnTaskTimeSaved(Action<TaskTimeSavedEventArgs> listener)
+    {
+        _saveTaskTimeUsecase.OnChange(listener);
+    }
+
+    //Remove Listeners
+    public void RemoveListenerOnTutorialTimerStarted(Action<TutorialTimeDto> listener)
+    {
+        _startTutorialTimeUsecase.RemoveListener(listener);
+    }
+    public void RemoveListenerOnTaskTimeSaved(Action<TaskTimeSavedEventArgs> listener)
+    {
+        _saveTaskTimeUsecase.RemoveListener(listener);
+    }
+}

@@ -1597,6 +1597,7 @@ MonoBehaviour:
   disabledTextColor: {r: 0, g: 0, b: 0, a: 0}
   enabledButtonColor: {r: 0, g: 0, b: 0, a: 0}
   tutorialCompletedIcon: {fileID: 0}
+  timerText: {fileID: 0}
 --- !u!1 &5001801004778015622
 GameObject:
   m_ObjectHideFlags: 0

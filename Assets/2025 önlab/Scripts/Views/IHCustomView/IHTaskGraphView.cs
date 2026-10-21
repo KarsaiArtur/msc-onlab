@@ -12,6 +12,9 @@ public class IHTaskGraphView : InfoHubView
     [SerializeField] Button zoomOutButton;
     [SerializeField] Button zoomInButton;
     [SerializeField] TextMeshProUGUI zoomText;
+    [SerializeField] TextMeshProUGUI timerText;
+
+    double startTime = -1;
 
     public TutorialPresenter TutorialPresenter
     {
@@ -25,6 +28,13 @@ public class IHTaskGraphView : InfoHubView
         get
         {
             return AppInit.Instance.TutorialTaskPresenter;
+        }
+    }
+    public TutorialTimePresenter TutorialTimePresenter
+    {
+        get
+        {
+            return AppInit.Instance.TutorialTimePresenter;
         }
     }
 
@@ -55,6 +65,52 @@ public class IHTaskGraphView : InfoHubView
             Debug.LogError($"IHTaskGraphView csak IHTutorialTaskGraphList elemekkel használható! ${elements[0].GetType()}");
             return;
         }
+
+        if (TutorialPresenter.GetTutorialMode() == TutorialMode.Editor)
+        {
+            timerText.gameObject.SetActive(false);
+        }
+        else
+        {
+            if (TutorialTaskPresenter.GetActiveTaskIds().Count > 0)
+            {
+                startTime = TutorialTimePresenter.GetStartTime();
+            }
+            else
+            {
+                StopTimer();
+            }
+        }
+    }
+
+    private void Update()
+    {
+        if (startTime != -1)
+        {
+            ChangeTimer(Time.timeAsDouble - startTime);
+        }
+    }
+
+    void OnActiveTaskChanged(ActiveTaskChangedEventArgs args)
+    {
+        if (!(args.taskIds != null && args.taskIds.Any()))
+        {
+            StopTimer();
+        }
+    }
+
+    void ChangeTimer(double time)
+    {
+        int minutes = (int)(time / 60);
+        int seconds = (int)(time % 60);
+        int milliseconds = (int)((time % 1) * 1000);
+        timerText.text = $"{minutes:D2}:{seconds:D2}.{milliseconds:D3}";
+    }
+
+    void StopTimer()
+    {
+        startTime = -1;
+        ChangeTimer(TutorialTimePresenter.GetFinishTime());
     }
 
     public override void ReBuildView(List<IHViewElement> elements)
@@ -86,6 +142,10 @@ public class IHTaskGraphView : InfoHubView
             TutorialTaskPresenter.AddListenerOnAdded(graphController.OnTutorialTaskAdded);
             TutorialTaskPresenter.AddListenerOnRemoved(graphController.OnTutorialTaskRemoved);
         }
+        else if (TutorialPresenter.GetTutorialMode() == TutorialMode.Play)
+        {
+            TutorialTaskPresenter.AddListenerOnActiveTaskChanged(OnActiveTaskChanged);
+        }
     }
 
     public override void DisposeListeners()
@@ -100,6 +160,10 @@ public class IHTaskGraphView : InfoHubView
             TutorialTaskPresenter.RemoveListenerOnTutorialTaskIsFirstChanged(graphController.OnTutorialTaskIsFirstChanged);
             TutorialTaskPresenter.RemoveListenerOnAdded(graphController.OnTutorialTaskAdded);
             TutorialTaskPresenter.RemoveListenerOnRemoved(graphController.OnTutorialTaskRemoved);
+        }
+        else if (TutorialPresenter.GetTutorialMode() == TutorialMode.Play)
+        {
+            TutorialTaskPresenter.RemoveListenerOnActiveTaskChanged(OnActiveTaskChanged);
         }
     }
 }

@@ -8,7 +8,7 @@ public class IHTutorialPlayModeView : InfoHubView
 {
     [SerializeField] TextMeshProUGUI titleText;
     [SerializeField] TextMeshProUGUI descriptionText;
-    [SerializeField] TextMeshProUGUI tasksCountText;
+    [SerializeField] TextMeshProUGUI timerText;
     [SerializeField] TextMeshProUGUI lastModifiedText;
     [SerializeField] Button exitButton;
     public TutorialPresenter tutorialPresenter 
@@ -25,6 +25,14 @@ public class IHTutorialPlayModeView : InfoHubView
             return AppInit.Instance.TutorialTaskPresenter;
         }
     }
+    public TutorialTimePresenter tutorialTimePresenter
+    {
+        get
+        {
+            return AppInit.Instance.TutorialTimePresenter;
+        }
+    }
+    double startTime = -1;
 
     void Awake()
     {
@@ -38,8 +46,16 @@ public class IHTutorialPlayModeView : InfoHubView
 
         titleText.text = selectedTutorial.title;
         descriptionText.text = selectedTutorial.description;
-        tasksCountText.text = tutorialTasks.Count.ToString();
         lastModifiedText.text = selectedTutorial.localLastModifiedAt?.ToString("yyyy.MM.dd. HH:mm");
+
+        if (tutorialTaskPresenter.GetActiveTaskIds().Count > 0)
+        {
+            startTime = tutorialTimePresenter.GetStartTime();
+        }
+        else
+        {
+            StopTimer();
+        }
     }
 
     private void Exit()
@@ -51,5 +67,49 @@ public class IHTutorialPlayModeView : InfoHubView
     public override void ReBuildView(List<IHViewElement> elements)
     {
         BuildView(elements);
+    }
+
+    private void Update()
+    {
+        if (startTime != -1)
+        {
+            ChangeTimer(Time.timeAsDouble - startTime);
+        }
+    }
+
+    void OnActiveTaskChanged(ActiveTaskChangedEventArgs args)
+    {
+        if (!(args.taskIds != null && args.taskIds.Any()))
+        {
+            StopTimer();
+        }
+    }
+
+    void ChangeTimer(double time)
+    {
+        int minutes = (int)(time / 60);
+        int seconds = (int)(time % 60);
+        int milliseconds = (int)((time % 1) * 1000);
+        timerText.text = $"{minutes:D2}:{seconds:D2}.{milliseconds:D3}";
+    }
+
+    void StopTimer()
+    {
+        startTime = -1;
+        ChangeTimer(tutorialTimePresenter.GetFinishTime());
+    }
+
+    public override void InitListeners(InfoHub infoHub)
+    {
+        base.InitListeners(infoHub);
+
+        tutorialTaskPresenter.AddListenerOnActiveTaskChanged(OnActiveTaskChanged);
+    }
+
+    public override void DisposeListeners()
+    {
+        base.DisposeListeners();
+
+        tutorialTaskPresenter.RemoveListenerOnActiveTaskChanged(OnActiveTaskChanged);
     }
 }

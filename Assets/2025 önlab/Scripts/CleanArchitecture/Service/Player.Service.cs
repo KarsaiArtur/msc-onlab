@@ -52,7 +52,7 @@ public class PlayerService : IPlayerService
         {
             var loggedInUser = await httpService.GetLoggedInUser();
 
-            currentPlayer = new PlayerDto(loggedInUser._id, loggedInUser.userName);
+            currentPlayer = new PlayerDto(loggedInUser._id, loggedInUser.userName, loggedInUser.primaryColor, loggedInUser.secondaryColor, loggedInUser.avatarIcon);
             return true;
         }
         catch

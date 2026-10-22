@@ -41,7 +41,6 @@ public interface IHttpClientService
     Task<TutorialAccessLevel> ToggleTutorialAccessLevel(string tutorialId, string userId);
     Task<List<TutorialSharedUserDto>> ListSharedUsersForTutorial(string tutorialId);
     Task RemoveTutorialShare(string tutorialId, string userId);
-    Task<List<CachedUserData>> SearchFriends(string searchText);
 
     Task<TutorialTimeData> UploadTutorialTime(TutorialTimeData tutorialTime);
     Task<TutorialTimeData> GetTutorialTime(string tutorialTimeId);

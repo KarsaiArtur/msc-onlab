@@ -10,7 +10,7 @@ public class TutorialDto : IData
     public DateTime? serverLastModifiedAt;
     public Vector3Data spawnPosition;
     public bool isPlayable;
-    public PlayerDto createdBy;
+    public CachedUserData createdBy;
     public bool isOwned;
     public bool isAdded;
     public bool hasEditAccess;
@@ -22,7 +22,8 @@ public class TutorialDto : IData
     public TutorialDto() {}
 
 
-    public TutorialDto(string title, string description, string _id, DateTime? localLastModifiedAt, DateTime? serverLastModifiedAt, Vector3Data spawnPosition, bool isPlayable, PlayerDto createdBy, bool isOwned, bool hasEditAccess, bool isAdded, bool isInstalled, bool isUploaded, bool isPublic, bool isCoop)
+
+    public TutorialDto(string title, string description, string _id, DateTime? localLastModifiedAt, DateTime? serverLastModifiedAt, Vector3Data spawnPosition, bool isPlayable, CachedUserData createdBy, bool isOwned, bool hasEditAccess, bool isAdded, bool isInstalled, bool isUploaded, bool isPublic, bool isCoop)
     {
         this.title = title;
         this.description = description;
@@ -70,7 +71,7 @@ public class TutorialDto : IData
             localLastModifiedAt,
             spawnPosition,
             isPlayable,
-            PlayerDto.ToData(createdBy),
+            createdBy._id,
             isPublic,
             isCoop
         );
@@ -98,7 +99,7 @@ public class TutorialDto : IData
         );
     }
 
-    public static TutorialDto FromListItemDto(TutorialListItemDto serverData, TutorialData localData)
+    public static TutorialDto FromListItemDto(TutorialListItemDto serverData, TutorialData localData, CachedUserData currentUser)
     {
         return new TutorialDto
         {
@@ -108,7 +109,7 @@ public class TutorialDto : IData
             serverLastModifiedAt = serverData?.lastModifiedAt,
             localLastModifiedAt = localData?.lastModifiedAt,
             spawnPosition = localData?.spawnPosition ?? serverData?.spawnPosition,
-            createdBy = PlayerDto.FromData(localData?.createdBy) ?? PlayerDto.FromData(serverData?.createdBy),
+            createdBy = serverData?.createdBy ?? currentUser,
             isPlayable = localData?.isPlayable ?? serverData?.isPlayable ?? false,
             isAdded = serverData?.isAdded ?? false,
             isInstalled = localData != null,

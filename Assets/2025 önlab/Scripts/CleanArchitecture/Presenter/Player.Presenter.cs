@@ -11,24 +11,24 @@ public class PlayerPresenter : MonoBehaviour
     }
 
     private LoginUsecase _loginUsecase;
-    private ChangeNameUsecase _changeNameUsecase;
     private GetCurrentPlayerUsecase _getCurrentPlayerUsecase;
     private IsAuthenticatedUsecase _isAuthenticatedUsecase;
     private LogoutUsecase _logoutUsecase;
+    private RefreshCurrentPlayerUsecase _refreshCurrentPlayerUsecase;
 
     public void SetUsecases(
         LoginUsecase loginUsecase,
-        ChangeNameUsecase changeNameUsecase,
         GetCurrentPlayerUsecase getCurrentPlayerUsecase,
         IsAuthenticatedUsecase isAuthenticatedUsecase,
-        LogoutUsecase logoutUsecase
+        LogoutUsecase logoutUsecase,
+        RefreshCurrentPlayerUsecase refreshCurrentPlayerUsecase
     )
     {
         _loginUsecase = loginUsecase;
-        _changeNameUsecase = changeNameUsecase;
         _getCurrentPlayerUsecase = getCurrentPlayerUsecase;
         _isAuthenticatedUsecase = isAuthenticatedUsecase;
         _logoutUsecase = logoutUsecase;
+        _refreshCurrentPlayerUsecase = refreshCurrentPlayerUsecase;
     }
 
     public async Task Login(string name, string password)
@@ -51,14 +51,14 @@ public class PlayerPresenter : MonoBehaviour
         return _isAuthenticatedUsecase.IsAuthenticated();
     }
 
-    public void ChangeName(string newName)
-    {
-        _changeNameUsecase.ChangeName(newName);
-    }
-
     public PlayerDto GetCurrentPlayer()
     {
         return _getCurrentPlayerUsecase.GetCurrentPlayer();
+    }
+
+    public async Task RefreshCurrentPlayer()
+    {
+        await _refreshCurrentPlayerUsecase.RefreshCurrentPlayer();
     }
 
     //Add Listeners
@@ -67,9 +67,19 @@ public class PlayerPresenter : MonoBehaviour
         _loginUsecase.OnChange(listener);
     }
 
+    public void AddListenerOnUserLoggedout(Action<EventArgs> listener)
+    {
+        _logoutUsecase.OnChange(listener);
+    }
+
     //Remove Listeners
     public void RemoveListenerOnUserLoggedin(Action<UserLoggedinEventArgs> listener)
     {
         _loginUsecase.RemoveListener(listener);
+    }
+
+    public void RemoveListenerOnUserLoggedout(Action<EventArgs> listener)
+    {
+        _logoutUsecase.RemoveListener(listener);
     }
 }

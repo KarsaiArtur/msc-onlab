@@ -1,16 +1,14 @@
 public class IHTutorialSharedUser : IHViewElement
 {
-    public string userId;
-    public string userName;
+    public CachedUserData userData;
     public TutorialAccessLevel accessLevel;
     public bool isOwner;
 
-    public static IHTutorialSharedUser FromDto(TutorialSharedUserDto dto, bool isOwner)
+    public static IHTutorialSharedUser FromDto(TutorialSharedUserDto dto)
     {
         return new IHTutorialSharedUser
         {
-            userId = dto.user._id,
-            userName = dto.user.name,
+            userData = dto.user,
             accessLevel = dto.accessLevel,
             isOwner = false
         };

@@ -11,7 +11,7 @@ public class IHTutorial : IHViewElement
     public DateTime? localLastModifiedAt { get; set; }
     public Vector3Data spawnPosition;
     public bool isPlayable { get; set; }
-    public PlayerDto createdBy { get; set; }
+    public CachedUserData createdBy { get; set; }
     public bool isNew { get; set; }
     public bool isOwned { get; set; }
     public bool hasEditAccess { get; set; }

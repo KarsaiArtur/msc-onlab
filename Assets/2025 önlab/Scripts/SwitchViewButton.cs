@@ -1,5 +1,6 @@
 
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
@@ -8,6 +9,7 @@ public class SwitchViewButton : MonoBehaviour
 {
     [SerializeField] Button button;
     [SerializeField] Image iconImage;
+    [SerializeField] TextMeshProUGUI titleText;
     [SerializeField] public InfoHubView linkedView;
     [SerializeField] Color defaultColor;
     private List<IHViewElement> paramElements;
@@ -21,6 +23,7 @@ public class SwitchViewButton : MonoBehaviour
     {
         linkedView = view;
         SetIcon(view.GetIcon());
+        SetTitle(view.GetTitle());
     }
 
     public async void ChangeView()
@@ -35,6 +38,12 @@ public class SwitchViewButton : MonoBehaviour
     {
         if (iconImage == null || icon == null) return;
         iconImage.sprite = icon;
+    }
+
+    public void SetTitle(string title)
+    {
+        if (titleText == null || string.IsNullOrEmpty(title)) return;
+        titleText.text = title;
     }
 
     public void AddListener(UnityAction action)

@@ -105,4 +105,11 @@ public class IHTutorialShareView : InfoHubView
     {
         BuildView();
     }
+
+    public override void DestroyView()
+    {
+        sharedUsersListView.DestroyView();
+        friendsListView.DestroyView();
+        base.DestroyView();
+    }
 }

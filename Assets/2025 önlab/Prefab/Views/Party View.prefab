@@ -1585,8 +1585,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5ac83e73a9cae064b911aa421f1d4427, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::IHPartyView
-  buttonIcon: {fileID: 21300000, guid: ef3fa25bd644e604293bd4f46ac84ac4, type: 3}
-  buttonName: 
+  buttonIcon: {fileID: 21300000, guid: d6a1a464af1e6254ca61bdd31e5ffe4e, type: 3}
+  buttonName: Party
   noPartyPanel: {fileID: 2498104471327972048}
   joinButton: {fileID: 1757761148374949251}
   leaveButton: {fileID: 2263742612677351521}

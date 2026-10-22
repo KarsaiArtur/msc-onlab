@@ -271,7 +271,7 @@ public class TutorialService : ITutorialService
         
         var uploadedTutorial = await _httpClientService.GetUploadedTutorial(tutorialId);
         pendingPreviewImage = await _httpClientService.LoadTutorialPreviewBytes(tutorialId);
-        tutorial = TutorialDto.FromListItemDto(uploadedTutorial, null);
+        tutorial = TutorialDto.FromListItemDto(uploadedTutorial, null, currentPlayer.ToData());
     }
 
     public void IncrementLoadedClientCount()

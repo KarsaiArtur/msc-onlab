@@ -3,25 +3,27 @@ using System.Threading.Tasks;
 
 public class AcceptFriendInviteUsecase
 {
-    public event Action<EventArgs> OnFriendInviteAccepted;
-    private readonly IFriendsService _service;
-    public AcceptFriendInviteUsecase(IFriendsService service)
+    private readonly IFriendsService _friendsService;
+
+    public event Action<FriendInviteAcceptedEventArgs> OnFriendInviteAccepted;
+
+    public AcceptFriendInviteUsecase(IFriendsService friendsService)
     {
-        _service = service;
+        _friendsService = friendsService;
     }
 
-    public async Task AcceptFriendInvite(string requestId)
+    public async Task AcceptFriendInvite(string friendInviteId)
     {
-        await _service.AcceptFriendInvite(requestId);
-        OnFriendInviteAccepted?.Invoke(new EventArgs());
+        await _friendsService.AcceptFriendInvite(friendInviteId);
+        OnFriendInviteAccepted?.Invoke(new FriendInviteAcceptedEventArgs(friendInviteId));
     }
-    
-    public void OnChange(Action<EventArgs> listener)
+
+    public void OnChange(Action<FriendInviteAcceptedEventArgs> listener)
     {
         OnFriendInviteAccepted += listener;
     }
 
-    public void RemoveListener(Action<EventArgs> listener)
+    public void RemoveListener(Action<FriendInviteAcceptedEventArgs> listener)
     {
         OnFriendInviteAccepted -= listener;
     }

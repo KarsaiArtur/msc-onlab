@@ -1,28 +1,30 @@
 using System;
 using System.Threading.Tasks;
 
-public class RemoveFriendUsecase
+public class RemoveFriendInviteUsecase
 {
-    public event Action<EventArgs> OnFriendRemoved;
-    private readonly IFriendsService _service;
-    public RemoveFriendUsecase(IFriendsService service)
+    private readonly IFriendsService _friendsService;
+
+    public event Action<FriendInviteRemovedEventArgs> OnFriendInviteRemoved;
+
+    public RemoveFriendInviteUsecase(IFriendsService friendsService)
     {
-        _service = service;
+        _friendsService = friendsService;
     }
 
-    public async Task RemoveFriend(string playerId)
+    public async Task RemoveFriendInvite(string friendInviteId)
     {
-        await _service.RemoveFriend(playerId);
-        OnFriendRemoved?.Invoke(new EventArgs());
-    }
-    
-    public void OnChange(Action<EventArgs> listener)
-    {
-        OnFriendRemoved += listener;
+        await _friendsService.RemoveFriendInvite(friendInviteId);
+        OnFriendInviteRemoved?.Invoke(new FriendInviteRemovedEventArgs(friendInviteId));
     }
 
-    public void RemoveListener(Action<EventArgs> listener)
+    public void OnChange(Action<FriendInviteRemovedEventArgs> listener)
     {
-        OnFriendRemoved -= listener;
+        OnFriendInviteRemoved += listener;
+    }
+
+    public void RemoveListener(Action<FriendInviteRemovedEventArgs> listener)
+    {
+        OnFriendInviteRemoved -= listener;
     }
 }

@@ -1,49 +1,95 @@
 using System.Collections.Generic;
-using System.Linq;
 using System.Threading.Tasks;
+using UnityEngine;
 
 public class FriendsService : IFriendsService
 {
     private readonly IHttpClientService _httpService;
-    private Repository<FriendDto> _friendsRepository;
-    private Repository<FriendRequestDto> _friendRequestsRepository;
+    private string _searchText = "";
+    private FriendInviteCountsDto _counts = new FriendInviteCountsDto();
 
-    public FriendsService(Repository<FriendDto> friendsRepository, Repository<FriendRequestDto> friendRequestsRepository, IHttpClientService httpService)
+    public FriendsService(IHttpClientService httpService)
     {
-        _friendsRepository = friendsRepository;
-        _friendRequestsRepository = friendRequestsRepository;
         _httpService = httpService;
     }
 
-    public Task AcceptFriendInvite(string requestId) => _httpService.AcceptFriendInvite(requestId);
-
-    public Task SendFriendInvite(string friendName) => _httpService.SendFriendInvite(friendName);
-
-    public Task RejectFriendInvite(string requestId) => _httpService.RejectFriendInvite(requestId);
-
-    public Task RemoveFriend(string userId) => _httpService.RemoveFriend(userId);
-
-    public async Task<List<FriendDto>> GetFriends()
+    public void SetSearchText(string searchText)
     {
-        var response = await _httpService.GetFriends();
-
-        List<FriendDto> friends = response.friends;
-
-        _friendsRepository.ClearItems();
-        _friendsRepository.AddItems(friends);
-
-        return friends;
+        _searchText = searchText ?? "";
     }
 
-    public async Task<List<FriendRequestDto>> GetFriendRequests()
+    public void ClearSearchText()
     {
-        var response = await _httpService.GetFriendRequests();
+        _searchText = "";
+    }
 
-        List<FriendRequestDto> friendRequests = response.requests;
+    public int GetFriendsCount()
+    {
+        return _counts.friends;
+    }
 
-        _friendRequestsRepository.ClearItems();
-        _friendRequestsRepository.AddItems(friendRequests);
+    public int GetPendingCount()
+    {
+        return _counts.pending;
+    }
 
-        return friendRequests;
+    public int GetIncomingCount()
+    {
+        return _counts.incoming;
+    }
+
+    public async Task<FriendInviteCountsDto> LoadCounts()
+    {
+        _counts = await _httpService.GetFriendInviteCounts();
+        return _counts;
+    }
+
+    public async Task<List<FriendRelationDto>> GetFriends()
+    {
+        return await _httpService.GetFriends(_searchText);
+    }
+
+    public async Task<List<FriendRelationDto>> GetPendingSentInvites()
+    {
+        return await _httpService.GetPendingFriendInvites(_searchText);
+    }
+
+    public async Task<List<FriendRelationDto>> GetPendingReceivedInvites()
+    {
+        return await _httpService.GetIncomingFriendInvites(_searchText);
+    }
+
+    public async Task<List<FriendSearchUserDto>> SearchUsers()
+    {
+        if (string.IsNullOrEmpty(_searchText))
+        {
+            return new List<FriendSearchUserDto>();
+        }
+        return await _httpService.SearchUsers(_searchText);
+    }
+
+    public async Task SendFriendInvite(string userId)
+    {
+        await _httpService.SendFriendInvite(userId);
+    }
+
+    public async Task AcceptFriendInvite(string friendInviteId)
+    {
+        await _httpService.AcceptFriendInvite(friendInviteId);
+    }
+
+    public async Task RejectFriendInvite(string friendInviteId)
+    {
+        await _httpService.RejectFriendInvite(friendInviteId);
+    }
+
+    public async Task RemoveFriendInvite(string friendInviteId)
+    {
+        await _httpService.RemoveFriendInvite(friendInviteId);
+    }
+
+    public async Task CancelFriendInvite(string friendInviteId)
+    {
+        await _httpService.CancelFriendInvite(friendInviteId);
     }
 }

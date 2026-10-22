@@ -2,11 +2,10 @@ using System;
 
 public class FriendInviteSentEventArgs : EventArgs
 {
-    public string errorMessage;
-    public bool success;
-    public FriendInviteSentEventArgs(bool success, string errorMessage)
+    public string userId;
+
+    public FriendInviteSentEventArgs(string userId)
     {
-        this.success = success;
-        this.errorMessage = errorMessage;
+        this.userId = userId;
     }
 }

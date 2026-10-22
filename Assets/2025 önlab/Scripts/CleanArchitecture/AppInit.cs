@@ -15,6 +15,7 @@ public class AppInit : MonoBehaviour
     public CustomObjectPresenter CustomObjectPresenter { get; private set; }
     public TutorialSharePresenter TutorialSharePresenter { get; private set; }
     public TutorialTimePresenter TutorialTimePresenter { get; private set; }
+    public ProfilePresenter ProfilePresenter { get; private set; }
 
     void Awake()
     {
@@ -41,7 +42,6 @@ public class AppInit : MonoBehaviour
         var deletedTutorialTaskRepository = new Repository<TutorialTaskDto>();
         var partyRepository = new Repository<PartyMemberDto>();
         var friendRepository = new Repository<FriendDto>();
-        var friendRequestRepository = new Repository<FriendRequestDto>();
         var tutorialSharedUserRepository = new Repository<TutorialSharedUserDto>();
 
         //Providers
@@ -63,11 +63,12 @@ public class AppInit : MonoBehaviour
         );
         var newTutorialListService = new TutorialListService(newLocalStorageService, newHttpClientService, newPlayerService);
         var newPartyService = new PartyService(partyRepository);
-        var newFriendsService = new FriendsService(friendRepository, friendRequestRepository, newHttpClientService);
+        var newFriendsService = new FriendsService(newHttpClientService);
         var newCustomObjectService = new CustomObjectService(newHttpClientService);
         var newScreenshotService = new ScreenshotService();
         var newTutorialShareService = new TutorialShareService(newHttpClientService, tutorialSharedUserRepository);
         var newTutorialTimeService = new TutorialTimeService(newHttpClientService);
+        var newProfileService = new ProfileService(newHttpClientService);
 
         //Usecases
         var newToggleGravityUsecase = new ToggleGravityUsecase(newTutorialObjectService);
@@ -114,17 +115,11 @@ public class AppInit : MonoBehaviour
         var newRemovePlayerUsecase = new RemovePlayerUsecase(newPartyService);
         var newGetPartyDataUsecase = new GetPartyDataUsecase(newPartyService, newPlayerService);
         var newLoginUsecase = new LoginUsecase(newPlayerService);
-        var newChangeNameUsecase = new ChangeNameUsecase(newPlayerService);
         var newGetCurrentPlayerUsecase = new GetCurrentPlayerUsecase(newPlayerService);
         var newSetRoleUsecase = new SetRoleUsecase(newPartyService);
         var newIsAuthenticatedUsecase = new IsAuthenticatedUsecase(newPlayerService);
         var newLogoutUsecase = new LogoutUsecase(newPlayerService);
-        var newSendFriendInviteUsecase = new SendFriendInviteUsecase(newFriendsService);
-        var newGetFriendsUsecase = new GetFriendsUsecase(newFriendsService);
-        var newGetFriendRequestsUsecase = new GetFriendRequestsUsecase(newFriendsService);
-        var newRemoveFriendUsecase = new RemoveFriendUsecase(newFriendsService);
-        var newAcceptFriendInviteUsecase = new AcceptFriendInviteUsecase(newFriendsService);
-        var newRejectFriendInviteUsecase = new RejectFriendInviteUsecase(newFriendsService);
+        var newRefreshCurrentPlayerUsecase = new RefreshCurrentPlayerUsecase(newPlayerService);
         var newEditCustomObjectScaleUsecase = new EditCustomObjectScaleUsecase(newCustomObjectService);
         var newGetCustomObjectDataUsecase = new GetCustomObjectDataUsecase(newCustomObjectService);
         var newListCustomObjectsUsecase = new ListCustomObjectsUsecase(newCustomObjectService);
@@ -155,6 +150,22 @@ public class AppInit : MonoBehaviour
         var newStartTutorialTimeUsecase = new StartTutorialTimeUsecase(newTutorialTimeService);
         var newSaveTaskTimeUsecase = new SaveTaskTimeUsecase(newTutorialTimeService);
         var newGetTaskTimeUsecase = new GetTutorialTimeUsecase(newTutorialTimeService);
+        var newSearchUsersUsecase = new SearchUsersUsecase(newFriendsService);
+        var newGetFriendRelationsUsecase = new GetFriendRelationsUsecase(newFriendsService);
+        var newSetSearchTextUsecase = new SetSearchTextUsecase(newFriendsService);
+        var newRemoveFriendInviteUsecase = new RemoveFriendInviteUsecase(newFriendsService);
+        var newCancelFriendInviteUsecase = new CancelFriendInviteUsecase(newFriendsService);
+        var newAcceptFriendInviteUsecase = new AcceptFriendInviteUsecase(newFriendsService);
+        var newRejectFriendInviteUsecase = new RejectFriendInviteUsecase(newFriendsService);
+        var newSendFriendInviteUsecase = new SendFriendInviteUsecase(newFriendsService);
+        var newLoadFriendInviteCountsUsecase = new LoadFriendInviteCountsUsecase(newFriendsService);
+        var newSetAvatarIconUsecase = new SetAvatarIconUsecase(newProfileService);
+        var newSetUserUsecase = new SetUserUsecase(newProfileService, newPlayerService);
+        var newSetAvatarColorUsecase = new SetAvatarColorUsecase(newProfileService);
+        var newSetAvatarColorTargetUsecase = new SetAvatarColorTargetUsecase(newProfileService);
+        var newSetUserNameUsecase = new SetUserNameUsecase(newProfileService);
+        var newSaveProfileUsecase = new SaveProfileUsecase(newProfileService);
+        var newGetUserTutorialsStatisticsUsecase = new GetUserTutorialsStatisticsUsecase(newProfileService);
 
         //Presenters
         GameObject tutorialObjectPresenterObj = new GameObject("TutorialObjectPresenter");
@@ -250,21 +261,24 @@ public class AppInit : MonoBehaviour
         PlayerPresenter.SetUsecases
         (
             newLoginUsecase,
-            newChangeNameUsecase,
             newGetCurrentPlayerUsecase,
             newIsAuthenticatedUsecase,
-            newLogoutUsecase
+            newLogoutUsecase,
+            newRefreshCurrentPlayerUsecase
         );
         GameObject friendsPresenterObj = new GameObject("FriendsPresenter");
         FriendsPresenter = friendsPresenterObj.AddComponent<FriendsPresenter>();
         FriendsPresenter.SetUsecases
         (
+            newGetFriendRelationsUsecase,
+            newSearchUsersUsecase,
+            newSetSearchTextUsecase,
             newSendFriendInviteUsecase,
-            newGetFriendsUsecase,
-            newGetFriendRequestsUsecase,
-            newRemoveFriendUsecase,
             newAcceptFriendInviteUsecase,
-            newRejectFriendInviteUsecase
+            newRejectFriendInviteUsecase,
+            newRemoveFriendInviteUsecase,
+            newCancelFriendInviteUsecase,
+            newLoadFriendInviteCountsUsecase
         );
         GameObject customObjectPresenterObj = new GameObject("CustomObjectPresenter");
         CustomObjectPresenter = customObjectPresenterObj.AddComponent<CustomObjectPresenter>();
@@ -295,5 +309,18 @@ public class AppInit : MonoBehaviour
             newGetTaskTimeUsecase
         );
         PlayerPresenter.AutoLogin();
+        GameObject profilePresenterObj = new GameObject("ProfilePresenter");
+        ProfilePresenter = profilePresenterObj.AddComponent<ProfilePresenter>();
+        ProfilePresenter.SetUsecases
+        (
+            newSetAvatarIconUsecase,
+            newSetAvatarColorUsecase,
+            newSetUserUsecase,
+            newSetAvatarColorTargetUsecase,
+            newSetUserNameUsecase,
+            newSaveProfileUsecase,
+            newGetUserTutorialsStatisticsUsecase
+        );
+        //PlayerPresenter.AutoLogin();
     }
 }

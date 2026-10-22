@@ -10,8 +10,11 @@ public class InfoHub : MonoBehaviour
     [SerializeField] InfoHubView viewInstance;
     public UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable xRGrabInteractable;
     [SerializeField] InfoHubViewHandler viewHandler;
-    [SerializeField] RectTransform menuPanel;
+    [SerializeField] RectTransform menuPanelTransform;
+    [SerializeField] InfoHubMenu menuPanel;
     [SerializeField] GameObject tablet;
+    [SerializeField] float menuGap;
+    [SerializeField] float defaultOffset;
     bool isGrabbed = false;
     public TutorialPresenter tutorialPresenter
     {
@@ -21,16 +24,19 @@ public class InfoHub : MonoBehaviour
         }
     }
 
-    public void OnGrab(SelectEnterEventArgs args)
+        public void OnGrab(SelectEnterEventArgs args)
     {
         if (xRGrabInteractable.interactorsSelecting.Count == 1)
         {
+            float menuOffset = background.sizeDelta.x / 2f + menuPanelTransform.sizeDelta.x / 2f + menuGap;
+
             if (xRGrabInteractable.interactorsSelecting[0].transform.CompareTag("LeftController"))
             {
                 if (background.localPosition.x < 0)
                 {
                     background.localPosition = new Vector3(background.localPosition.x + background.sizeDelta.x, background.localPosition.y, background.localPosition.z);
-                    menuPanel.localPosition = new Vector3(menuPanel.localPosition.x + background.sizeDelta.x, menuPanel.localPosition.y, menuPanel.localPosition.z);
+                    menuPanelTransform.localPosition = new Vector3(defaultOffset + menuOffset, menuPanelTransform.localPosition.y, menuPanelTransform.localPosition.z);
+                    menuPanel.SetDirection(true);
                 }
             }
             else if (xRGrabInteractable.interactorsSelecting[0].transform.CompareTag("RightController"))
@@ -38,7 +44,8 @@ public class InfoHub : MonoBehaviour
                 if (background.localPosition.x > 0)
                 {
                     background.localPosition = new Vector3(background.localPosition.x - background.sizeDelta.x, background.localPosition.y, background.localPosition.z);
-                    menuPanel.localPosition = new Vector3(menuPanel.localPosition.x - background.sizeDelta.x, menuPanel.localPosition.y, menuPanel.localPosition.z);
+                    menuPanelTransform.localPosition = new Vector3(defaultOffset - background.sizeDelta.x - menuOffset, menuPanelTransform.localPosition.y, menuPanelTransform.localPosition.z);
+                    menuPanel.SetDirection(false);
                 }
             }
         }

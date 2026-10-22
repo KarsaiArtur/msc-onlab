@@ -14,7 +14,7 @@ public class LocalStorageService : ILocalStorageService
     {
         if (zipBytes == null || zipBytes.Length == 0)
         {
-            Debug.LogError("ZIP is empty");
+            Debug.LogWarning("ZIP is empty");
             return null;
         }
 
@@ -66,7 +66,7 @@ public class LocalStorageService : ILocalStorageService
             }
             catch (Exception ex)
             {
-                Debug.LogError($"Nem sikerült beolvasni a ZIP-et: {zipFilePath}\n{ex}");
+                Debug.LogWarning($"Nem sikerült beolvasni a ZIP-et: {zipFilePath}\n{ex}");
             }
         }
 
@@ -84,7 +84,7 @@ public class LocalStorageService : ILocalStorageService
 
         if (!File.Exists(zipPath))
         {
-            Debug.LogError($"ZIP nem található: {zipPath}");
+            Debug.LogWarning($"ZIP nem található: {zipPath}");
             return null;
         }
 
@@ -105,7 +105,7 @@ public class LocalStorageService : ILocalStorageService
         }
         catch (Exception ex)
         {
-            Debug.LogError($"Hiba a ZIP beolvasásakor: {zipPath}\n{ex}");
+            Debug.LogWarning($"Hiba a ZIP beolvasásakor: {zipPath}\n{ex}");
             return null;
         }
     }
@@ -114,7 +114,7 @@ public class LocalStorageService : ILocalStorageService
     {
         if (string.IsNullOrWhiteSpace(tutorialId))
         {
-            Debug.LogError("RemoveTutorialFromLocal: Az ID érvénytelen!");
+            Debug.LogWarning("RemoveTutorialFromLocal: Az ID érvénytelen!");
             return;
         }
 
@@ -156,7 +156,7 @@ public class LocalStorageService : ILocalStorageService
         }
         catch (Exception ex)
         {
-            Debug.LogError($"Nem sikerült beolvasni a ZIP-et: {zipFilePath}\n{ex}");
+            Debug.LogWarning($"Nem sikerült beolvasni a ZIP-et: {zipFilePath}\n{ex}");
             return null;
         }
 

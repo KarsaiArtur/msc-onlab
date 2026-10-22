@@ -3,19 +3,21 @@ using System.Threading.Tasks;
 
 public class SendFriendInviteUsecase
 {
+    private readonly IFriendsService _friendsService;
+
     public event Action<FriendInviteSentEventArgs> OnFriendInviteSent;
-    private readonly IFriendsService _service;
-    public SendFriendInviteUsecase(IFriendsService service)
+
+    public SendFriendInviteUsecase(IFriendsService friendsService)
     {
-        _service = service;
+        _friendsService = friendsService;
     }
 
-    public async Task SendFriendInvite(string friendName)
+    public async Task SendFriendInvite(string userId)
     {
-        await _service.SendFriendInvite(friendName);
-        OnFriendInviteSent?.Invoke(new FriendInviteSentEventArgs(true, string.Empty));
+        await _friendsService.SendFriendInvite(userId);
+        OnFriendInviteSent?.Invoke(new FriendInviteSentEventArgs(userId));
     }
-    
+
     public void OnChange(Action<FriendInviteSentEventArgs> listener)
     {
         OnFriendInviteSent += listener;

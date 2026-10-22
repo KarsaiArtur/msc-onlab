@@ -1,4 +1,5 @@
 
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using UnityEngine;
@@ -98,14 +99,24 @@ public class InfoHubViewHandler : MonoBehaviour
         }
     }
 
+    public void OnUserLoggedout(EventArgs args)
+    {
+        if (authenticationView != null)
+        {
+            SetView(authenticationView, null);
+        }
+    }
+
     void InitListeners()
     {
         playerPresenter.AddListenerOnUserLoggedin(OnUserLoggedin);
+        playerPresenter.AddListenerOnUserLoggedout(OnUserLoggedout);
     }
 
     void OnDestroy()
     {
         currentView?.DestroyView();
         playerPresenter.RemoveListenerOnUserLoggedin(OnUserLoggedin);
+        playerPresenter.RemoveListenerOnUserLoggedout(OnUserLoggedout);
     }
 }

@@ -9,4 +9,5 @@ public interface IPlayerService
     bool IsAuthenticated();
     void ChangeName(string newName);
     PlayerDto GetCurrentPlayer();
+    Task RefreshCurrentPlayer();
 }

@@ -13,7 +13,7 @@ public class IHTabButton : MonoBehaviour
 
     public Button Button => button;
 
-    public void Initialize(string buttonName, Sprite buttonIcon, Action onClick)
+    public virtual void Initialize(string buttonName, Sprite buttonIcon, Action onClick)
     {
         gameObject.name = buttonName;
         title.text = buttonName;

@@ -1,0 +1,21 @@
+public enum AvatarColorType
+{
+    BLACK,
+    DARK_GRAY,
+    GRAY,
+    WHITE,
+    PINK,
+    MAGENTA,
+    PURPLE,
+    DARK_BLUE,
+    BLUE,
+    AQUA,
+    DARK_GREEN,
+    GREEN,
+    LIME,
+    YELLOW,
+    ORANGE,
+    RED,
+    CRIMSON,
+    BROWN
+}

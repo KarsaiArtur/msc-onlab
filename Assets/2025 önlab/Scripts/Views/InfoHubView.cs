@@ -33,6 +33,11 @@ public abstract class InfoHubView : MonoBehaviour
         return buttonIcon;
     }
 
+    public string GetTitle()
+    {
+        return buttonName;
+    }
+
     public virtual void SetElements(List<IHViewElement> elements)
     {
         this.elements = elements;

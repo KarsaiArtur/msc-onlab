@@ -7,8 +7,10 @@ public class IHTabsView : InfoHubView
     [SerializeField] List<InfoHubView> tabViews;
     [SerializeField] IHTabButton tabButtonPrefab;
     [SerializeField] RectTransform tabsPanel;
+    [SerializeField] RectTransform contentPanel;
     InfoHubView currentView;
     List<IHTabButton> tabButtons;
+    InfoHub infoHub;
 
     public async override void BuildView(List<IHViewElement> elements)
     {
@@ -18,7 +20,7 @@ public class IHTabsView : InfoHubView
             var tabButton = Instantiate(tabButtonPrefab, tabsPanel);
             Utilities.ResetTransform(tabButton.transform, tabsPanel);
 
-            tabButton.Initialize(tabView.buttonName, tabView.buttonIcon, () => _ = BuildEmbededView(tabView, tabButton));
+            tabButton.Initialize(tabView.buttonName, tabView.buttonIcon, () => BuildEmbededView(tabView, tabButton));
             tabButtons.Add(tabButton);
         }
 
@@ -32,14 +34,15 @@ public class IHTabsView : InfoHubView
         EnableTabButtons(false);
         if (currentView != null)
         {
-            Destroy(currentView.gameObject);
+            currentView.DestroyView();
         }
-        currentView = Instantiate(view, transform);
-        Utilities.ResetTransform(currentView.transform, transform);
+        currentView = Instantiate(view, contentPanel);
+        Utilities.ResetTransform(currentView.transform, contentPanel);
         currentView.transform.localScale *= 1.0f;//0.88f;
 
         var elements = await view.GetElements();
         currentView.BuildView(elements);
+        currentView.InitListeners(infoHub);
         EnableTabButtons(true);
     }
 
@@ -61,6 +64,12 @@ public class IHTabsView : InfoHubView
         {
             button.ToggleButton(button == selectedButton);
         }
+    }
+
+    public override void InitListeners(InfoHub infoHub)
+    {
+        base.InitListeners(infoHub);
+        this.infoHub = infoHub;
     }
     
     public override void DestroyView()

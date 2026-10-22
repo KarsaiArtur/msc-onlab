@@ -24,14 +24,19 @@ public interface IHttpClientService
     Task<TutorialListItemDto> GetUploadedTutorial(string tutorialId);
     Task<byte[]> DownloadTutorialZip(string tutorialId);
 
-    Task SendFriendInvite(string userName);
+    Task SendFriendInvite(string toUserId);
     Task AcceptFriendInvite(string friendInviteId);
     Task RejectFriendInvite(string friendInviteId);
-    Task RemoveFriend(string friendInviteId);
-    Task<GetFriendRequestsResponse> GetFriendRequests();
-    Task<GetFriendsResponse> GetFriends();
-    Task<bool> ToggleTutorialPublished(string tutorialId);
+    Task RemoveFriendInvite(string friendInviteId);
+    Task CancelFriendInvite(string friendInviteId);
+    Task<List<FriendRelationDto>> GetFriends(string searchText);
+    Task<List<FriendRelationDto>> GetPendingFriendInvites(string searchText);
+    Task<List<FriendRelationDto>> GetIncomingFriendInvites(string searchText);
+    Task<List<CachedUserData>> SearchFriends(string searchText);
+    Task<List<FriendSearchUserDto>> SearchUsers(string searchText);
+    Task<FriendInviteCountsDto> GetFriendInviteCounts();
 
+    Task<bool> ToggleTutorialPublished(string tutorialId);
     Task ShareTutorialWithUser(string tutorialId, string userId);
     Task<TutorialAccessLevel> ToggleTutorialAccessLevel(string tutorialId, string userId);
     Task<List<TutorialSharedUserDto>> ListSharedUsersForTutorial(string tutorialId);
@@ -43,4 +48,7 @@ public interface IHttpClientService
     Task<TaskTimeData> UploadTaskTime(TaskTimeData taskTime);
     Task<TaskTimeData> GetTaskTime(string taskTimeId);
     Task<List<IHTutorialTimeLeaderboardItem>> GetTutorialTimeLeaderboard(string tutorialId);
+
+    Task UpdateProfile(UpdateProfileRequestDto request);
+    Task<UserStatisticsDto> GetUserTutorialsStatistics();
 }

@@ -65,7 +65,7 @@ public class TutorialSharePresenter : MonoBehaviour
 
     public Task<List<CachedUserData>> SearchFriends()
     {
-        return _searchFriendsUsecase.Search();
+        return _searchFriendsUsecase.SearchFriends();
     }
 
     // Add Listeners

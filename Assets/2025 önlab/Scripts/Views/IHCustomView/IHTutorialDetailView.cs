@@ -19,6 +19,7 @@ public class IHTutorialDetailView : InfoHubView
     [SerializeField] Image tutorialPreviewImage;
     [SerializeField] TextMeshProUGUI tutorialDescriptionText;
     [SerializeField] TextMeshProUGUI tutorialMadeByText;
+    [SerializeField] IHAvatarWidget tutorialMadeByAvatar;
     [SerializeField] TextMeshProUGUI tutorialLastUpdatedAtText;
     [SerializeField] TextMeshProUGUI tutorialLocalLastUpdatedAtText;
     [SerializeField] GameObject localVersionWidget;
@@ -50,6 +51,7 @@ public class IHTutorialDetailView : InfoHubView
     [SerializeField] GameObject setPreviewInfoPanel;
     [SerializeField] GameObject editableInfoPanel;
     [SerializeField] TextMeshProUGUI editTutorialMadeByText;
+    [SerializeField] IHAvatarWidget editTutorialMadeByAvatar;
     [SerializeField] TextMeshProUGUI editTutorialLastUpdatedAtText;
     [SerializeField] TextMeshProUGUI editTutorialLastUpdatedAtLabel;
     [SerializeField] TextMeshProUGUI editTutorialLocalLastUpdatedAtText;
@@ -435,7 +437,7 @@ public class IHTutorialDetailView : InfoHubView
             pageTitle.text = "Edit Tutorial";
             tutorialInfoPanel.SetActive(false);
             tutorialEditPanel.SetActive(true);
-            shareManagerViewButton.gameObject.SetActive(isOwned);
+            shareManagerViewButton.gameObject.SetActive(isOwned && isTutorialUploaded);
             
             tutorialTitleField.text = selectedTutorial.title;
             tutorialDescriptionField.text = selectedTutorial.description;
@@ -460,6 +462,7 @@ public class IHTutorialDetailView : InfoHubView
             createTutorialInfoPanel.SetActive(false);
             editableInfoPanel.SetActive(isTutorialInstalled);
             editTutorialMadeByText.text = selectedTutorial.createdBy.name;
+            editTutorialMadeByAvatar.Initialize(selectedTutorial.createdBy);
             editTutorialLastUpdatedAtText.text = selectedTutorial.serverLastModifiedAt == null ? "Not uploaded yet" : selectedTutorial.serverLastModifiedAt?.ToLocalTime().ToString(dateFormat);
 
             editLocalVersionWidget.SetActive(canUpload);
@@ -475,7 +478,7 @@ public class IHTutorialDetailView : InfoHubView
             editorSaveButtons.SetActive(false);
             exitButton.gameObject.SetActive(false);
             createButton.gameObject.SetActive(false);
-            publishWidget.SetActive(isTutorialUploaded);
+            publishWidget.SetActive(isTutorialUploaded && isOwned);
         } else
         {
             goBackButton.gameObject.SetActive(true);
@@ -488,6 +491,7 @@ public class IHTutorialDetailView : InfoHubView
             tutorialTitleText.text = selectedTutorial.title;
             tutorialDescriptionText.text = selectedTutorial.description;
             tutorialMadeByText.text = selectedTutorial.createdBy?.name ?? "";
+            tutorialMadeByAvatar.Initialize(selectedTutorial.createdBy);
 
             tutorialLastUpdatedAtText.text = selectedTutorial.serverLastModifiedAt?.ToLocalTime().ToString(dateFormat) ?? "";
 
@@ -627,7 +631,7 @@ public class IHTutorialDetailView : InfoHubView
             null,
             new Vector3Data(new Vector3(0, 0, 0)),
             false,
-            currentPlayer,
+            currentPlayer.ToData(),
             true,
             true,
             false,

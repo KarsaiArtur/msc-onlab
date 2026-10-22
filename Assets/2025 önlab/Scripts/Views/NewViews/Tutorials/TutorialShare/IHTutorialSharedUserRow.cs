@@ -19,6 +19,7 @@ public class IHTutorialSharedUserRow : IHListViewRow
     [SerializeField] Image switchBackgroundImage;
     [SerializeField] Color disabledBackgroundColor;
     [SerializeField] Color disabledContentColor;
+    [SerializeField] IHAvatarWidget avatarWidget;
 
     IHTutorialSharedUser user;
 
@@ -60,7 +61,8 @@ public class IHTutorialSharedUserRow : IHListViewRow
     {
         user = sharedUser;
 
-        userNameText.text = user.userName;
+        avatarWidget.Initialize(user.userData);
+        userNameText.text = user.userData.name;
         ownerIndicator.SetActive(user.isOwner);
         removeButton.gameObject.SetActive(!user.isOwner);
 
@@ -91,13 +93,12 @@ public class IHTutorialSharedUserRow : IHListViewRow
         {
           new IHTutorialSharedUser
           {
-            userId = tutorial.createdBy._id,
-            userName = tutorial.createdBy.name,
+            userData = tutorial.createdBy,
             isOwner = true
           }
         };
 
-        elements.AddRange(sharedUsers.Select(sharedUser => IHTutorialSharedUser.FromDto(sharedUser, false) as IHViewElement));
+        elements.AddRange(sharedUsers.Select(sharedUser => IHTutorialSharedUser.FromDto(sharedUser) as IHViewElement));
 
         return elements;
     }
@@ -115,12 +116,12 @@ public class IHTutorialSharedUserRow : IHListViewRow
 
     private void ToggleAccessLevel()
     {
-        tutorialSharePresenter.ToggleAccessLevel(user.userId);
+        tutorialSharePresenter.ToggleAccessLevel(user.userData._id);
     }
 
     private void RemoveShare()
     {
-        tutorialSharePresenter.RemoveShare(user.userId);
+        tutorialSharePresenter.RemoveShare(user.userData._id);
     }
 
     public override void InitListeners()
@@ -135,7 +136,7 @@ public class IHTutorialSharedUserRow : IHListViewRow
 
     public void OnAccessLevelChanged(TutorialAccessLevelChangedEventArgs args)
     {
-        if (args.userId == user?.userId)
+        if (args.userId == user?.userData._id)
         {
             user.accessLevel = args.accessLevel;
             ChangeAccessLevelSwitch(user.accessLevel);

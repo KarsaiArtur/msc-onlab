@@ -167,7 +167,7 @@ public class HttpClientService : IHttpClientService
         }
         catch (Exception ex)
         {
-            Debug.LogError($"Error fetching uploaded tutorials: {ex.Message}");
+            Debug.LogWarning($"Error fetching uploaded tutorials: {ex.Message}");
             return await Task.FromResult(new List<TutorialListItemDto>());
         }
     }
@@ -180,7 +180,7 @@ public class HttpClientService : IHttpClientService
         }
         catch (Exception ex)
         {
-            Debug.LogError($"Error fetching users tutorials: {ex.Message}");
+            Debug.LogWarning($"Error fetching users tutorials: {ex.Message}");
             return await Task.FromResult(new List<TutorialListItemDto>());
         }
     }
@@ -193,7 +193,7 @@ public class HttpClientService : IHttpClientService
         }
         catch (Exception ex)
         {
-            Debug.LogError($"Error fetching added tutorials: {ex.Message}");
+            Debug.LogWarning($"Error fetching added tutorials: {ex.Message}");
             return await Task.FromResult(new List<TutorialListItemDto>());
         }
     }
@@ -205,18 +205,6 @@ public class HttpClientService : IHttpClientService
     public Task<TutorialListItemDto> GetUploadedTutorial(string tutorialId) => _apiService.Get<TutorialListItemDto>($"/tutorial/get-tutorial/{tutorialId}");
 
     public Task<byte[]> DownloadTutorialZip(string tutorialId) => _apiService.GetBytes($"/tutorial/load/{tutorialId}");
-
-    public Task SendFriendInvite(string userName) => _apiService.Post<object>("/friend/send-invite", new SendFriendInviteRequest{userName = userName});
-
-    public Task AcceptFriendInvite(string friendInviteId) => _apiService.Post<object>($"/friend/accept-invite/{friendInviteId}", null);
-
-    public Task RejectFriendInvite(string friendInviteId) => _apiService.Post<object>($"/friend/reject-invite/{friendInviteId}", null);
-
-    public Task RemoveFriend(string userId) => _apiService.Post<object>($"/friend/remove/{userId}", null);
-
-    public Task<GetFriendRequestsResponse> GetFriendRequests() => _apiService.Get<GetFriendRequestsResponse>("/friend/get-friend-requests");
-
-    public Task<GetFriendsResponse> GetFriends() => _apiService.Get<GetFriendsResponse>("/friend/get-friends");
 
     public Task<bool> ToggleTutorialPublished(string tutorialId) => _apiService.Post<bool>($"/tutorial/toggle-published/{tutorialId}", null);
 
@@ -233,7 +221,7 @@ public class HttpClientService : IHttpClientService
         }
         catch (Exception ex)
         {
-            Debug.LogError($"Error fetching added tutorials: {ex.Message}");
+            Debug.LogWarning($"Error fetching added tutorials: {ex.Message}");
             return null;
         }
     }
@@ -246,7 +234,7 @@ public class HttpClientService : IHttpClientService
         }
         catch (Exception ex)
         {
-            Debug.LogError($"Error fetching added tutorials: {ex.Message}");
+            Debug.LogWarning($"Error fetching added tutorials: {ex.Message}");
             return null;
         }
     }
@@ -261,23 +249,177 @@ public class HttpClientService : IHttpClientService
         }
         catch (Exception ex)
         {
-            Debug.LogError($"Error toggling tutorial access level: {ex.Message}");
-            throw; // Rethrow the exception to let the caller handle it if needed
+            Debug.LogWarning($"Error toggling tutorial access level: {ex.Message}");
+            throw;
         }
     }
     public Task<List<TutorialSharedUserDto>> ListSharedUsersForTutorial(string tutorialId) => _apiService.Get<List<TutorialSharedUserDto>>($"/tutorial-sharing/{tutorialId}/users");
     public Task RemoveTutorialShare(string tutorialId, string userId) => _apiService.Delete($"/tutorial-sharing/{tutorialId}/share/{userId}");
+
+    public async Task SendFriendInvite(string toUserId)
+    {
+        var request = new SendFriendInviteRequest { toUserId = toUserId };
+        try
+        {
+            await _apiService.Post<FriendInviteDto>("/friend/send-invite", request);
+        }
+        catch (Exception ex)
+        {
+            Debug.LogWarning($"Error sending friend invite: {ex.Message}");
+            return;
+        }
+    }
+
+    public async Task AcceptFriendInvite(string friendInviteId)
+    {
+        try
+        {
+            await _apiService.Post<FriendInviteDto>($"/friend/accept-invite/{friendInviteId}", null);
+        }
+        catch (Exception ex)
+        {
+            Debug.LogWarning($"Error accepting friend invite: {ex.Message}");
+            return;
+        }
+    }
+
+    public async Task RejectFriendInvite(string friendInviteId)
+    {
+        try
+        {
+            await _apiService.Post<object>($"/friend/reject-invite/{friendInviteId}", null);
+        }
+        catch (Exception ex)
+        {
+            Debug.LogWarning($"Error rejecting friend invite: {ex.Message}");
+            return;
+        }
+    }
+
+    public async Task RemoveFriendInvite(string friendInviteId)
+    {
+        try
+        {
+            await _apiService.Delete($"/friend/remove/{friendInviteId}");
+        }
+        catch (Exception ex)
+        {
+            Debug.LogWarning($"Error removing friend: {ex.Message}");
+            return;
+        }
+    }
+
+    public async Task CancelFriendInvite(string friendInviteId)
+    {
+        try
+        {
+            await _apiService.Delete($"/friend/cancel/{friendInviteId}");
+        }
+        catch (Exception ex)
+        {
+            Debug.LogWarning($"Error cancelling friend invite: {ex.Message}");
+            return;
+        }
+    }
+
+    public async Task<List<FriendRelationDto>> GetFriends(string searchText)
+    {
+        try
+        {
+            var encodedSearchText = UnityWebRequest.EscapeURL(searchText ?? "");
+            return await _apiService.Get<List<FriendRelationDto>>($"/friend/get-friends?searchText={encodedSearchText}");
+        }
+        catch (Exception ex)
+        {
+            Debug.LogWarning($"Error getting friends: {ex.Message}");
+            return await Task.FromResult(new List<FriendRelationDto>());
+        }
+    }
+
+    public async Task<List<FriendRelationDto>> GetPendingFriendInvites(string searchText)
+    {
+        try
+        {
+            var encodedSearchText = UnityWebRequest.EscapeURL(searchText ?? "");
+            return await _apiService.Get<List<FriendRelationDto>>($"/friend/get-pending-invites?searchText={encodedSearchText}");
+        }
+        catch (Exception ex)
+        {
+            Debug.LogWarning($"Error getting pending friend invites: {ex.Message}");
+            return await Task.FromResult(new List<FriendRelationDto>());
+        }
+    }
+
+    public async Task<List<FriendRelationDto>> GetIncomingFriendInvites(string searchText)
+    {
+        try
+        {
+            var encodedSearchText = UnityWebRequest.EscapeURL(searchText ?? "");
+            return await _apiService.Get<List<FriendRelationDto>>($"/friend/get-incoming-invites?searchText={encodedSearchText}");
+        }
+        catch (Exception ex)
+        {
+            Debug.LogWarning($"Error getting incoming friend invites: {ex.Message}");
+            return await Task.FromResult(new List<FriendRelationDto>());
+        }
+    }
+
     public async Task<List<CachedUserData>> SearchFriends(string searchText)
     {
         try
         {
-            var encodedSearchText = UnityWebRequest.EscapeURL(searchText);
-            return await _apiService.Get<List<CachedUserData>>($"/friend/search?searchText={encodedSearchText}");
+            var encodedSearchText = UnityWebRequest.EscapeURL(searchText ?? "");
+            return await _apiService.Get<List<CachedUserData>>($"/friend/search-friends?searchText={encodedSearchText}");
         }
         catch (Exception ex)
         {
-            Debug.LogError($"Error searching friends: {ex.Message}");
-            throw;
+            Debug.LogWarning($"Error searching friends: {ex.Message}");
+            return await Task.FromResult(new List<CachedUserData>());
+        }
+    }
+
+    public async Task<List<FriendSearchUserDto>> SearchUsers(string searchText)
+    {
+        try
+        {
+            var encodedSearchText = UnityWebRequest.EscapeURL(searchText ?? "");
+            return await _apiService.Get<List<FriendSearchUserDto>>($"/user/search-users?searchText={encodedSearchText}");
+        }
+        catch (Exception ex)
+        {
+            Debug.LogWarning($"Error searching users: {ex.Message}");
+            return await Task.FromResult(new List<FriendSearchUserDto>());
+        }
+    }
+
+    public async Task<FriendInviteCountsDto> GetFriendInviteCounts()
+    {
+        try
+        {
+            return await _apiService.Get<FriendInviteCountsDto>("/friend/get-invite-counts");
+        }
+        catch (Exception ex)
+        {
+            Debug.LogWarning($"Error getting friend invite counts: {ex.Message}");
+            return await Task.FromResult(new FriendInviteCountsDto());
+        }
+    }
+
+    public async Task UpdateProfile(UpdateProfileRequestDto request)
+    {
+        await _apiService.Post<object>("/user", request);
+    }
+
+    public async Task<UserStatisticsDto> GetUserTutorialsStatistics()
+    {
+        try
+        {
+            return await _apiService.Get<UserStatisticsDto>("/user/tutorial-statistics");
+        }
+        catch (Exception ex)
+        {
+            Debug.LogWarning($"Error getting user tutorials statistics: {ex.Message}");
+            return await Task.FromResult(new UserStatisticsDto());
         }
     }
 

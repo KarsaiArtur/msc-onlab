@@ -15,7 +15,7 @@ public class SearchFriendsUsecase
         _tutorialShareService.SetSearchText(searchText);
     }
 
-    public Task<List<CachedUserData>> Search()
+    public Task<List<CachedUserData>> SearchFriends()
     {
         return _tutorialShareService.SearchFriends();
     }

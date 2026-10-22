@@ -14,6 +14,7 @@ public class IHShareFriendRow : IHListViewRow
     [SerializeField] Image buttonBackgroundImage;
     [SerializeField] Image buttonIconImage;
     [SerializeField] TextMeshProUGUI buttonText;
+    [SerializeField] IHAvatarWidget avatarWidget;
     IHShareFriend friend;
 
     public TutorialSharePresenter tutorialSharePresenter
@@ -44,7 +45,8 @@ public class IHShareFriendRow : IHListViewRow
     private void BuildRow(IHShareFriend friend)
     {
         this.friend = friend;
-        userNameText.text = friend.userName;
+        userNameText.text = friend.userData.name;
+        avatarWidget.Initialize(friend.userData);
 
         shareButton.interactable = !friend.isAlreadyShared;
         if (friend.isAlreadyShared)
@@ -68,6 +70,6 @@ public class IHShareFriendRow : IHListViewRow
 
     private void ShareWith()
     {
-        tutorialSharePresenter.ShareWith(friend.userId);
+        tutorialSharePresenter.ShareWith(friend.userData._id);
     }
 }

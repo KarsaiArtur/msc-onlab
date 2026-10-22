@@ -28,7 +28,7 @@ public class TutorialListService : ITutorialListService
 
         if (!string.IsNullOrEmpty(userId))
         {
-            tutorials = tutorials.FindAll(tutorial => tutorial.createdBy._id == userId);
+            tutorials = tutorials.FindAll(tutorial => tutorial.createdBy == userId);
         }
 
         return tutorials;
@@ -43,7 +43,7 @@ public class TutorialListService : ITutorialListService
         foreach (var tutorialListItem in tutorialListItems)
         {
             var localTutorial = _localStorageService.GetLocalTutorialData(tutorialListItem._id, currentPlayer.id);
-            tutorialDtos.Add(TutorialDto.FromListItemDto(tutorialListItem, localTutorial));
+            tutorialDtos.Add(TutorialDto.FromListItemDto(tutorialListItem, localTutorial, currentPlayer.ToData()));
         }
         return tutorialDtos;
     }
@@ -53,7 +53,7 @@ public class TutorialListService : ITutorialListService
         var currentPlayer = _playerService.GetCurrentPlayer();
         var tutorial = await _httpService.GetUploadedTutorial(tutorialId);
         var localTutorial = _localStorageService.GetLocalTutorialData(tutorial._id, currentPlayer.id);
-        return TutorialDto.FromListItemDto(tutorial, localTutorial);
+        return TutorialDto.FromListItemDto(tutorial, localTutorial, currentPlayer.ToData());
     }
 
     public async Task<List<TutorialDto>> ListAddedTutorialsForUser()
@@ -65,7 +65,7 @@ public class TutorialListService : ITutorialListService
         foreach (var tutorialListItem in tutorialListItems)
         {
             var localTutorial = _localStorageService.GetLocalTutorialData(tutorialListItem._id, currentPlayer.id);
-            tutorialDtos.Add(TutorialDto.FromListItemDto(tutorialListItem, localTutorial));
+            tutorialDtos.Add(TutorialDto.FromListItemDto(tutorialListItem, localTutorial, currentPlayer.ToData()));
         }
         return tutorialDtos;
     }
@@ -74,6 +74,7 @@ public class TutorialListService : ITutorialListService
     {
         var uploadedTutorials = await _httpService.ListTutorialsForUser();
         var localTutorials = GetLocalTutorials(userId);
+        var currentPlayer = _playerService.GetCurrentPlayer();
 
         var tutorialIds = uploadedTutorials.Select(t => t._id).Union(localTutorials.Select(t => t._id));
 
@@ -82,7 +83,7 @@ public class TutorialListService : ITutorialListService
             var serverData = uploadedTutorials.FirstOrDefault(t => t._id == id);
             var localData = localTutorials.FirstOrDefault(t => t._id == id);
 
-            return TutorialDto.FromListItemDto(serverData, localData);
+            return TutorialDto.FromListItemDto(serverData, localData, currentPlayer.ToData());
         }).ToList();
 
         return tutorialDtos;

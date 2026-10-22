@@ -6,7 +6,6 @@ public class PlayerService : IPlayerService
 {
     private readonly IHttpClientService httpService;
     private readonly IAuthTokenProvider tokenProvider;
-
     PlayerDto currentPlayer;
 
     public PlayerService(IHttpClientService httpService, IAuthTokenProvider tokenProvider)
@@ -26,8 +25,21 @@ public class PlayerService : IPlayerService
 
         var loggedInUser = await httpService.GetLoggedInUser();
 
-        currentPlayer = new PlayerDto(loggedInUser._id, loggedInUser.userName);
+        currentPlayer = new PlayerDto(loggedInUser._id, loggedInUser.userName, loggedInUser.primaryColor, loggedInUser.secondaryColor, loggedInUser.avatarIcon);
         return null;
+    }
+
+    public async Task RefreshCurrentPlayer()
+    {
+        if (string.IsNullOrEmpty(tokenProvider.GetToken()))
+        {
+            Debug.LogWarning("No user is currently logged in.");
+            return;
+        }
+
+        var loggedInUser = await httpService.GetLoggedInUser();
+
+        currentPlayer = new PlayerDto(loggedInUser._id, loggedInUser.userName, loggedInUser.primaryColor, loggedInUser.secondaryColor, loggedInUser.avatarIcon);
     }
 
 

@@ -42,4 +42,19 @@ public class GetTutorialTimeUsecase
     {
         return await _service.GetTutorialTimeLeaderboard(tutorialId);
     }
+
+    public async Task<IHTutorialTimeCompareItem> GetTutorialTimegetComparisonOwn(string tutorialId)
+    {
+        return await _service.GetTutorialTimegetComparisonOwn(tutorialId);
+    }
+
+    public async Task<IHTutorialTimeCompareItem> GetTutorialTimegetComparisonBest(string tutorialId)
+    {
+        return await _service.GetTutorialTimegetComparisonBest(tutorialId);
+    }
+
+    public async Task<IHTutorialTimeMedian> GetTutorialTimegetComparisonMedian(string tutorialId)
+    {
+        return await _service.GetTutorialTimegetComparisonMedian(tutorialId);
+    }
 }

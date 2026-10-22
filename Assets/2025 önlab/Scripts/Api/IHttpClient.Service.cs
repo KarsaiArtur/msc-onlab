@@ -42,12 +42,15 @@ public interface IHttpClientService
     Task<List<TutorialSharedUserDto>> ListSharedUsersForTutorial(string tutorialId);
     Task RemoveTutorialShare(string tutorialId, string userId);
 
+    Task UpdateProfile(UpdateProfileRequestDto request);
+    Task<UserStatisticsDto> GetUserTutorialsStatistics();
+
     Task<TutorialTimeData> UploadTutorialTime(TutorialTimeData tutorialTime);
     Task<TutorialTimeData> GetTutorialTime(string tutorialTimeId);
     Task<TaskTimeData> UploadTaskTime(TaskTimeData taskTime);
     Task<TaskTimeData> GetTaskTime(string taskTimeId);
     Task<List<IHTutorialTimeLeaderboardItem>> GetTutorialTimeLeaderboard(string tutorialId);
-
-    Task UpdateProfile(UpdateProfileRequestDto request);
-    Task<UserStatisticsDto> GetUserTutorialsStatistics();
+    Task<IHTutorialTimeCompareItem> GetTutorialTimegetComparisonOwn(string tutorialId);
+    Task<IHTutorialTimeCompareItem> GetTutorialTimegetComparisonBest(string tutorialId);
+    Task<IHTutorialTimeMedian> GetTutorialTimegetComparisonMedian(string tutorialId);
 }

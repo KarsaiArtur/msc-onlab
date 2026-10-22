@@ -1,5 +1,4 @@
-﻿
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Threading.Tasks;
 
 public interface ITutorialTimeService
@@ -15,4 +14,7 @@ public interface ITutorialTimeService
     double GetTaskTimeById(string taskId);
     void UploadTime();
     Task<List<IHTutorialTimeLeaderboardItem>> GetTutorialTimeLeaderboard(string tutorialId);
+    Task<IHTutorialTimeCompareItem> GetTutorialTimegetComparisonOwn(string tutorialId);
+    Task<IHTutorialTimeCompareItem> GetTutorialTimegetComparisonBest(string tutorialId);
+    Task<IHTutorialTimeMedian> GetTutorialTimegetComparisonMedian(string tutorialId);
 }

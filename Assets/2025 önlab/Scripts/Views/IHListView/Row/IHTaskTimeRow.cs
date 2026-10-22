@@ -15,9 +15,9 @@ public class IHTaskTimeRow : IHListViewRow
 
     public override void BuildRow(IHViewElement element)
     {
-        if (element is IHViewElement)
+        if (element is IHTaskTime taskTime)
         {
-            BuildRow();
+            BuildRow(taskTime);
         }
         else
         {
@@ -30,8 +30,12 @@ public class IHTaskTimeRow : IHListViewRow
         return null;
     }
 
-    private void BuildRow()
+    private void BuildRow(IHTaskTime taskTime)
     {
-
+        taskNameText.text = taskTime.taskName;
+        int minutes = (int)(taskTime.timeInSeconds / 60);
+        int seconds = (int)(taskTime.timeInSeconds % 60);
+        int milliseconds = (int)((taskTime.timeInSeconds % 1) * 1000);
+        timeText.text = $"{minutes:D2}:{seconds:D2}.{milliseconds:D3}";
     }
 }

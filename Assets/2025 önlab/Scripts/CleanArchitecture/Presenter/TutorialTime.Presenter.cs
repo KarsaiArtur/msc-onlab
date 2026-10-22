@@ -76,6 +76,21 @@ public class TutorialTimePresenter : MonoBehaviour
         return await _getTutorialTimeUsecase.GetTutorialTimeLeaderboard(tutorialId);
     }
 
+    public async Task<IHTutorialTimeCompareItem> GetTutorialTimegetComparisonOwn(string tutorialId)
+    {
+        return await _getTutorialTimeUsecase.GetTutorialTimegetComparisonOwn(tutorialId);
+    }
+
+    public async Task<IHTutorialTimeCompareItem> GetTutorialTimegetComparisonBest(string tutorialId)
+    {
+        return await _getTutorialTimeUsecase.GetTutorialTimegetComparisonBest(tutorialId);
+    }
+
+    public async Task<IHTutorialTimeMedian> GetTutorialTimegetComparisonMedian(string tutorialId)
+    {
+        return await _getTutorialTimeUsecase.GetTutorialTimegetComparisonMedian(tutorialId);
+    }
+
     //Add Listeners
     public void AddListenerOnTutorialTimerStarted(Action<TutorialTimeDto> listener)
     {

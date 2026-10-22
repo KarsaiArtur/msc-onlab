@@ -129,4 +129,19 @@ public class TutorialTimeService : ITutorialTimeService
     {
         return await _httpClientService.GetTutorialTimeLeaderboard(tutorialId);
     }
+
+    public async Task<IHTutorialTimeCompareItem> GetTutorialTimegetComparisonOwn(string tutorialId)
+    {
+        return await _httpClientService.GetTutorialTimegetComparisonOwn(tutorialId);
+    }
+
+    public async Task<IHTutorialTimeCompareItem> GetTutorialTimegetComparisonBest(string tutorialId)
+    {
+        return await _httpClientService.GetTutorialTimegetComparisonBest(tutorialId);
+    }
+
+    public async Task<IHTutorialTimeMedian> GetTutorialTimegetComparisonMedian(string tutorialId)
+    {
+        return await _httpClientService.GetTutorialTimegetComparisonMedian(tutorialId);
+    }
 }

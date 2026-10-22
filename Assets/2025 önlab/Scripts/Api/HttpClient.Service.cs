@@ -432,4 +432,10 @@ public class HttpClientService : IHttpClientService
     public Task<TaskTimeData> GetTaskTime(string taskTimeId) => _apiService.Get<TaskTimeData>($"/task-time/{taskTimeId}");
 
     public Task<List<IHTutorialTimeLeaderboardItem>> GetTutorialTimeLeaderboard(string tutorialId) => _apiService.Get<List<IHTutorialTimeLeaderboardItem>>($"/tutorial-time/leaderboard/{tutorialId}");
+
+    public Task<IHTutorialTimeCompareItem> GetTutorialTimegetComparisonOwn(string tutorialId) => _apiService.Get<IHTutorialTimeCompareItem>($"/tutorial-time/comparison/me/{tutorialId}");
+
+    public Task<IHTutorialTimeCompareItem> GetTutorialTimegetComparisonBest(string tutorialId) => _apiService.Get<IHTutorialTimeCompareItem>($"/tutorial-time/comparison/best/{tutorialId}");
+
+    public Task<IHTutorialTimeMedian> GetTutorialTimegetComparisonMedian(string tutorialId) => _apiService.Get<IHTutorialTimeMedian>($"/tutorial-time/comparison/median/{tutorialId}");
 }

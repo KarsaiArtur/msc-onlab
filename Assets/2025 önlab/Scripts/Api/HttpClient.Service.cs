@@ -18,120 +18,6 @@ public class HttpClientService : IHttpClientService
         _apiService = apiService;
     }
 
-    //can delete
-    public async Task<List<IHCustomObject>> ListCustomObjects2()
-    {
-        var body = new PageRequest { page = 1 };
-
-        byte[] zipData = await _apiService.PostBytes("/model/list/custom-objects", body);
-
-        Dictionary<string, Texture2D> previews = new();
-        List<IHCustomObject> metadata = new();
-
-        using (MemoryStream ms = new MemoryStream(zipData))
-        using (ZipArchive archive = new ZipArchive(ms))
-        {
-            foreach (ZipArchiveEntry entry in archive.Entries)
-            {
-                if (entry.FullName == "metadata.json")
-                {
-                    using var stream = entry.Open();
-                    using var reader = new StreamReader(stream);
-
-                    string json = reader.ReadToEnd();
-                    metadata = JsonHelper.FromJson<IHCustomObject>(json).ToList();
-                }
-                else
-                {
-                    using var stream = entry.Open();
-                    using var mem = new MemoryStream();
-                    stream.CopyTo(mem);
-
-                    Texture2D tex = new Texture2D(2, 2);
-                    tex.LoadImage(mem.ToArray());
-
-                    string id = Path.GetFileNameWithoutExtension(entry.FullName);
-                    previews[id] = tex;
-                }
-            }
-        }
-
-        foreach (var obj in metadata)
-        {
-            if (previews.TryGetValue(obj._id, out var preview))
-            {
-                obj.imageSprite = Sprite.Create(
-                    preview,
-                    new Rect(0, 0, preview.width, preview.height),
-                    new Vector2(0.5f, 0.5f));
-            }
-        }
-
-        return metadata;
-    }
-
-    public Task<List<IHCustomObject>> ListCustomObjects() => _apiService.Get<List<IHCustomObject>>("/model/list/custom-objects");
-
-    public async Task<Sprite> LoadCustomObjectPreview(string customObjectId)
-    {
-        var texture = await _apiService.GetTexture(
-            $"/model/custom-object/{customObjectId}/photo"
-        );
-
-        return Sprite.Create(
-            texture,
-            new Rect(0, 0, texture.width, texture.height),
-            new Vector2(0.5f, 0.5f)
-        );
-    }
-
-    public async Task<IHCustomObject> GetCustomObjectData(string customObjectId)
-    {
-        byte[] zipData = await _apiService.GetBytes($"/model/custom-object/{customObjectId}");
-
-        IHCustomObject metadata = null;
-        Texture2D preview = null;
-
-        using (MemoryStream ms = new MemoryStream(zipData))
-        using (ZipArchive archive = new ZipArchive(ms))
-        {
-            foreach (ZipArchiveEntry entry in archive.Entries)
-            {
-                if (entry.FullName == "metadata.json")
-                {
-                    using var stream = entry.Open();
-                    using var reader = new StreamReader(stream);
-
-                    string json = reader.ReadToEnd();
-                    metadata = JsonUtility.FromJson<IHCustomObject>(json);
-                }
-                else
-                {
-                    using var stream = entry.Open();
-                    using var mem = new MemoryStream();
-                    stream.CopyTo(mem);
-
-                    preview = new Texture2D(2, 2);
-                    preview.LoadImage(mem.ToArray());
-                }
-            }
-        }
-
-        if (metadata != null && preview != null)
-        {
-            metadata.imageSprite = Sprite.Create(
-                preview,
-                new Rect(0, 0, preview.width, preview.height),
-                new Vector2(0.5f, 0.5f));
-        }
-
-        return metadata;
-    }
-
-    public Task<byte[]> LoadGlb(string customObjectId) => _apiService.GetBytes($"/model/get-glb/{customObjectId}");
-
-    public Task<IHCustomObject> EditScale(string customObjectId, Vector3Data editScale) => _apiService.Post<IHCustomObject>($"/model/edit-scale/{customObjectId}", editScale);
-
     public Task<TutorialData> UploadTutorialZip(byte[] zipBytes)
         => _apiService.PostMultipart<TutorialData>(
             "/tutorial/update",
@@ -438,4 +324,93 @@ public class HttpClientService : IHttpClientService
     public Task<IHTutorialTimeCompareItem> GetTutorialTimegetComparisonBest(string tutorialId) => _apiService.Get<IHTutorialTimeCompareItem>($"/tutorial-time/comparison/best/{tutorialId}");
 
     public Task<IHTutorialTimeMedian> GetTutorialTimegetComparisonMedian(string tutorialId) => _apiService.Get<IHTutorialTimeMedian>($"/tutorial-time/comparison/median/{tutorialId}");
+
+    public Task<List<CustomObjectListItemDto>> ListCustomObjects()
+    {
+        return _apiService.Get<List<CustomObjectListItemDto>>("/model/list/custom-objects");
+    }
+
+    public Task<List<CustomObjectListItemDto>> ListCustomObjectsForUser()
+    {
+        return _apiService.Get<List<CustomObjectListItemDto>>("/model/list/my-custom-objects");
+    }
+
+    public Task<CustomObjectListItemDto> GetCustomObjectById(string customObjectId)
+    {
+        return _apiService.Get<CustomObjectListItemDto>($"/model/custom-object/{customObjectId}/details");
+    }
+
+    public async Task<Sprite> LoadCustomObjectPreview(string customObjectId)
+    {
+        var texture = await _apiService.GetTexture($"/model/custom-object/{customObjectId}/photo");
+
+        return Sprite.Create(
+            texture,
+            new Rect(0, 0, texture.width, texture.height),
+            new Vector2(0.5f, 0.5f)
+        );
+    }
+
+    public Task<byte[]> LoadCustomObjectGlb(string customObjectId)
+    {
+        return _apiService.GetBytes($"/model/get-custom-object-glb/{customObjectId}");
+    }
+
+    public Task<CustomObjectListItemDto> EditScale(string customObjectId, Vector3Data editScale)
+    {
+        return _apiService.Post<CustomObjectListItemDto>($"/model/edit-scale/{customObjectId}", editScale);
+    }
+
+    public Task<bool> ToggleCustomObjectPublished(string customObjectId)
+    {
+        return _apiService.Post<bool>($"/model/custom-object/{customObjectId}/toggle-published", null);
+    }
+
+    public Task<List<CustomObjectListItemDto>> ListAddedCustomObjectsForUser()
+    {
+        return _apiService.Get<List<CustomObjectListItemDto>>("/custom-object/library");
+    }
+
+    public async Task AddCustomObjectToLibrary(string customObjectId)
+    {
+        await _apiService.Post<object>($"/custom-object/library/{customObjectId}", null);
+    }
+
+    public Task UnaddCustomObjectFromLibrary(string customObjectId)
+    {
+        return _apiService.Delete($"/custom-object/library/{customObjectId}");
+    }
+
+    public Task<UserCustomObjectLibraryDto> UpdateCustomObjectScalePresets(string customObjectId, UpdateCustomObjectScalePresetsRequestDto request)
+    {
+        return _apiService.Post<UserCustomObjectLibraryDto>(
+            $"/custom-object/library/{customObjectId}/scale-presets",
+            request
+        );
+    }
+
+    public async Task ShareCustomObjectWithUser(string customObjectId, string userId)
+    {
+        await _apiService.Post<object>($"/custom-object/sharing/{customObjectId}/{userId}", null);
+    }
+
+    public async Task<TutorialAccessLevel> ToggleCustomObjectAccessLevel(string customObjectId, string userId)
+    {
+        var accessLevel = await _apiService.Post<string>(
+            $"/custom-object/sharing/{customObjectId}/{userId}/toggle-access",
+            null
+        );
+
+        return Enum.Parse<TutorialAccessLevel>(accessLevel);
+    }
+
+    public Task<List<CustomObjectSharedUserDto>> ListSharedUsersForCustomObject(string customObjectId)
+    {
+        return _apiService.Get<List<CustomObjectSharedUserDto>>($"/custom-object/sharing/{customObjectId}/users");
+    }
+
+    public Task RemoveCustomObjectShare(string customObjectId, string userId)
+    {
+        return _apiService.Delete($"/custom-object/sharing/{customObjectId}/{userId}");
+    }
 }

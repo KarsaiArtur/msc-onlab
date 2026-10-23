@@ -5,57 +5,76 @@ using UnityEngine;
 
 public class CustomObjectPresenter : MonoBehaviour
 {
+    private EditCustomObjectScaleUsecase _editCustomObjectScaleUsecase;
+    private GetCustomObjectUsecase _getCustomObjectUsecase;
+    private LoadCustomObjectGlbUsecase _loadCustomObjectGlbUsecase;
+    private LoadCustomObjectPreviewPhotoUsecase _loadCustomObjectPreviewPhotoUsecase;
+
     void Start()
     {
         DontDestroyOnLoad(gameObject);
     }
 
-    private EditCustomObjectScaleUsecase _editCustomObjectScaleUsecase;
-    private GetCustomObjectDataUsecase _getCustomObjectDataUsecase;
-    private ListCustomObjectsUsecase _listCustomObjectsUsecase;
-    private LoadGlbUseCase _loadGlbUseCase;
-    private LoadCustomObjectPreviewPhotoUsecase _loadCustomObjectPreviewPhotoUsecase;
     public void SetUsecases(
         EditCustomObjectScaleUsecase editCustomObjectScaleUsecase,
-        GetCustomObjectDataUsecase getCustomObjectDataUsecase,
-        ListCustomObjectsUsecase listCustomObjectsUsecase,
-        LoadGlbUseCase loadGlbUseCase,
+        GetCustomObjectUsecase getCustomObjectUsecase,
+        LoadCustomObjectGlbUsecase loadCustomObjectGlbUsecase,
         LoadCustomObjectPreviewPhotoUsecase loadCustomObjectPreviewPhotoUsecase
     )
     {
         _editCustomObjectScaleUsecase = editCustomObjectScaleUsecase;
-        _getCustomObjectDataUsecase = getCustomObjectDataUsecase;
-        _listCustomObjectsUsecase = listCustomObjectsUsecase;
-        _loadGlbUseCase = loadGlbUseCase;
+        _getCustomObjectUsecase = getCustomObjectUsecase;
+        _loadCustomObjectGlbUsecase = loadCustomObjectGlbUsecase;
         _loadCustomObjectPreviewPhotoUsecase = loadCustomObjectPreviewPhotoUsecase;
     }
 
-    public async Task EditCustomObjectScale(string customObjectId, Vector3Data scale)
+    public Task EditCustomObjectScale(string customObjectId, Vector3Data scale)
     {
-        await _editCustomObjectScaleUsecase.EditCustomObjectScale(customObjectId, scale);
+        return _editCustomObjectScaleUsecase.EditCustomObjectScale(customObjectId, scale);
     }
 
-    public async Task<IHCustomObject> GetCustomObjectData(string customObjectId)
+    public CustomObjectListItemDto GetCustomObject()
     {
-        return await _getCustomObjectDataUsecase.GetCustomObjectData(customObjectId);
+        return _getCustomObjectUsecase.GetCustomObject();
     }
 
-    public async Task<List<IHCustomObject>> ListCustomObjects()
+    public Sprite GetCustomObjectPreviewImage()
     {
-        return await _listCustomObjectsUsecase.ListCustomObjects();
+        return _getCustomObjectUsecase.GetCustomObjectPreviewImage();
     }
 
-    public async Task LoadCustomObjectPreviewPhotos(List<string> customObjectIds)
+    public Task<List<CustomObjectListItemDto>> ListCustomObjects()
     {
-        await _loadCustomObjectPreviewPhotoUsecase.LoadCustomObjectPreviews(customObjectIds);
+        return _getCustomObjectUsecase.ListCustomObjects();
     }
 
-    public async Task<byte[]> LoadGlb(string customObjectId)
+    public Task<List<CustomObjectListItemDto>> ListCustomObjectsForUser()
     {
-        return await _loadGlbUseCase.LoadGlb(customObjectId);
+        return _getCustomObjectUsecase.ListCustomObjectsForUser();
     }
 
-    //Add Listeners
+    public Task<List<CustomObjectListItemDto>> ListAddedCustomObjectsForUser()
+    {
+        return _getCustomObjectUsecase.ListAddedCustomObjectsForUser();
+    }
+
+    public Task LoadCustomObjectPreviewPhotos(List<CustomObjectListItemDto> customObjects)
+    {
+        return _loadCustomObjectPreviewPhotoUsecase.LoadCustomObjectPreviews(customObjects);
+    }
+
+    public Task LoadSelectedCustomObjectPreviewPhoto(CustomObjectListItemDto customObject)
+    {
+        return _loadCustomObjectPreviewPhotoUsecase.LoadCustomObjectPreview(customObject);
+    }
+
+    public Task<byte[]> LoadCustomObjectGlb(string customObjectId)
+    {
+        return _loadCustomObjectGlbUsecase.LoadCustomObjectGlb(customObjectId);
+    }
+
+    // Add Listeners
+
     public void AddListenerOnCustomObjectScaleEdited(Action<EventArgs> listener)
     {
         _editCustomObjectScaleUsecase.OnChange(listener);
@@ -66,7 +85,13 @@ public class CustomObjectPresenter : MonoBehaviour
         _loadCustomObjectPreviewPhotoUsecase.OnChange(listener);
     }
 
-    //Remove Listeners
+    public void AddListenerOnSelectedCustomObjectPreviewLoaded(Action<CustomObjectPreviewPhotoLoadedEventArgs> listener)
+    {
+        _loadCustomObjectPreviewPhotoUsecase.OnSelectedCustomObjectPreviewPhotoChanged(listener);
+    }
+
+    // Remove Listeners
+
     public void RemoveListenerOnCustomObjectScaleEdited(Action<EventArgs> listener)
     {
         _editCustomObjectScaleUsecase.RemoveListener(listener);
@@ -75,5 +100,10 @@ public class CustomObjectPresenter : MonoBehaviour
     public void RemoveListenerOnCustomObjectPreviewLoaded(Action<CustomObjectPreviewPhotoLoadedEventArgs> listener)
     {
         _loadCustomObjectPreviewPhotoUsecase.RemoveListener(listener);
+    }
+
+    public void RemoveListenerOnSelectedCustomObjectPreviewLoaded(Action<CustomObjectPreviewPhotoLoadedEventArgs> listener)
+    {
+        _loadCustomObjectPreviewPhotoUsecase.RemoveSelectedCustomObjectPreviewPhotoLoadedListener(listener);
     }
 }

@@ -543,7 +543,7 @@ public class ObjectManager : NetworkBehaviour
 
     private async Task<GameObject> CreateCustomObjectGameObject(string customObjectId, Vector3Data customObjectScale, bool isTargetArea)
     {
-        byte[] glbData = await customObjectPresenter.LoadGlb(customObjectId);
+        byte[] glbData = await customObjectPresenter.LoadCustomObjectGlb(customObjectId);
         GameObject obj = await GlbLoaderHelper.LoadCustomObject(glbData);
 
         if (!isTargetArea)

@@ -4,12 +4,6 @@ using UnityEngine;
 
 public interface IHttpClientService
 {
-    Task<List<IHCustomObject>> ListCustomObjects();
-    Task<Sprite> LoadCustomObjectPreview(string customObjectId);
-    Task<IHCustomObject> GetCustomObjectData(string customObjectId);
-    Task<byte[]> LoadGlb(string customObjectId);
-    Task<IHCustomObject> EditScale(string customObjectId, Vector3Data editScale);
-
     Task<TutorialData> UploadTutorialZip(byte[] zipBytes);
     Task<string> Login(string username, string password);
     Task<GetLoggedInUserResponse> GetLoggedInUser();
@@ -53,4 +47,22 @@ public interface IHttpClientService
     Task<IHTutorialTimeCompareItem> GetTutorialTimegetComparisonOwn(string tutorialId);
     Task<IHTutorialTimeCompareItem> GetTutorialTimegetComparisonBest(string tutorialId);
     Task<IHTutorialTimeMedian> GetTutorialTimegetComparisonMedian(string tutorialId);
+
+    Task<List<CustomObjectListItemDto>> ListCustomObjects();
+    Task<List<CustomObjectListItemDto>> ListCustomObjectsForUser();
+    Task<CustomObjectListItemDto> GetCustomObjectById(string customObjectId);
+    Task<Sprite> LoadCustomObjectPreview(string customObjectId);
+    Task<byte[]> LoadCustomObjectGlb(string customObjectId);
+    Task<CustomObjectListItemDto> EditScale(string customObjectId, Vector3Data editScale);
+    Task<bool> ToggleCustomObjectPublished(string customObjectId);
+
+    Task<List<CustomObjectListItemDto>> ListAddedCustomObjectsForUser();
+    Task AddCustomObjectToLibrary(string customObjectId);
+    Task UnaddCustomObjectFromLibrary(string customObjectId);
+    Task<UserCustomObjectLibraryDto> UpdateCustomObjectScalePresets(string customObjectId, UpdateCustomObjectScalePresetsRequestDto request);
+
+    Task ShareCustomObjectWithUser(string customObjectId, string userId);
+    Task<TutorialAccessLevel> ToggleCustomObjectAccessLevel(string customObjectId, string userId);
+    Task<List<CustomObjectSharedUserDto>> ListSharedUsersForCustomObject(string customObjectId);
+    Task RemoveCustomObjectShare(string customObjectId, string userId);
 }

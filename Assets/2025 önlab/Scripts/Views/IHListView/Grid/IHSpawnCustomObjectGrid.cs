@@ -33,20 +33,19 @@ public class IHSpawnCustomObjectGrid : IHListViewRow
 
     public override async Task<List<IHViewElement>> GetElements()
     {
-        List<IHCustomObject> customObjects = await customObjectPresenter.ListCustomObjects();
-        return customObjects.Select((step) => step as IHViewElement).ToList();
+        List<CustomObjectListItemDto> customObjects = await customObjectPresenter.ListCustomObjects();
+        return customObjects.Select((step) => IHCustomObject.FromListDto(step) as IHViewElement).ToList();
     }
 
     public override void RowsLoaded(List<IHViewElement> elements)
     {
-        List<string> customObjectIds = elements.OfType<IHCustomObject>().Select(customObject => customObject._id).ToList();
+        var customObjectDtos = elements.OfType<IHCustomObject>().Select((t) => CustomObjectListItemDto.FromView(t)).ToList();
 
-        customObjectPresenter.LoadCustomObjectPreviewPhotos(customObjectIds);
+        customObjectPresenter.LoadCustomObjectPreviewPhotos(customObjectDtos);
     }
 
     private void BuildRow(IHCustomObject customObject)
     {
-        image.sprite = customObject.imageSprite;
         title.text = customObject.name;
         customObjectId = customObject._id;
 

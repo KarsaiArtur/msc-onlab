@@ -1,13 +1,11 @@
 using System;
 using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 public class IHFriendTabButton : IHTabButton
 {
     [SerializeField] TextMeshProUGUI countText;
     [SerializeField] GameObject countTextBackground;
-    [SerializeField] Button button;
     FriendTabCountType countType;
 
     public FriendsPresenter friendsPresenter

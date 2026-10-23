@@ -33,13 +33,12 @@ public class IHCustomObjectGrid : IHListViewRow
 
     public override async Task<List<IHViewElement>> GetElements()
     {
-        List<IHCustomObject> tutorials = await customObjectPresenter.ListCustomObjects();
-        return tutorials.Select((step) => step as IHViewElement).ToList();
+        List<CustomObjectListItemDto> tutorials = await customObjectPresenter.ListCustomObjects();
+        return tutorials.Select((step) => IHCustomObject.FromListDto(step) as IHViewElement).ToList();
     }
 
     private void BuildRow(IHCustomObject customObject)
     {
-        image.sprite = customObject.imageSprite;
         title.text = customObject.name;
         openDetailButton.SetparamElements(new List<IHViewElement>(){ customObject });
     }

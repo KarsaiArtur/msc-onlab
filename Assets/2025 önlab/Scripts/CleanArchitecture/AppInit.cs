@@ -65,6 +65,7 @@ public class AppInit : MonoBehaviour
         var newPartyService = new PartyService(partyRepository);
         var newFriendsService = new FriendsService(newHttpClientService);
         var newCustomObjectService = new CustomObjectService(newHttpClientService);
+        var newCustomObjectListService = new CustomObjectListService(newHttpClientService);
         var newScreenshotService = new ScreenshotService();
         var newTutorialShareService = new TutorialShareService(newHttpClientService, tutorialSharedUserRepository);
         var newTutorialTimeService = new TutorialTimeService(newHttpClientService);
@@ -120,10 +121,6 @@ public class AppInit : MonoBehaviour
         var newIsAuthenticatedUsecase = new IsAuthenticatedUsecase(newPlayerService);
         var newLogoutUsecase = new LogoutUsecase(newPlayerService);
         var newRefreshCurrentPlayerUsecase = new RefreshCurrentPlayerUsecase(newPlayerService);
-        var newEditCustomObjectScaleUsecase = new EditCustomObjectScaleUsecase(newCustomObjectService);
-        var newGetCustomObjectDataUsecase = new GetCustomObjectDataUsecase(newCustomObjectService);
-        var newListCustomObjectsUsecase = new ListCustomObjectsUsecase(newCustomObjectService);
-        var newLoadGlbUseCase = new LoadGlbUseCase(newCustomObjectService);
         var newDownloadTutorialUsecase = new DownloadTutorialUsecase(newTutorialService);
         var newDeleteTutorialLocallyUsecase = new DeleteTutorialLocallyUsecase(newTutorialService);
         var newSetTutorialModeUsecase = new TutorialModeUsecase(newTutorialService);
@@ -166,6 +163,9 @@ public class AppInit : MonoBehaviour
         var newSetUserNameUsecase = new SetUserNameUsecase(newProfileService);
         var newSaveProfileUsecase = new SaveProfileUsecase(newProfileService);
         var newGetUserTutorialsStatisticsUsecase = new GetUserTutorialsStatisticsUsecase(newProfileService);
+        var newGetCustomObjectUsecase = new GetCustomObjectUsecase(newCustomObjectService, newCustomObjectListService);
+        var newLoadGlbUseCase = new LoadCustomObjectGlbUsecase(newCustomObjectService);
+        var newEditCustomObjectScaleUsecase = new EditCustomObjectScaleUsecase(newCustomObjectService);
 
         //Presenters
         GameObject tutorialObjectPresenterObj = new GameObject("TutorialObjectPresenter");
@@ -285,8 +285,7 @@ public class AppInit : MonoBehaviour
         CustomObjectPresenter.SetUsecases
         (
             newEditCustomObjectScaleUsecase,
-            newGetCustomObjectDataUsecase,
-            newListCustomObjectsUsecase,
+            newGetCustomObjectUsecase,
             newLoadGlbUseCase,
             newLoadCustomObjectPreviewPhotoUsecase
         );

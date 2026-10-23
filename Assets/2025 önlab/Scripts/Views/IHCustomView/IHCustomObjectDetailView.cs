@@ -91,7 +91,6 @@ public class IHCustomObjectDetailView : InfoHubView
     {
         selectedCustomObject = CustomObjectEditorManager.Instance.CurrentCustomObject;
         titleText.text = selectedCustomObject.name;
-        image.sprite = selectedCustomObject.imageSprite;
 
         saveAndExitButton.gameObject.SetActive(true);
         goBackButton.gameObject.SetActive(false);
@@ -118,7 +117,6 @@ public class IHCustomObjectDetailView : InfoHubView
         }
 
         titleText.text = selectedCustomObject.name;
-        image.sprite = selectedCustomObject.imageSprite;
 
         saveAndExitButton.gameObject.SetActive(false);
         goBackButton.gameObject.SetActive(true);

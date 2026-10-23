@@ -433,6 +433,7 @@ MonoBehaviour:
   - {fileID: 4898292879120458696, guid: 499b1cdf831e9a34daf9d96474110b48, type: 3}
   - {fileID: 4373160786651681297, guid: d90652ccd43fa864fa369673758b917d, type: 3}
   - {fileID: 5645527983523772195, guid: 1b84f99c0b607fb4a8d40a32cf0a7332, type: 3}
+  - {fileID: 1882384917187477316, guid: e2ad55f273e1aae499c4b0b50baf8b96, type: 3}
   infoHub: {fileID: 6130593371054000778}
   menuButtonPrefab: {fileID: 6385546258066934485, guid: 864fa3e91c4b59f408c516b0ed935a5d,
     type: 3}

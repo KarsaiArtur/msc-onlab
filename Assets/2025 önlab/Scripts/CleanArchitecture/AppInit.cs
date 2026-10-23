@@ -307,7 +307,6 @@ public class AppInit : MonoBehaviour
             newSaveTaskTimeUsecase,
             newGetTaskTimeUsecase
         );
-        PlayerPresenter.AutoLogin();
         GameObject profilePresenterObj = new GameObject("ProfilePresenter");
         ProfilePresenter = profilePresenterObj.AddComponent<ProfilePresenter>();
         ProfilePresenter.SetUsecases

@@ -195,10 +195,6 @@ public class TutorialNetworkSync : NetworkBehaviour
         if (suppressNetworkEvents || !isServer)
             return;
         
-        foreach (var task in args.tutorialTasks)
-        {
-            Debug.Log($"Task: {task.id}, {task.nextTaskIds.Count}");
-        }
         RpcTutorialLoaded(args.tutorial, args.tutorialObjects, args.targetAreas, args.tutorialTasks);
     }
 

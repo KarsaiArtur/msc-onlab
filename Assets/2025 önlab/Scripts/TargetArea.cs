@@ -211,7 +211,6 @@ public class TargetArea : InteractiveObject
 
     void EnableButtons(TargetAreaDto targetAreaDto)
     {
-        Debug.Log(targetAreaDto);
         toggleTransformGizmoButton.interactable = !targetAreaDto.isLocked;
     }
 

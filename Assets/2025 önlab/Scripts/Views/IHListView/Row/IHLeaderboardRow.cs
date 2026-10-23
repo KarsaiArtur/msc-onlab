@@ -47,8 +47,6 @@ public class IHLeaderboardRow : IHListViewRow
 
     public async override Task<List<IHViewElement>> GetElements()
     {
-        /*var times = await TutorialTimePresenter.GetTutorialTimeLeaderboard("6ab30604fbc471330eda80a9");
-        return times.Cast<IHViewElement>().ToList();*/
         return null;
     }
 

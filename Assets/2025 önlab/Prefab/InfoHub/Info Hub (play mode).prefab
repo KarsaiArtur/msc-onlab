@@ -214,11 +214,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   views:
-  - {fileID: 7959530682546571343, guid: 61561e36faf7c2a4ebd32717be116dac, type: 3}
-  - {fileID: 9219244874675295830, guid: 6172f3ff49a337c42a9ee9b3286cad4f, type: 3}
-  - {fileID: 4898292879120458696, guid: 499b1cdf831e9a34daf9d96474110b48, type: 3}
-  - {fileID: 4373160786651681297, guid: d90652ccd43fa864fa369673758b917d, type: 3}
-  - {fileID: 5645527983523772195, guid: 1b84f99c0b607fb4a8d40a32cf0a7332, type: 3}
+  - {fileID: 774779175076106420, guid: 19496fdea3b57e34fa05ce61c023a64d, type: 3}
+  - {fileID: 2228505608163915149, guid: b3a16b24611b3294f8cd2d329d6fe246, type: 3}
+  - {fileID: 1919259983661206753, guid: c386ebe9c8a2fd1498ca429477de9dd9, type: 3}
   infoHub: {fileID: 6130593371054000778}
   menuButtonPrefab: {fileID: 6385546258066934485, guid: 864fa3e91c4b59f408c516b0ed935a5d,
     type: 3}

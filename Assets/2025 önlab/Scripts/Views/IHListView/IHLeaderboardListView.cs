@@ -33,7 +33,7 @@ public class IHLeaderboardListView : IHListView
     [SerializeField] TextMeshProUGUI orderByDateLabel;
     [SerializeField] Color disabledContentColor;
 
-    bool showAll = false;
+    bool showAll = true;
     bool orderByTime = true;
     List<IHTutorialTimeLeaderboardItem> tutorialTimes = null;
 
@@ -64,22 +64,30 @@ public class IHLeaderboardListView : IHListView
 
         var newTutorialTimes = new List<IHTutorialTimeLeaderboardItem>(tutorialTimes);
 
-        //if (!showAll)
-            //newTutorialTimes = tutorialTimes.Where(x => x.PlayerId == PlayerPresenter.Player.Id).ToList();)
+        if (!showAll)
+        {
+            var playerId = PlayerPresenter.GetCurrentPlayer().id;
+            newTutorialTimes = tutorialTimes.Where(x => x.playerIds.Contains(playerId)).ToList();
+        }
 
-        return tutorialTimes.Cast<IHViewElement>().ToList();
+        if (!orderByTime)
+            newTutorialTimes = newTutorialTimes.OrderBy(x => x.createdAt).ToList();
+
+        return newTutorialTimes.Cast<IHViewElement>().ToList();
     }
 
     private void ToggleShowAll()
     {
         showAll = !showAll;
         ChangeShowAllSwitch(true);
+        ReBuildView(new List<IHViewElement>());
     }
 
     private void ToggleOrder()
     {
         orderByTime = !orderByTime;
         ChangeOrderSwitch(true);
+        ReBuildView(new List<IHViewElement>());
     }
 
     private void ChangeShowAllSwitch(bool useAnimation = true)
@@ -89,8 +97,6 @@ public class IHLeaderboardListView : IHListView
 
         showOwnLabel.color = !showAll ? Color.white : disabledContentColor;
         showAllLabel.color = showAll ? Color.white : disabledContentColor;
-
-        ReBuildView(new List<IHViewElement>());
     }
 
     private void ChangeOrderSwitch(bool useAnimation = true)
@@ -100,7 +106,5 @@ public class IHLeaderboardListView : IHListView
 
         orderByDateLabel.color = !orderByTime ? Color.white : disabledContentColor;
         orderByTimeLabel.color = orderByTime ? Color.white : disabledContentColor;
-
-        ReBuildView(new List<IHViewElement>());
     }
 }

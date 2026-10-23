@@ -422,9 +422,9 @@ GameObject:
   m_Component:
   - component: {fileID: 4017369880864929253}
   - component: {fileID: 3285620606054369385}
-  - component: {fileID: 2532557307938836271}
   - component: {fileID: 4043510410336865356}
   - component: {fileID: 6420543071099944276}
+  - component: {fileID: 6375129710680220228}
   m_Layer: 5
   m_Name: Tutorial Leaderboard View
   m_TagString: Untagged
@@ -461,25 +461,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4109232734359511477}
   m_CullTransparentMesh: 1
---- !u!114 &2532557307938836271
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4109232734359511477}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b034b857297852543b604d5d9c565adf, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  buttonIcon: {fileID: 21300000, guid: a0a1f15842bb3fc4c9f4efb2498fe17e, type: 3}
-  buttonName: 
-  title: 
-  rowPrefab: {fileID: 9128894007677261380, guid: 793c70f8c91c7d84a80e21f68bfd6583,
-    type: 3}
-  listPanel: {fileID: 7360894368299597028}
-  scrollRect: {fileID: 3238984588318235998}
 --- !u!114 &4043510410336865356
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -536,6 +517,34 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
+--- !u!114 &6375129710680220228
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4109232734359511477}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 50bb5b20c2dcc204b9deffc977c7890c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::IHLeaderboardListView
+  buttonIcon: {fileID: 0}
+  buttonName: 
+  title: 
+  rowPrefab: {fileID: 9128894007677261380, guid: 793c70f8c91c7d84a80e21f68bfd6583,
+    type: 3}
+  listPanel: {fileID: 7360894368299597028}
+  scrollRect: {fileID: 3238984588318235998}
+  showAllSwitch: {fileID: 1102841908376806546}
+  showAllSwitchButton: {fileID: 2467785468943497242}
+  showAllLabel: {fileID: 3637609059044679989}
+  showOwnLabel: {fileID: 3387323530694480125}
+  orderSwitch: {fileID: 3430140081148887554}
+  orderSwitchButton: {fileID: 919380152720802865}
+  orderByTimeLabel: {fileID: 799365498949285676}
+  orderByDateLabel: {fileID: 1975336924278443299}
+  disabledContentColor: {r: 0.5137255, g: 0.5568628, b: 0.6156863, a: 1}
 --- !u!1 &4365323790948189239
 GameObject:
   m_ObjectHideFlags: 0

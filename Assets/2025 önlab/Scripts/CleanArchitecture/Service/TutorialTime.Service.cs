@@ -125,23 +125,28 @@ public class TutorialTimeService : ITutorialTimeService
         await _httpClientService.UploadTaskTime(taskTimeData);
     }
 
-    public async Task<List<IHTutorialTimeLeaderboardItem>> GetTutorialTimeLeaderboard(string tutorialId)
+    public async Task<List<TutorialTimeLeaderboardItemDto>> GetTutorialTimeLeaderboard(string tutorialId)
     {
         return await _httpClientService.GetTutorialTimeLeaderboard(tutorialId);
     }
 
-    public async Task<IHTutorialTimeCompareItem> GetTutorialTimegetComparisonOwn(string tutorialId)
+    public async Task<TutorialTimeCompareItemDto> GetTutorialTimeComparisonOwn(string tutorialId)
     {
-        return await _httpClientService.GetTutorialTimegetComparisonOwn(tutorialId);
+        return await _httpClientService.GetTutorialTimeComparisonOwn(tutorialId);
     }
 
-    public async Task<IHTutorialTimeCompareItem> GetTutorialTimegetComparisonBest(string tutorialId)
+    public async Task<TutorialTimeCompareItemDto> GetTutorialTimeComparisonBest(string tutorialId)
     {
-        return await _httpClientService.GetTutorialTimegetComparisonBest(tutorialId);
+        return await _httpClientService.GetTutorialTimeComparisonBest(tutorialId);
     }
 
-    public async Task<IHTutorialTimeMedian> GetTutorialTimegetComparisonMedian(string tutorialId)
+    public async Task<TutorialTimeCompareItemDto> GetTutorialTimeComparisonMedian(string tutorialId)
     {
-        return await _httpClientService.GetTutorialTimegetComparisonMedian(tutorialId);
+        return await _httpClientService.GetTutorialTimeComparisonMedian(tutorialId);
+    }
+
+    public async Task<TutorialTimeCompareItemDto> GetTutorialTimeComparisonById(string tutorialId, string tutorialTimeId)
+    {
+        return await _httpClientService.GetTutorialTimeComparisonById(tutorialId, tutorialTimeId);
     }
 }

@@ -23,10 +23,16 @@ public class IHLeaderboardRow : IHListViewRow
     }
 
     [SerializeField] TextMeshProUGUI placementText;
-    [SerializeField] TextMeshProUGUI playerNameText;
+    [SerializeField] GameObject playerOne;
+    [SerializeField] IHAvatarWidget playerOneAvatar;
+    [SerializeField] TextMeshProUGUI playerOneNameText;
+    [SerializeField] GameObject playerTwo;
+    [SerializeField] IHAvatarWidget playerTwoAvatar;
+    [SerializeField] TextMeshProUGUI playerTwoNameText;
     [SerializeField] TextMeshProUGUI timeText;
     [SerializeField] GameObject selectedFrame;
     [SerializeField] Image rankBackground;
+    [SerializeField] SwitchViewButton compareViewButton;
 
     void Awake()
     {
@@ -45,16 +51,34 @@ public class IHLeaderboardRow : IHListViewRow
         }
     }
 
-    public async override Task<List<IHViewElement>> GetElements()
-    {
-        return null;
-    }
-
     private void BuildRow(IHTutorialTimeLeaderboardItem item)
     {
+        var tutorial = new IHTutorial(null, null, true)
+        {
+            id = item.tutorialId
+        };
+        var tutorialTime = new IHTutorialTimeCompareItem()
+        {
+            tutorialTimeId = item.tutorialTimeId
+        };
+
+        compareViewButton.SetparamElements(new List<IHViewElement>() { tutorial, tutorialTime });
+
         placementText.text = item.rank.ToString() + ".";
 
-        playerNameText.text = string.Join(", ", item.playerNames);
+        playerOneNameText.text = item.players[0].name;
+        playerOneAvatar.Initialize(item.players[0]);
+
+        if (item.players.Count == 1)
+        {
+            playerTwo.SetActive(false);
+
+        }
+        else
+        {
+            playerTwoNameText.text = item.players[1].name;
+            playerTwoAvatar.Initialize(item.players[1]);
+        }
 
         int minutes = (int)(item.timeInSeconds / 60);
         int seconds = (int)(item.timeInSeconds % 60);
@@ -62,7 +86,7 @@ public class IHLeaderboardRow : IHListViewRow
         timeText.text = $"{minutes:D2}:{seconds:D2}.{milliseconds:D3}";
 
         var currentPlayerId = PlayerPresenter.GetCurrentPlayer().id;
-        selectedFrame.SetActive(item.playerIds.Contains(currentPlayerId));
+        selectedFrame.SetActive(item.players.Any(p => p._id == currentPlayerId));
 
         if (item.rank == 1)
         {
@@ -82,5 +106,10 @@ public class IHLeaderboardRow : IHListViewRow
             color.a = 1;
             rankBackground.color = color;
         }
+    }
+
+    public override Task<List<IHViewElement>> GetElements()
+    {
+        return null;
     }
 }

@@ -11,4 +11,24 @@ public class IHTaskTime : IHViewElement
         this.taskName = taskName;
         this.timeInSeconds = timeInSeconds;
     }
+
+    public TaskTimeDto ToDto()
+    {
+        return new TaskTimeDto
+        (
+            null,
+            null,
+            timeInSeconds,
+            taskName
+        );
+    }
+
+    public static IHTaskTime FromDto(TaskTimeDto dto)
+    {
+        return new IHTaskTime
+        (
+            dto.taskName,
+            dto.timeInSeconds
+        );
+    }
 }

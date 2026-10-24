@@ -12,6 +12,11 @@ public class StartTutorialTimeUsecase
         _service = service;
     }
 
+    public void UploadTime()
+    {
+        _service.UploadTime();
+    }
+
     public void StartTimer(TutorialTimeDto tutorialTime)
     {
         tutorialTime = _service.StartTimer(tutorialTime);

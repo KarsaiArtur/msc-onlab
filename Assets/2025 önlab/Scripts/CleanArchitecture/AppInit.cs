@@ -319,6 +319,6 @@ public class AppInit : MonoBehaviour
             newSaveProfileUsecase,
             newGetUserTutorialsStatisticsUsecase
         );
-        //PlayerPresenter.AutoLogin();
+        PlayerPresenter.AutoLogin();
     }
 }

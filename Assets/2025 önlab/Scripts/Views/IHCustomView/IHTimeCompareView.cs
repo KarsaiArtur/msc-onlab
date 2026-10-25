@@ -121,7 +121,7 @@ public class IHTimeCompareView : InfoHubView
 
         if (compareItem != null)
         {
-            timeCompareDto = await TutorialTimePresenter.GetTutorialTimeComparisonById(tutorial.id, compareItem.tutorialTimeId);
+            timeCompareDto = await TutorialTimePresenter.GetTutorialTimeComparisonById(compareItem.tutorialTimeId);
             compareWithSwitchPanel.SetActive(false);
         }
         else if (isCompareWithBest)

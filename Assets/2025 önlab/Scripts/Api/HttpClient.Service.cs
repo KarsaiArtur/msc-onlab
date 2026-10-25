@@ -325,7 +325,7 @@ public class HttpClientService : IHttpClientService
 
     public Task<TutorialTimeCompareItemDto> GetTutorialTimeComparisonMedian(string tutorialId) => _apiService.Get<TutorialTimeCompareItemDto>($"/tutorial-time/comparison/median/{tutorialId}");
 
-    public Task<TutorialTimeCompareItemDto> GetTutorialTimeComparisonById(string tutorialId, string tutorialTimeId) => _apiService.Get<TutorialTimeCompareItemDto>($"/tutorial-time/comparison/by-id/{tutorialId}/{tutorialTimeId}");
+    public Task<TutorialTimeCompareItemDto> GetTutorialTimeComparisonById(string tutorialTimeId) => _apiService.Get<TutorialTimeCompareItemDto>($"/tutorial-time/comparison/by-id/{tutorialTimeId}");
 
     public Task<List<CustomObjectListItemDto>> ListCustomObjects()
     {

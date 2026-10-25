@@ -53,8 +53,8 @@ public class GetTutorialTimeUsecase
         return await _service.GetTutorialTimeComparisonMedian(tutorialId);
     }
 
-    public async Task<TutorialTimeCompareItemDto> GetTutorialTimeComparisonById(string tutorialId, string tutorialTimeId)
+    public async Task<TutorialTimeCompareItemDto> GetTutorialTimeComparisonById(string tutorialTimeId)
     {
-        return await _service.GetTutorialTimeComparisonById(tutorialId, tutorialTimeId);
+        return await _service.GetTutorialTimeComparisonById(tutorialTimeId);
     }
 }

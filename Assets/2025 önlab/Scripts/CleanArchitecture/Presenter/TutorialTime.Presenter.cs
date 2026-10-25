@@ -91,9 +91,9 @@ public class TutorialTimePresenter : MonoBehaviour
         return await _getTutorialTimeUsecase.GetTutorialTimeComparisonMedian(tutorialId);
     }
 
-    public async Task<TutorialTimeCompareItemDto> GetTutorialTimeComparisonById(string tutorialId, string tutorialTimeId)
+    public async Task<TutorialTimeCompareItemDto> GetTutorialTimeComparisonById(string tutorialTimeId)
     {
-        return await _getTutorialTimeUsecase.GetTutorialTimeComparisonById(tutorialId, tutorialTimeId);
+        return await _getTutorialTimeUsecase.GetTutorialTimeComparisonById(tutorialTimeId);
     }
 
     //Add Listeners

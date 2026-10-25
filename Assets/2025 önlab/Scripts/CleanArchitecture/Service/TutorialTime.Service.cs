@@ -145,8 +145,8 @@ public class TutorialTimeService : ITutorialTimeService
         return await _httpClientService.GetTutorialTimeComparisonMedian(tutorialId);
     }
 
-    public async Task<TutorialTimeCompareItemDto> GetTutorialTimeComparisonById(string tutorialId, string tutorialTimeId)
+    public async Task<TutorialTimeCompareItemDto> GetTutorialTimeComparisonById(string tutorialTimeId)
     {
-        return await _httpClientService.GetTutorialTimeComparisonById(tutorialId, tutorialTimeId);
+        return await _httpClientService.GetTutorialTimeComparisonById(tutorialTimeId);
     }
 }

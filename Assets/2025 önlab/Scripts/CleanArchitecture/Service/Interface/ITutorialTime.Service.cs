@@ -17,5 +17,5 @@ public interface ITutorialTimeService
     Task<TutorialTimeCompareItemDto> GetTutorialTimeComparisonOwn(string tutorialId);
     Task<TutorialTimeCompareItemDto> GetTutorialTimeComparisonBest(string tutorialId);
     Task<TutorialTimeCompareItemDto> GetTutorialTimeComparisonMedian(string tutorialId);
-    Task<TutorialTimeCompareItemDto> GetTutorialTimeComparisonById(string tutorialId, string tutorialTimeId);
+    Task<TutorialTimeCompareItemDto> GetTutorialTimeComparisonById(string tutorialTimeId);
 }

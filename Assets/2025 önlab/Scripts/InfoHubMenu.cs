@@ -48,6 +48,9 @@ public class InfoHubMenu : MonoBehaviour
         if (menubuttons.Count > 0)
         {
             SelectButton(0, false);
+        } else
+        {
+            this.gameObject.SetActive(false);
         }
         
 

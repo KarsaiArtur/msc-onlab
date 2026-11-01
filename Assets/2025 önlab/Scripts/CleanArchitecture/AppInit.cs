@@ -166,6 +166,14 @@ public class AppInit : MonoBehaviour
         var newGetCustomObjectUsecase = new GetCustomObjectUsecase(newCustomObjectService, newCustomObjectListService);
         var newLoadGlbUseCase = new LoadCustomObjectGlbUsecase(newCustomObjectService);
         var newEditCustomObjectScaleUsecase = new EditCustomObjectScaleUsecase(newCustomObjectService);
+        var newGetCustomObjectByIdUsecase = new GetCustomObjectByIdUsecase(newCustomObjectService);
+        var newSetCustomObjectUsecase = new SetCustomObjectUsecase(newCustomObjectService);
+        var newLoadCustomObjectGlbUsecase = new LoadCustomObjectGlbUsecase(newCustomObjectService);
+        var newToggleCustomObjectPublishedUsecase = new ToggleCustomObjectPublishedUsecase(newCustomObjectService);
+        var newAddCustomObjectToLibraryUsecase = new AddCustomObjectToLibraryUsecase(newCustomObjectService);
+        var newUnaddCustomObjectFromLibraryUsecase = new UnaddCustomObjectFromLibraryUsecase(newCustomObjectService);
+        var newUpdateCustomObjectScalePresetsUsecase = new UpdateCustomObjectScalePresetsUsecase(newCustomObjectService);
+        var newCustomObjectScaleEditorUsecase = new CustomObjectScaleEditorUsecase(newCustomObjectService, newEditCustomObjectScaleUsecase, newUpdateCustomObjectScalePresetsUsecase);
 
         //Presenters
         GameObject tutorialObjectPresenterObj = new GameObject("TutorialObjectPresenter");
@@ -286,8 +294,15 @@ public class AppInit : MonoBehaviour
         (
             newEditCustomObjectScaleUsecase,
             newGetCustomObjectUsecase,
-            newLoadGlbUseCase,
-            newLoadCustomObjectPreviewPhotoUsecase
+            newGetCustomObjectByIdUsecase,
+            newSetCustomObjectUsecase,
+            newLoadCustomObjectGlbUsecase,
+            newLoadCustomObjectPreviewPhotoUsecase,
+            newToggleCustomObjectPublishedUsecase,
+            newAddCustomObjectToLibraryUsecase,
+            newUnaddCustomObjectFromLibraryUsecase,
+            newUpdateCustomObjectScalePresetsUsecase,
+            newCustomObjectScaleEditorUsecase
         );
         GameObject tutorialSharePresenterObj = new GameObject("TutorialSharePresenter");
         TutorialSharePresenter = tutorialSharePresenterObj.AddComponent<TutorialSharePresenter>();

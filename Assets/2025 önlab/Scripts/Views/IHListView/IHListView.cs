@@ -65,7 +65,7 @@ public class IHListView : InfoHubView
 
     public override void DisposeListeners()
     {
-        listenerRow.DisposeListenerRowListeners();
+        listenerRow?.DisposeListenerRowListeners();
         foreach (var row in rowInstances)
         {
             row.DisposeListeners();

@@ -320,7 +320,7 @@ MonoBehaviour:
   buttonIcon: {fileID: 21300000, guid: 4567985a7eb988c4286e6121cb79846c, type: 3}
   buttonName: My Library
   title: 
-  rowPrefab: {fileID: 3396116184140568448, guid: e20b25ab489cf0542b241136f7272562,
+  rowPrefab: {fileID: 3396116184140568448, guid: 54e7243ee4d45d94bae617badda4fd25,
     type: 3}
   listPanel: {fileID: 4501956281824866509}
   scrollRect: {fileID: 0}

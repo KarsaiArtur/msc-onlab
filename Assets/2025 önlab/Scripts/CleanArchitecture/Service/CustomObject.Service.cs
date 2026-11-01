@@ -1,3 +1,4 @@
+using System;
 using System.Threading.Tasks;
 using UnityEngine;
 
@@ -6,6 +7,9 @@ public class CustomObjectService : ICustomObjectService
     private readonly IHttpClientService _httpService;
     private CustomObjectListItemDto customObject;
     private Sprite previewImage;
+    private CustomObjectScaleEditMode scaleEditMode = CustomObjectScaleEditMode.None;
+    private int scaleEditPresetIndex = -1;
+    private bool proportionalScale;
 
     public CustomObjectService(IHttpClientService httpService)
     {
@@ -14,6 +18,11 @@ public class CustomObjectService : ICustomObjectService
 
     public void SetCustomObject(CustomObjectListItemDto customObject)
     {
+        if (this.customObject?._id != customObject?._id)
+        {
+            ExitScaleEdit();
+        }
+
         this.customObject = customObject;
         ClearPreviewImage();
     }
@@ -114,5 +123,74 @@ public class CustomObjectService : ICustomObjectService
         }
 
         return libraryEntry;
+    }
+
+    public CustomObjectScaleEditMode GetScaleEditMode()
+    {
+        return scaleEditMode;
+    }
+
+    public int GetScaleEditPresetIndex()
+    {
+        return scaleEditPresetIndex;
+    }
+
+    public bool GetProportionalScale()
+    {
+        return proportionalScale;
+    }
+
+    public void StartScaleEdit(CustomObjectScaleEditMode mode, int presetIndex = -1)
+    {
+        if (customObject == null)
+            throw new InvalidOperationException("No custom object selected.");
+
+        if (mode == CustomObjectScaleEditMode.Default && !customObject.isOwned)
+            throw new InvalidOperationException("Only the owner can edit the default scale.");
+
+        if (mode == CustomObjectScaleEditMode.Preset)
+        {
+            if (!customObject.isOwned && !customObject.isAdded)
+                throw new InvalidOperationException("Custom object is not in the library.");
+
+            if (customObject.scalePresets == null || presetIndex < 0 || presetIndex >= customObject.scalePresets.Count)
+                throw new ArgumentOutOfRangeException(nameof(presetIndex));
+        }
+
+        scaleEditMode = mode;
+        scaleEditPresetIndex = mode == CustomObjectScaleEditMode.Preset ? presetIndex : -1;
+        proportionalScale = false;
+    }
+
+    public Vector3Data GetScaleBeingEdited()
+    {
+        if (customObject == null)
+            return null;
+
+        if (scaleEditMode == CustomObjectScaleEditMode.Default)
+            return customObject.scale;
+
+        if (scaleEditMode == CustomObjectScaleEditMode.Preset)
+        {
+            if (customObject.scalePresets == null || scaleEditPresetIndex < 0 || scaleEditPresetIndex >= customObject.scalePresets.Count)
+                return null;
+
+            return customObject.scalePresets[scaleEditPresetIndex];
+        }
+
+        return null;
+    }
+
+    public bool ToggleProportionalScale()
+    {
+        proportionalScale = !proportionalScale;
+        return proportionalScale;
+    }
+
+    public void ExitScaleEdit()
+    {
+        scaleEditMode = CustomObjectScaleEditMode.None;
+        scaleEditPresetIndex = -1;
+        proportionalScale = false;
     }
 }

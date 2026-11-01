@@ -36,4 +36,22 @@ public class IHCustomObject : IHViewElement
             scalePresets = customObjectListItemDto.scalePresets
         };
     }
+
+    public static CustomObjectListItemDto ToListDto(IHCustomObject customObject)
+    {
+        return new CustomObjectListItemDto
+        {
+            _id = customObject._id,
+            name = customObject.name,
+            glbId = customObject.glbId,
+            scale = customObject.scale,
+            createdBy = customObject.createdBy,
+            isPublic = customObject.isPublic,
+            hasPhoto = customObject.hasPhoto,
+            isOwned = customObject.isOwned,
+            isAdded = customObject.isAdded,
+            hasEditAccess = customObject.hasEditAccess,
+            scalePresets = customObject.scalePresets
+        };
+    }
 }

@@ -1,100 +1,248 @@
+
 using System;
-using System.Collections.Generic;
+using System.Collections;
 using System.Threading.Tasks;
+using Mirror;
 using UnityEngine;
-using UnityEngine.Events;
 using UnityEngine.SceneManagement;
-using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
 public class CustomObjectEditorManager : MonoBehaviour
 {
-    static private CustomObjectEditorManager instance;
-    static public CustomObjectEditorManager Instance
+    private static CustomObjectEditorManager instance;
+
+    public static CustomObjectEditorManager Instance
     {
         get
         {
             return instance;
         }
     }
-    public CustomObjectPresenter customObjectPresenter 
+
+    public CustomObjectPresenter customObjectPresenter
     {
         get
         {
             return AppInit.Instance.CustomObjectPresenter;
         }
     }
-    public IHCustomObject currentCustomObject;
-    public IHCustomObject CurrentCustomObject { get { return currentCustomObject; } }
-    public bool isInEditor = false;
-    public GameObject spawnedCustomObject;
-    public bool ProportionalScale { get; set; }
 
-    public async Task LoadCustomObject(IHCustomObject customObject)
+    private IHCustomObject currentCustomObject;
+    private GameObject spawnedCustomObject;
+    private SelectTransformGizmo gizmo;
+
+    private bool isLoading;
+    private bool isSaving;
+
+    public IHCustomObject CurrentCustomObject => currentCustomObject;
+    public GameObject SpawnedCustomObject => spawnedCustomObject;
+    public bool IsLoading => isLoading;
+    public bool IsSaving => isSaving;
+
+    public bool IsInEditor =>
+        customObjectPresenter.GetScaleEditMode() != CustomObjectScaleEditMode.None;
+
+    private void Awake()
     {
+        if (instance != null && instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        instance = this;
+        DontDestroyOnLoad(gameObject);
+    }
+
+    public void SetCustomObject(IHCustomObject customObject)
+    {
+        if (IsInEditor)
+            return;
+
         currentCustomObject = customObject;
-        isInEditor = true;
-        SceneManager.LoadScene("CustomObjectEditor");
-
-        var loadedObject = await ObjectManager.Instance.LoadCustomObject(customObject);
-        SetGizmo(loadedObject);
-    }
-    
-    private void SetGizmo(GameObject loadedObject)
-    {
-        spawnedCustomObject = loadedObject;
-        var gizmo = GameObject.FindGameObjectWithTag("SelectTransformGizmo").GetComponent<SelectTransformGizmo>();
-        gizmo.EnableRuntimeTransformGameObj(spawnedCustomObject.transform);
-        ProportionalScale = false;
-        gizmo.SetProportionalScale(ProportionalScale);
     }
 
-    public void ToggleProportionalScale()
+    public void OpenEditor()
     {
-        var gizmo = GameObject.FindGameObjectWithTag("SelectTransformGizmo").GetComponent<SelectTransformGizmo>();
-        ProportionalScale = !ProportionalScale;
-        gizmo.SetProportionalScale(ProportionalScale);
+        if (IsInEditor == false || isLoading || isSaving)
+            return;
+
+        if (currentCustomObject == null)
+        {
+            Debug.LogError("No custom object selected for editor.");
+            customObjectPresenter.ExitScaleEdit();
+            return;
+        }
+
+        if (NetworkClient.active || NetworkServer.active)
+        {
+            Debug.LogWarning("Custom Object editor cannot be opened during a network session.");
+            customObjectPresenter.ExitScaleEdit();
+            return;
+        }
+
+        isLoading = true;
+        spawnedCustomObject = null;
+        gizmo = null;
+
+        SceneManager.sceneLoaded += OnEditorSceneLoaded;
+
+        try
+        {
+            SceneManager.LoadScene("CustomObjectEditor");
+        }
+        catch (Exception ex)
+        {
+            SceneManager.sceneLoaded -= OnEditorSceneLoaded;
+            isLoading = false;
+            customObjectPresenter.ExitScaleEdit();
+            Debug.LogError($"Failed to open Custom Object editor: {ex}");
+        }
+    }
+
+    private void OnEditorSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        if (scene.name != "CustomObjectEditor")
+            return;
+
+        SceneManager.sceneLoaded -= OnEditorSceneLoaded;
+
+        StartCoroutine(InitializeEditor());
+    }
+
+    private IEnumerator InitializeEditor()
+    {
+        // Megvárjuk, hogy a scene komponensei elinduljanak.
+        yield return null;
+
+        _ = LoadEditorObjectAsync();
+    }
+
+    private async Task LoadEditorObjectAsync()
+    {
+        try
+        {
+            if (ObjectManager.Instance == null)
+                throw new Exception("ObjectManager not found in CustomObjectEditor scene.");
+
+            var loadedObject = await ObjectManager.Instance.LoadCustomObject(
+                currentCustomObject
+            );
+
+            if (this == null || !IsInEditor)
+                return;
+
+            if (loadedObject == null)
+                throw new Exception("Failed to load custom object.");
+
+            spawnedCustomObject = loadedObject;
+
+            var selectedScale = customObjectPresenter.GetScaleBeingEdited();
+
+            if (selectedScale == null)
+                throw new Exception("Selected custom object scale is missing.");
+
+            spawnedCustomObject.transform.localScale =
+                selectedScale.ToVector3();
+
+            var gizmoObject = GameObject.FindGameObjectWithTag(
+                "SelectTransformGizmo"
+            );
+
+            if (gizmoObject == null)
+                throw new Exception("SelectTransformGizmo not found.");
+
+            gizmo = gizmoObject.GetComponent<SelectTransformGizmo>();
+
+            if (gizmo == null)
+                throw new Exception("SelectTransformGizmo component not found.");
+
+            gizmo.EnableRuntimeTransformGameObj(
+                spawnedCustomObject.transform
+            );
+
+            ApplyProportionalScale();
+        }
+        catch (Exception ex)
+        {
+            Debug.LogError($"Failed to initialize Custom Object editor: {ex}");
+        }
+        finally
+        {
+            if (this != null)
+                isLoading = false;
+        }
+    }
+
+    public void ApplyProportionalScale()
+    {
+        if (gizmo == null)
+            return;
+
+        gizmo.SetProportionalScale(
+            customObjectPresenter.GetProportionalScale()
+        );
+    }
+
+    public Vector3Data GetCurrentScale()
+    {
+        if (spawnedCustomObject == null)
+            return null;
+
+        var scale = spawnedCustomObject.transform.localScale;
+
+        return new Vector3Data
+        {
+            x = scale.x,
+            y = scale.y,
+            z = scale.z
+        };
+    }
+
+    public async Task Save()
+    {
+        if (!IsInEditor)
+            throw new InvalidOperationException("Scale editor is not active.");
+
+        if (isLoading || isSaving)
+            throw new InvalidOperationException("Scale editor is busy.");
+
+        var scale = GetCurrentScale();
+
+        if (scale == null)
+            throw new InvalidOperationException("No custom object loaded.");
+
+        isSaving = true;
+
+        try
+        {
+            await customObjectPresenter.SaveEditedScale(scale);
+        }
+        finally
+        {
+            isSaving = false;
+        }
     }
 
     public void ExitCustomObjectEditor()
     {
-        isInEditor = false;
-        currentCustomObject = null;
+        if (!IsInEditor || isLoading || isSaving)
+            return;
+
+        SceneManager.sceneLoaded -= OnEditorSceneLoaded;
+
+        customObjectPresenter.ExitScaleEdit();
+
+        spawnedCustomObject = null;
+        gizmo = null;
+
         SceneManager.LoadScene("TutorialMakerHub");
-        //SpawnPointManager.Instance.SetPositions(Camera.main.transform.localPosition, new Vector3Data(Vector3.zero));
     }
 
-    public async Task EditCustomObjectScale()
+    private void OnDestroy()
     {
-        var scale = spawnedCustomObject.transform.localScale;
-        var editScale = new Vector3Data{ x = scale.x, y = scale.y, z = scale.z };
+        SceneManager.sceneLoaded -= OnEditorSceneLoaded;
 
-        await customObjectPresenter.EditCustomObjectScale(currentCustomObject._id, editScale);
-
-        /*currentTutorial.tutorialObjects = new List<TutorialObjectData>();
-        foreach (var tutorialObject in ObjectManager.Instance.GetAllPlacedObjects())
-        {
-            currentTutorial.tutorialObjects.Add(tutorialObject.tutorialObject.ToData());
-        }
-        foreach (var task in tutorialTasks)
-        {
-            if (task.detectMode == DetectMode.DETECT_PLAYERS && task.objectDetectMode == ObjectDetectMode.PUT_IN_OBJECTS)
-                task.targetNumber = 1;
-            if (task.detectMode == DetectMode.DETECT_PLAYERS && task.objectDetectMode == ObjectDetectMode.TAKE_AWAY_OBJECTS)
-                task.targetNumber = 0;
-            task.targetAreas = new List<TargetAreaData>();
-            var targetAreas = ObjectManager.Instance.GetTargetAreasByTaskID(task.id);
-            foreach (var targetArea in targetAreas)
-            {
-                targetArea.tagName = task.tagName;
-                task.targetAreas.Add(targetArea.ToData());
-            }
-        }
-
-        currentTutorial.tasks = tutorialTasks;*/
-    }
-
-    private void Start()
-    {
-        instance = this;
+        if (instance == this)
+            instance = null;
     }
 }

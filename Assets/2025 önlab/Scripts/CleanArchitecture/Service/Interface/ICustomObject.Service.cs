@@ -21,4 +21,14 @@ public interface ICustomObjectService
     Task UnaddCustomObjectFromLibrary(string customObjectId);
 
     Task<UserCustomObjectLibraryDto> UpdateCustomObjectScalePresets(string customObjectId, UpdateCustomObjectScalePresetsRequestDto request);
+
+    void StartScaleEdit(CustomObjectScaleEditMode mode, int presetIndex = -1);
+    void ExitScaleEdit();
+
+    CustomObjectScaleEditMode GetScaleEditMode();
+    int GetScaleEditPresetIndex();
+    Vector3Data GetScaleBeingEdited();
+
+    bool GetProportionalScale();
+    bool ToggleProportionalScale();
 }

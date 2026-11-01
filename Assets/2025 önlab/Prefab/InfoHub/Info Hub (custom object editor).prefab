@@ -500,12 +500,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cdc26a751008ee34eb9b682f857808d2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  views:
-  - {fileID: 7959530682546571343, guid: 61561e36faf7c2a4ebd32717be116dac, type: 3}
-  - {fileID: 9219244874675295830, guid: 6172f3ff49a337c42a9ee9b3286cad4f, type: 3}
-  - {fileID: 4898292879120458696, guid: 499b1cdf831e9a34daf9d96474110b48, type: 3}
-  - {fileID: 4373160786651681297, guid: d90652ccd43fa864fa369673758b917d, type: 3}
-  - {fileID: 5645527983523772195, guid: 1b84f99c0b607fb4a8d40a32cf0a7332, type: 3}
+  views: []
   infoHub: {fileID: 6130593371054000778}
   menuButtonPrefab: {fileID: 6385546258066934485, guid: 864fa3e91c4b59f408c516b0ed935a5d,
     type: 3}
@@ -1207,7 +1202,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   currentView: {fileID: 0}
   background: {fileID: 8892610922392810643}
-  defaultView: {fileID: 5566471632630182735, guid: 6dcb0219a5afe1b42880b0bb6f83fcf5,
+  defaultView: {fileID: 668314390706240790, guid: 26505579941c222499e9ee372cfa0c85,
     type: 3}
   authenticationView: {fileID: 0}
 --- !u!1 &9205464738211315599

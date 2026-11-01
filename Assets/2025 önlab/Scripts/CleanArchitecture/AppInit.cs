@@ -56,11 +56,7 @@ public class AppInit : MonoBehaviour
         var newTutorialTaskService = new TutorialTaskService(tutorialTaskRepository, deletedTutorialTaskRepository);
         var newInteractiveObjectService = new InteractiveObjectService(tutorialObjectRepository, targetAreaRepository);
         var newTargetAreaService = new TargetAreaService(targetAreaRepository, deletedTargetAreaRepository);
-        var newTutorialService = new TutorialService(
-            newLocalStorageService,
-            newHttpClientService,
-            newPlayerService
-        );
+        var newTutorialService = new TutorialService(newLocalStorageService, newHttpClientService, newPlayerService);
         var newTutorialListService = new TutorialListService(newLocalStorageService, newHttpClientService, newPlayerService);
         var newPartyService = new PartyService(partyRepository);
         var newFriendsService = new FriendsService(newHttpClientService);
@@ -94,7 +90,7 @@ public class AppInit : MonoBehaviour
         var newChangeObjectsInsideUsecase = new ChangeObjectsInsideUsecase(newTargetAreaService);
         var newSetTargetAreaTransformUsecase = new SetTargetAreaTransformUsecase(newTargetAreaService);
         var newSetTutorialObjectTransformUsecase = new SetTutorialObjectTransformUsecase(newTutorialObjectService);
-        var newAddTutorialTaskUsecase = new AddTutorialTaskUsecase(newTutorialTaskService);
+        var newAddTutorialTaskUsecase = new AddTutorialTaskUsecase(newTutorialTaskService, newPlayerService, newPartyService);
         var newRemoveTutorialTaskUsecase = new RemoveTutorialTaskUsecase(newTutorialTaskService);
         var newMoveTutorialTaskUsecase = new MoveTutorialTaskUsecase(newTutorialTaskService);
         var newGetTutorialTaskUsecase = new GetTutorialTaskUsecase(newTutorialTaskService);
@@ -108,7 +104,7 @@ public class AppInit : MonoBehaviour
         var newSetTutorialTaskTagUsecase = new SetTutorialTaskTagUsecase(newTutorialTaskService);
         var newSetTutorialTaskDescriptionUsecase = new SetTutorialTaskDescriptionUsecase(newTutorialTaskService);
         var newSaveTutorialUsecase = new SaveTutorialUsecase(newTutorialService, newTutorialTaskService, newTutorialObjectService, newTargetAreaService, newInteractiveObjectService);
-        var newLoadTutorialUsecase = new LoadTutorialUsecase(newTutorialService, newTutorialTaskService, newTutorialObjectService, newTargetAreaService);
+        var newLoadTutorialUsecase = new LoadTutorialUsecase(newTutorialService, newTutorialTaskService, newTutorialObjectService, newTargetAreaService, newPlayerService, newPartyService);
         var newSetTutorialUsecase = new SetTutorialUsecase(newTutorialService);
         var newGetTutorialUsecase = new GetTutorialUsecase(newTutorialService, newTutorialListService, newPlayerService);
         var newCreateNewPartyUsecase = new CreateNewPartyUsecase(newPartyService, newPlayerService, newTutorialService);
@@ -174,6 +170,7 @@ public class AppInit : MonoBehaviour
         var newUnaddCustomObjectFromLibraryUsecase = new UnaddCustomObjectFromLibraryUsecase(newCustomObjectService);
         var newUpdateCustomObjectScalePresetsUsecase = new UpdateCustomObjectScalePresetsUsecase(newCustomObjectService);
         var newCustomObjectScaleEditorUsecase = new CustomObjectScaleEditorUsecase(newCustomObjectService, newEditCustomObjectScaleUsecase, newUpdateCustomObjectScalePresetsUsecase);
+        var newSetPlayerTypeUsecase = new SetPlayerTypeUsecase(newPartyService);
 
         //Presenters
         GameObject tutorialObjectPresenterObj = new GameObject("TutorialObjectPresenter");
@@ -262,7 +259,8 @@ public class AppInit : MonoBehaviour
             newRemovePlayerUsecase,
             newAddPlayerUsecase,
             newGetPartyDataUsecase,
-            newSetRoleUsecase
+            newSetRoleUsecase,
+            newSetPlayerTypeUsecase
         );
         GameObject playerPresenterObj = new GameObject("PlayerPresenter");
         PlayerPresenter = playerPresenterObj.AddComponent<PlayerPresenter>();

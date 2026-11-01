@@ -71,6 +71,7 @@ public class TutorialTaskPresenter : MonoBehaviour
             CollisionDetectMode.COLLIDE,
             new HashSet<string>(),
             false,
+            CoopTaskPlayerType.NONE,
             true,
             true
         );
@@ -83,9 +84,9 @@ public class TutorialTaskPresenter : MonoBehaviour
         _addTutorialTaskUsecase.AddTutorialTask(tutorialTask);
     }
 
-    public void AddTutorialTasks(List<TutorialTaskDto> tutorialTasks)
+    public void AddTutorialTasks(List<TutorialTaskDto> tutorialTasks, bool isCoop)
     {
-        _addTutorialTaskUsecase.AddTutorialTasks(tutorialTasks);
+        _addTutorialTaskUsecase.AddTutorialTasks(tutorialTasks, isCoop);
     }
 
     public void RemoveTutorialTask(string taskId)
@@ -243,9 +244,9 @@ public class TutorialTaskPresenter : MonoBehaviour
         _addNextTaskIdUsecase.SetNextTaskIds(taskId, nextTaskIds);
     }
 
-    public void SetTutorialTaskIsFirst(string taskId, bool isFirst)
+    public void SetTutorialTaskIsFirst(string taskId, bool isFirst, CoopTaskPlayerType taskPlayerType)
     {
-        _setTutorialTaskIsFirstUsecase.SetTutorialTaskIsFirst(taskId, isFirst);
+        _setTutorialTaskIsFirstUsecase.SetTutorialTaskIsFirst(taskId, isFirst, taskPlayerType);
     }
 
     //Add Listeners

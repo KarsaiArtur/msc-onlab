@@ -12,6 +12,7 @@ public interface IPartyService
     void SetPartyLeader(string playerId);
     string GetPartyLeader();
     void SetRole(string playerId, PartyRole role);
+    void SetPlayerType(string playerId, CoopTaskPlayerType playerType);
     string GetPartyCode();
     public string GetStartedTutorialId();
     public void SetEnteredPartyCode(string partyCode);

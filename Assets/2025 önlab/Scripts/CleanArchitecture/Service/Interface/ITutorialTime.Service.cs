@@ -3,14 +3,14 @@ using System.Threading.Tasks;
 
 public interface ITutorialTimeService
 {
-    TutorialTimeDto StartTimer(TutorialTimeDto tutorialTime);
-    void SetStartTime(TutorialTimeDto tutorialTime);
-    void SetTutorialTime(TutorialTimeDto tutorialTime);
-    TaskTimeSavedEventArgs SaveTaskTime(string taskId);
+    TutorialTimeDto StartTimer(TutorialTimeDto newTutorialTime, bool isCoop);
+    void SetStartTime(TutorialTimeDto newTutorialTime);
+    void SetTutorialTime(TutorialTimeDto newTutorialTime);
+    TaskTimeSavedEventArgs SaveTaskTime(string taskId, CoopTaskPlayerType taskType);
     void AddTaskTime(TaskTimeDto taskTimeDto, double timeInSeconds);
     double GetStartTime();
     double GetFinishTime();
-    double GetLatestTaskStartTime();
+    double GetLatestTaskStartTime(CoopTaskPlayerType taskType);
     double GetTaskTimeById(string taskId);
     void UploadTime();
     Task<List<TutorialTimeLeaderboardItemDto>> GetTutorialTimeLeaderboard(string tutorialId);

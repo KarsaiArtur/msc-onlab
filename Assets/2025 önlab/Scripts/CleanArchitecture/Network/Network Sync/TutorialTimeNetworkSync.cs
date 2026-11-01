@@ -35,9 +35,9 @@ public class TutorialTimeNetworkSync : NetworkBehaviour
 
     //Commands
     [Command(requiresAuthority = false)]
-    public void CmdStartTimer(TutorialTimeDto tutorialTime)
+    public void CmdStartTimer(TutorialTimeDto tutorialTime, bool isCoop)
     {
-        tutorialTimePresenter.StartTimer(tutorialTime);
+        tutorialTimePresenter.StartTimer(tutorialTime, isCoop);
     }
 
     [Command(requiresAuthority = false)]

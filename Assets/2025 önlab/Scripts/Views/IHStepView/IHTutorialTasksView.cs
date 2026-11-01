@@ -1,3 +1,4 @@
+using Mirror;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -28,6 +29,20 @@ public class IHTutorialTasksView : IHStepView
             return AppInit.Instance.TutorialTimePresenter;
         }
     }
+    public PlayerPresenter PlayerPresenter
+    {
+        get
+        {
+            return AppInit.Instance.PlayerPresenter;
+        }
+    }
+    public PartyPresenter PartyPresenter
+    {
+        get
+        {
+            return AppInit.Instance.PartyPresenter;
+        }
+    }
 
     [SerializeField] Image targetImage;
     [SerializeField] Color disabledButtonColor;
@@ -38,18 +53,18 @@ public class IHTutorialTasksView : IHStepView
 
     string currentTaskId;
     double startTime = -1;
+    CoopTaskPlayerType currentPlayerType;
 
     void Awake()
     {
         doneButton.onClick.AddListener(() => TaskDone());
         backwardButton.onClick.AddListener(() => Step(-1));
         forwardButton.onClick.AddListener(() => Step(1));
+        currentPlayerType = PartyPresenter.GetPartyMembers().FirstOrDefault(p => p.id == PlayerPresenter.GetCurrentPlayer().id).coopTaskPlayerType;
     }
 
     public override void BuildView(List<IHViewElement> elements)
     {
-        var lastTaskIndex = elements.Count - 1;
-        
         if (elements.Count > 0 && elements.All(e => e is IHTask))
         {
             this.elements = elements;
@@ -105,7 +120,7 @@ public class IHTutorialTasksView : IHStepView
     {
         if (startTime != -1)
         {
-            ChangeTimer(Time.timeAsDouble - startTime);
+            ChangeTimer(NetworkTime.time - startTime);
         }
     }
 
@@ -162,7 +177,7 @@ public class IHTutorialTasksView : IHStepView
 
         if (currentTask.isActive)
         {
-            startTime = TutorialTimePresenter.GetLatestTaskStartTime();
+            startTime = TutorialTimePresenter.GetLatestTaskStartTime(currentPlayerType);
         }
         else
         {
@@ -172,10 +187,10 @@ public class IHTutorialTasksView : IHStepView
 
     public override async Task<List<IHViewElement>> GetElements()
     {
-        var tutorialTasks = TutorialTaskPresenter.GetActiveTasks().ConvertAll(task => IHTask.FromData(task));
+        var tutorialTasks = TutorialTaskPresenter.GetActiveTasks().ConvertAll(task => IHTask.FromDto(task));
         if (tutorialTasks.Count == 0)
         {
-            tutorialTasks = TutorialTaskPresenter.GetCompletedTasks().ConvertAll(task => IHTask.FromData(task));
+            tutorialTasks = TutorialTaskPresenter.GetCompletedTasks().ConvertAll(task => IHTask.FromDto(task));
         }
         return tutorialTasks.Cast<IHViewElement>().ToList();
     }

@@ -260,7 +260,8 @@ public class TutorialService : ITutorialService
             spawnPosition = downloadedTutorial.spawnPosition,
             createdBy = tutorial.createdBy,
             isOwned = tutorial.isOwned,
-            isPublic = downloadedTutorial.isPublic
+            isPublic = downloadedTutorial.isPublic,
+            isCoop = downloadedTutorial.isCoop
         };
     }
 

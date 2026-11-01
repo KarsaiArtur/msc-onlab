@@ -17,9 +17,9 @@ public class StartTutorialTimeUsecase
         _service.UploadTime();
     }
 
-    public void StartTimer(TutorialTimeDto tutorialTime)
+    public void StartTimer(TutorialTimeDto tutorialTime, bool isCoop)
     {
-        tutorialTime = _service.StartTimer(tutorialTime);
+        tutorialTime = _service.StartTimer(tutorialTime, isCoop);
         OnTutorialTimerStarted?.Invoke(tutorialTime);
     }
 

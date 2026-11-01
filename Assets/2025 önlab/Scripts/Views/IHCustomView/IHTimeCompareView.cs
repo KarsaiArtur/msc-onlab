@@ -154,8 +154,8 @@ public class IHTimeCompareView : InfoHubView
             else
             {
                 comparePlayerTwoPanel.SetActive(true);
-                comparePlayerOneNameText.text = timeCompare.players[1].name;
-                comparePlayerOneAvatar.Initialize(timeCompare.players[1]);
+                comparePlayerTwoNameText.text = timeCompare.players[1].name;
+                comparePlayerTwoAvatar.Initialize(timeCompare.players[1]);
             }
         }
         else

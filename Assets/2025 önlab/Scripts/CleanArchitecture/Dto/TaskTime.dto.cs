@@ -6,16 +6,19 @@ public class TaskTimeDto : IData
     public string taskId;
     public double timeInSeconds;
     public string taskName;
+    public CoopTaskPlayerType taskPlayerType;
 
     public TaskTimeDto() { }
 
-    public TaskTimeDto(string id, string taskId, double timeInSeconds, string taskName)
+    public TaskTimeDto(string id, string taskId, double timeInSeconds, string taskName, CoopTaskPlayerType taskPlayerType = CoopTaskPlayerType.PLAYER_ONE)
     {
         this.id = id;
         this.taskId = taskId;
         this.timeInSeconds = timeInSeconds;
         this.taskName = taskName;
+        this.taskPlayerType = taskPlayerType;
     }
+
     public TaskTimeData ToData()
     {
         return new TaskTimeData

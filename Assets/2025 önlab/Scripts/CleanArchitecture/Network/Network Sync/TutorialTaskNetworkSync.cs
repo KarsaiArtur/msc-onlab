@@ -90,9 +90,9 @@ public class TutorialTaskNetworkSync : NetworkBehaviour
     }
     
     [Command(requiresAuthority = false)]
-    public void CmdSetTutorialTaskIsFirst(string taskId, bool isFirst)
+    public void CmdSetTutorialTaskIsFirst(string taskId, bool isFirst, CoopTaskPlayerType taskPlayerType)
     {
-        tutorialTaskPresenter.SetTutorialTaskIsFirst(taskId, isFirst);
+        tutorialTaskPresenter.SetTutorialTaskIsFirst(taskId, isFirst, taskPlayerType);
     }
 
     //ClientRpcs
@@ -203,14 +203,14 @@ public class TutorialTaskNetworkSync : NetworkBehaviour
     
     
     [ClientRpc]
-    public void RpcSetTutorialTaskIsFirst(string taskId, bool isFirst)
+    public void RpcSetTutorialTaskIsFirst(string taskId, bool isFirst, CoopTaskPlayerType taskPlayerType)
     {
         if (isServer)
             return;
 
         suppressNetworkEvents = true;
 
-        tutorialTaskPresenter.SetTutorialTaskIsFirst(taskId, isFirst);
+        tutorialTaskPresenter.SetTutorialTaskIsFirst(taskId, isFirst, taskPlayerType);
 
         suppressNetworkEvents = false;
     }
@@ -285,7 +285,7 @@ public class TutorialTaskNetworkSync : NetworkBehaviour
         if (suppressNetworkEvents)
             return;
 
-        RpcSetTutorialTaskIsFirst(args.taskId, args.isFirst);
+        RpcSetTutorialTaskIsFirst(args.taskId, args.isFirst, args.taskPlayerType);
     }
 
     public override void OnStopClient()

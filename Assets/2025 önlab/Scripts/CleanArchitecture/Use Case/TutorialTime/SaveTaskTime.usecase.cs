@@ -12,9 +12,9 @@ public class SaveTaskTimeUsecase
         _service = service;
     }
 
-    public void SaveTaskTime(string taskId)
+    public void SaveTaskTime(string taskId, CoopTaskPlayerType taskType)
     {
-        var tutorialTime = _service.SaveTaskTime(taskId);
+        var tutorialTime = _service.SaveTaskTime(taskId, taskType);
         OnTaskTimeSaved?.Invoke(tutorialTime);
     }
 

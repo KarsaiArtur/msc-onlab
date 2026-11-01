@@ -1,5 +1,4 @@
 using Mirror;
-using UnityEngine;
 
 public class PartyNetworkSync : NetworkBehaviour
 {
@@ -24,24 +23,35 @@ public class PartyNetworkSync : NetworkBehaviour
         presenter = AppInit.Instance.PartyPresenter;
     }
 
-
+    //Commands
     [Command(requiresAuthority = false)]
     public void CmdSetPartyMemberRole(string playerId, PartyRole role)
     {
         RpcSetPartyMemberRole(playerId, role);
     }
 
+    [Command(requiresAuthority = false)]
+    public void CmdSetPlayerType(string playerId, CoopTaskPlayerType playerType)
+    {
+        RpcSetPlayerType(playerId, playerType);
+    }
+
+    //ClientRpcs
     [ClientRpc]
     void RpcSetPartyMemberRole(string playerId, PartyRole role)
     {
-
         presenter.SetRole(playerId, role);
+    }
+
+    [ClientRpc]
+    void RpcSetPlayerType(string playerId, CoopTaskPlayerType playerType)
+    {
+        presenter.SetPlayerType(playerId, playerType);
     }
 
     [ClientRpc]
     public void RpcRemovePlayer(string playerId)
     {
-
         AppInit.Instance
             .PartyPresenter
             .RemovePlayer(playerId);

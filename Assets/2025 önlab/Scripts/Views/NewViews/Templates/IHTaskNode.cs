@@ -84,7 +84,7 @@ public class IHTaskNode : MonoBehaviour, IDragHandler
 
         ColorUtility.TryParseHtmlString("#FFFF00", out highlightedColour);
 
-        if (task.TaskId == "start")
+        if (task.TaskId == "start" || task.TaskId == "start2")
         {
             ColorUtility.TryParseHtmlString("#1A6C4B", out baseOutColour);
             return;
@@ -170,7 +170,7 @@ public class IHTaskNode : MonoBehaviour, IDragHandler
             borderImage.color = highlightedColour;
 
             stepViewSwitchButton.gameObject.SetActive(true);
-            var tutorialTasks = TutorialTaskPresenter.GetActiveTasks().ConvertAll(task => IHTask.FromData(task));
+            var tutorialTasks = TutorialTaskPresenter.GetActiveTasks().ConvertAll(task => IHTask.FromDto(task));
             stepViewSwitchButton.SetparamElements(tutorialTasks.Cast<IHViewElement>().ToList());
             Task.IsActive = true;
         }

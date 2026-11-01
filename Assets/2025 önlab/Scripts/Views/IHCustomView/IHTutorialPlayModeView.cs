@@ -1,3 +1,4 @@
+using Mirror;
 using System.Collections.Generic;
 using System.Linq;
 using TMPro;
@@ -73,7 +74,7 @@ public class IHTutorialPlayModeView : InfoHubView
     {
         if (startTime != -1)
         {
-            ChangeTimer(Time.timeAsDouble - startTime);
+            ChangeTimer(NetworkTime.time - startTime);
         }
     }
 

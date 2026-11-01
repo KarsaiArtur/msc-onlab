@@ -26,9 +26,9 @@ public class TutorialTimePresenter : MonoBehaviour
         _getTutorialTimeUsecase = getTutorialTimeUsecase;
     }
 
-    public void StartTimer(TutorialTimeDto tutorialTime)
+    public void StartTimer(TutorialTimeDto tutorialTime, bool isCoop)
     {
-        _startTutorialTimeUsecase.StartTimer(tutorialTime);
+        _startTutorialTimeUsecase.StartTimer(tutorialTime, isCoop);
     }
 
     public void SetStartTime(TutorialTimeDto tutorialTime)
@@ -36,9 +36,9 @@ public class TutorialTimePresenter : MonoBehaviour
         _startTutorialTimeUsecase.SetStartTime(tutorialTime);
     }
 
-    public void SaveTaskTime(string taskId)
+    public void SaveTaskTime(string taskId, CoopTaskPlayerType taskType)
     {
-        _saveTaskTimeUsecase.SaveTaskTime(taskId);
+        _saveTaskTimeUsecase.SaveTaskTime(taskId, taskType);
     }
 
     public void AddTaskTime(TaskTimeDto taskTime, double timeInSeconds)
@@ -56,9 +56,9 @@ public class TutorialTimePresenter : MonoBehaviour
         return _getTutorialTimeUsecase.GetFinishTime();
     }
 
-    public double GetLatestTaskStartTime()
+    public double GetLatestTaskStartTime(CoopTaskPlayerType taskType)
     {
-        return _getTutorialTimeUsecase.GetLatestTaskStartTime();
+        return _getTutorialTimeUsecase.GetLatestTaskStartTime(taskType);
     }
 
     public double GetTaskTimeById(string taskId)

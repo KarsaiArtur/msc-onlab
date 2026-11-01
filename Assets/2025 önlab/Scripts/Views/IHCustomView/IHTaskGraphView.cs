@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using Mirror;
+using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using TMPro;
@@ -87,15 +88,7 @@ public class IHTaskGraphView : InfoHubView
     {
         if (startTime != -1)
         {
-            ChangeTimer(Time.timeAsDouble - startTime);
-        }
-    }
-
-    void OnActiveTaskChanged(ActiveTaskChangedEventArgs args)
-    {
-        if (!(args.taskIds != null && args.taskIds.Any()))
-        {
-            StopTimer();
+            ChangeTimer(NetworkTime.time - startTime);
         }
     }
 
@@ -111,6 +104,14 @@ public class IHTaskGraphView : InfoHubView
     {
         startTime = -1;
         ChangeTimer(TutorialTimePresenter.GetFinishTime());
+    }
+
+    void OnActiveTaskChanged(ActiveTaskChangedEventArgs args)
+    {
+        if (!(args.taskIds != null && args.taskIds.Any()))
+        {
+            StopTimer();
+        }
     }
 
     public override void ReBuildView(List<IHViewElement> elements)
@@ -129,6 +130,12 @@ public class IHTaskGraphView : InfoHubView
         zoomText.text = (zoom * 100).ToString("F0") + "%";
     }
 
+    async void OnTutorialIsCoopChanged(bool isCoop)
+    {
+        var elements = await GetElements();
+        BuildView(elements);
+    }
+
     public override void InitListeners(InfoHub infoHub)
     {
         base.InitListeners(infoHub);
@@ -141,6 +148,7 @@ public class IHTaskGraphView : InfoHubView
             TutorialTaskPresenter.AddListenerOnTutorialTaskIsFirstChanged(graphController.OnTutorialTaskIsFirstChanged);
             TutorialTaskPresenter.AddListenerOnAdded(graphController.OnTutorialTaskAdded);
             TutorialTaskPresenter.AddListenerOnRemoved(graphController.OnTutorialTaskRemoved);
+            TutorialPresenter.AddListenerOnIsCoopChanged(OnTutorialIsCoopChanged);
         }
         else if (TutorialPresenter.GetTutorialMode() == TutorialMode.Play)
         {
@@ -160,6 +168,8 @@ public class IHTaskGraphView : InfoHubView
             TutorialTaskPresenter.RemoveListenerOnTutorialTaskIsFirstChanged(graphController.OnTutorialTaskIsFirstChanged);
             TutorialTaskPresenter.RemoveListenerOnAdded(graphController.OnTutorialTaskAdded);
             TutorialTaskPresenter.RemoveListenerOnRemoved(graphController.OnTutorialTaskRemoved);
+            TutorialPresenter.RemoveListenerOnIsCoopChanged(OnTutorialIsCoopChanged);
+
         }
         else if (TutorialPresenter.GetTutorialMode() == TutorialMode.Play)
         {

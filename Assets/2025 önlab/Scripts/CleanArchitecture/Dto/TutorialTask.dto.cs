@@ -1,4 +1,3 @@
-
 using System.Collections.Generic;
 
 public class TutorialTaskDto : IData
@@ -20,10 +19,11 @@ public class TutorialTaskDto : IData
     public bool isReady = false;
     public HashSet<string> nextTaskIds = new HashSet<string>();
     public bool isFirst = false;
+    public CoopTaskPlayerType taskPlayerType = CoopTaskPlayerType.NONE;
 
     public TutorialTaskDto() {}
 
-    public TutorialTaskDto(string id, string tutorialId, string objectId, string title, string description, string tagName, int targetNumber, DetectMode detectMode, CollisionDetectMode collisionDetectMode, HashSet<string> nextTaskIds, bool isFirst, bool isEdited = false, bool isNew = false)
+    public TutorialTaskDto(string id, string tutorialId, string objectId, string title, string description, string tagName, int targetNumber, DetectMode detectMode, CollisionDetectMode collisionDetectMode, HashSet<string> nextTaskIds, bool isFirst, CoopTaskPlayerType taskPlayerType, bool isEdited = false, bool isNew = false)
     {
         this.id = id;
         this.tutorialId = tutorialId;
@@ -36,6 +36,7 @@ public class TutorialTaskDto : IData
         this.collisionDetectMode = collisionDetectMode;
         this.nextTaskIds = nextTaskIds == null ? new HashSet<string>() : nextTaskIds;
         this.isFirst = isFirst;
+        this.taskPlayerType = taskPlayerType;
         this.isEdited = isEdited;
         this.isNew = isNew;
     }
@@ -55,6 +56,7 @@ public class TutorialTaskDto : IData
             collisionDetectMode,
             nextTaskIds,
             isFirst,
+            taskPlayerType,
             isEdited,
             isNew
         );
@@ -75,6 +77,7 @@ public class TutorialTaskDto : IData
             data.collisionDetectMode,
             data.nextTaskIds,
             data.isFirst,
+            data.taskPlayerType,
             data.isEdited,
             data.isNew
         );

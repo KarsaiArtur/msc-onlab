@@ -9,9 +9,9 @@ public class SetTutorialTaskIsFirstUsecase
         _service = service;
     }
 
-    public void SetTutorialTaskIsFirst(string taskId, bool isFirst)
+    public void SetTutorialTaskIsFirst(string taskId, bool isFirst, CoopTaskPlayerType taskPlayerType)
     {
-        var newValue = _service.SetTutorialTaskIsFirst(taskId, isFirst);
+        var newValue = _service.SetTutorialTaskIsFirst(taskId, isFirst, taskPlayerType);
         OnTaskIsFirstChanged?.Invoke(newValue);
     }
 

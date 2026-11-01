@@ -9,6 +9,7 @@ public class IHTutorialTaskGraphList : IHViewElement
     public string Description { get; set; }
     public HashSet<string> NextTaskIds { get; set; }
     public bool IsFirst { get; set; }
+    public CoopTaskPlayerType TaskPlayerType { get; set; }
     public bool IsCompleted { get; set; }
     public bool IsReady { get; set; }
     public bool IsActive { get; set; }
@@ -22,6 +23,7 @@ public class IHTutorialTaskGraphList : IHViewElement
             Description = dto.description,
             NextTaskIds = new HashSet<string>(dto.nextTaskIds),
             IsFirst = dto.isFirst,
+            TaskPlayerType = dto.taskPlayerType,
             IsCompleted = dto.isCompleted,
             IsReady = dto.isReady,
             IsActive = dto.isActive

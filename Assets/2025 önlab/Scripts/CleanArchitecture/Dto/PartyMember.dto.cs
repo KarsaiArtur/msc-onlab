@@ -4,6 +4,7 @@ public class PartyMemberDto : IData
     public string _id;
     public string name;
     public PartyRole role;
+    public CoopTaskPlayerType coopTaskPlayerType = CoopTaskPlayerType.PLAYER_ONE;
 
     public string id => _id;
 

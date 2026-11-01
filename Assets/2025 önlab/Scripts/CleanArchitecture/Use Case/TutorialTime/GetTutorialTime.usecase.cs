@@ -23,9 +23,9 @@ public class GetTutorialTimeUsecase
         return _service.GetFinishTime();
     }
 
-    public double GetLatestTaskStartTime()
+    public double GetLatestTaskStartTime(CoopTaskPlayerType taskType)
     {
-        return _service.GetLatestTaskStartTime();
+        return _service.GetLatestTaskStartTime(taskType);
     }
 
     public double GetTaskTimeById(string taskId)

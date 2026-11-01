@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using Mirror;
+using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using UnityEngine;
@@ -7,6 +8,7 @@ public class TutorialTimeService : ITutorialTimeService
 {
     private readonly IHttpClientService _httpClientService;
     TutorialTimeDto tutorialTime;
+    bool isCoop;
 
     public TutorialTimeService
     (
@@ -16,10 +18,11 @@ public class TutorialTimeService : ITutorialTimeService
         _httpClientService = httpClientService;
     }
 
-    public TutorialTimeDto StartTimer(TutorialTimeDto newTutorialTime)
+    public TutorialTimeDto StartTimer(TutorialTimeDto newTutorialTime, bool isCoop)
     {
+        this.isCoop = isCoop;
         tutorialTime = newTutorialTime;
-        newTutorialTime.startTime = Time.timeAsDouble;
+        newTutorialTime.startTime = NetworkTime.time;
         return newTutorialTime;
     }
 
@@ -28,40 +31,43 @@ public class TutorialTimeService : ITutorialTimeService
         tutorialTime = newTutorialTime;
     }
 
-    public void SetTutorialTime(TutorialTimeDto tutorialTime)
+    public void SetTutorialTime(TutorialTimeDto newTutorialTime)
     {
-        this.tutorialTime = tutorialTime;
+        tutorialTime = newTutorialTime;
     }
 
-    public TaskTimeSavedEventArgs SaveTaskTime(string taskId)
+    public TaskTimeSavedEventArgs SaveTaskTime(string taskId, CoopTaskPlayerType taskType)
     {
         if (taskId == null)
             return null;
 
         TaskTimeDto taskTime = null;
-        var currentTime = Time.timeAsDouble;
+        var currentTime = NetworkTime.time;
 
-        if (tutorialTime.taskTimes == null || tutorialTime.taskTimes.Count == 0)
+        double sumTime = 0;
+
+        if (!(tutorialTime.taskTimes == null || tutorialTime.taskTimes.Count == 0))
         {
-            taskTime = new TaskTimeDto
+            if (!isCoop)
             {
-                id = null,
-                taskId = taskId,
-                timeInSeconds = currentTime - tutorialTime.startTime
-            };
+                sumTime = tutorialTime.taskTimes.Sum(t => t.timeInSeconds);
+            }
+            else
+            {
+                sumTime = tutorialTime.taskTimes.Where(t => t.taskPlayerType == taskType).Sum(t => t.timeInSeconds);
+            }
         }
-        else
+
+        taskTime = new TaskTimeDto
         {
-            taskTime = new TaskTimeDto
-            {
-                id = null,
-                taskId = taskId,
-                timeInSeconds = currentTime - tutorialTime.startTime - tutorialTime.taskTimes.Sum(t => t.timeInSeconds)
-            };
-        }
+            id = null,
+            taskId = taskId,
+            timeInSeconds = currentTime - tutorialTime.startTime - sumTime,
+            taskPlayerType = taskType
+        };
 
         tutorialTime.taskTimes.Add(taskTime);
-        tutorialTime.timeInSeconds = tutorialTime.taskTimes.Sum(t => t.timeInSeconds);
+        tutorialTime.timeInSeconds = currentTime - tutorialTime.startTime;
         return new TaskTimeSavedEventArgs(taskTime, tutorialTime.timeInSeconds);
     }
 
@@ -81,14 +87,23 @@ public class TutorialTimeService : ITutorialTimeService
         return tutorialTime.timeInSeconds;
     }
 
-    public double GetLatestTaskStartTime()
+    public double GetLatestTaskStartTime(CoopTaskPlayerType taskType)
     {
-        if (tutorialTime.taskTimes == null || tutorialTime.taskTimes.Count == 0)
+        double sumTime = 0;
+
+        if (!(tutorialTime.taskTimes == null || tutorialTime.taskTimes.Count == 0))
         {
-            return tutorialTime.startTime;
+            if (!isCoop)
+            {
+                sumTime = tutorialTime.taskTimes.Sum(t => t.timeInSeconds);
+            }
+            else
+            {
+                sumTime = tutorialTime.taskTimes.Where(t => t.taskPlayerType == taskType).Sum(t => t.timeInSeconds);
+            }
         }
 
-        return tutorialTime.startTime + tutorialTime.taskTimes.Sum(t => t.timeInSeconds);
+        return tutorialTime.startTime + sumTime;
     }
 
     public double GetTaskTimeById(string taskId)

@@ -14,13 +14,15 @@ public class PartyPresenter : MonoBehaviour
     private AddPlayerUsecase _addPlayerUsecase;
     private GetPartyDataUsecase _getPartyDataUsecase;
     private SetRoleUsecase _setRoleUsecase;
+    private SetPlayerTypeUsecase _setPlayerTypeUsecase;
 
     public void SetUsecases(
         CreateNewPartyUsecase createNewPartyUsecase,
         RemovePlayerUsecase removePlayerUsecase,
         AddPlayerUsecase addPlayerUsecase,
         GetPartyDataUsecase getPartyDataUsecase,
-        SetRoleUsecase setRoleUsecase
+        SetRoleUsecase setRoleUsecase,
+        SetPlayerTypeUsecase setPlayerTypeUsecase
     )
     {
         _createNewPartyUsecase = createNewPartyUsecase;
@@ -28,6 +30,7 @@ public class PartyPresenter : MonoBehaviour
         _addPlayerUsecase = addPlayerUsecase;
         _getPartyDataUsecase = getPartyDataUsecase;
         _setRoleUsecase = setRoleUsecase;
+        _setPlayerTypeUsecase = setPlayerTypeUsecase;
     }
 
     public void CreateNewParty()
@@ -88,6 +91,11 @@ public class PartyPresenter : MonoBehaviour
     public void SetRole(string playerId, PartyRole role)
     {
         _setRoleUsecase.SetRole(playerId, role);
+    }
+
+    public void SetPlayerType(string playerId, CoopTaskPlayerType playerType)
+    {
+        _setPlayerTypeUsecase.SetPlayerType(playerId, playerType);
     }
 
     public string GetPartyCode()

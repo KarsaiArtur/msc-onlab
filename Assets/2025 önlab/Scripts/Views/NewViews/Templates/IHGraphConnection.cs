@@ -20,8 +20,6 @@ public class IHGraphConnection : MonoBehaviour
     {
         this.fromNode = fromNode;
         this.toNode = toNode;
-
-        Update();
     }
 
     private void Update()

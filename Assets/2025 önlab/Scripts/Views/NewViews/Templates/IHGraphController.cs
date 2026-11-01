@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using Unity.Collections.LowLevel.Unsafe;
+using TMPro;
 using UnityEngine;
 
 public class IHGraphController : MonoBehaviour
@@ -27,13 +27,30 @@ public class IHGraphController : MonoBehaviour
             return AppInit.Instance.TutorialTaskPresenter;
         }
     }
+    public PlayerPresenter PlayerPresenter
+    {
+        get
+        {
+            return AppInit.Instance.PlayerPresenter;
+        }
+    }
+    public PartyPresenter PartyPresenter
+    {
+        get
+        {
+            return AppInit.Instance.PartyPresenter;
+        }
+    }
     public static IHGraphController Instance { get; private set; }
 
     [SerializeField] private Transform connectionsParent;
     [SerializeField] private GameObject connectionPrefab;
     [SerializeField] private Transform contentParent;
     [SerializeField] private GameObject taskNodePrefab;
-    [SerializeField] private GameObject startNode;
+    [SerializeField] private GameObject startNodeOne;
+    [SerializeField] private TextMeshProUGUI startNodeOneText;
+    [SerializeField] private GameObject startNodeTwo;
+    [SerializeField] private TextMeshProUGUI startNodeTwoText;
     [SerializeField] private RectTransform contentParentRect;
     [SerializeField] private RectTransform viewport;
 
@@ -51,9 +68,15 @@ public class IHGraphController : MonoBehaviour
 
     public event Action<float> OnZoomChanged;
 
+    TutorialMode tutorialMode;
+    bool isCoop;
+    CoopTaskPlayerType currentPlayerType;
+
     private void Awake()
     {
         Instance = this;
+        tutorialMode = TutorialPresenter.GetTutorialMode();
+        currentPlayerType = PartyPresenter.GetPartyMembers().FirstOrDefault(p => p.id == PlayerPresenter.GetCurrentPlayer().id).coopTaskPlayerType;
     }
 
     public void SelectIn(IHTaskNode node)
@@ -89,22 +112,24 @@ public class IHGraphController : MonoBehaviour
         if (selectedInNode == null || selectedOutNode == null)
             return;
 
-        IHTaskNode fromNode = selectedOutNode;
-        IHTaskNode toNode = selectedInNode;
+        if (selectedInNode != selectedOutNode)
+            CreateConnection(selectedOutNode, selectedInNode);
 
-        CreateConnection(fromNode, toNode);
-
+        selectedOutNode.ChangeColour(true, false);
+        selectedInNode.ChangeColour(false, false);
         selectedInNode = null;
         selectedOutNode = null;
-        fromNode.ChangeColour(true, false);
-        toNode.ChangeColour(false, false);
     }
 
     private void CreateConnection(IHTaskNode fromNode, IHTaskNode toNode)
     {
         if (fromNode.Task.TaskId == "start")
         {
-            TutorialTaskNetworkSync.CmdSetTutorialTaskIsFirst(toNode.Task.TaskId, true);
+            TutorialTaskNetworkSync.CmdSetTutorialTaskIsFirst(toNode.Task.TaskId, true, CoopTaskPlayerType.PLAYER_ONE);
+        }
+        else if (fromNode.Task.TaskId == "start2")
+        {
+            TutorialTaskNetworkSync.CmdSetTutorialTaskIsFirst(toNode.Task.TaskId, true, CoopTaskPlayerType.PLAYER_TWO);
         }
         else
         {
@@ -125,12 +150,12 @@ public class IHGraphController : MonoBehaviour
 
     public void DeleteConnection(IHGraphConnection connection)
     {
-        if (connection == null || TutorialPresenter.GetTutorialMode() != TutorialMode.Editor)
+        if (connection == null || tutorialMode != TutorialMode.Editor)
             return;
 
-        if (connection.fromNode.Task.TaskId == "start")
+        if (connection.fromNode.Task.TaskId == "start" || connection.fromNode.Task.TaskId == "start2")
         {
-            TutorialTaskNetworkSync.CmdSetTutorialTaskIsFirst(connection.toNode.Task.TaskId, false);
+            TutorialTaskNetworkSync.CmdSetTutorialTaskIsFirst(connection.toNode.Task.TaskId, false, CoopTaskPlayerType.NONE);
         }
         else
         {
@@ -140,6 +165,9 @@ public class IHGraphController : MonoBehaviour
 
     public void DeleteVisualConnection(IHGraphConnection connection)
     {
+        if (connection == null)
+            return;
+
         connection.fromNode.Task.NextTaskIds.Remove(connection.toNode.Task.TaskId);
 
         connections.Remove(connection);
@@ -150,17 +178,25 @@ public class IHGraphController : MonoBehaviour
     public void BuildGraph(IEnumerable<IHTutorialTaskGraphList> tasks)
     {
         ClearGraph();
-        startNode.GetComponent<IHTaskNode>().Initialize(new IHTutorialTaskGraphList
-        {
-            TaskId = "start",
-            Title = "Start",
-            Description = "",
-            NextTaskIds = tasks.Where(t => t.IsFirst).Select(t => t.TaskId).ToHashSet(),
-            IsFirst = false
-        });
-        nodes.Add(startNode.GetComponent<IHTaskNode>());
 
-        List<IHTutorialTaskGraphList> taskList = tasks.ToList();
+        isCoop = TutorialPresenter.GetTutorial().isCoop;
+
+        InitStartNodes(tasks);
+
+        List<IHTutorialTaskGraphList> taskList = new();
+
+        if (tutorialMode == TutorialMode.Editor || !isCoop)
+        {
+            taskList = tasks.ToList();
+        }
+        else if (currentPlayerType != CoopTaskPlayerType.PLAYER_TWO)
+        {
+            taskList = tasks.Where(t => t.TaskPlayerType == CoopTaskPlayerType.PLAYER_ONE || t.TaskPlayerType == CoopTaskPlayerType.NONE).ToList();
+        }
+        else
+        {
+            taskList = tasks.Where(t => t.TaskPlayerType == CoopTaskPlayerType.PLAYER_TWO).ToList();
+        }
 
         foreach (var task in taskList)
         {
@@ -172,13 +208,17 @@ public class IHGraphController : MonoBehaviour
 
             nodes.Add(node);
 
-            if (task.IsFirst)
+            if (task.IsFirst && (task.TaskPlayerType == CoopTaskPlayerType.PLAYER_ONE || !isCoop) && !(tutorialMode == TutorialMode.Play && currentPlayerType == CoopTaskPlayerType.PLAYER_TWO))
             {
-                startNode.GetComponent<IHTaskNode>().Task.NextTaskIds.Add(task.TaskId);
+                startNodeOne.GetComponent<IHTaskNode>().Task.NextTaskIds.Add(task.TaskId);
+            }
+            else if (task.IsFirst && task.TaskPlayerType == CoopTaskPlayerType.PLAYER_TWO && !(tutorialMode == TutorialMode.Play && currentPlayerType != CoopTaskPlayerType.PLAYER_TWO))
+            {
+                startNodeTwo.GetComponent<IHTaskNode>().Task.NextTaskIds.Add(task.TaskId);
             }
         }
 
-        PositionNodes();
+        PositionAllNodes();
 
         foreach (var fromNode in nodes)
         {
@@ -186,39 +226,82 @@ public class IHGraphController : MonoBehaviour
             {
                 IHTaskNode toNode = nodes.FirstOrDefault(n => n.Task.TaskId == nextTaskId);
 
-                CreateVisualConnection(fromNode, toNode);
+                if (!isCoop || fromNode.Task.TaskPlayerType == toNode.Task.TaskPlayerType)
+                    CreateVisualConnection(fromNode, toNode);
             }
         }
     }
 
-    private void PositionNodes()
+    void InitStartNodes(IEnumerable<IHTutorialTaskGraphList> tasks)
+    {
+        if (tutorialMode == TutorialMode.Editor)
+        {
+            InitStartNode(tasks, startNodeOne, "start", CoopTaskPlayerType.PLAYER_ONE);
+
+            if (isCoop)
+            {
+                contentParent.localPosition = new Vector3(0, 225, 0);
+                startNodeOneText.gameObject.SetActive(true);
+                startNodeTwo.SetActive(true);
+
+                InitStartNode(tasks, startNodeTwo, "start2", CoopTaskPlayerType.PLAYER_TWO);
+            }
+            else
+            {
+                contentParent.localPosition = new Vector3(-335, 225, 0);
+                startNodeOneText.gameObject.SetActive(false);
+                startNodeTwo.SetActive(false);
+            }
+        }
+        else
+        {
+            if (currentPlayerType == CoopTaskPlayerType.PLAYER_ONE || !isCoop)
+            {
+                contentParent.localPosition = new Vector3(-335, 225, 0);
+                startNodeOneText.gameObject.SetActive(false);
+                startNodeTwo.SetActive(false);
+
+                InitStartNode(tasks, startNodeOne, "start", CoopTaskPlayerType.PLAYER_ONE);
+            }
+            else if (currentPlayerType == CoopTaskPlayerType.PLAYER_TWO)
+            {
+                contentParent.localPosition = new Vector3(-95, 225, 0);
+                startNodeTwoText.gameObject.SetActive(false);
+                startNodeOne.SetActive(false);
+
+                InitStartNode(tasks, startNodeTwo, "start2", CoopTaskPlayerType.PLAYER_TWO);
+            }
+        }
+    }
+
+    void InitStartNode(IEnumerable<IHTutorialTaskGraphList> tasks, GameObject startNode, string taskId, CoopTaskPlayerType coopTaskPlayerType)
+    {
+        startNode.GetComponent<IHTaskNode>().Initialize(new IHTutorialTaskGraphList
+        {
+            TaskId = taskId,
+            Title = "Start",
+            Description = "",
+            NextTaskIds = tasks.Where(t => t.IsFirst && t.TaskPlayerType == coopTaskPlayerType).Select(t => t.TaskId).ToHashSet(),
+            IsFirst = false,
+            TaskPlayerType = coopTaskPlayerType
+        });
+        nodes.Add(startNode.GetComponent<IHTaskNode>());
+    }
+
+    private void PositionAllNodes()
     {
         HashSet<IHTaskNode> positionedNodes = new HashSet<IHTaskNode>();
         HashSet<IHTaskNode> positionNextNodes = new HashSet<IHTaskNode>();
-        var startNodeTransform = startNode.GetComponent<RectTransform>().anchoredPosition;
-        positionedNodes.Add(startNode.GetComponent<IHTaskNode>());
+        var startNodeOneTransform = startNodeOne.GetComponent<RectTransform>().anchoredPosition;
+        var startNodeTwoTransform = startNodeTwo.GetComponent<RectTransform>().anchoredPosition;
+        positionedNodes.Add(startNodeOne.GetComponent<IHTaskNode>());
+        positionedNodes.Add(startNodeTwo.GetComponent<IHTaskNode>());
 
         foreach (var node in nodes)
         {
-            if (node.Task != null && node.Task.IsFirst)
+            if (node.Task != null && node.Task.IsFirst && (node.Task.TaskPlayerType == CoopTaskPlayerType.PLAYER_ONE || !isCoop))
             {
-                node.GetComponent<RectTransform>().anchoredPosition = new Vector2(
-                    startNodeTransform.x + (horizontalIndex * horizontalSpacing),
-                    startNodeTransform.y - (verticalIndex * verticalSpacing)
-                );
-
-                horizontalIndex++;
-                positionedNodes.Add(node);
-
-                foreach (var nextTaskId in node.Task.NextTaskIds)
-                {
-                    IHTaskNode nextNode = GetNodeByTaskId(nextTaskId);
-                    if (nextNode != null && !positionedNodes.Contains(nextNode))
-                    {
-                        positionNextNodes.Add(nextNode);
-                    }
-                }
-                positionNextNodes.Remove(node);
+                PositionNodes(node, startNodeOneTransform, positionedNodes, positionNextNodes, +1, true);
             }
         }
 
@@ -232,23 +315,48 @@ public class IHGraphController : MonoBehaviour
             {
                 if (!positionedNodes.Contains(node))
                 {
-                    node.GetComponent<RectTransform>().anchoredPosition = new Vector2(
-                        startNodeTransform.x + (horizontalIndex * horizontalSpacing),
-                        startNodeTransform.y - (verticalIndex * verticalSpacing)
-                    );
+                    PositionNodes(node, startNodeOneTransform, positionedNodes, nextLevelNodes, +1, true);
+                }
+            }
+            positionNextNodes = nextLevelNodes;
+        }
 
-                    horizontalIndex++;
-                    positionedNodes.Add(node);
+        horizontalIndex = 0;
+        verticalIndex = 1;
 
-                    foreach (var nextTaskId in node.Task.NextTaskIds)
+        foreach (var node in nodes)
+        {
+            if (node.Task != null && node.Task.IsFirst && node.Task.TaskPlayerType == CoopTaskPlayerType.PLAYER_TWO && isCoop)
+            {
+                if (tutorialMode == TutorialMode.Editor)
+                {
+                    PositionNodes(node, startNodeTwoTransform, positionedNodes, positionNextNodes, -1, false);
+                }
+                else
+                {
+                    PositionNodes(node, startNodeTwoTransform, positionedNodes, positionNextNodes, +1, false);
+                }
+            }
+        }
+
+        while (positionNextNodes.Count > 0)
+        {
+            verticalIndex++;
+            horizontalIndex = 0;
+            HashSet<IHTaskNode> nextLevelNodes = new HashSet<IHTaskNode>();
+
+            foreach (var node in positionNextNodes)
+            {
+                if (!positionedNodes.Contains(node))
+                {
+                    if (tutorialMode == TutorialMode.Editor)
                     {
-                        IHTaskNode nextNode = GetNodeByTaskId(nextTaskId);
-                        if (nextNode != null && !positionedNodes.Contains(nextNode))
-                        {
-                            nextLevelNodes.Add(nextNode);
-                        }
+                        PositionNodes(node, startNodeTwoTransform, positionedNodes, nextLevelNodes, -1, false);
                     }
-                    nextLevelNodes.Remove(node);
+                    else
+                    {
+                        PositionNodes(node, startNodeTwoTransform, positionedNodes, nextLevelNodes, +1, false);
+                    }
                 }
             }
             positionNextNodes = nextLevelNodes;
@@ -261,12 +369,9 @@ public class IHGraphController : MonoBehaviour
         {
             if (!positionedNodes.Contains(node))
             {
-                if (TutorialPresenter.GetTutorialMode() == TutorialMode.Editor)
+                if (tutorialMode == TutorialMode.Editor)
                 {
-                    node.GetComponent<RectTransform>().anchoredPosition = new Vector2(
-                        startNodeTransform.x + (horizontalIndex * horizontalSpacing),
-                        startNodeTransform.y - (verticalIndex * verticalSpacing)
-                    );
+                    SetNodePosition(node, startNodeOneTransform, +horizontalIndex * horizontalSpacing, -verticalIndex * verticalSpacing);
 
                     horizontalIndex++;
                     positionedNodes.Add(node);
@@ -278,6 +383,34 @@ public class IHGraphController : MonoBehaviour
 
             }
         }
+    }
+
+    void PositionNodes(IHTaskNode node, Vector2 startNodeTransform, HashSet<IHTaskNode> positionedNodes, HashSet<IHTaskNode> positionNextNodes, int multiplier, bool isPlayerOne)
+    {
+        SetNodePosition(node, startNodeTransform, multiplier * horizontalIndex * horizontalSpacing, -verticalIndex * verticalSpacing);
+
+        horizontalIndex++;
+        positionedNodes.Add(node);
+
+        foreach (var nextTaskId in node.Task.NextTaskIds)
+        {
+            IHTaskNode nextNode = GetNodeByTaskId(nextTaskId);
+            if (nextNode != null && !positionedNodes.Contains(nextNode)
+                && ((isPlayerOne && (nextNode.Task.TaskPlayerType == CoopTaskPlayerType.PLAYER_ONE || !isCoop))
+                    || (!isPlayerOne && nextNode.Task.TaskPlayerType == CoopTaskPlayerType.PLAYER_TWO)))
+            {
+                positionNextNodes.Add(nextNode);
+            }
+        }
+        positionNextNodes.Remove(node);
+    }
+
+    void SetNodePosition(IHTaskNode node, Vector2 startNodeTransform, float horizontalPos, float verticalPos)
+    {
+        node.GetComponent<RectTransform>().anchoredPosition = new Vector2(
+            startNodeTransform.x + horizontalPos,
+            startNodeTransform.y + verticalPos
+        );
     }
 
     private IHTaskNode GetNodeByTaskId(string taskId)
@@ -293,24 +426,32 @@ public class IHGraphController : MonoBehaviour
                 Destroy(connection.gameObject);
         }
 
+        nodes.Remove(startNodeOne.GetComponent<IHTaskNode>());
+        nodes.Remove(startNodeTwo.GetComponent<IHTaskNode>());
+
         foreach (IHTaskNode node in nodes)
         {
             if (node != null)
                 Destroy(node.gameObject);
         }
 
+        horizontalIndex = 0;
+        verticalIndex = 1;
+
         connections.Clear();
+        nodes.Clear();
     }
 
     public void MovePanelToCurrentNode()
     {
-        if (TutorialPresenter.GetTutorialMode() == TutorialMode.Editor)
+        if (tutorialMode == TutorialMode.Editor)
         {
-            RectTransform startRect = startNode.GetComponent<RectTransform>();
+            RectTransform startRect = startNodeOne.GetComponent<RectTransform>();
             Vector3 startWorldPosition = startRect.position;
             Vector3 viewportCenterWorldPosition = viewport.TransformPoint(viewport.rect.center);
             Vector3 offset = viewportCenterWorldPosition - startWorldPosition;
             contentParent.position += offset;
+            Debug.Log(offset);
         }
         else
         {
@@ -384,23 +525,36 @@ public class IHGraphController : MonoBehaviour
             return;
 
         node.Task.IsFirst = args.isFirst;
+        if (isCoop)
+            node.Task.TaskPlayerType = args.taskPlayerType;
 
-        if (args.isFirst)
+        if (args.isFirst && (args.taskPlayerType == CoopTaskPlayerType.PLAYER_ONE || !isCoop))
         {
-            startNode.GetComponent<IHTaskNode>().Task.NextTaskIds.Add(args.taskId);
-            CreateVisualConnection(startNode.GetComponent<IHTaskNode>(), node);
+            startNodeOne.GetComponent<IHTaskNode>().Task.NextTaskIds.Add(args.taskId);
+            CreateVisualConnection(startNodeOne.GetComponent<IHTaskNode>(), node);
+        }
+        else if (args.isFirst && args.taskPlayerType == CoopTaskPlayerType.PLAYER_TWO)
+        {
+            startNodeTwo.GetComponent<IHTaskNode>().Task.NextTaskIds.Add(args.taskId);
+            CreateVisualConnection(startNodeTwo.GetComponent<IHTaskNode>(), node);
         }
         else
         {
-            startNode.GetComponent<IHTaskNode>().Task.NextTaskIds.Remove(args.taskId);
-            IHGraphConnection connectionToRemove = connections.FirstOrDefault(c => c.fromNode == startNode.GetComponent<IHTaskNode>() && c.toNode == node);
+            startNodeOne.GetComponent<IHTaskNode>().Task.NextTaskIds.Remove(args.taskId);
+            IHGraphConnection connectionToRemove = connections.FirstOrDefault(c => c.fromNode == startNodeOne.GetComponent<IHTaskNode>() && c.toNode == node);
             DeleteVisualConnection(connectionToRemove);
+            if (isCoop)
+            {
+                startNodeTwo.GetComponent<IHTaskNode>().Task.NextTaskIds.Remove(args.taskId);
+                connectionToRemove = connections.FirstOrDefault(c => c.fromNode == startNodeTwo.GetComponent<IHTaskNode>() && c.toNode == node);
+                DeleteVisualConnection(connectionToRemove);
+            }
         }
     }
 
     public void OnTutorialTaskAdded(TutorialTaskAddedEventArgs args)
     {
-        if (startNode == null)
+        if (startNodeOne == null)
             return;
 
         GameObject nodeObject = Instantiate(taskNodePrefab, contentParent);
@@ -408,11 +562,7 @@ public class IHGraphController : MonoBehaviour
         node.Initialize(IHTutorialTaskGraphList.fromDto(args.newTaskData));
         nodes.Add(node);
 
-        var startNodeTransform = startNode.GetComponent<RectTransform>().anchoredPosition;
-        node.GetComponent<RectTransform>().anchoredPosition = new Vector2(
-            startNodeTransform.x + (horizontalIndex * horizontalSpacing),
-            startNodeTransform.y - (verticalIndex * verticalSpacing)
-        );
+        SetNodePosition(node, startNodeOne.GetComponent<RectTransform>().anchoredPosition, +horizontalIndex * horizontalSpacing, -verticalIndex * verticalSpacing);
         horizontalIndex++;
     }
 

@@ -1,7 +1,8 @@
+using Mirror;
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Threading.Tasks;
-using Mirror;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -9,6 +10,7 @@ using UnityEngine.UI;
 public class IHPartyMemberRow : IHListViewRow
 {
     [SerializeField] TextMeshProUGUI memberName;
+    [SerializeField] Button setPlayerTypeButton;
     [SerializeField] Button kickButton;
     [SerializeField] Button setStudentButton;
     [SerializeField] Button setTeacherButton;
@@ -30,6 +32,7 @@ public class IHPartyMemberRow : IHListViewRow
     private string playerId;
     void Awake()
     {
+        setPlayerTypeButton.onClick.AddListener(ChangePlayerType);
         kickButton.onClick.AddListener(KickMember);
         setStudentButton.onClick.AddListener(() => SetRole(PartyRole.Student));
         setTeacherButton.onClick.AddListener(() => SetRole(PartyRole.Teacher));
@@ -46,6 +49,11 @@ public class IHPartyMemberRow : IHListViewRow
         {
             Debug.LogError("IHTestRow csak IHTutorialObject elemekkel használható!");
         }
+    }
+
+    void ChangePlayerType()
+    {
+        PartyNetworkSync.Instance.CmdSetPlayerType(playerId, CoopTaskPlayerType.PLAYER_TWO);
     }
 
     private void KickMember()

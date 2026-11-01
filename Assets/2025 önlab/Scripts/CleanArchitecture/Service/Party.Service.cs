@@ -81,6 +81,16 @@ public class PartyService : IPartyService
         }
     }
 
+    public void SetPlayerType(string playerId, CoopTaskPlayerType playerType)
+    {
+        var player = _partyMembersRepository.GetItems().FirstOrDefault(x => x.id == playerId);
+        if (player != null)
+        {
+            player.coopTaskPlayerType = playerType;
+            _partyMembersRepository.UpdateItem(player);
+        }
+    }
+
     public string GetPartyCode()
     {
         return _partyCode;

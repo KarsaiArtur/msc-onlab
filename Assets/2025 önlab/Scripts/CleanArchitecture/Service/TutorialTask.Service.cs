@@ -9,11 +9,32 @@ public class TutorialTaskService : ITutorialTaskService
     private Repository<TutorialTaskDto> _repositoryDeleted;
 
     private TutorialTaskDto currentTaskDto;
+    bool isCoop;
+    CoopTaskPlayerType taskPlayerType;
 
     public TutorialTaskService(Repository<TutorialTaskDto> repository, Repository<TutorialTaskDto> repositoryDeleted)
     {
         _repository = repository;
         _repositoryDeleted = repositoryDeleted;
+    }
+
+    public void SetCoopSettings(bool isCoop, CoopTaskPlayerType taskPlayerType)
+    {
+        this.isCoop = isCoop;
+        this.taskPlayerType = taskPlayerType;
+    }
+
+    public void ClearTutorialTasks()
+    {
+        currentTaskDto = null;
+        _repository.ClearItems();
+    }
+
+    public void SetTutorialTasks(List<TutorialTaskDto> tutorialTasks)
+    {
+        currentTaskDto = null;
+        _repository.ClearItems();
+        _repository.AddItems(tutorialTasks);
     }
 
     public TutorialTaskAddedEventArgs AddTutorialTask(TutorialTaskDto tutorialTaskData)
@@ -117,14 +138,15 @@ public class TutorialTaskService : ITutorialTaskService
             return new GetTutorialTaskAndIndexDto(0, 0, false, false, true, "", "", true);
         }
 
-        var activeTasks = _repository.GetItems().Where(item => item.isActive).ToList();
+        var activeTasks = GetActiveTasksForPlayerType();
+
         var activeTask = _repository.GetItemById(id);
         var isTutorialCompleted = false;
+
         if (activeTasks == null || activeTasks.Count == 0)
         {
             isTutorialCompleted = true;
             activeTasks = _repository.GetItems().Where(item => item.isCompleted).ToList();
-            activeTask = activeTasks.FirstOrDefault();
         }
 
         return new GetTutorialTaskAndIndexDto
@@ -144,12 +166,11 @@ public class TutorialTaskService : ITutorialTaskService
     {
         if (currentTaskDto == null)
         {
-            currentTaskDto = _repository.GetItemsByFilter(item => item.isActive).FirstOrDefault();
+            currentTaskDto = GetActiveTasksForPlayerType().FirstOrDefault();
 
             if (currentTaskDto == null)
             {
                 currentTaskDto = _repository.GetItemsByFilter(item => item.isCompleted).FirstOrDefault();
-
             }
         }
         return currentTaskDto;
@@ -159,18 +180,33 @@ public class TutorialTaskService : ITutorialTaskService
     {
         if (!string.IsNullOrEmpty(id))
         {
-            currentTaskDto = _repository.GetItemById(id);
+             currentTaskDto = _repository.GetItemById(id);
         }
     }
 
     public void IncrementCurrentTask()
     {
-        var activeTasks = _repository.GetItems().Where(item => item.isActive).ToList();
+        var activeTasks = GetActiveTasksForPlayerType();
+
         if (activeTasks != null && activeTasks.Count > 0)
         {
             var currentIndex = activeTasks.FindIndex(item => item.id == GetCurrentTask().id);
             currentTaskDto = activeTasks[(currentIndex + 1) % activeTasks.Count];
         }
+    }
+
+    List<TutorialTaskDto> GetActiveTasksForPlayerType()
+    {
+        List<TutorialTaskDto> activeTasks;
+        if (isCoop)
+        {
+            activeTasks = _repository.GetItems().Where(item => item.isActive && item.taskPlayerType == taskPlayerType).ToList();
+        }
+        else
+        {
+            activeTasks = _repository.GetItems().Where(item => item.isActive).ToList();
+        }
+        return activeTasks;
     }
 
     public List<string> GetActiveTaskIds()
@@ -191,7 +227,7 @@ public class TutorialTaskService : ITutorialTaskService
 
     public string GetAdjacentTaskId(string id, int step)
     {
-        var activeTasks = _repository.GetItems().Where(item => item.isActive).ToList();
+        var activeTasks = GetActiveTasksForPlayerType();
         if (activeTasks == null || activeTasks.Count == 0)
         {
             activeTasks = _repository.GetItems().Where(item => item.isCompleted).ToList();
@@ -228,9 +264,8 @@ public class TutorialTaskService : ITutorialTaskService
                 {
                     task.isActive = true;
                     _repository.UpdateItem(task);
-                    newActiveTaskIds.Add(task.id);
                 }
-                else
+                else if (!(isCoop && currentTask.taskPlayerType != task.taskPlayerType))
                 {
                     task.isActive = false;
                     _repository.UpdateItem(task);
@@ -238,7 +273,8 @@ public class TutorialTaskService : ITutorialTaskService
             }
         }
 
-        currentTaskDto = _repository.GetItemsByFilter(item => item.isActive).FirstOrDefault();
+        newActiveTaskIds = _repository.GetItemsByFilter(item => item.isActive).Select(item => item.id).ToList();
+        currentTaskDto = GetActiveTasksForPlayerType().FirstOrDefault();
         return new ActiveTaskChangedEventArgs(newActiveTaskIds, taskId);
     }
 
@@ -268,7 +304,7 @@ public class TutorialTaskService : ITutorialTaskService
             }
         }
 
-        currentTaskDto = _repository.GetItemsByFilter(item => item.isActive).FirstOrDefault();
+        currentTaskDto = GetActiveTasksForPlayerType().FirstOrDefault();
         return new ActiveTaskChangedEventArgs(newActiveTaskIds, prevTaskId);
     }
 
@@ -288,7 +324,11 @@ public class TutorialTaskService : ITutorialTaskService
         {
             task.isReady = newReadyStatus;
             _repository.UpdateItem(task);
-            currentTaskDto = task;
+
+            if (!isCoop || task.taskPlayerType == taskPlayerType)
+            {
+                currentTaskDto = task;
+            }
         }
 
         return new TaskCompletionChangedEventArgs(hasReadyStatusChanged, newReadyStatus, task.id);
@@ -307,23 +347,14 @@ public class TutorialTaskService : ITutorialTaskService
         {
             task.isReady = isReady;
             _repository.UpdateItem(task);
-            currentTaskDto = task;
+
+            if (!isCoop || task.taskPlayerType == taskPlayerType)
+            {
+                currentTaskDto = task;
+            }
         }
 
         return new TaskCompletionChangedEventArgs(isChanged, isReady, task.id);
-    }
-
-    public void ClearTutorialTasks()
-    {
-        currentTaskDto = null;
-        _repository.ClearItems();
-    }
-
-    public void SetTutorialTasks(List<TutorialTaskDto> tutorialTasks)
-    {
-        currentTaskDto = null;
-        _repository.ClearItems();
-        _repository.AddItems(tutorialTasks);
     }
 
     public DetectModeChangedEventArgs ToggleDetectMode(string taskId)
@@ -415,10 +446,91 @@ public class TutorialTaskService : ITutorialTaskService
     public NextTaskIdsChangedEventArgs AddNextTaskId(string taskId, string nextTaskId)
     {
         var tutorialTask = _repository.GetItemById(taskId);
+
+        if (isCoop && tutorialTask.taskPlayerType != CoopTaskPlayerType.NONE && !CheckTaskPlayerTypeCompatibility(nextTaskId, tutorialTask.taskPlayerType))
+        {
+            return new NextTaskIdsChangedEventArgs(tutorialTask.id, tutorialTask.nextTaskIds);
+        }
+
         tutorialTask.nextTaskIds.Add(nextTaskId);
         tutorialTask.isEdited = true;
         _repository.UpdateItem(tutorialTask);
+
+        if (tutorialTask.taskPlayerType != CoopTaskPlayerType.NONE)
+            SetTaskPlayerTypeChain(nextTaskId, tutorialTask.taskPlayerType);
+
         return new NextTaskIdsChangedEventArgs(tutorialTask.id, tutorialTask.nextTaskIds);
+    }
+
+    bool CheckTaskPlayerTypeCompatibility(string taskId, CoopTaskPlayerType taskPlayerType)
+    {
+        var taskIds = new HashSet<string>();
+        var taskIdsVisited = new HashSet<string>();
+        taskIds.Add(taskId);
+        while (taskIds.Count > 0)
+        {
+            var nextTaskId = taskIds.ElementAt(0);
+            var nextTask = GetTutorialTaskById(nextTaskId);
+            if (!(nextTask.taskPlayerType == taskPlayerType || nextTask.taskPlayerType == CoopTaskPlayerType.NONE))
+            {
+                return false;
+            }
+
+            taskIds.Remove(nextTaskId);
+            taskIdsVisited.Add(nextTaskId);
+            foreach (var id in nextTask.nextTaskIds)
+            {
+                if (!taskIdsVisited.Contains(id))
+                {
+                    taskIds.Add(id);
+                }
+            }
+        }
+        return true;
+    }
+
+    void SetTaskPlayerTypeChain(string taskId, CoopTaskPlayerType taskPlayerType)
+    {
+        var taskIds = new HashSet<string>();
+        var taskIdsVisited = new HashSet<string>();
+        taskIds.Add(taskId);
+        while (taskIds.Count > 0)
+        {
+            var nextTaskId = taskIds.ElementAt(0);
+            var nextTask = GetTutorialTaskById(nextTaskId);
+            nextTask.taskPlayerType = taskPlayerType;
+            nextTask.isEdited = true;
+            _repository.UpdateItem(nextTask);
+
+            taskIds.Remove(nextTaskId);
+            taskIdsVisited.Add(nextTaskId);
+            foreach (var id in nextTask.nextTaskIds)
+            {
+                if (!taskIdsVisited.Contains(id))
+                {
+                    taskIds.Add(id);
+                }
+            }
+        }
+    }
+
+    void ResetTaskPlayerTypeChain()
+    {
+        foreach (var task in _repository.GetItems())
+        {
+            if (!task.isFirst)
+            {
+                task.taskPlayerType = CoopTaskPlayerType.NONE;
+                task.isEdited = true;
+                _repository.UpdateItem(task);
+            }
+        }
+
+        var firstTasks = _repository.GetItems().Where(task => task.isFirst).ToList();
+        foreach (var task in firstTasks)
+        {
+            SetTaskPlayerTypeChain(task.id, task.taskPlayerType);
+        }
     }
 
     public NextTaskIdsChangedEventArgs RemoveNextTaskId(string taskId, string nextTaskId)
@@ -427,6 +539,7 @@ public class TutorialTaskService : ITutorialTaskService
         tutorialTask.nextTaskIds.Remove(nextTaskId);
         tutorialTask.isEdited = true;
         _repository.UpdateItem(tutorialTask);
+        ResetTaskPlayerTypeChain();
         return new NextTaskIdsChangedEventArgs(tutorialTask.id, tutorialTask.nextTaskIds);
     }
 
@@ -436,16 +549,27 @@ public class TutorialTaskService : ITutorialTaskService
         tutorialTask.nextTaskIds = nextTaskIds;
         tutorialTask.isEdited = true;
         _repository.UpdateItem(tutorialTask);
+        ResetTaskPlayerTypeChain();
         return new NextTaskIdsChangedEventArgs(tutorialTask.id, tutorialTask.nextTaskIds);
     }
 
-    public TaskIsFirstChangedEventArgs SetTutorialTaskIsFirst(string taskId, bool isFirst)
+    public TaskIsFirstChangedEventArgs SetTutorialTaskIsFirst(string taskId, bool isFirst, CoopTaskPlayerType taskPlayerType)
     {
         var tutorialTask = _repository.GetItemById(taskId);
+
+        if (isFirst && isCoop && !CheckTaskPlayerTypeCompatibility(taskId, taskPlayerType))
+        {
+            return new TaskIsFirstChangedEventArgs(tutorialTask.id, tutorialTask.isFirst, tutorialTask.taskPlayerType);
+        }
+
         tutorialTask.isFirst = isFirst;
+        tutorialTask.taskPlayerType = taskPlayerType;
         tutorialTask.isEdited = true;
         _repository.UpdateItem(tutorialTask);
-        return new TaskIsFirstChangedEventArgs(tutorialTask.id, isFirst);
+
+        ResetTaskPlayerTypeChain();
+
+        return new TaskIsFirstChangedEventArgs(tutorialTask.id, isFirst, taskPlayerType);
     }
 
     public List<TutorialTaskDto> GetEditedTutorialTasks()

@@ -21,8 +21,6 @@ public class TutorialDto : IData
 
     public TutorialDto() {}
 
-
-
     public TutorialDto(string title, string description, string _id, DateTime? localLastModifiedAt, DateTime? serverLastModifiedAt, Vector3Data spawnPosition, bool isPlayable, CachedUserData createdBy, bool isOwned, bool hasEditAccess, bool isAdded, bool isInstalled, bool isUploaded, bool isPublic, bool isCoop)
     {
         this.title = title;
@@ -117,7 +115,7 @@ public class TutorialDto : IData
             hasEditAccess = serverData?.hasEditAccess ?? false,
             isOwned = serverData?.isOwned ?? true,
             isPublic = serverData?.isPublic ?? false,
-            isCoop = serverData?.isCoop ?? false,
+            isCoop = localData?.isCoop ?? false,
         };
     }
 }

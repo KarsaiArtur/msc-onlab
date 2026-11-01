@@ -79,7 +79,8 @@ public class TutorialNetworkSync : NetworkBehaviour
     [Command(requiresAuthority = false)]
     public void CmdChangeActiveTask(string taskId)
     {
-        tutorialTimePresenter.SaveTaskTime(taskId);
+        var task = tutorialTaskPresenter.GetTutorialTaskById(taskId);
+        tutorialTimePresenter.SaveTaskTime(taskId, task == null ? CoopTaskPlayerType.PLAYER_ONE : task.taskPlayerType);
         tutorialTaskPresenter.ChangeActiveTask(taskId);
     }
     
@@ -107,7 +108,7 @@ public class TutorialNetworkSync : NetworkBehaviour
         tutorialPresenter.SetTutorialAndNotify(tutorial);
         tutorialObjectPresenter.AddObjects(tutorialObjects);
         targetAreaPresenter.AddTargetAreas(targetAreas);
-        tutorialTaskPresenter.AddTutorialTasks(tutorialTasks);
+        tutorialTaskPresenter.AddTutorialTasks(tutorialTasks, tutorial.isCoop);
 
         suppressNetworkEvents = false;
     }

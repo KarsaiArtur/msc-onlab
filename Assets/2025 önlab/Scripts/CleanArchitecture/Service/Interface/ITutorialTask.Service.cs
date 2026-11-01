@@ -26,7 +26,7 @@ public interface ITutorialTaskService
     NextTaskIdsChangedEventArgs AddNextTaskId(string taskId, string nextTaskId);
     NextTaskIdsChangedEventArgs RemoveNextTaskId(string taskId, string nextTaskId);
     NextTaskIdsChangedEventArgs SetNextTaskIds(string taskId, HashSet<string> nextTaskIds);
-    TaskIsFirstChangedEventArgs SetTutorialTaskIsFirst(string taskId, bool isFirst);
+    TaskIsFirstChangedEventArgs SetTutorialTaskIsFirst(string taskId, bool isFirst, CoopTaskPlayerType taskPlayerType);
     GetTutorialTaskAndIndexDto GetTutorialTaskAndIndex(string id);
     TutorialTaskDto GetCurrentTask();
     void SetCurrentTask(string id);
@@ -38,4 +38,5 @@ public interface ITutorialTaskService
     List<TutorialTaskDto> GetEditedTutorialTasks();
     void SetTutorialTasks(List<TutorialTaskDto> tutorialTasks);
     List<TutorialTaskDto> GetDeletedTutorialTasks();
+    void SetCoopSettings(bool isCoop, CoopTaskPlayerType taskPlayerType);
 }

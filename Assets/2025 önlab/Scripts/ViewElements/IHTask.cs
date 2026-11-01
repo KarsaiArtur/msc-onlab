@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using Newtonsoft.Json;
 
 [Serializable]
 public class IHTask : IHViewElement
@@ -18,8 +17,9 @@ public class IHTask : IHViewElement
     public CollisionDetectMode collisionDetectMode { get; set; } = CollisionDetectMode.COLLIDE;
     public HashSet<string> nextTaskIds { get; set; } = new HashSet<string>();
     public bool isFirst = false;
+    public CoopTaskPlayerType taskPlayerType { get; set; } = CoopTaskPlayerType.NONE;
 
-    public TutorialTaskDto ToData()
+    public TutorialTaskDto ToDto()
     {
         return new TutorialTaskDto
         (
@@ -34,23 +34,25 @@ public class IHTask : IHViewElement
             collisionDetectMode,
             nextTaskIds,
             isFirst,
+            taskPlayerType,
             false
         );
     }
 
-    public static IHTask FromData(TutorialTaskDto data)
+    public static IHTask FromDto(TutorialTaskDto dto)
     {
         var task = new IHTask();
-        task.tutorialId = data.tutorialId;
-        task.objectId = data.objectId;
-        task.title = data.title;
-        task.description = data.description;
-        task.tagName = data.tagName;
-        task.targetNumber = data.targetNumber;
-        task.detectMode = data.detectMode;
-        task.collisionDetectMode = data.collisionDetectMode;
-        task.nextTaskIds = data.nextTaskIds;
-        task.isFirst = data.isFirst;
+        task.tutorialId = dto.tutorialId;
+        task.objectId = dto.objectId;
+        task.title = dto.title;
+        task.description = dto.description;
+        task.tagName = dto.tagName;
+        task.targetNumber = dto.targetNumber;
+        task.detectMode = dto.detectMode;
+        task.collisionDetectMode = dto.collisionDetectMode;
+        task.nextTaskIds = dto.nextTaskIds;
+        task.isFirst = dto.isFirst;
+        task.taskPlayerType = dto.taskPlayerType;
         return task;
     }
 }

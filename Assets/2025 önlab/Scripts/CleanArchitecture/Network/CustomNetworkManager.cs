@@ -158,7 +158,7 @@ public class MyNetworkManager : NetworkManager
                 {
                     playerIds.Add(member.id);
                 }
-                TutorialTimerNetworkSync.CmdStartTimer(new TutorialTimeDto(MongoIdGenerator.Generate(), selectedTutorial.id, playerIds, 0, new List<TaskTimeDto>(), 0));
+                TutorialTimerNetworkSync.CmdStartTimer(new TutorialTimeDto(MongoIdGenerator.Generate(), selectedTutorial.id, playerIds, 0, new List<TaskTimeDto>(), 0), selectedTutorial.isCoop);
             }
         }
     }

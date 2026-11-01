@@ -5,14 +5,16 @@ public class TaskTimeDto : IData
     string IData.id => id;
     public string taskId;
     public double timeInSeconds;
+    public string taskName;
 
     public TaskTimeDto() { }
 
-    public TaskTimeDto(string id, string taskId, double timeInSeconds)
+    public TaskTimeDto(string id, string taskId, double timeInSeconds, string taskName)
     {
         this.id = id;
         this.taskId = taskId;
         this.timeInSeconds = timeInSeconds;
+        this.taskName = taskName;
     }
     public TaskTimeData ToData()
     {
@@ -31,7 +33,8 @@ public class TaskTimeDto : IData
         (
             data._id,
             data.taskId,
-            data.timeInSeconds
+            data.timeInSeconds,
+            null
         );
     }
 }

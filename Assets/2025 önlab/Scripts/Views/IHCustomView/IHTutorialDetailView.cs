@@ -13,6 +13,7 @@ public class IHTutorialDetailView : InfoHubView
 {
     /// Details
     [SerializeField] SwitchViewButton shareManagerViewButton;
+    [SerializeField] SwitchViewButton leaderboardViewButton;
     [SerializeField] SwitchViewButton goBackButton;
     [SerializeField] TextMeshProUGUI pageTitle;
     [SerializeField] TextMeshProUGUI tutorialTitleText;
@@ -328,6 +329,7 @@ public class IHTutorialDetailView : InfoHubView
 
         goBackButton.gameObject.SetActive(false);
         pageTitle.text = "Edit Tutorial";
+        leaderboardViewButton.gameObject.SetActive(false);
 
         tutorialInfoPanel.SetActive(false);
         tutorialEditPanel.SetActive(true);
@@ -408,6 +410,7 @@ public class IHTutorialDetailView : InfoHubView
             tutorialInfoPanel.SetActive(false);
             tutorialEditPanel.SetActive(true);
             shareManagerViewButton.gameObject.SetActive(false);
+            leaderboardViewButton.gameObject.SetActive(false);
             
             tutorialTitleField.text = selectedTutorial.title;
             tutorialDescriptionField.text = selectedTutorial.description;
@@ -438,7 +441,16 @@ public class IHTutorialDetailView : InfoHubView
             tutorialInfoPanel.SetActive(false);
             tutorialEditPanel.SetActive(true);
             shareManagerViewButton.gameObject.SetActive(isOwned && isTutorialUploaded);
-            
+            if (selectedTutorial.isUploaded)
+            {
+                leaderboardViewButton.gameObject.SetActive(true);
+                leaderboardViewButton.SetparamElements(new List<IHViewElement>() { selectedTutorial });
+            }
+            else
+            {
+                leaderboardViewButton.gameObject.SetActive(false);
+            }
+
             tutorialTitleField.text = selectedTutorial.title;
             tutorialDescriptionField.text = selectedTutorial.description;
             tutorialPreviewImageGameObject.SetActive(true);
@@ -484,6 +496,15 @@ public class IHTutorialDetailView : InfoHubView
             goBackButton.gameObject.SetActive(true);
             pageTitle.text = "Tutorial";
             shareManagerViewButton.gameObject.SetActive(false);
+            if (selectedTutorial.isUploaded)
+            {
+                leaderboardViewButton.gameObject.SetActive(true);
+                leaderboardViewButton.SetparamElements(new List<IHViewElement>() { selectedTutorial });
+            }
+            else
+            {
+                leaderboardViewButton.gameObject.SetActive(false);
+            }
 
             tutorialInfoPanel.SetActive(true);
             tutorialEditPanel.SetActive(false);

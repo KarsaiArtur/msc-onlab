@@ -68,27 +68,32 @@ public class TutorialTimePresenter : MonoBehaviour
 
     public void UploadTime()
     {
-        _getTutorialTimeUsecase.UploadTime();
+        _startTutorialTimeUsecase.UploadTime();
     }
 
-    public async Task<List<IHTutorialTimeLeaderboardItem>> GetTutorialTimeLeaderboard(string tutorialId)
+    public async Task<List<TutorialTimeLeaderboardItemDto>> GetTutorialTimeLeaderboard(string tutorialId)
     {
         return await _getTutorialTimeUsecase.GetTutorialTimeLeaderboard(tutorialId);
     }
 
-    public async Task<IHTutorialTimeCompareItem> GetTutorialTimegetComparisonOwn(string tutorialId)
+    public async Task<TutorialTimeCompareItemDto> GetTutorialTimeComparisonOwn(string tutorialId)
     {
-        return await _getTutorialTimeUsecase.GetTutorialTimegetComparisonOwn(tutorialId);
+        return await _getTutorialTimeUsecase.GetTutorialTimeComparisonOwn(tutorialId);
     }
 
-    public async Task<IHTutorialTimeCompareItem> GetTutorialTimegetComparisonBest(string tutorialId)
+    public async Task<TutorialTimeCompareItemDto> GetTutorialTimeComparisonBest(string tutorialId)
     {
-        return await _getTutorialTimeUsecase.GetTutorialTimegetComparisonBest(tutorialId);
+        return await _getTutorialTimeUsecase.GetTutorialTimeComparisonBest(tutorialId);
     }
 
-    public async Task<IHTutorialTimeMedian> GetTutorialTimegetComparisonMedian(string tutorialId)
+    public async Task<TutorialTimeCompareItemDto> GetTutorialTimeComparisonMedian(string tutorialId)
     {
-        return await _getTutorialTimeUsecase.GetTutorialTimegetComparisonMedian(tutorialId);
+        return await _getTutorialTimeUsecase.GetTutorialTimeComparisonMedian(tutorialId);
+    }
+
+    public async Task<TutorialTimeCompareItemDto> GetTutorialTimeComparisonById(string tutorialTimeId)
+    {
+        return await _getTutorialTimeUsecase.GetTutorialTimeComparisonById(tutorialTimeId);
     }
 
     //Add Listeners

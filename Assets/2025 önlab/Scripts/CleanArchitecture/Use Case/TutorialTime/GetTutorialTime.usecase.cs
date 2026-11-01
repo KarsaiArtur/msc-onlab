@@ -13,11 +13,6 @@ public class GetTutorialTimeUsecase
         _service = service;
     }
 
-    public void UploadTime()
-    {
-        _service.UploadTime();
-    }
-
     public double GetStartTime()
     {
         return _service.GetStartTime();
@@ -38,23 +33,28 @@ public class GetTutorialTimeUsecase
         return _service.GetTaskTimeById(taskId);
     }
 
-    public async Task<List<IHTutorialTimeLeaderboardItem>> GetTutorialTimeLeaderboard(string tutorialId)
+    public async Task<List<TutorialTimeLeaderboardItemDto>> GetTutorialTimeLeaderboard(string tutorialId)
     {
         return await _service.GetTutorialTimeLeaderboard(tutorialId);
     }
 
-    public async Task<IHTutorialTimeCompareItem> GetTutorialTimegetComparisonOwn(string tutorialId)
+    public async Task<TutorialTimeCompareItemDto> GetTutorialTimeComparisonOwn(string tutorialId)
     {
-        return await _service.GetTutorialTimegetComparisonOwn(tutorialId);
+        return await _service.GetTutorialTimeComparisonOwn(tutorialId);
     }
 
-    public async Task<IHTutorialTimeCompareItem> GetTutorialTimegetComparisonBest(string tutorialId)
+    public async Task<TutorialTimeCompareItemDto> GetTutorialTimeComparisonBest(string tutorialId)
     {
-        return await _service.GetTutorialTimegetComparisonBest(tutorialId);
+        return await _service.GetTutorialTimeComparisonBest(tutorialId);
     }
 
-    public async Task<IHTutorialTimeMedian> GetTutorialTimegetComparisonMedian(string tutorialId)
+    public async Task<TutorialTimeCompareItemDto> GetTutorialTimeComparisonMedian(string tutorialId)
     {
-        return await _service.GetTutorialTimegetComparisonMedian(tutorialId);
+        return await _service.GetTutorialTimeComparisonMedian(tutorialId);
+    }
+
+    public async Task<TutorialTimeCompareItemDto> GetTutorialTimeComparisonById(string tutorialTimeId)
+    {
+        return await _service.GetTutorialTimeComparisonById(tutorialTimeId);
     }
 }

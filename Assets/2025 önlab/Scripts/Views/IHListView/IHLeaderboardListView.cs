@@ -1,7 +1,6 @@
 ﻿using DG.Tweening;
 using System.Collections.Generic;
 using System.Linq;
-using System.Threading.Tasks;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -23,6 +22,7 @@ public class IHLeaderboardListView : IHListView
         }
     }
 
+    [SerializeField] SwitchViewButton compareSwitchViewButton;
     [SerializeField] GameObject showAllSwitch;
     [SerializeField] Button showAllSwitchButton;
     [SerializeField] TextMeshProUGUI showAllLabel;
@@ -33,9 +33,10 @@ public class IHLeaderboardListView : IHListView
     [SerializeField] TextMeshProUGUI orderByDateLabel;
     [SerializeField] Color disabledContentColor;
 
+    IHTutorial tutorial;
     bool showAll = true;
     bool orderByTime = true;
-    List<IHTutorialTimeLeaderboardItem> tutorialTimes = null;
+    List<TutorialTimeLeaderboardItemDto> tutorialTimes = null;
 
     private void Awake()
     {
@@ -43,37 +44,53 @@ public class IHLeaderboardListView : IHListView
         orderSwitchButton.onClick.AddListener(ToggleOrder);
     }
 
-    public override void BuildView(List<IHViewElement> elementList)
+    public async override void BuildView(List<IHViewElement> elementList)
     {
-        ChangeShowAllSwitch(false);
-        ChangeOrderSwitch(false);
+        base.BuildView(null);
 
-        base.BuildView(elementList);
-    }
+        
+        if (tutorial == null)
+        {
+            if (elementList.All(e => e is IHTutorial))
+            {
+                if (elementList.Count != 0)
+                {
+                    tutorial = elementList[0] as IHTutorial;
+                }
+            }
+            else
+            {
+                Debug.LogError($"IHLeaderboardListView csak IHTutorial elemekkel használható! ${elementList[0].GetType()}");
+                return;
+            }
+        }
 
-    public async override void ReBuildView(List<IHViewElement> elementList)
-    {
-        var elements = await GetElements();
-        BuildView(elements);
-    }
-
-    public async override Task<List<IHViewElement>> GetElements()
-    {
         if (tutorialTimes == null)
-            tutorialTimes = await TutorialTimePresenter.GetTutorialTimeLeaderboard("6ab30604fbc471330eda80a9");
+            tutorialTimes = await TutorialTimePresenter.GetTutorialTimeLeaderboard(tutorial.id);
 
-        var newTutorialTimes = new List<IHTutorialTimeLeaderboardItem>(tutorialTimes);
+        var newTutorialTimes = new List<IHTutorialTimeLeaderboardItem>(tutorialTimes.Select(x => IHTutorialTimeLeaderboardItem.FromDto(x)));
+        newTutorialTimes = newTutorialTimes.Select(x => { x.tutorialId = tutorial.id; return x; }).ToList();
 
         if (!showAll)
         {
             var playerId = PlayerPresenter.GetCurrentPlayer().id;
-            newTutorialTimes = tutorialTimes.Where(x => x.playerIds.Contains(playerId)).ToList();
+            newTutorialTimes = newTutorialTimes.Where(x => x.players.Any(p => p._id == playerId)).ToList();
         }
 
         if (!orderByTime)
             newTutorialTimes = newTutorialTimes.OrderBy(x => x.createdAt).ToList();
 
-        return newTutorialTimes.Cast<IHViewElement>().ToList();
+        compareSwitchViewButton.SetparamElements(new List<IHViewElement>() { tutorial });
+
+        ChangeShowAllSwitch(false);
+        ChangeOrderSwitch(false);
+
+        base.BuildView(newTutorialTimes.Cast<IHViewElement>().ToList());
+    }
+
+    public async override void ReBuildView(List<IHViewElement> elementList)
+    {
+        BuildView(elementList);
     }
 
     private void ToggleShowAll()

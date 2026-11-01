@@ -3,22 +3,47 @@ using System.Collections.Generic;
 
 public class IHTutorialTimeLeaderboardItem: IHViewElement
 {
-    public string tutorialTimeId;
     public int rank;
-    public List<string> playerNames;
-    public List<string> playerIds;
+    public List<CachedUserData> players;
     public double timeInSeconds;
     public DateTime createdAt;
+    public string tutorialTimeId;
+    public string tutorialId;
 
     public IHTutorialTimeLeaderboardItem() { }
 
-    public IHTutorialTimeLeaderboardItem(string tutorialTimeId, int rank, List<string> playerNames, List<string> playerIds, double timeInSeconds, DateTime createdAt)
+    public IHTutorialTimeLeaderboardItem(string tutorialTimeId, int rank, List<CachedUserData> players, double timeInSeconds, DateTime createdAt, string tutorialId)
     {
         this.tutorialTimeId = tutorialTimeId;
         this.rank = rank;
-        this.playerNames = playerNames;
-        this.playerIds = playerIds;
+        this.players = players;
         this.timeInSeconds = timeInSeconds;
         this.createdAt = createdAt;
+        this.tutorialId = tutorialId;
+    }
+
+    public TutorialTimeLeaderboardItemDto ToDto()
+    {
+        return new TutorialTimeLeaderboardItemDto
+        (
+            tutorialTimeId,
+            rank,
+            players,
+            timeInSeconds,
+            createdAt
+        );
+    }
+
+    public static IHTutorialTimeLeaderboardItem FromDto(TutorialTimeLeaderboardItemDto dto)
+    {
+        return new IHTutorialTimeLeaderboardItem
+        (
+            dto.tutorialTimeId,
+            dto.rank,
+            dto.players,
+            dto.timeInSeconds,
+            dto.createdAt,
+            null
+        );
     }
 }

@@ -7,6 +7,7 @@ public class TutorialTimeNetworkSync : NetworkBehaviour
     public static TutorialTimeNetworkSync Instance;
     TutorialTimePresenter tutorialTimePresenter;
     TutorialTaskPresenter tutorialTaskPresenter;
+    TutorialPresenter tutorialPresenter;
     public static bool suppressNetworkEvents = false;
 
     public override void OnStartClient()
@@ -25,6 +26,7 @@ public class TutorialTimeNetworkSync : NetworkBehaviour
     {
         tutorialTimePresenter = AppInit.Instance.TutorialTimePresenter;
         tutorialTaskPresenter = AppInit.Instance.TutorialTaskPresenter;
+        tutorialPresenter = AppInit.Instance.TutorialPresenter;
 
         tutorialTimePresenter.AddListenerOnTutorialTimerStarted(OnTutorialTimerStarted);
         tutorialTimePresenter.AddListenerOnTaskTimeSaved(OnTaskTimeSaved);
@@ -41,7 +43,8 @@ public class TutorialTimeNetworkSync : NetworkBehaviour
     [Command(requiresAuthority = false)]
     public void CmdUploadTime()
     {
-        tutorialTimePresenter.UploadTime();
+        if (tutorialPresenter.GetTutorial().isUploaded)
+            tutorialTimePresenter.UploadTime();
     }
     
     //ClientRpcs

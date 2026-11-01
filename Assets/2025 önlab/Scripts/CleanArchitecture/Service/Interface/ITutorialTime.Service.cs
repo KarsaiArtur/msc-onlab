@@ -13,8 +13,9 @@ public interface ITutorialTimeService
     double GetLatestTaskStartTime();
     double GetTaskTimeById(string taskId);
     void UploadTime();
-    Task<List<IHTutorialTimeLeaderboardItem>> GetTutorialTimeLeaderboard(string tutorialId);
-    Task<IHTutorialTimeCompareItem> GetTutorialTimegetComparisonOwn(string tutorialId);
-    Task<IHTutorialTimeCompareItem> GetTutorialTimegetComparisonBest(string tutorialId);
-    Task<IHTutorialTimeMedian> GetTutorialTimegetComparisonMedian(string tutorialId);
+    Task<List<TutorialTimeLeaderboardItemDto>> GetTutorialTimeLeaderboard(string tutorialId);
+    Task<TutorialTimeCompareItemDto> GetTutorialTimeComparisonOwn(string tutorialId);
+    Task<TutorialTimeCompareItemDto> GetTutorialTimeComparisonBest(string tutorialId);
+    Task<TutorialTimeCompareItemDto> GetTutorialTimeComparisonMedian(string tutorialId);
+    Task<TutorialTimeCompareItemDto> GetTutorialTimeComparisonById(string tutorialTimeId);
 }

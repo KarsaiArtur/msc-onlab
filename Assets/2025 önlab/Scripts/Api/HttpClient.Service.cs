@@ -317,13 +317,15 @@ public class HttpClientService : IHttpClientService
 
     public Task<TaskTimeData> GetTaskTime(string taskTimeId) => _apiService.Get<TaskTimeData>($"/task-time/{taskTimeId}");
 
-    public Task<List<IHTutorialTimeLeaderboardItem>> GetTutorialTimeLeaderboard(string tutorialId) => _apiService.Get<List<IHTutorialTimeLeaderboardItem>>($"/tutorial-time/leaderboard/{tutorialId}");
+    public Task<List<TutorialTimeLeaderboardItemDto>> GetTutorialTimeLeaderboard(string tutorialId) => _apiService.Get<List<TutorialTimeLeaderboardItemDto>>($"/tutorial-time/leaderboard/{tutorialId}");
 
-    public Task<IHTutorialTimeCompareItem> GetTutorialTimegetComparisonOwn(string tutorialId) => _apiService.Get<IHTutorialTimeCompareItem>($"/tutorial-time/comparison/me/{tutorialId}");
+    public Task<TutorialTimeCompareItemDto> GetTutorialTimeComparisonOwn(string tutorialId) => _apiService.Get<TutorialTimeCompareItemDto>($"/tutorial-time/comparison/me/{tutorialId}");
 
-    public Task<IHTutorialTimeCompareItem> GetTutorialTimegetComparisonBest(string tutorialId) => _apiService.Get<IHTutorialTimeCompareItem>($"/tutorial-time/comparison/best/{tutorialId}");
+    public Task<TutorialTimeCompareItemDto> GetTutorialTimeComparisonBest(string tutorialId) => _apiService.Get<TutorialTimeCompareItemDto>($"/tutorial-time/comparison/best/{tutorialId}");
 
-    public Task<IHTutorialTimeMedian> GetTutorialTimegetComparisonMedian(string tutorialId) => _apiService.Get<IHTutorialTimeMedian>($"/tutorial-time/comparison/median/{tutorialId}");
+    public Task<TutorialTimeCompareItemDto> GetTutorialTimeComparisonMedian(string tutorialId) => _apiService.Get<TutorialTimeCompareItemDto>($"/tutorial-time/comparison/median/{tutorialId}");
+
+    public Task<TutorialTimeCompareItemDto> GetTutorialTimeComparisonById(string tutorialTimeId) => _apiService.Get<TutorialTimeCompareItemDto>($"/tutorial-time/comparison/by-id/{tutorialTimeId}");
 
     public Task<List<CustomObjectListItemDto>> ListCustomObjects()
     {

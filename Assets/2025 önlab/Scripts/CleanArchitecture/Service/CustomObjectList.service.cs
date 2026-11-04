@@ -24,4 +24,9 @@ public class CustomObjectListService : ICustomObjectListService
     {
         return _httpService.ListAddedCustomObjectsForUser();
     }
+
+    public Task<List<CustomObjectListItemDto>> ListCustomObjectsForEditor()
+    {
+        return _httpService.ListCustomObjectsForEditor();
+    }
 }

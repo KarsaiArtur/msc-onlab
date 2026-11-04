@@ -83,6 +83,7 @@
   <Project Path="Unity.VSCode.Editor.csproj" />
   <Project Path="Meta.Voice.Hub.Editor.csproj" />
   <Project Path="Meta.VoiceSDK.Mic.Common.csproj" />
+  <Project Path="Assembly-CSharp-Editor.csproj" />
   <Project Path="ParrelSync.csproj" />
   <Project Path="AssistantCoreSDKEditor.csproj" />
   <Project Path="VoiceSDK.Editor.Composer.csproj" />
@@ -107,7 +108,6 @@
   <Project Path="Unity.XR.Interaction.Toolkit.Samples.StarterAssets.Editor.csproj" />
   <Project Path="glTFast.dots.csproj" />
   <Project Path="undream.llmunity.Editor.Tests.csproj" />
-  <Project Path="Assembly-CSharp-Editor.csproj" />
   <Project Path="Meta.Voice.Samples.TTSVoices.csproj" />
   <Project Path="Unity.InputSystem.DocCodeSamples.csproj" />
   <Project Path="Meta.Net.endel.nativewebsocket.csproj" />

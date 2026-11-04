@@ -60,6 +60,10 @@ public class IHCustomObjectDetailView : InfoHubView
     [SerializeField] TextMeshProUGUI scaleEditorXText;
     [SerializeField] TextMeshProUGUI scaleEditorYText;
     [SerializeField] TextMeshProUGUI scaleEditorZText;
+    [SerializeField] GameObject defaultScaleInfoPanel;
+    [SerializeField] TextMeshProUGUI defaultScaleXText;
+    [SerializeField] TextMeshProUGUI defaultScaleYText;
+    [SerializeField] TextMeshProUGUI defaultScaleZText;
 
     private Sprite currentPreviewSprite;
     private bool isSavingScale;
@@ -166,7 +170,7 @@ public class IHCustomObjectDetailView : InfoHubView
         notAddedInfoPanel.SetActive(!hasAccess);
 
         shareManagerViewButton.gameObject.SetActive(isOwned);
-        editDefaulSizeButton.gameObject.SetActive(isOwned);
+        editDefaulSizeButton.gameObject.SetActive(hasEditAccess);
         saveCustomObjectButton.gameObject.SetActive(hasEditAccess);
 
         editorSaveButtons.SetActive(false);
@@ -182,6 +186,12 @@ public class IHCustomObjectDetailView : InfoHubView
 
         RefreshSizePresetsVisibility();
         BuildSizePresetsList();
+
+        var defaultScale = customObject?.scale;
+        defaultScaleInfoPanel.SetActive(defaultScale != null);
+        defaultScaleXText.text = defaultScale != null ? $"{defaultScale.x:0.##}" : "—";
+        defaultScaleYText.text = defaultScale != null ? $"{defaultScale.y:0.##}" : "—";
+        defaultScaleZText.text = defaultScale != null ? $"{defaultScale.z:0.##}" : "—";
     }
 
     private void BuildCustomObjectEditorView()
@@ -202,6 +212,12 @@ public class IHCustomObjectDetailView : InfoHubView
         pageTitle.text = mode == CustomObjectScaleEditMode.Default
             ? "Editing Default Size"
             : $"Editing Preset {(char)('A' + presetIndex)}";
+            
+        if (customObject.createdBy != null)
+        {
+            tutorialMadeByAvatar.Initialize(customObject.createdBy);
+            editTutorialMadeByAvatar.Initialize(customObject.createdBy);
+        }
 
         customObjectNameText.text = customObject.name;
 
@@ -220,6 +236,7 @@ public class IHCustomObjectDetailView : InfoHubView
         publishWidget.SetActive(false);
         saveCustomObjectButton.gameObject.SetActive(false);
 
+        defaultScaleInfoPanel.gameObject.SetActive(false);
         sizePresetsListContainer.SetActive(false);
         addSizePresetButton.gameObject.SetActive(false);
 
@@ -372,9 +389,7 @@ public class IHCustomObjectDetailView : InfoHubView
         }
         catch (Exception ex)
         {
-            Debug.LogError(
-                $"Failed to start default size editor: {ex}"
-            );
+            Debug.LogError($"Failed to start default size editor: {ex}");
         }
     }
 
@@ -447,9 +462,7 @@ public class IHCustomObjectDetailView : InfoHubView
         }
         catch (Exception ex)
         {
-            Debug.LogError(
-                $"Failed to save custom object scale: {ex}"
-            );
+            Debug.LogError($"Failed to save custom object scale: {ex}");
         }
         finally
         {
@@ -722,15 +735,11 @@ public class IHCustomObjectDetailView : InfoHubView
     {
         addCustomObjectButton.onClick.RemoveListener(AddCustomObject);
         unaddCustomObjectButton.onClick.RemoveListener(UnaddCustomObject);
-        customObjectPublishSwitchButton.onClick.RemoveListener(
-            ToggleCustomObjectPublished
-        );
+        customObjectPublishSwitchButton.onClick.RemoveListener(ToggleCustomObjectPublished);
         addSizePresetButton.onClick.RemoveListener(AddSizePreset);
         editDefaulSizeButton.onClick.RemoveListener(EditDefaultSize);
 
-        proportionalScaleSwitchButton.onClick.RemoveListener(
-            ToggleProportionalScale
-        );
+        proportionalScaleSwitchButton.onClick.RemoveListener(ToggleProportionalScale);
         editorSaveButton.onClick.RemoveListener(SaveEditedScale);
         saveAndExitButton.onClick.RemoveListener(SaveAndExitEditor);
         exitButton.onClick.RemoveListener(ExitEditor);

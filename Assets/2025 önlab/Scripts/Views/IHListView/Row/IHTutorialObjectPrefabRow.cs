@@ -5,7 +5,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class IHTutorialObjectPrefabRow : IHListViewRow
+public class IHTutorialObjectPrefabRowOld : IHListViewRow
 {
     [SerializeField] TextMeshProUGUI title;
     [SerializeField] Button placeButton;
@@ -24,7 +24,8 @@ public class IHTutorialObjectPrefabRow : IHListViewRow
 
     public async override Task<List<IHViewElement>> GetElements()
     {
-        return ObjectManager.Instance.GetAllTutorialObjects().ConvertAll(obj => obj as IHViewElement);
+        //return ObjectManager.Instance.GetAllTutorialObjects().ConvertAll(obj => obj as IHViewElement);
+        return new List<IHViewElement>();
     }
 
     private void BuildRow(IHTutorialObject tutorialObject)

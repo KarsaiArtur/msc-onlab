@@ -32,7 +32,7 @@ public interface IHttpClientService
 
     Task<bool> ToggleTutorialPublished(string tutorialId);
     Task ShareTutorialWithUser(string tutorialId, string userId);
-    Task<TutorialAccessLevel> ToggleTutorialAccessLevel(string tutorialId, string userId);
+    Task<AccessLevel> ToggleTutorialAccessLevel(string tutorialId, string userId);
     Task<List<TutorialSharedUserDto>> ListSharedUsersForTutorial(string tutorialId);
     Task RemoveTutorialShare(string tutorialId, string userId);
 
@@ -63,7 +63,9 @@ public interface IHttpClientService
     Task<UserCustomObjectLibraryDto> UpdateCustomObjectScalePresets(string customObjectId, UpdateCustomObjectScalePresetsRequestDto request);
 
     Task ShareCustomObjectWithUser(string customObjectId, string userId);
-    Task<TutorialAccessLevel> ToggleCustomObjectAccessLevel(string customObjectId, string userId);
+    Task<AccessLevel> ToggleCustomObjectAccessLevel(string customObjectId, string userId);
     Task<List<CustomObjectSharedUserDto>> ListSharedUsersForCustomObject(string customObjectId);
     Task RemoveCustomObjectShare(string customObjectId, string userId);
+
+    Task<List<CustomObjectListItemDto>> ListCustomObjectsForEditor();
 }

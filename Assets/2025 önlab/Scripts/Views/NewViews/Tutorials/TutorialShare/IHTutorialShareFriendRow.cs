@@ -5,7 +5,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class IHShareFriendRow : IHListViewRow
+public class IHTutorialShareFriendRow : IHListViewRow
 {
     [SerializeField] TextMeshProUGUI userNameText;
     [SerializeField] Button shareButton;

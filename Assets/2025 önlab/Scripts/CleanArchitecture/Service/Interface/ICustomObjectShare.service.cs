@@ -4,7 +4,7 @@ using System.Threading.Tasks;
 public interface ICustomObjectShareService
 {
     Task ShareWith(string customObjectId, string userId);
-    Task<TutorialAccessLevel> ToggleAccessLevel(string customObjectId, string userId);
+    Task<AccessLevel> ToggleAccessLevel(string customObjectId, string userId);
     Task<List<CustomObjectSharedUserDto>> ListSharedUsersForCustomObject(string customObjectId);
     Task RemoveShare(string customObjectId, string userId);
 

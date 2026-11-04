@@ -37,4 +37,9 @@ public class GetCustomObjectUsecase
     {
         return _customObjectListService.ListCustomObjectsForUser();
     }
+
+    public Task<List<CustomObjectListItemDto>> ListCustomObjectsForEditor()
+    {
+        return _customObjectListService.ListCustomObjectsForEditor();
+    }
 }

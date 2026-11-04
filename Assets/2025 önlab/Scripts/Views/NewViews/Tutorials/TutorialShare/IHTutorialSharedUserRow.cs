@@ -105,13 +105,13 @@ public class IHTutorialSharedUserRow : IHListViewRow
 
     public override void RowsLoaded(List<IHViewElement> elements) { }
 
-    private void ChangeAccessLevelSwitch(TutorialAccessLevel accessLevel, bool useAnimation = true)
+    private void ChangeAccessLevelSwitch(AccessLevel accessLevel, bool useAnimation = true)
     {
-        var pos = accessLevel == TutorialAccessLevel.EDIT ? 20 : -20;
+        var pos = accessLevel == AccessLevel.EDIT ? 20 : -20;
         accessLevelSwitch.transform.DOLocalMoveX(pos, useAnimation ? 0.2f : 0f);
 
-        editAccessLevelLabel.color = accessLevel == TutorialAccessLevel.EDIT ? Color.white : disabledContentColor;
-        playAccessLevelLabel.color = accessLevel == TutorialAccessLevel.PLAY ? Color.white : disabledContentColor;
+        editAccessLevelLabel.color = accessLevel == AccessLevel.EDIT ? Color.white : disabledContentColor;
+        playAccessLevelLabel.color = accessLevel == AccessLevel.PLAY ? Color.white : disabledContentColor;
     }
 
     private void ToggleAccessLevel()

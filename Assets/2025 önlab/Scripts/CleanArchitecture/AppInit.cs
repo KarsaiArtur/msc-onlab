@@ -15,6 +15,7 @@ public class AppInit : MonoBehaviour
     public TutorialSharePresenter TutorialSharePresenter { get; private set; }
     public TutorialTimePresenter TutorialTimePresenter { get; private set; }
     public ProfilePresenter ProfilePresenter { get; private set; }
+    public CustomObjectSharePresenter CustomObjectSharePresenter { get; private set; }
 
     void Awake()
     {
@@ -42,6 +43,7 @@ public class AppInit : MonoBehaviour
         var partyRepository = new Repository<PartyMemberDto>();
         var friendRepository = new Repository<FriendDto>();
         var tutorialSharedUserRepository = new Repository<TutorialSharedUserDto>();
+        var customObjectSharedUserRepository = new Repository<CustomObjectSharedUserDto>();
 
         //Providers
         var newAuthTokenProvider = new AuthTokenProvider();
@@ -65,6 +67,7 @@ public class AppInit : MonoBehaviour
         var newTutorialShareService = new TutorialShareService(newHttpClientService, tutorialSharedUserRepository);
         var newTutorialTimeService = new TutorialTimeService(newHttpClientService);
         var newProfileService = new ProfileService(newHttpClientService);
+        var newCustomObjectShareService = new CustomObjectShareService(newHttpClientService, customObjectSharedUserRepository);
 
         //Usecases
         var newToggleGravityUsecase = new ToggleGravityUsecase(newTutorialObjectService);
@@ -170,6 +173,10 @@ public class AppInit : MonoBehaviour
         var newUpdateCustomObjectScalePresetsUsecase = new UpdateCustomObjectScalePresetsUsecase(newCustomObjectService);
         var newCustomObjectScaleEditorUsecase = new CustomObjectScaleEditorUsecase(newCustomObjectService, newEditCustomObjectScaleUsecase, newUpdateCustomObjectScalePresetsUsecase);
         var newSetPlayerTypeUsecase = new SetPlayerTypeUsecase(newPartyService);
+        var newShareCustomObjectWithUserUsecase = new ShareCustomObjectUsecase(newCustomObjectShareService, newCustomObjectService);
+        var newToggleCustomObjectAccessLevelUsecase = new ToggleCustomObjectAccessLevelUsecase(newCustomObjectShareService, newCustomObjectService);
+        var newListSharedUsersForCustomObjectUsecase = new ListSharedUsersForCustomObjectUsecase(newCustomObjectShareService);
+        var newRemoveCustomObjectShareUsecase = new RemoveCustomObjectShareUsecase(newCustomObjectShareService, newCustomObjectService);
 
         //Presenters
         GameObject tutorialObjectPresenterObj = new GameObject("TutorialObjectPresenter");
@@ -330,6 +337,16 @@ public class AppInit : MonoBehaviour
             newSetUserNameUsecase,
             newSaveProfileUsecase,
             newGetUserTutorialsStatisticsUsecase
+        );
+        GameObject customObjectSharePresenterObj = new GameObject("CustomObjectSharePresenter");
+        CustomObjectSharePresenter = customObjectSharePresenterObj.AddComponent<CustomObjectSharePresenter>();
+        CustomObjectSharePresenter.SetUsecases
+        (
+            newShareCustomObjectWithUserUsecase,
+            newToggleCustomObjectAccessLevelUsecase,
+            newListSharedUsersForCustomObjectUsecase,
+            newRemoveCustomObjectShareUsecase,
+            newSearchFriendsUsecase
         );
         PlayerPresenter.AutoLogin();
     }

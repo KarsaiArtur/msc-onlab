@@ -110,6 +110,7 @@ public class CustomObjectService : ICustomObjectService
         if (customObject != null && customObject._id == customObjectId)
         {
             customObject.isAdded = false;
+            customObject.scalePresets = new ();
         }
     }
 
@@ -145,8 +146,8 @@ public class CustomObjectService : ICustomObjectService
         if (customObject == null)
             throw new InvalidOperationException("No custom object selected.");
 
-        if (mode == CustomObjectScaleEditMode.Default && !customObject.isOwned)
-            throw new InvalidOperationException("Only the owner can edit the default scale.");
+        if (mode == CustomObjectScaleEditMode.Default && !customObject.hasEditAccess)
+            throw new InvalidOperationException("Only users with edit access can edit the default scale.");
 
         if (mode == CustomObjectScaleEditMode.Preset)
         {

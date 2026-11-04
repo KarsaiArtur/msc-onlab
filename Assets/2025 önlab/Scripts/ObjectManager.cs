@@ -7,11 +7,10 @@ using UnityMeshSimplifier;
 
 public class ObjectManager : NetworkBehaviour
 {
-    [SerializeField] List<TutorialObject> tutorialObjectPrefabs;
+    [SerializeField] List<TutorialObjectPrefab> tutorialObjectPrefabs;
     [SerializeField] public TargetArea targetAreaPrefab;
     [SerializeField] TargetArea targetAreaFrame;
-    [SerializeField] Material targetAreaMaterial;   
-    List<IHTutorialObject> IHTutorialObjects;
+    [SerializeField] Material targetAreaMaterial;
     static private ObjectManager instance;
     [SerializeField] GameObject spawnPointCubePrefab;
     GameObject spawnPointCube;
@@ -40,8 +39,6 @@ public class ObjectManager : NetworkBehaviour
         targetAreaPresenter = AppInit.Instance.TargetAreaPresenter;
         tutorialPresenter = AppInit.Instance.TutorialPresenter;
         customObjectPresenter = AppInit.Instance.CustomObjectPresenter;
-
-        IHTutorialObjects = tutorialObjectPrefabs.ConvertAll(t => new IHTutorialObject { tutorialObject = t });
 
         tutorialPresenter.RemoveListenerOnTutorialLoaded(OnTutorialLoaded);
         tutorialPresenter.AddListenerOnTutorialLoaded(OnTutorialLoaded);
@@ -157,10 +154,10 @@ public class ObjectManager : NetworkBehaviour
         }
         else
         {
-            var prefab = tutorialObjectPrefabs.Find(p => p.name == objData.prefabId);
+            var prefab = tutorialObjectPrefabs.Find(p => p.tutorialObject.name == objData.prefabId);
             tutorialObject = Instantiate
             (
-                prefab,
+                prefab.tutorialObject,
                 objData.position.ToVector3(),
                 Quaternion.Euler(objData.rotation.x, objData.rotation.y, objData.rotation.z)
             );
@@ -389,9 +386,9 @@ public class ObjectManager : NetworkBehaviour
         //targetAreaPresenter.ClearTargetAreas();
     }
 
-    public List<IHTutorialObject> GetAllTutorialObjects()
+    public List<TutorialObjectPrefab> GetAllTutorialObjects()
     {
-        return IHTutorialObjects;
+        return tutorialObjectPrefabs;
     }
 
     //******************************CUSTOM  OBJECT

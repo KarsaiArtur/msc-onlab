@@ -307,6 +307,30 @@ public class SelectTransformGizmo : MonoBehaviour
         runtimeTransformGameObj.SetActive(!runtimeTransformGameObj.activeSelf);
     }
 
+    public void SelectWithLeftController(Transform target)
+    {
+        if (target == null || !runtimeTransformGameObj.activeSelf)
+            return;
+
+        var leftInteractor = XrRayInteractorLeft;
+
+        if (leftInteractor == null)
+        {
+            Debug.LogWarning("Left controller ray interactor not found.");
+            return;
+        }
+
+        var actualTarget = target;
+
+        ActionPressed(
+            leftInteractor.GetRay(),
+            ref actualTarget,
+            ActionLeft,
+            leftInteractor,
+            true
+        );
+    }
+
     private void ApplyLayerToChildren(GameObject parentGameObj)
     {
         foreach (Transform transform1 in parentGameObj.transform)

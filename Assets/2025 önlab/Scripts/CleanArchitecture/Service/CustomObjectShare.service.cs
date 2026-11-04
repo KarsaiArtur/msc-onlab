@@ -20,7 +20,7 @@ public class CustomObjectShareService : ICustomObjectShareService
         await ListSharedUsersForCustomObject(customObjectId);
     }
 
-    public async Task<TutorialAccessLevel> ToggleAccessLevel(string customObjectId, string userId)
+    public async Task<AccessLevel> ToggleAccessLevel(string customObjectId, string userId)
     {
         var accessLevel = await _httpClientService.ToggleCustomObjectAccessLevel(customObjectId, userId);
 

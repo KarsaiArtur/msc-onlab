@@ -1,4 +1,4 @@
-﻿public enum TutorialAccessLevel
+﻿public enum AccessLevel
 {
     PLAY,
     EDIT,

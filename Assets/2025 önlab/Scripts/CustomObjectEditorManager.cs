@@ -33,6 +33,14 @@ public class CustomObjectEditorManager : MonoBehaviour
         }
     }
 
+    public TutorialPresenter tutorialPresenter
+    {
+        get
+        {
+            return AppInit.Instance.TutorialPresenter;
+        }
+    }
+
     private IHCustomObject currentCustomObject;
     private GameObject spawnedCustomObject;
     private SelectTransformGizmo gizmo;
@@ -120,7 +128,6 @@ public class CustomObjectEditorManager : MonoBehaviour
 
     private IEnumerator InitializeEditor()
     {
-        // Megvárjuk, hogy a scene komponensei elinduljanak.
         yield return null;
 
         _ = LoadEditorObjectAsync();
@@ -166,6 +173,10 @@ public class CustomObjectEditorManager : MonoBehaviour
                 throw new Exception("SelectTransformGizmo component not found.");
 
             gizmo.EnableRuntimeTransformGameObj(
+                spawnedCustomObject.transform
+            );
+
+            gizmo.SelectWithLeftController(
                 spawnedCustomObject.transform
             );
 

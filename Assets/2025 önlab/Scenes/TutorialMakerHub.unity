@@ -1364,7 +1364,7 @@ MonoBehaviour:
   syncMode: 0
   syncInterval: 0
   tutorialObjectPrefabs:
-  - {fileID: 1230596069859661697, guid: 6a62f009fe4b1fd4fa7298f99df46590, type: 3}
+  - {fileID: 176811253576259897, guid: 81b6d2a9822401f4f847ae5aedde062c, type: 3}
   targetAreaPrefab: {fileID: 4385401737501480899, guid: f8d6e867be0c5594bb158a9981985185,
     type: 3}
   targetAreaFrame: {fileID: 4385401737501480899, guid: f5077791951c28f4a8dd85d2813e3ccc,

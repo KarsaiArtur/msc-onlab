@@ -94,6 +94,11 @@ public class CustomObjectPresenter : MonoBehaviour
         return _getCustomObjectUsecase.ListAddedCustomObjectsForUser();
     }
 
+    public Task<List<CustomObjectListItemDto>> ListCustomObjectsForEditor()
+    {
+        return _getCustomObjectUsecase.ListCustomObjectsForEditor();
+    }
+
     public Task LoadCustomObjectPreviewPhotos(List<CustomObjectListItemDto> customObjects)
     {
         return _loadCustomObjectPreviewPhotoUsecase.LoadCustomObjectPreviews(customObjects);

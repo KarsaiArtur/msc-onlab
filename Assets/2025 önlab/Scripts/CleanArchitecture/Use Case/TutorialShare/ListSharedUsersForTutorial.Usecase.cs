@@ -4,7 +4,6 @@ using System.Threading.Tasks;
 
 public class ListSharedUsersForTutorialUsecase
 {
-
     private readonly ITutorialShareService _service;
 
     public ListSharedUsersForTutorialUsecase(ITutorialShareService service)

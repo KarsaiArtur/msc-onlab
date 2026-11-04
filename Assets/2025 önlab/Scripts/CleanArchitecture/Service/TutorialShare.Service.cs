@@ -21,7 +21,7 @@ public class TutorialShareService : ITutorialShareService
         await ListSharedUsersForTutorial(tutorialId);
     }
 
-    public async Task<TutorialAccessLevel> ToggleAccessLevel(string tutorialId, string userId)
+    public async Task<AccessLevel> ToggleAccessLevel(string tutorialId, string userId)
     {
         var accessLevel = await _httpClientService.ToggleTutorialAccessLevel(tutorialId, userId);
        _sharedUsersRepository.UpdateByFilter(item =>

@@ -126,12 +126,12 @@ public class HttpClientService : IHttpClientService
     }
 
     public Task ShareTutorialWithUser(string tutorialId, string userId) => _apiService.Post<object>($"/tutorial-sharing/{tutorialId}/share/{userId}", null);
-    public async Task<TutorialAccessLevel> ToggleTutorialAccessLevel(string tutorialId, string userId)
+    public async Task<AccessLevel> ToggleTutorialAccessLevel(string tutorialId, string userId)
     {
         try 
         {
             var accessLevel = await _apiService.Post<string>($"/tutorial-sharing/{tutorialId}/access-level/{userId}", null);
-            return Enum.Parse<TutorialAccessLevel>(accessLevel);
+            return Enum.Parse<AccessLevel>(accessLevel);
         }
         catch (Exception ex)
         {
@@ -396,14 +396,14 @@ public class HttpClientService : IHttpClientService
         await _apiService.Post<object>($"/custom-object/sharing/{customObjectId}/{userId}", null);
     }
 
-    public async Task<TutorialAccessLevel> ToggleCustomObjectAccessLevel(string customObjectId, string userId)
+    public async Task<AccessLevel> ToggleCustomObjectAccessLevel(string customObjectId, string userId)
     {
         var accessLevel = await _apiService.Post<string>(
             $"/custom-object/sharing/{customObjectId}/{userId}/toggle-access",
             null
         );
 
-        return Enum.Parse<TutorialAccessLevel>(accessLevel);
+        return Enum.Parse<AccessLevel>(accessLevel);
     }
 
     public Task<List<CustomObjectSharedUserDto>> ListSharedUsersForCustomObject(string customObjectId)
@@ -414,5 +414,10 @@ public class HttpClientService : IHttpClientService
     public Task RemoveCustomObjectShare(string customObjectId, string userId)
     {
         return _apiService.Delete($"/custom-object/sharing/{customObjectId}/{userId}");
+    }
+
+    public Task<List<CustomObjectListItemDto>> ListCustomObjectsForEditor()
+    {
+        return _apiService.Get<List<CustomObjectListItemDto>>("/model/list/my-custom-objects-for-editor");
     }
 }

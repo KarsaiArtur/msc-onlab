@@ -122,17 +122,43 @@ public class TutorialObjectService : ITutorialObjectService
         return tutorialObject.isLocked;
     }
 
-    public HoldableChangedEventArgs ToggleHoldableByPlayer(string objectId)
+    public HoldableChangedEventArgs ToggleHoldableByPlayer(string objectId, CoopTaskPlayerType holdableByPlayer)
     {
         var tutorialObject = _repository.GetItemById(objectId);
-        tutorialObject.holdableByPlayer = !tutorialObject.holdableByPlayer;
+        switch(tutorialObject.holdableByPlayer)
+        {
+            case CoopTaskPlayerType.NONE:
+                tutorialObject.holdableByPlayer = holdableByPlayer;
+                break;
+            case CoopTaskPlayerType.PLAYER_ONE:
+                if (holdableByPlayer == CoopTaskPlayerType.PLAYER_ONE)
+                    tutorialObject.holdableByPlayer = CoopTaskPlayerType.NONE;
+                else if (holdableByPlayer == CoopTaskPlayerType.PLAYER_TWO)
+                    tutorialObject.holdableByPlayer = CoopTaskPlayerType.BOTH;
+                break;
+            case CoopTaskPlayerType.PLAYER_TWO:
+                if (holdableByPlayer == CoopTaskPlayerType.PLAYER_ONE)
+                    tutorialObject.holdableByPlayer = CoopTaskPlayerType.BOTH;
+                else if (holdableByPlayer == CoopTaskPlayerType.PLAYER_TWO)
+                    tutorialObject.holdableByPlayer = CoopTaskPlayerType.NONE;
+                break;
+            case CoopTaskPlayerType.BOTH:
+                if (holdableByPlayer == CoopTaskPlayerType.PLAYER_ONE)
+                    tutorialObject.holdableByPlayer = CoopTaskPlayerType.PLAYER_TWO;
+                else if (holdableByPlayer == CoopTaskPlayerType.PLAYER_TWO)
+                    tutorialObject.holdableByPlayer = CoopTaskPlayerType.PLAYER_ONE;
+                break;
+            default:
+                tutorialObject.holdableByPlayer = CoopTaskPlayerType.NONE;
+                break;
+        }
         tutorialObject.isEdited = true;
         var _holdableByPlayer = tutorialObject.holdableByPlayer;
         _repository.UpdateItem(tutorialObject);
         return new HoldableChangedEventArgs(_holdableByPlayer, tutorialObject.id);
     }
 
-    public HoldableChangedEventArgs SetHoldableByPlayer(string objectId, bool holdableByPlayer)
+    public HoldableChangedEventArgs SetHoldableByPlayer(string objectId, CoopTaskPlayerType holdableByPlayer)
     {
         var tutorialObject = _repository.GetItemById(objectId);
         tutorialObject.holdableByPlayer = holdableByPlayer;
@@ -184,7 +210,7 @@ public class TutorialObjectService : ITutorialObjectService
         return tutorialObject.proportionalScale;
     }
 
-    public bool GetHoldableByPlayer(string objectId)
+    public CoopTaskPlayerType GetHoldableByPlayer(string objectId)
     {
         var tutorialObject = _repository.GetItemById(objectId);
         return tutorialObject.holdableByPlayer;

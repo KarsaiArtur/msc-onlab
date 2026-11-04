@@ -114,12 +114,12 @@ public class TutorialObjectPresenter : MonoBehaviour
         _toggleTutorialObjectLockedUsecase.SetLocked(objectId, isLocked);
     }
 
-    public void ToggleHoldableByPlayer(string objectId)
+    public void ToggleHoldableByPlayer(string objectId, CoopTaskPlayerType playerType)
     {
-        _toggleHoldableByUserUsecase.ToggleHoldableByPlayer(objectId);
+        _toggleHoldableByUserUsecase.ToggleHoldableByPlayer(objectId, playerType);
     }
 
-    public void SetHoldableByPlayer(string objectId, bool holdableByPlayer)
+    public void SetHoldableByPlayer(string objectId, CoopTaskPlayerType holdableByPlayer)
     {
         _toggleHoldableByUserUsecase.SetHoldableByPlayer(objectId, holdableByPlayer);
     }

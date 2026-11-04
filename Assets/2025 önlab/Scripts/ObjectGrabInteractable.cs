@@ -24,7 +24,7 @@ public class ObjectGrabInteractable : UnityEngine.XR.Interaction.Toolkit.Interac
     public bool isLocked = false;
     public bool useGravity = false;
     public bool phaseThrough = true;
-    public bool holdableByPlayer = false;
+    public CoopTaskPlayerType holdableByPlayer = CoopTaskPlayerType.NONE;
     public bool isConvex = false;
 
     private void Start()
@@ -122,7 +122,14 @@ public class ObjectGrabInteractable : UnityEngine.XR.Interaction.Toolkit.Interac
 
         if (TutorialPresenter.GetTutorialMode() == TutorialMode.Play && !isLocked)
         {
-            interactionLayers = holdableByPlayer ? InteractionLayerMask.GetMask("InteractiveObject") : InteractionLayerMask.GetMask("Nothing");
+            if (holdableByPlayer == CoopTaskPlayerType.PLAYER_ONE)
+                interactionLayers = InteractionLayerMask.GetMask("HoldableByPlayerOne");
+            else if (holdableByPlayer == CoopTaskPlayerType.PLAYER_TWO)
+                interactionLayers = InteractionLayerMask.GetMask("HoldableByPlayerTwo");
+            else if (holdableByPlayer == CoopTaskPlayerType.BOTH)
+                interactionLayers = InteractionLayerMask.GetMask("InteractiveObject");
+            else
+                interactionLayers = InteractionLayerMask.GetMask("Nothing");
         }
 
         _rigidbody.useGravity = useGravity;

@@ -100,7 +100,7 @@ public class ObjectManager : NetworkBehaviour
         {
             spawnPointCube = GameObject.FindGameObjectWithTag("SpawnPointCube");
         }
-        spawnPointCube.transform.position = new Vector3(spawnPoint.x, -0.25f, spawnPoint.z);
+        spawnPointCube.transform.position = new Vector3(spawnPoint.x, -0.2f, spawnPoint.z);
     }
 
     bool isScaleEmpty(Vector3Data scale)
@@ -292,7 +292,7 @@ public class ObjectManager : NetworkBehaviour
         Vector3 childScale,
         bool isLocked,
         bool useGravity,
-        bool holdableByPlayer,
+        CoopTaskPlayerType holdableByPlayer,
         bool phaseThrough,
         bool isConvex,
         bool proportionalScale,
@@ -432,7 +432,7 @@ public class ObjectManager : NetworkBehaviour
             null,
             false,
             false,
-            false,
+            CoopTaskPlayerType.NONE,
             false,
             true,
             false,

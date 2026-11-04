@@ -9,13 +9,13 @@ public class ToggleHoldableByUserUsecase
         _service = service;
     }
 
-    public void ToggleHoldableByPlayer(string objectId)
+    public void ToggleHoldableByPlayer(string objectId, CoopTaskPlayerType playerType)
     {
-        var newValue = _service.ToggleHoldableByPlayer(objectId);
+        var newValue = _service.ToggleHoldableByPlayer(objectId, playerType);
         OnHoldableChanged?.Invoke(newValue);
     }
 
-    public void SetHoldableByPlayer(string objectId, bool holdableByPlayer)
+    public void SetHoldableByPlayer(string objectId, CoopTaskPlayerType holdableByPlayer)
     {
         var newValue = _service.SetHoldableByPlayer(objectId, holdableByPlayer);
         OnHoldableChanged?.Invoke(newValue);

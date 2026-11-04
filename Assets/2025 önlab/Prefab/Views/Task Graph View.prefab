@@ -2267,6 +2267,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4526505450216374146, guid: 3c8ea2e5e85b8ca43b1e7468d7d7e418,
         type: 3}
+      propertyPath: inButtonBorderImage
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 4526505450216374146, guid: 3c8ea2e5e85b8ca43b1e7468d7d7e418,
+        type: 3}
       propertyPath: stepViewSwitchButton
       value: 
       objectReference: {fileID: 0}
@@ -2487,7 +2492,7 @@ PrefabInstance:
     - target: {fileID: 2587396370715785692, guid: 3c8ea2e5e85b8ca43b1e7468d7d7e418,
         type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -120
+      value: -170
       objectReference: {fileID: 0}
     - target: {fileID: 2587396370715785692, guid: 3c8ea2e5e85b8ca43b1e7468d7d7e418,
         type: 3}
@@ -2557,6 +2562,11 @@ PrefabInstance:
     - target: {fileID: 4526505450216374146, guid: 3c8ea2e5e85b8ca43b1e7468d7d7e418,
         type: 3}
       propertyPath: stepViewButton
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 4526505450216374146, guid: 3c8ea2e5e85b8ca43b1e7468d7d7e418,
+        type: 3}
+      propertyPath: inButtonBorderImage
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 4526505450216374146, guid: 3c8ea2e5e85b8ca43b1e7468d7d7e418,

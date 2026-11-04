@@ -23,8 +23,8 @@ MonoBehaviour:
   - UI
   - HoldableByPlayer
   - Teleport
-  - 
-  - 
+  - HoldableByPlayerOne
+  - HoldableByPlayerTwo
   - 
   - 
   - 

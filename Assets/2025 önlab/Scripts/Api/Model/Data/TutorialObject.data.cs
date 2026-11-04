@@ -17,14 +17,14 @@ public class TutorialObjectData
     public string tagName;
     public bool isLocked;
     public bool useGravity;
-    public bool holdableByPlayer;
+    public CoopTaskPlayerType holdableByPlayer;
     public bool phaseThrough;
     public bool isConvex;
     public bool proportionalScale;
     public bool isCustomObjectPrefab;
     public string prefabId;
 
-    public TutorialObjectData(string id, string tutorialId, string name, Vector3 position, Vector3 rotation, Vector3 scale, Vector3 childScale, string taskId, string tagName, bool isLocked, bool useGravity, bool holdableByPlayer, bool phaseThrough, bool isConvex, bool proportionalScale, bool isCustomObjectPrefab, string prefabId, bool isEdited, bool isNew)
+    public TutorialObjectData(string id, string tutorialId, string name, Vector3 position, Vector3 rotation, Vector3 scale, Vector3 childScale, string taskId, string tagName, bool isLocked, bool useGravity, CoopTaskPlayerType holdableByPlayer, bool phaseThrough, bool isConvex, bool proportionalScale, bool isCustomObjectPrefab, string prefabId, bool isEdited, bool isNew)
     {
         this._id = id;
         this.tutorialId = tutorialId;

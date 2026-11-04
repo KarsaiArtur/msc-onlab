@@ -155,12 +155,12 @@ public class IHPartyView : InfoHubView
 
     private void StartEditor()
     {
-        TutorialEditorManager.Instance.StartTutorialEditor();
+        tutorialPresenter.StartTutorialEditor();
     }
 
     private void StartPartyPlayMode()
     {
-        TutorialPlayModeManager.Instance.StartTutorialPlayMode();
+        tutorialPresenter.StartTutorialPlayMode();
     }
 
     public override void InitListeners(InfoHub infoHub)

@@ -46,7 +46,7 @@ public class TutorialObjectNetworkSync : NetworkBehaviour
         string name,
         bool isLocked,
         bool useGravity,
-        bool holdableByPlayer,
+        CoopTaskPlayerType holdableByPlayer,
         bool phaseThrough,
         bool isConvex,
         bool proportionalScale,
@@ -99,9 +99,9 @@ public class TutorialObjectNetworkSync : NetworkBehaviour
     }
 
     [Command(requiresAuthority = false)]
-    public void CmdToggleHoldableByPlayer(string objectId)
+    public void CmdToggleHoldableByPlayer(string objectId, CoopTaskPlayerType playerType)
     {
-        tutorialObjectPresenter.ToggleHoldableByPlayer(objectId);
+        tutorialObjectPresenter.ToggleHoldableByPlayer(objectId, playerType);
     }
 
     [Command(requiresAuthority = false)]
@@ -187,7 +187,7 @@ public class TutorialObjectNetworkSync : NetworkBehaviour
     }
 
     [ClientRpc]
-    public void RpcHoldableChanged(string objectId, bool holdableByPlayer)
+    public void RpcHoldableChanged(string objectId, CoopTaskPlayerType holdableByPlayer)
     {
         if (isServer)
             return;

@@ -18,7 +18,7 @@ public class TutorialObjectDto : IData
     public string tagName;
     public bool isLocked;
     public bool useGravity;
-    public bool holdableByPlayer;
+    public CoopTaskPlayerType holdableByPlayer;
     public bool phaseThrough;
     public bool isConvex;
     public bool proportionalScale;
@@ -27,7 +27,7 @@ public class TutorialObjectDto : IData
     public bool isCustomObjectPrefab;
     public string prefabId;
 
-    public TutorialObjectDto(string id, string tutorialId, string name, Vector3 position, Vector3 rotation, Vector3 scale, Vector3 childScale, string taskId, string tagName, bool isLocked, bool useGravity, bool holdableByPlayer, bool phaseThrough, bool isConvex, bool proportionalScale, bool isCustomObjectPrefab, string prefabId, bool isEdited = false, bool isNew = false)
+    public TutorialObjectDto(string id, string tutorialId, string name, Vector3 position, Vector3 rotation, Vector3 scale, Vector3 childScale, string taskId, string tagName, bool isLocked, bool useGravity, CoopTaskPlayerType holdableByPlayer, bool phaseThrough, bool isConvex, bool proportionalScale, bool isCustomObjectPrefab, string prefabId, bool isEdited = false, bool isNew = false)
     {
         this.id = id;
         this.tutorialId = tutorialId;

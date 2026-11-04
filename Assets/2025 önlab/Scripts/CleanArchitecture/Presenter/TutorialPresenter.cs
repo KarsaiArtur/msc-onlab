@@ -1,8 +1,11 @@
+using Mirror;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using UnityEngine;
+using UnityEngine.XR.Interaction.Toolkit;
 using UnityEngine.XR.Interaction.Toolkit.Interactors;
 
 public class TutorialPresenter : MonoBehaviour
@@ -68,6 +71,21 @@ public class TutorialPresenter : MonoBehaviour
         _deleteTutorialScreenshotUsecase = deleteTutorialScreenshotUsecase;
         _setSpawnPointUsecase = setSpawnPointUsecase;
         _toggleTutorialIsCoopUsecase = toggleTutorialIsCoopUsecase;
+    }
+
+    public void StartTutorialEditor()
+    {
+        SetTutorialMode(TutorialMode.Editor);
+        NetworkManager.singleton.ServerChangeScene("TutorialEditor");
+    }
+
+    public async void StartTutorialPlayMode()
+    {
+        SetTutorialMode(TutorialMode.Play);
+        SelectTransformGizmo.Instance.DisableRuntimeTransformGameObj();
+        ObjectManager.Instance.ClearAllObjects();
+
+        NetworkManager.singleton.ServerChangeScene("TutorialPlayMode");
     }
 
     public void SaveTutorialRequested()
@@ -205,6 +223,16 @@ public class TutorialPresenter : MonoBehaviour
         StartCoroutine(ResetXROrigin(desiredPosition, isLobby, useSpawnPoint));
     }
 
+    public void ToggleIsCoop()
+    {
+        _toggleTutorialIsCoopUsecase.ToggleTutorialIsCoop();
+    }
+
+    public void SetIsCoop(bool isCoop)
+    {
+        _toggleTutorialIsCoopUsecase.SetTutorialIsCoop(isCoop);
+    }
+
     private IEnumerator ResetXROrigin(Vector3 desiredPosition, bool isLobby, bool useSpawnPoint)
     {
         yield return null;
@@ -239,6 +267,18 @@ public class TutorialPresenter : MonoBehaviour
         {
             leftControllerParent.GetComponentInChildren<XRDirectInteractor>().gameObject.SetActive(true);
             rightControllerParent.GetComponentInChildren<XRDirectInteractor>().gameObject.SetActive(true);
+            var playerType = AppInit.Instance.PartyPresenter.GetPartyMembers().FirstOrDefault(p => p.id == AppInit.Instance.PlayerPresenter.GetCurrentPlayer().id).coopTaskPlayerType;
+
+            if (playerType == CoopTaskPlayerType.PLAYER_ONE)
+            {
+                SetIteractionLayers(leftControllerParent, "HoldableByPlayerOne", "HoldableByPlayerTwo");
+                SetIteractionLayers(rightControllerParent, "HoldableByPlayerOne", "HoldableByPlayerTwo");
+            }
+            else if (playerType == CoopTaskPlayerType.PLAYER_TWO)
+            {
+                SetIteractionLayers(leftControllerParent, "HoldableByPlayerTwo", "HoldableByPlayerOne");
+                SetIteractionLayers(rightControllerParent, "HoldableByPlayerTwo", "HoldableByPlayerOne");
+            }
         }
         else
         {
@@ -247,14 +287,16 @@ public class TutorialPresenter : MonoBehaviour
         }
     }
 
-    public void ToggleIsCoop()
+    void SetIteractionLayers(Transform controllerParent, string maskToAdd, string maskToRemove)
     {
-        _toggleTutorialIsCoopUsecase.ToggleTutorialIsCoop();
-    }
+        var addMask = InteractionLayerMask.GetMask(maskToAdd);
+        var removeMask = InteractionLayerMask.GetMask(maskToRemove);
 
-    public void SetIsCoop(bool isCoop)
-    {
-        _toggleTutorialIsCoopUsecase.SetTutorialIsCoop(isCoop);
+        var directInteractor = controllerParent.GetComponentInChildren<XRDirectInteractor>();
+        var rayInteractor = controllerParent.GetComponentInChildren<CustomXRRayInteractor>();
+
+        directInteractor.interactionLayers = (directInteractor.interactionLayers & ~removeMask) | addMask;
+        rayInteractor.interactionLayers = (rayInteractor.interactionLayers & ~removeMask) | addMask;
     }
 
     //Add Listeners

@@ -1,8 +1,9 @@
 
+using Edgegap;
+using Mirror;
 using System;
 using System.Collections;
 using System.Threading.Tasks;
-using Mirror;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -17,12 +18,18 @@ public class CustomObjectEditorManager : MonoBehaviour
             return instance;
         }
     }
-
     public CustomObjectPresenter customObjectPresenter
     {
         get
         {
             return AppInit.Instance.CustomObjectPresenter;
+        }
+    }
+    public TutorialPresenter tutorialPresenter
+    {
+        get
+        {
+            return AppInit.Instance.TutorialPresenter;
         }
     }
 
@@ -105,6 +112,8 @@ public class CustomObjectEditorManager : MonoBehaviour
             return;
 
         SceneManager.sceneLoaded -= OnEditorSceneLoaded;
+
+        tutorialPresenter.ChangeSpawnPosition(Vector3.zero, true, false);
 
         StartCoroutine(InitializeEditor());
     }
@@ -236,6 +245,8 @@ public class CustomObjectEditorManager : MonoBehaviour
         gizmo = null;
 
         SceneManager.LoadScene("TutorialMakerHub");
+
+        tutorialPresenter.ChangeSpawnPosition(Vector3.zero, true, false);
     }
 
     private void OnDestroy()

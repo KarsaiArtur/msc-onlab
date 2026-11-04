@@ -1,5 +1,3 @@
-using System;
-using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using DG.Tweening;
@@ -23,28 +21,41 @@ public class IHInteractiveObjectDetailView : InfoHubView
             return TutorialObjectNetworkSync.Instance;
         }
     }
+    public TutorialPresenter TutorialPresenter
+    {
+        get
+        {
+            return AppInit.Instance.TutorialPresenter;
+        }
+    }
 
     [SerializeField] TMP_InputField taskNameField;
     [SerializeField] TMP_InputField taskTagField;
     [SerializeField] SwitchViewButton removeButton;
-    [SerializeField] TextMeshProUGUI holdableModeOnText;
-    [SerializeField] TextMeshProUGUI holdableModeOffText;
+    [SerializeField] TextMeshProUGUI holdableTitleOneText;
+    [SerializeField] TextMeshProUGUI holdableModeOnOneText;
+    [SerializeField] TextMeshProUGUI holdableModeOffOneText;
+    [SerializeField] TextMeshProUGUI holdableModeOnTwoText;
+    [SerializeField] TextMeshProUGUI holdableModeOffTwoText;
     [SerializeField] TextMeshProUGUI isConvexModeOnText;
     [SerializeField] TextMeshProUGUI isConvexModeOffText;
     [SerializeField] TextMeshProUGUI gravityModeOnText;
     [SerializeField] TextMeshProUGUI gravityModeOffText;
-    [SerializeField] GameObject holdableModeSwitch;
+    [SerializeField] GameObject holdableTwoPanel;
+    [SerializeField] GameObject holdableModeOneSwitch;
+    [SerializeField] GameObject holdableModeTwoSwitch;
     [SerializeField] GameObject isConvexModeSwitch;
     [SerializeField] GameObject gravityModeSwitch;
-    [SerializeField] Button holdableModeSwitchButton;
+    [SerializeField] Button holdableModeOneSwitchButton;
+    [SerializeField] Button holdableModeTwoSwitchButton;
     [SerializeField] Button isConvexModeSwitchButton;
     [SerializeField] Button gravityModeSwitchButton;
     [SerializeField] RectTransform isConvexPanel;
+
     private string tutorialObjectId;
 
     void Awake()
     {
-        //removeButton.AddListener(Remove);
         removeButton.AddListener(() =>
         {
             TutorialObjectNetworkSync.CmdDeleteTutorialObject(tutorialObjectId);
@@ -52,16 +63,18 @@ public class IHInteractiveObjectDetailView : InfoHubView
         taskNameField.onValueChanged.AddListener((value) =>
         {
             TutorialObjectNetworkSync.CmdSetTutorialObjectName(tutorialObjectId, value);
-            //Presenter.SetTutorialObjectName(value);
         });
         taskTagField.onValueChanged.AddListener((value) =>
         {
             TutorialObjectNetworkSync.CmdSetTutorialObjectTag(tutorialObjectId, value);
-            //Presenter.SetTutorialObjectTag(value);
         });
-        holdableModeSwitchButton.onClick.AddListener(() =>
+        holdableModeOneSwitchButton.onClick.AddListener(() =>
         {
-            TutorialObjectNetworkSync.CmdToggleHoldableByPlayer(tutorialObjectId);
+            TutorialObjectNetworkSync.CmdToggleHoldableByPlayer(tutorialObjectId, CoopTaskPlayerType.PLAYER_ONE);
+        });
+        holdableModeTwoSwitchButton.onClick.AddListener(() =>
+        {
+            TutorialObjectNetworkSync.CmdToggleHoldableByPlayer(tutorialObjectId, CoopTaskPlayerType.PLAYER_TWO);
         });
         isConvexModeSwitchButton.onClick.AddListener(() =>
         {
@@ -71,10 +84,6 @@ public class IHInteractiveObjectDetailView : InfoHubView
         {
             TutorialObjectNetworkSync.CmdToggleGravity(tutorialObjectId);
         });
-
-        //holdableModeSwitchButton.onClick.AddListener(ToggleHoldableByPlayer);
-        //isConvexModeSwitchButton.onClick.AddListener(ToggleIsConvex);
-        //gravityModeSwitchButton.onClick.AddListener(ToggleGravity);
     }
 
     public override void BuildView(List<IHViewElement> elements)
@@ -97,8 +106,9 @@ public class IHInteractiveObjectDetailView : InfoHubView
         taskNameField.text = selectedTutorialObject.name;
         taskTagField.text = selectedTutorialObject.tagName;
         ChangeGravitySwitch(selectedTutorialObject.useGravity, false);
-        ChangeHoldableSwitch(selectedTutorialObject.holdableByPlayer, false);
         ChangeIsConvexSwitch(selectedTutorialObject.isConvex, false);
+
+        SetHoldableByPlayerButtons(selectedTutorialObject.holdableByPlayer, TutorialPresenter.GetTutorial().isCoop);
 
         if (!selectedTutorialObject.isCustomObjectPrefab)
         {
@@ -106,32 +116,20 @@ public class IHInteractiveObjectDetailView : InfoHubView
         }
     }
 
-    /*public void ToggleHoldableByPlayer()
-    {
-        Presenter.ToggleHoldableByPlayer(tutorialObjectId);
-    }*/
-
     private void OnHoldableChanged(HoldableChangedEventArgs args)
     {
         if (args.objectId == tutorialObjectId)
-            ChangeHoldableSwitch(args.holdableByPlayer);
+        {
+            ChangeHoldableOneSwitch(args.holdableByPlayer);
+            ChangeHoldableTwoSwitch(args.holdableByPlayer);
+        }
     }
-
-    /*public void ToggleIsConvex()
-    {
-        Presenter.ToggleIsConvex(tutorialObjectId);
-    }*/
 
     private void OnIsConvexChanged(IsConvexChangedEventArgs args)
     {
         if (args.objectId == tutorialObjectId)
             ChangeIsConvexSwitch(args.isConvex);
     }
-
-    /*public void ToggleGravity()
-    {
-        Presenter.ToggleGravity(tutorialObjectId);
-    }*/
 
     public void OnGravityChanged(GravityChangedEventArgs args)
     {
@@ -157,16 +155,33 @@ public class IHInteractiveObjectDetailView : InfoHubView
             taskTagField.text = args.newTag;
     }
 
-    /*void Remove()
-    {
-        Presenter.RemoveTutorialObject(tutorialObjectId);
-    }*/
-
     private void OnSelectedChanged(SelectedChangedEventArgs args)
     {
         if (args.isTargetArea)
             return;
         ReBuildView(new List<IHViewElement>(){ IHTutorialObjectList.fromId(args.objectId) });
+    }
+
+    void OnIsCoopChanged(bool isCoop)
+    {
+        SetHoldableByPlayerButtons(Presenter.GetTutorialObjectById(tutorialObjectId).holdableByPlayer, isCoop);
+    }
+
+    void SetHoldableByPlayerButtons(CoopTaskPlayerType holdableByPlayer, bool isCoop)
+    {
+        if (isCoop)
+        {
+            holdableTitleOneText.text = "Holdable by Player 1";
+            holdableTwoPanel.SetActive(true);
+            ChangeHoldableOneSwitch(holdableByPlayer, false);
+            ChangeHoldableTwoSwitch(holdableByPlayer, false);
+        }
+        else
+        {
+            holdableTitleOneText.text = "Holdable by Players";
+            holdableTwoPanel.SetActive(false);
+            ChangeHoldableOneSwitch(holdableByPlayer, false);
+        }
     }
 
     public override void InitListeners(InfoHub infoHub)
@@ -179,6 +194,7 @@ public class IHInteractiveObjectDetailView : InfoHubView
         Presenter.AddListenerOnDeleted(OnTutorialObjectRemoved);
         Presenter.AddListenerOnTutorialObjectNameChanged(OnTutorialObjectNameChanged);
         Presenter.AddListenerOnTutorialObjectTagChanged(OnTutorialObjectTagChanged);
+        TutorialPresenter.AddListenerOnIsCoopChanged(OnIsCoopChanged);
     }
 
     public override void DisposeListeners()
@@ -191,15 +207,27 @@ public class IHInteractiveObjectDetailView : InfoHubView
         Presenter.RemoveListenerOnDeleted(OnTutorialObjectRemoved);
         Presenter.RemoveListenerOnTutorialObjectNameChanged(OnTutorialObjectNameChanged);
         Presenter.RemoveListenerOnTutorialObjectTagChanged(OnTutorialObjectTagChanged);
+        TutorialPresenter.RemoveListenerOnIsCoopChanged(OnIsCoopChanged);
     }
 
-    void ChangeHoldableSwitch(bool value, bool useAnimation = true)
+    void ChangeHoldableOneSwitch(CoopTaskPlayerType holdableByPlayer, bool useAnimation = true)
     {
+        var value = holdableByPlayer == CoopTaskPlayerType.PLAYER_ONE || holdableByPlayer == CoopTaskPlayerType.BOTH;
         var pos = value ? 48 : -48;
-        holdableModeSwitch.transform.DOLocalMoveX(pos, useAnimation ? 0.2f : 0f);
+        holdableModeOneSwitch.transform.DOLocalMoveX(pos, useAnimation ? 0.2f : 0f);
 
-        holdableModeOnText.color = value ? Color.green : Color.red;
-        holdableModeOffText.color = !value ? Color.green : Color.red;
+        holdableModeOnOneText.color = value ? Color.green : Color.red;
+        holdableModeOffOneText.color = !value ? Color.green : Color.red;
+    }
+
+    void ChangeHoldableTwoSwitch(CoopTaskPlayerType holdableByPlayer, bool useAnimation = true)
+    {
+        var value = holdableByPlayer == CoopTaskPlayerType.PLAYER_TWO || holdableByPlayer == CoopTaskPlayerType.BOTH;
+        var pos = value ? 48 : -48;
+        holdableModeTwoSwitch.transform.DOLocalMoveX(pos, useAnimation ? 0.2f : 0f);
+
+        holdableModeOnTwoText.color = value ? Color.green : Color.red;
+        holdableModeOffTwoText.color = !value ? Color.green : Color.red;
     }
 
     void ChangeIsConvexSwitch(bool value, bool useAnimation = true)

@@ -1,4 +1,3 @@
-using Mirror;
 using UnityEngine;
 
 public class AppInit : MonoBehaviour
@@ -140,7 +139,7 @@ public class AppInit : MonoBehaviour
         var newToggleTargetAreaProportionalScaleUsecase = new ToggleTargetAreaProportionalScaleUsecase(newTargetAreaService);
         var newSetSpawnPointUsecase = new SetSpawnPointUsecase(newTutorialService);
         var newToggleTutorialIsCoopUsecase = new ToggleTutorialIsCoopUsecase(newTutorialService);
-        var newStartTutorialTimeUsecase = new StartTutorialTimeUsecase(newTutorialTimeService);
+        var newStartTutorialTimeUsecase = new StartTutorialTimeUsecase(newTutorialTimeService, newTutorialService, newPartyService);
         var newSaveTaskTimeUsecase = new SaveTaskTimeUsecase(newTutorialTimeService);
         var newGetTaskTimeUsecase = new GetTutorialTimeUsecase(newTutorialTimeService);
         var newSearchUsersUsecase = new SearchUsersUsecase(newFriendsService);

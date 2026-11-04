@@ -16,14 +16,14 @@ public interface ITutorialObjectService
     LockedChangedEventArgs ToggleLocked(string objectId);
     LockedChangedEventArgs SetLocked(string objectId, bool isLocked);
     bool GetLocked(string objectId);
-    HoldableChangedEventArgs ToggleHoldableByPlayer(string objectId);
-    HoldableChangedEventArgs SetHoldableByPlayer(string objectId, bool holdableByPlayer);
+    HoldableChangedEventArgs ToggleHoldableByPlayer(string objectId, CoopTaskPlayerType holdableByPlayer);
+    HoldableChangedEventArgs SetHoldableByPlayer(string objectId, CoopTaskPlayerType holdableByPlayer);
     IsConvexChangedEventArgs ToggleIsConvex(string objectId);
     IsConvexChangedEventArgs SetIsConvex(string objectId, bool isConvex);
     ProportionalScaleChangedEventArgs ToggleProportionalScale(string objectId);
     ProportionalScaleChangedEventArgs SetProportionalScale(string objectId, bool proportionalScale);
     bool GetProportionalScale(string objectId);
-    bool GetHoldableByPlayer(string objectId);
+    CoopTaskPlayerType GetHoldableByPlayer(string objectId);
     List<TutorialObjectDto> GetAllTutorialObjects();
     TutorialObjectDto GetTutorialObjectById(string id);
     TargetAreaColliderChangedEventArgs ToggleTargetAreas();

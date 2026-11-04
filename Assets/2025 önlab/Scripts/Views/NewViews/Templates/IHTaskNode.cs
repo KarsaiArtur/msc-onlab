@@ -39,6 +39,8 @@ public class IHTaskNode : MonoBehaviour, IDragHandler
     [SerializeField] private Button doneButton;
     [SerializeField] private Image doneImage;
     [SerializeField] private Image borderImage;
+    [SerializeField] private Image inButtonBorderImage;
+    [SerializeField] private Image outButtonBorderImage;
     [SerializeField] private TextMeshProUGUI title;
     [SerializeField] private TextMeshProUGUI description;
 
@@ -52,6 +54,8 @@ public class IHTaskNode : MonoBehaviour, IDragHandler
     Color baseOutColour;
     Color baseBorderColour;
     Color highlightedColour;
+    [SerializeField] private Color borderOneColour;
+    [SerializeField] private Color borderTwoColour;
 
     private void Awake()
     {
@@ -122,6 +126,8 @@ public class IHTaskNode : MonoBehaviour, IDragHandler
                 TutorialTaskPresenter.SetCurrentTask(Task.TaskId);
             });
         }
+
+        ChangeBorderColour();
     }
 
     void TaskDone()
@@ -145,7 +151,7 @@ public class IHTaskNode : MonoBehaviour, IDragHandler
             rectTransform.anchoredPosition += eventData.delta;
     }
 
-    public void ChangeColour(bool isFrom, bool isHighlighted)
+    public void ChangeButtonColour(bool isFrom, bool isHighlighted)
     {
         if (isFrom)
         {
@@ -154,6 +160,34 @@ public class IHTaskNode : MonoBehaviour, IDragHandler
         else
         {
             inButtonImage.color = isHighlighted ? highlightedColour : baseInColour;
+        }
+    }
+
+    public void ChangeBorderColour()
+    {
+        if (Task.TaskId == "start" || Task.TaskId == "start2")
+            return;
+
+        var taskPlayerType = TutorialTaskPresenter.GetTutorialTaskById(Task.TaskId).taskPlayerType;
+        Task.TaskPlayerType = taskPlayerType;
+
+        if (taskPlayerType == CoopTaskPlayerType.PLAYER_ONE)
+        {
+            borderImage.color = borderImage.color == highlightedColour ? highlightedColour : borderOneColour;
+            inButtonBorderImage.color = borderOneColour;
+            outButtonBorderImage.color = borderOneColour;
+        }
+        else if (taskPlayerType == CoopTaskPlayerType.PLAYER_TWO)
+        {
+            borderImage.color = borderImage.color == highlightedColour ? highlightedColour : borderTwoColour;
+            inButtonBorderImage.color = borderTwoColour;
+            outButtonBorderImage.color = borderTwoColour;
+        }
+        else
+        {
+            borderImage.color = borderImage.color == highlightedColour ? highlightedColour : baseBorderColour;
+            inButtonBorderImage.color = baseBorderColour;
+            outButtonBorderImage.color = baseBorderColour;
         }
     }
 

@@ -83,12 +83,12 @@ public class IHGraphController : MonoBehaviour
     {
         if (selectedInNode != null)
         {
-            selectedInNode.ChangeColour(false, false);
+            selectedInNode.ChangeButtonColour(false, false);
         }
 
         selectedInNode = node;
 
-        node.ChangeColour(false, true);
+        node.ChangeButtonColour(false, true);
 
         TryCreateConnection();
     }
@@ -97,12 +97,12 @@ public class IHGraphController : MonoBehaviour
     {
         if (selectedOutNode != null)
         {
-            selectedOutNode.ChangeColour(true, false);
+            selectedOutNode.ChangeButtonColour(true, false);
         }
 
         selectedOutNode = node;
 
-        node.ChangeColour(true, true);
+        node.ChangeButtonColour(true, true);
 
         TryCreateConnection();
     }
@@ -115,8 +115,8 @@ public class IHGraphController : MonoBehaviour
         if (selectedInNode != selectedOutNode)
             CreateConnection(selectedOutNode, selectedInNode);
 
-        selectedOutNode.ChangeColour(true, false);
-        selectedInNode.ChangeColour(false, false);
+        selectedOutNode.ChangeButtonColour(true, false);
+        selectedInNode.ChangeButtonColour(false, false);
         selectedInNode = null;
         selectedOutNode = null;
     }
@@ -240,7 +240,7 @@ public class IHGraphController : MonoBehaviour
 
             if (isCoop)
             {
-                contentParent.localPosition = new Vector3(0, 225, 0);
+                contentParent.localPosition = new Vector3(25, 225, 0);
                 startNodeOneText.gameObject.SetActive(true);
                 startNodeTwo.SetActive(true);
 
@@ -265,7 +265,7 @@ public class IHGraphController : MonoBehaviour
             }
             else if (currentPlayerType == CoopTaskPlayerType.PLAYER_TWO)
             {
-                contentParent.localPosition = new Vector3(-95, 225, 0);
+                contentParent.localPosition = new Vector3(-45, 225, 0);
                 startNodeTwoText.gameObject.SetActive(false);
                 startNodeOne.SetActive(false);
 
@@ -489,6 +489,11 @@ public class IHGraphController : MonoBehaviour
 
     public void OnNextTaskIdsChanged(NextTaskIdsChangedEventArgs args)
     {
+        foreach (var taskNode in nodes)
+        {
+            taskNode.ChangeBorderColour();
+        }
+
         IHTaskNode fromNode = GetNodeByTaskId(args.taskId);
 
         if (fromNode == null)
@@ -519,6 +524,11 @@ public class IHGraphController : MonoBehaviour
 
     public void OnTutorialTaskIsFirstChanged(TaskIsFirstChangedEventArgs args)
     {
+        foreach (var taskNode in nodes)
+        {
+            taskNode.ChangeBorderColour();
+        }
+
         IHTaskNode node = GetNodeByTaskId(args.taskId);
 
         if (node == null)

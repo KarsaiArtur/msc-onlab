@@ -54,7 +54,10 @@ public class TutorialObject : InteractiveObject
     [SerializeField] Button toggleUseGravityButton;
     [SerializeField] Button toggleIsConvexButton;
     [SerializeField] Image togglePhaseThroughImage;
-    [SerializeField] Image toggleHoldableByPlayerImage;
+    [SerializeField] GameObject toggleHoldableByPlayerOneButton;
+    [SerializeField] GameObject toggleHoldableByPlayerTwoButton;
+    [SerializeField] Image toggleHoldableByPlayerOneImage;
+    [SerializeField] Image toggleHoldableByPlayerTwoImage;
     [SerializeField] Image toggleGravityImage;
     [SerializeField] Image toggleIsConvexImage;
     [SerializeField] Image toggleTargetAreasImage;
@@ -80,6 +83,8 @@ public class TutorialObject : InteractiveObject
         TutorialTaskPresenter.AddListenerOnAdded(OnTaskAdded);
         TutorialObjectPresenter.AddListenerOnObjectsCleared(OnDeleted);
         TutorialPresenter.AddListenerOnTutorialSaveRequested(OnTutorialSaveRequested);
+        TutorialPresenter.AddListenerOnIsCoopChanged(OnIsCoopChanged);
+        TutorialPresenter.AddListenerOnTutorialSet(OnTutorialSet);
     }
 
     private void RemoveListeners()
@@ -101,6 +106,8 @@ public class TutorialObject : InteractiveObject
         TutorialTaskPresenter.RemoveListenerOnAdded(OnTaskAdded);
         TutorialObjectPresenter.RemoveListenerOnObjectsCleared(OnDeleted);
         TutorialPresenter.RemoveListenerOnTutorialSaveRequested(OnTutorialSaveRequested);
+        TutorialPresenter.RemoveListenerOnIsCoopChanged(OnIsCoopChanged);
+        TutorialPresenter.RemoveListenerOnTutorialSet(OnTutorialSet);
     }
 
     protected override void Init()
@@ -121,6 +128,26 @@ public class TutorialObject : InteractiveObject
                 rotation = new Vector3Data(transform.rotation.eulerAngles),
                 childScale = new Vector3Data(CalculateChildScale(childScale)),
             });
+        }
+    }
+
+    void OnIsCoopChanged(bool isCoop)
+    {
+        SetHoldableByPlayerButtons(TutorialObjectPresenter.GetTutorialObjectById(id).holdableByPlayer, isCoop);
+    }
+
+    void SetHoldableByPlayerButtons(CoopTaskPlayerType holdableByPlayer, bool isCoop)
+    {
+        if (isCoop)
+        {
+            toggleHoldableByPlayerTwoButton.SetActive(true);
+            toggleHoldableByPlayerOneImage.color = holdableByPlayer == CoopTaskPlayerType.PLAYER_ONE || holdableByPlayer == CoopTaskPlayerType.BOTH ? Color.green : Color.red;
+            toggleHoldableByPlayerTwoImage.color = holdableByPlayer == CoopTaskPlayerType.PLAYER_TWO || holdableByPlayer == CoopTaskPlayerType.BOTH ? Color.green : Color.red;
+        }
+        else
+        {
+            toggleHoldableByPlayerTwoButton.SetActive(false);
+            toggleHoldableByPlayerOneImage.color = holdableByPlayer == CoopTaskPlayerType.PLAYER_ONE || holdableByPlayer == CoopTaskPlayerType.BOTH ? Color.green : Color.red;
         }
     }
 
@@ -147,7 +174,7 @@ public class TutorialObject : InteractiveObject
     {
         if (args.objectId == id)
         {
-            if (args.useGravity)
+            if (args.useGravity && toggleIsConvexImage != null)
             {
                 TutorialObjectPresenter.SetIsConvex(id, true);
             }
@@ -227,17 +254,21 @@ public class TutorialObject : InteractiveObject
         }
     }
 
-    public void ToggleHoldableByPlayer()
+    public void ToggleHoldableByPlayerOne()
     {
-        TutorialObjectNetworkSync.CmdToggleHoldableByPlayer(id);
+        TutorialObjectNetworkSync.CmdToggleHoldableByPlayer(id, CoopTaskPlayerType.PLAYER_ONE);
+    }
+
+    public void ToggleHoldableByPlayerTwo()
+    {
+        TutorialObjectNetworkSync.CmdToggleHoldableByPlayer(id, CoopTaskPlayerType.PLAYER_TWO);
     }
 
     public void OnHoldableChanged(HoldableChangedEventArgs args)
     {
         if (args.objectId == id)
         {
-            grabInteractable.holdableByPlayer = args.holdableByPlayer;
-            toggleHoldableByPlayerImage.color = args.holdableByPlayer ? Color.green : Color.red;
+            SetHoldableByPlayerButtons(args.holdableByPlayer, TutorialPresenter.GetTutorial().isCoop);
         }
     }
 
@@ -417,6 +448,11 @@ public class TutorialObject : InteractiveObject
             childGameObject.transform.localScale = objData.childScale.ToVector3();
     }
 
+    void OnTutorialSet(TutorialSetEventArgs args)
+    {
+        SetHoldableByPlayerButtons(TutorialObjectPresenter.GetTutorialObjectById(id).holdableByPlayer, TutorialPresenter.GetTutorial().isCoop);
+    }
+
     [ClientRpc]
     public void RpcInitPrefab(TutorialObjectDto tutorialObjectDto)
     {
@@ -425,7 +461,10 @@ public class TutorialObject : InteractiveObject
         toggleLockImage.color = tutorialObjectDto.isLocked ? Color.green : Color.red;
         toggleGravityImage.color = tutorialObjectDto.useGravity ? Color.green : Color.red;
         togglePhaseThroughImage.color = tutorialObjectDto.phaseThrough ? Color.green : Color.red;
-        toggleHoldableByPlayerImage.color = tutorialObjectDto.holdableByPlayer ? Color.green : Color.red;
+        if (TutorialPresenter.GetTutorial() != null)
+        {
+            SetHoldableByPlayerButtons(tutorialObjectDto.holdableByPlayer, TutorialPresenter.GetTutorial().isCoop);
+        }
         if (toggleIsConvexImage != null)
         {
             toggleIsConvexImage.color = tutorialObjectDto.isConvex ? Color.green : Color.red;
@@ -452,7 +491,10 @@ public class TutorialObject : InteractiveObject
         toggleLockImage.color = tutorialObjectDto.isLocked ? Color.green : Color.red;
         toggleGravityImage.color = tutorialObjectDto.useGravity ? Color.green : Color.red;
         togglePhaseThroughImage.color = tutorialObjectDto.phaseThrough ? Color.green : Color.red;
-        toggleHoldableByPlayerImage.color = tutorialObjectDto.holdableByPlayer ? Color.green : Color.red;
+        if (TutorialPresenter.GetTutorial() != null)
+        {
+            SetHoldableByPlayerButtons(tutorialObjectDto.holdableByPlayer, TutorialPresenter.GetTutorial().isCoop);
+        }
         if (toggleIsConvexImage != null)
         {
             toggleIsConvexImage.color = tutorialObjectDto.isConvex ? Color.green : Color.red;

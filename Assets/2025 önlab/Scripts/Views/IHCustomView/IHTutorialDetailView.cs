@@ -698,7 +698,7 @@ public class IHTutorialDetailView : InfoHubView
     private void StartPlayMode()
     {
         Save();
-        TutorialPlayModeManager.Instance.StartTutorialPlayMode();
+        tutorialPresenter.StartTutorialPlayMode();
     }
 
     private void TakeScreenshot()

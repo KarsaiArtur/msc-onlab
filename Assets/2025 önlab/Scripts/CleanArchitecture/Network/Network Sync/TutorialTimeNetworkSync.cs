@@ -43,8 +43,7 @@ public class TutorialTimeNetworkSync : NetworkBehaviour
     [Command(requiresAuthority = false)]
     public void CmdUploadTime()
     {
-        if (tutorialPresenter.GetTutorial().isUploaded)
-            tutorialTimePresenter.UploadTime();
+        tutorialTimePresenter.UploadTime();
     }
     
     //ClientRpcs

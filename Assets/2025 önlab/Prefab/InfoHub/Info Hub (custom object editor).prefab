@@ -500,7 +500,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cdc26a751008ee34eb9b682f857808d2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  views: []
+  views:
+  - {fileID: 668314390706240790, guid: 26505579941c222499e9ee372cfa0c85, type: 3}
   infoHub: {fileID: 6130593371054000778}
   menuButtonPrefab: {fileID: 6385546258066934485, guid: 864fa3e91c4b59f408c516b0ed935a5d,
     type: 3}

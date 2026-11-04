@@ -1,9 +1,6 @@
 using Mirror;
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.XR.Interaction.Toolkit.Interactors;
-using static UnityEngine.Rendering.GPUSort;
 
 public class TutorialNetworkSync : NetworkBehaviour
 {

@@ -367,7 +367,7 @@ public class TestPlayer : NetworkBehaviour
             prefabName,
             false,
             false,
-            false,
+            CoopTaskPlayerType.NONE,
             false,
             true,
             false,

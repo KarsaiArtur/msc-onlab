@@ -136,6 +136,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SwitchViewButton
   button: {fileID: 2045515682727363460}
   iconImage: {fileID: 2885601382325990460}
+  titleText: {fileID: 0}
   linkedView: {fileID: 2228505608163915149, guid: b3a16b24611b3294f8cd2d329d6fe246,
     type: 3}
   defaultColor: {r: 0, g: 0, b: 0, a: 0}
@@ -1227,8 +1228,12 @@ MonoBehaviour:
   doneButton: {fileID: 7070628459406419798}
   doneImage: {fileID: 9151861815517625960}
   borderImage: {fileID: 3547494410574432181}
+  inButtonBorderImage: {fileID: 2784748229642963792}
+  outButtonBorderImage: {fileID: 5495899157480307418}
   title: {fileID: 8569965634460973242}
   description: {fileID: 9051024227084929437}
+  borderOneColour: {r: 0.21176471, g: 0.6901961, b: 0.8666667, a: 0.92156863}
+  borderTwoColour: {r: 0.21176471, g: 0.36078432, b: 0.8666667, a: 0.92156863}
 --- !u!1 &6805203307831018349
 GameObject:
   m_ObjectHideFlags: 0
@@ -1440,6 +1445,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SwitchViewButton
   button: {fileID: 273999849437183287}
   iconImage: {fileID: 1383809623906243477}
+  titleText: {fileID: 0}
   linkedView: {fileID: 6347594803880209083, guid: 07299806ce4f97c489e659db53b572f6,
     type: 3}
   defaultColor: {r: 0, g: 0, b: 0, a: 0}

@@ -49,6 +49,8 @@ public interface IHttpClientService
     Task<TutorialTimeCompareItemDto> GetTutorialTimeComparisonMedian(string tutorialId);
     Task<TutorialTimeCompareItemDto> GetTutorialTimeComparisonById(string tutorialTimeId);
 
+    Task<bool> SetTutorialFinalized(string tutorialId, bool isFinalized);
+
     Task<List<CustomObjectListItemDto>> ListCustomObjects();
     Task<List<CustomObjectListItemDto>> ListCustomObjectsForUser();
     Task<CustomObjectListItemDto> GetCustomObjectById(string customObjectId);

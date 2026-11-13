@@ -22,14 +22,16 @@ public class StartTutorialTimeUsecase
     public void UploadTime()
     {
         var tutorial = _tutorialService.GetTutorial();
-        if (tutorial.isUploaded)
+        if (tutorial.isUploaded && tutorial.isFinalized)
         {
             var partyMembers = _partyService.GetPartyMembers();
-            if (!tutorial.isCoop && partyMembers.Count == 1 && partyMembers.Where(p => p.coopTaskPlayerType == CoopTaskPlayerType.PLAYER_ONE).ToList().Count == 1)
+            if (!tutorial.isCoop && partyMembers.Count == 1 && partyMembers[0].coopTaskPlayerType == CoopTaskPlayerType.PLAYER_ONE && partyMembers[0].role == PartyRole.Student)
             {
                 _service.UploadTime();
             }
-            else if (tutorial.isCoop && partyMembers.Count == 2 && partyMembers.Where(p => p.coopTaskPlayerType == CoopTaskPlayerType.PLAYER_ONE).ToList().Count == 1 && partyMembers.Where(p => p.coopTaskPlayerType == CoopTaskPlayerType.PLAYER_TWO).ToList().Count == 1)
+            else if (tutorial.isCoop && partyMembers.Count == 2 && partyMembers.All(p => p.role == PartyRole.Student) &&
+                partyMembers.Where(p => p.coopTaskPlayerType == CoopTaskPlayerType.PLAYER_ONE).ToList().Count == 1 && 
+                partyMembers.Where(p => p.coopTaskPlayerType == CoopTaskPlayerType.PLAYER_TWO).ToList().Count == 1)
             {
                 _service.UploadTime();
             }

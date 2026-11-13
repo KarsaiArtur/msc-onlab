@@ -32,6 +32,7 @@ public class TutorialPresenter : MonoBehaviour
     private DeleteTutorialScreenshotUsecase _deleteTutorialScreenshotUsecase;
     private SetSpawnPointUsecase _setSpawnPointUsecase;
     private ToggleTutorialIsCoopUsecase _toggleTutorialIsCoopUsecase;
+    private ToggleTutorialIsFinalizedUsecase _toggleTutorialIsFinalizedUsecase;
 
     public void SetUsecases
     (
@@ -51,7 +52,8 @@ public class TutorialPresenter : MonoBehaviour
         LoadTutorialPreviewPhotoUsecase loadTutorialPreviewUsecase,
         DeleteTutorialScreenshotUsecase deleteTutorialScreenshotUsecase,
         SetSpawnPointUsecase setSpawnPointUsecase,
-        ToggleTutorialIsCoopUsecase toggleTutorialIsCoopUsecase
+        ToggleTutorialIsCoopUsecase toggleTutorialIsCoopUsecase,
+        ToggleTutorialIsFinalizedUsecase toggleTutorialIsFinalizedUsecase
     )
     {
         _saveTutorialUsecase = saveUsecase;
@@ -71,6 +73,7 @@ public class TutorialPresenter : MonoBehaviour
         _deleteTutorialScreenshotUsecase = deleteTutorialScreenshotUsecase;
         _setSpawnPointUsecase = setSpawnPointUsecase;
         _toggleTutorialIsCoopUsecase = toggleTutorialIsCoopUsecase;
+        _toggleTutorialIsFinalizedUsecase = toggleTutorialIsFinalizedUsecase;
     }
 
     public void StartTutorialEditor()
@@ -238,6 +241,16 @@ public class TutorialPresenter : MonoBehaviour
         _toggleTutorialIsCoopUsecase.SetTutorialIsCoop(isCoop);
     }
 
+    public void ToggleIsFinalized()
+    {
+        _toggleTutorialIsFinalizedUsecase.ToggleTutorialIsFinalized();
+    }
+
+    public void SetIsFinalized(bool isFinalized)
+    {
+        _toggleTutorialIsFinalizedUsecase.SetTutorialIsFinalized(isFinalized);
+    }
+
     private IEnumerator ResetXROrigin(Vector3 desiredPosition, bool isLobby, bool useSpawnPoint)
     {
         yield return null;
@@ -400,6 +413,11 @@ public class TutorialPresenter : MonoBehaviour
         _toggleTutorialIsCoopUsecase.OnChange(listener);
     }
     
+    public void AddListenerOnIsFinalizedChanged(Action<bool> listener)
+    {
+        _toggleTutorialIsFinalizedUsecase.OnChange(listener);
+    }
+    
     //Remove Listeners
     public void RemoveListenerOnTutorialLoaded(Action<TutorialLoadedEventArgs> listener)
     {
@@ -494,5 +512,10 @@ public class TutorialPresenter : MonoBehaviour
     public void RemoveListenerOnIsCoopChanged(Action<bool> listener)
     {
         _toggleTutorialIsCoopUsecase.RemoveListener(listener);
+    }
+
+    public void RemoveListenerOnIsFinalizedChanged(Action<bool> listener)
+    {
+        _toggleTutorialIsFinalizedUsecase.RemoveListener(listener);
     }
 }

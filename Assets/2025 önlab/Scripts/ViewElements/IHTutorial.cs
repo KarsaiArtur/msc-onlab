@@ -21,6 +21,7 @@ public class IHTutorial : IHViewElement
     public bool isPublic { get; set; }
     public Sprite previewImage { get; set; }
     public bool isCoop { get; set; }
+    public bool isFinalized { get; set; }
 
     public IHTutorial(string title, string description, bool isPlayable)
     {
@@ -46,7 +47,8 @@ public class IHTutorial : IHViewElement
             isInstalled = tutorialDto.isInstalled,
             isUploaded = tutorialDto.isUploaded,
             isPublic = tutorialDto.isPublic,
-            isCoop = tutorialDto.isCoop
+            isCoop = tutorialDto.isCoop,
+            isFinalized = tutorialDto.isFinalized
         };
     }
 }

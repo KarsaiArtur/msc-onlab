@@ -388,4 +388,64 @@ public class TutorialService : ITutorialService
         }
         return false;
     }
+
+    public async Task<bool> ToggleIsFinalized()
+    {
+        if (tutorial != null)
+        {
+            tutorial.isFinalized = !tutorial.isFinalized;
+
+            try
+            {
+                await _httpClientService.SetTutorialFinalized(tutorial.id, tutorial.isFinalized);
+            }
+            catch (System.Exception ex)
+            {
+                Debug.LogError($"Tutorial set finalized failed: {ex}");
+                return false;
+            }
+
+            var currentPlayer = _playerService.GetCurrentPlayer();
+
+            var result = _localStorageService.LoadLocalTutorialZip(tutorial.id, currentPlayer.id);
+
+            List<TutorialObjectData> tutorialObjectDatas = new List<TutorialObjectData>();
+            List<TargetAreaData> targetAreaDatas = new List<TargetAreaData>();
+            List<TutorialTaskData> tutorialTaskDatas = new List<TutorialTaskData>();
+            DeletedListsData deletedListsData = new();
+
+            if (result != null)
+            {
+                tutorialObjectDatas = result.tutorialObjects.ToList();
+                targetAreaDatas = result.targetAreas.ToList();
+                tutorialTaskDatas = result.tutorialTasks.ToList();
+                deletedListsData = result.deletedLists;
+            }
+
+            var tutorialZip = BuildZip(new BuildZipRequest
+            {
+                tutorial = tutorial.ToData(),
+                tutorialObjects = tutorialObjectDatas,
+                targetAreas = targetAreaDatas,
+                tutorialTasks = tutorialTaskDatas,
+                previewImage = pendingPreviewImage,
+                deletedLists = deletedListsData
+            });
+
+            _localStorageService.SaveZipLocally(tutorialZip, tutorial.id, currentPlayer.id);
+
+            return tutorial.isFinalized;
+        }
+        return false;
+    }
+
+    public bool SetIsFinalized(bool isFinalized)
+    {
+        if (tutorial != null)
+        {
+            tutorial.isFinalized = isFinalized;
+            return tutorial.isFinalized;
+        }
+        return false;
+    }
 }

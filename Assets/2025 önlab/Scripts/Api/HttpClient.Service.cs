@@ -327,6 +327,8 @@ public class HttpClientService : IHttpClientService
 
     public Task<TutorialTimeCompareItemDto> GetTutorialTimeComparisonById(string tutorialTimeId) => _apiService.Get<TutorialTimeCompareItemDto>($"/tutorial-time/comparison/by-id/{tutorialTimeId}");
 
+    public Task<bool> SetTutorialFinalized(string tutorialId, bool isFinalized) => _apiService.Post<bool>($"/tutorial/set-finalized/{tutorialId}", new { isFinalized });
+
     public Task<List<CustomObjectListItemDto>> ListCustomObjects()
     {
         return _apiService.Get<List<CustomObjectListItemDto>>("/model/list/custom-objects");

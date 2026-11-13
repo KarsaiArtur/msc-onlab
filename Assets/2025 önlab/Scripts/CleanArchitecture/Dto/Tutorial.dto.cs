@@ -18,10 +18,11 @@ public class TutorialDto : IData
     public bool isUploaded;
     public bool isPublic;
     public bool isCoop;
+    public bool isFinalized;
 
     public TutorialDto() {}
 
-    public TutorialDto(string title, string description, string _id, DateTime? localLastModifiedAt, DateTime? serverLastModifiedAt, Vector3Data spawnPosition, bool isPlayable, CachedUserData createdBy, bool isOwned, bool hasEditAccess, bool isAdded, bool isInstalled, bool isUploaded, bool isPublic, bool isCoop)
+    public TutorialDto(string title, string description, string _id, DateTime? localLastModifiedAt, DateTime? serverLastModifiedAt, Vector3Data spawnPosition, bool isPlayable, CachedUserData createdBy, bool isOwned, bool hasEditAccess, bool isAdded, bool isInstalled, bool isUploaded, bool isPublic, bool isCoop, bool isFinalized)
     {
         this.title = title;
         this.description = description;
@@ -38,6 +39,7 @@ public class TutorialDto : IData
         this.isUploaded = isUploaded;
         this.isPublic = isPublic;
         this.isCoop = isCoop;
+        this.isFinalized = isFinalized;
     }
 
     public TutorialDto(TutorialDto data, string title, string description)
@@ -57,6 +59,7 @@ public class TutorialDto : IData
         this.isUploaded = data.isUploaded;
         this.isPublic = data.isPublic;
         this.isCoop = data.isCoop;
+        this.isFinalized = data.isFinalized;
     }
     
     public TutorialData ToData()
@@ -71,7 +74,8 @@ public class TutorialDto : IData
             isPlayable,
             createdBy._id,
             isPublic,
-            isCoop
+            isCoop,
+            isFinalized
         );
     }
 
@@ -93,7 +97,8 @@ public class TutorialDto : IData
             viewData.isInstalled,
             viewData.isUploaded,
             viewData.isPublic,
-            viewData.isCoop
+            viewData.isCoop,
+            viewData.isFinalized
         );
     }
 
@@ -115,7 +120,8 @@ public class TutorialDto : IData
             hasEditAccess = serverData?.hasEditAccess ?? false,
             isOwned = serverData?.isOwned ?? true,
             isPublic = serverData?.isPublic ?? false,
-            isCoop = localData?.isCoop ?? false,
+            isCoop = localData?.isCoop ?? serverData?.isCoop ?? false,
+            isFinalized = localData?.isFinalized ?? serverData?.isFinalized ?? false,
         };
     }
 }

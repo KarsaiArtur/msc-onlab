@@ -26,6 +26,9 @@ public class IHTutorialSettings : InfoHubView
     [SerializeField] TextMeshProUGUI coopModeText;
     [SerializeField] GameObject coopModeSwitch;
     [SerializeField] Button coopModeSwitchButton;
+    [SerializeField] Button finalizeButton;
+    [SerializeField] TextMeshProUGUI finalizeText;
+    [SerializeField] TextMeshProUGUI warningText;
 
     void Awake()
     {
@@ -34,17 +37,29 @@ public class IHTutorialSettings : InfoHubView
         {
             TutorialNetworkSync.CmdToggleIsCoop();
         });
+        finalizeButton.onClick.AddListener(() =>
+        {
+            TutorialNetworkSync.CmdToggleIsFinalized();
+        });
     }
 
     public override void BuildView(List<IHViewElement> elements)
     {
         var tutorial = Presenter.GetTutorial();
         ChangeIsCoopSwitch(tutorial.isCoop, false);
+        InitIsFinalizedButton(tutorial.isFinalized);
+        //finalizeButton.interactable = tutorial.localLastModifiedAt == tutorial.serverLastModifiedAt;
+        warningText.gameObject.SetActive(tutorial.localLastModifiedAt != tutorial.serverLastModifiedAt);
     }
 
     private void OnIsCoopChanged(bool isCoop)
     {
         ChangeIsCoopSwitch(isCoop);
+    }
+
+    private void OnIsFinalizedChanged(bool isFinalized)
+    {
+        InitIsFinalizedButton(isFinalized);
     }
 
     void ChangeIsCoopSwitch(bool value, bool useAnimation = true)
@@ -54,6 +69,22 @@ public class IHTutorialSettings : InfoHubView
 
         coopModeText.color = value ? Color.green : Color.red;
         soloModeText.color = !value ? Color.green : Color.red;
+    }
+
+    void InitIsFinalizedButton(bool isFinalized)
+    {
+        if (isFinalized)
+        {
+            finalizeButton.GetComponentInChildren<TextMeshProUGUI>().text = "Unfinalize";
+            finalizeText.text = "Unfinalizing immediately deletes saved times, but will allow you to edit the tutorial again.";
+            finalizeButton.GetComponent<Image>().color = Color.red;
+        }
+        else
+        {
+            finalizeButton.GetComponentInChildren<TextMeshProUGUI>().text = "Finalize";
+            finalizeText.text = "Finalizing is required for times to be saved, but will prevent further edits.";
+            finalizeButton.GetComponent<Image>().color = Color.blue;
+        }
     }
 
     public void SetSpawnPoint()
@@ -68,11 +99,13 @@ public class IHTutorialSettings : InfoHubView
     {
         base.InitListeners(infoHub);
         Presenter.AddListenerOnIsCoopChanged(OnIsCoopChanged);
+        Presenter.AddListenerOnIsFinalizedChanged(OnIsFinalizedChanged);
     }
 
     public override void DisposeListeners()
     {
         base.DisposeListeners();
         Presenter.RemoveListenerOnIsCoopChanged(OnIsCoopChanged);
+        Presenter.RemoveListenerOnIsFinalizedChanged(OnIsFinalizedChanged);
     }
 }

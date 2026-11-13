@@ -27,4 +27,6 @@ public interface ITutorialService
     Vector3Data SetSpawnpoint(Vector3Data spawnpoint);
     bool ToggleIsCoop();
     bool SetIsCoop(bool isCoop);
+    Task<bool> ToggleIsFinalized();
+    bool SetIsFinalized(bool isFinalized);
 }

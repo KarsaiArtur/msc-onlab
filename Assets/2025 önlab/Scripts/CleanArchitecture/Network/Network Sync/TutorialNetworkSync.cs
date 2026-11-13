@@ -92,6 +92,12 @@ public class TutorialNetworkSync : NetworkBehaviour
     {
         tutorialPresenter.ToggleIsCoop();
     }
+    
+    [Command(requiresAuthority = false)]
+    public void CmdToggleIsFinalized()
+    {
+        tutorialPresenter.ToggleIsFinalized();
+    }
 
     //ClientRpcs
     [ClientRpc]
@@ -187,6 +193,19 @@ public class TutorialNetworkSync : NetworkBehaviour
         suppressNetworkEvents = false;
     }
 
+    [ClientRpc]
+    public void RpcSetIsFinalized(bool isFinalized)
+    {
+        if (isServer)
+            return;
+
+        suppressNetworkEvents = true;
+
+        tutorialPresenter.SetIsFinalized(isFinalized);
+
+        suppressNetworkEvents = false;
+    }
+
     //Event handlers
     void OnTutorialLoaded(TutorialLoadedEventArgs args)
     {
@@ -256,6 +275,14 @@ public class TutorialNetworkSync : NetworkBehaviour
             return;
 
         RpcSetIsCoop(isCoop);
+    }
+
+    public void OnIsFinalizedChanged(bool isFinalized)
+    {
+        if (suppressNetworkEvents)
+            return;
+
+        RpcSetIsFinalized(isFinalized);
     }
 
     public override void OnStopClient()

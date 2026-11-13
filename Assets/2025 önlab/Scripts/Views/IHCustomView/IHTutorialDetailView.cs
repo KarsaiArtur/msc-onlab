@@ -324,8 +324,13 @@ public class IHTutorialDetailView : InfoHubView
         var previewImageBytes = tutorialPresenter.GetTutorialPreviewImage();
         SetPreviewImage(previewImageBytes);
 
+        tutorialTitleField.text = tutorial.title;
+        tutorialDescriptionField.text = tutorial.description;
+
         DisableButton(saveTutorialButton, tutorialTitleField.text.Length > 0);
         DisableButton(startPlaymodeButton, tutorial.isPlayable);
+        DisableButton(editorSaveButton, tutorialTitleField.text.Length > 0 && !tutorial.isFinalized);
+        DisableButton(saveAndExitButton, !tutorial.isFinalized);
 
         goBackButton.gameObject.SetActive(false);
         pageTitle.text = "Edit Tutorial";
@@ -333,9 +338,6 @@ public class IHTutorialDetailView : InfoHubView
 
         tutorialInfoPanel.SetActive(false);
         tutorialEditPanel.SetActive(true);
-
-        tutorialTitleField.text = tutorial.title;
-        tutorialDescriptionField.text = tutorial.description;
 
         tutorialPreviewImageGameObject.SetActive(true);
         takeScreenshotButton.gameObject.SetActive(true);
@@ -651,6 +653,7 @@ public class IHTutorialDetailView : InfoHubView
             true,
             false,
             true,
+            false,
             false,
             false,
             false

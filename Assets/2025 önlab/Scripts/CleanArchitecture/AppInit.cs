@@ -185,6 +185,7 @@ public class AppInit : MonoBehaviour
         var newToggleTutorialModeUsecase = new ToggleTutorialModeUsecase(newPartyService);
         var newTogglePrivateLobbyUsecase = new TogglePrivateLobbyUsecase(newPartyService);
         var newSetPartyStateUsecase = new SetPartyStateUsecase(newPartyService);
+        var newToggleTutorialIsFinalizedUsecase = new ToggleTutorialIsFinalizedUsecase(newTutorialService);
 
         //Presenters
         GameObject tutorialObjectPresenterObj = new GameObject("TutorialObjectPresenter");
@@ -263,7 +264,8 @@ public class AppInit : MonoBehaviour
             newLoadTutorialPreviewUsecase,
             newDeleteTutorialScreenshotUsecase,
             newSetSpawnPointUsecase,
-            newToggleTutorialIsCoopUsecase
+            newToggleTutorialIsCoopUsecase,
+            newToggleTutorialIsFinalizedUsecase
         );
         GameObject partyPresenterObj = new GameObject("PartyPresenter");
         PartyPresenter = partyPresenterObj.AddComponent<PartyPresenter>();

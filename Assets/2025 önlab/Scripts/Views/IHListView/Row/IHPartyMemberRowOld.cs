@@ -8,7 +8,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class IHPartyMemberRow : IHListViewRow
+public class IHPartyMemberRowOld : IHListViewRow
 {
     [SerializeField] TextMeshProUGUI memberName;
     [SerializeField] Button kickButton;
@@ -59,7 +59,7 @@ public class IHPartyMemberRow : IHListViewRow
     {
         if (element is IHPartyMember partyMember)
         {
-            playerId = partyMember.id;
+            playerId = partyMember.cachedUserData._id;
             BuildRow(partyMember);
         }
         else
@@ -87,9 +87,9 @@ public class IHPartyMemberRow : IHListViewRow
     private void BuildRow(IHPartyMember partyMember)
     {
         var currentPlayerId = PlayerPresenter.GetCurrentPlayer().id;
-        var isCurrentPlayer = currentPlayerId == partyMember.id;
+        var isCurrentPlayer = currentPlayerId == partyMember.cachedUserData._id;
 
-        memberName.text = partyMember.name;
+        memberName.text = partyMember.cachedUserData.name;
         var isLeader = PartyPresenter.IsPartyLeader();
         kickButton.gameObject.SetActive(isLeader && !isCurrentPlayer);
         setStudentButton.gameObject.SetActive(isLeader && partyMember.role != PartyRole.Student && !isCurrentPlayer);

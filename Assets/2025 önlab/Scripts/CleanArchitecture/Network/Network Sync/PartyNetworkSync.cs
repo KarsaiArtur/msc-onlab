@@ -36,6 +36,18 @@ public class PartyNetworkSync : NetworkBehaviour
         RpcSetPlayerType(playerId, playerType);
     }
 
+    [Command(requiresAuthority = false)]
+    public void CmdToggleTutorialMode()
+    {
+        RpcToggleTutorialMode();
+    }
+
+    [Command(requiresAuthority = false)]
+    public void CmdTogglePrivateLobby()
+    {
+        RpcTogglePrivateLobby();
+    }
+
     //ClientRpcs
     [ClientRpc]
     void RpcSetPartyMemberRole(string playerId, PartyRole role)
@@ -52,8 +64,18 @@ public class PartyNetworkSync : NetworkBehaviour
     [ClientRpc]
     public void RpcRemovePlayer(string playerId)
     {
-        AppInit.Instance
-            .PartyPresenter
-            .RemovePlayer(playerId);
+        presenter.RemovePlayer(playerId);
+    }
+
+    [ClientRpc]
+    public void RpcToggleTutorialMode()
+    {
+        presenter.ToggleTutorialMode();
+    }
+
+    [ClientRpc]
+    public void RpcTogglePrivateLobby()
+    {
+        presenter.TogglePrivateLobby();
     }
 }

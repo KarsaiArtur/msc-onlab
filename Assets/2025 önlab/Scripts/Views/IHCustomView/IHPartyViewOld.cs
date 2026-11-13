@@ -9,7 +9,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
 
-public class IHPartyView : InfoHubView
+public class IHPartyViewOld : InfoHubView
 {
     [SerializeField] GameObject noPartyPanel;
     [SerializeField] Button joinButton;

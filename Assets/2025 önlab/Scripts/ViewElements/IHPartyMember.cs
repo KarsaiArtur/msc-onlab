@@ -3,17 +3,17 @@ using System;
 [Serializable]
 public class IHPartyMember : IHViewElement
 {
-    public string id;
-    public string name;
+    public CachedUserData cachedUserData;
     public PartyRole role;
+    public CoopTaskPlayerType coopTaskPlayerType;
 
     static public IHPartyMember CreateFromPartyMemberDto(PartyMemberDto dto)
     {
         return new IHPartyMember
         {
-            id = dto.id,
-            name = dto.name,
-            role = dto.role
+            cachedUserData = dto.cachedUserData,
+            role = dto.role,
+            coopTaskPlayerType = dto.coopTaskPlayerType
         };
     }
 }

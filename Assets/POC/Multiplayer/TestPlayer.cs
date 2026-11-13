@@ -8,6 +8,9 @@ using System.Threading.Tasks;
 using UnityEngine.SceneManagement;
 using UnityEngine.XR.Interaction.Toolkit.Interactors.Visuals;
 using UnityEngine.XR.Interaction.Toolkit;
+using System.Collections;
+using System.Collections.Generic;
+using System;
 
 public class TestPlayer : NetworkBehaviour
 {
@@ -226,40 +229,204 @@ public class TestPlayer : NetworkBehaviour
         LocalPlayer = this;
     }
 
+    private const int TutorialPreviewChunkSize = 8 * 1024;
+    private int _nextPreviewTransferId;
+    private readonly Dictionary<int, byte[][]> _previewChunks = new();
+    private readonly Dictionary<int, int> _receivedChunks = new();
+
     [Command]
     void CmdRegisterPlayer(PlayerDto player)
     {
         var dto = PartyMemberDto.CreateFromPlayerDto(player, PartyRole.Student);
         playerId = player.id;
 
-        var players = partyPresenter.GetPartyMembers();
-        var partyLeader = partyPresenter.GetPartyLeader();
+        // A meglévő játékosokat még az új hozzáadása előtt lekérjük.
+        var players = partyPresenter.GetPartyMembers().ToList();
 
-        foreach (var p in players)
+        bool isNewMember = !players.Any(x => x.id == dto.id);
+
+        // A szerver saját állapotát is frissítjük.
+        if (isNewMember)
         {
-            TargetAddPlayer(connectionToClient, p, p.id == partyLeader);
+            partyPresenter.AddPlayer(dto);
         }
 
-        RpcAddPlayer(dto);
+        var tutorial = tutorialPresenter.GetTutorial();
+        var previewImage = tutorial != null
+            ? tutorialPresenter.GetTutorialPreviewImage()
+            : null;
+
+        TargetSetTutorial(connectionToClient, tutorial);
+
+        if (previewImage != null && previewImage.Length > 0)
+        {
+            int transferId = ++_nextPreviewTransferId;
+
+            StartCoroutine(SendTutorialPreview(
+                connectionToClient,
+                transferId,
+                previewImage
+            ));
+        }
+
+        TargetSetPartyState(
+            connectionToClient,
+            partyPresenter.GetPartyLeader(),
+            partyPresenter.GetPartyCode(),
+            partyPresenter.GetStartedTutorialId(),
+            partyPresenter.IsEditorMode(),
+            partyPresenter.IsPrivateLobby()
+        );
+
+        // A csatlakozó megkapja a korábban bent lévő játékosokat.
+        foreach (var p in players)
+        {
+            TargetAddPlayer(connectionToClient, p);
+        }
+
+        if (isNewMember)
+        {
+            // A saját DTO-ját külön TargetRpc-ben kapja meg.
+            TargetAddPlayer(connectionToClient, dto);
+
+            // A többi kliens is megkapja az új játékost.
+            RpcAddPlayer(dto);
+        }
     }
 
     [TargetRpc]
-    void TargetAddPlayer(NetworkConnection target, PartyMemberDto player, bool isLeader)
+    void TargetSetTutorial(NetworkConnection target, TutorialDto tutorial)
     {
-        partyPresenter.AddPlayer(player);
+        tutorialPresenter.SetTutorial(tutorial);
+    }
 
-        if (isLeader)
+    private IEnumerator SendTutorialPreview(
+        NetworkConnectionToClient target,
+        int transferId,
+        byte[] imageBytes)
+    {
+        int totalChunks = Mathf.CeilToInt(
+            (float)imageBytes.Length / TutorialPreviewChunkSize
+        );
+
+        for (int i = 0; i < totalChunks; i++)
         {
-            partyPresenter.SetPartyLeader(player.id);
+            if (target == null)
+                yield break;
+
+            int offset = i * TutorialPreviewChunkSize;
+            int length = Math.Min(
+                TutorialPreviewChunkSize,
+                imageBytes.Length - offset
+            );
+
+            byte[] chunk = new byte[length];
+
+            Buffer.BlockCopy(
+                imageBytes,
+                offset,
+                chunk,
+                0,
+                length
+            );
+
+            TargetReceiveTutorialPreview(
+                target,
+                transferId,
+                i,
+                totalChunks,
+                chunk
+            );
+            yield return null;
         }
     }
 
-    [ClientRpc]
-    void RpcAddPlayer(PartyMemberDto player)
+    [TargetRpc]
+    void TargetReceiveTutorialPreview(
+        NetworkConnection target,
+        int transferId,
+        int chunkIndex,
+        int totalChunks,
+        byte[] chunk)
+    {
+        if (chunk == null || totalChunks <= 0 ||
+            chunkIndex < 0 || chunkIndex >= totalChunks)
+            return;
+
+        if (!_previewChunks.ContainsKey(transferId))
+        {
+            _previewChunks[transferId] = new byte[totalChunks][];
+            _receivedChunks[transferId] = 0;
+        }
+
+        var chunks = _previewChunks[transferId];
+
+        if (chunks.Length != totalChunks || chunks[chunkIndex] != null)
+            return;
+
+        chunks[chunkIndex] = chunk;
+        _receivedChunks[transferId]++;
+
+        if (_receivedChunks[transferId] != totalChunks)
+            return;
+
+        int totalLength = 0;
+
+        foreach (var currentChunk in chunks)
+        {
+            totalLength += currentChunk.Length;
+        }
+
+        byte[] imageBytes = new byte[totalLength];
+        int offset = 0;
+
+        foreach (var currentChunk in chunks)
+        {
+            Buffer.BlockCopy(
+                currentChunk,
+                0,
+                imageBytes,
+                offset,
+                currentChunk.Length
+            );
+
+            offset += currentChunk.Length;
+        }
+
+        _previewChunks.Remove(transferId);
+        _receivedChunks.Remove(transferId);
+
+        tutorialPresenter.SetPreviewImage(imageBytes);
+    }
+
+    [TargetRpc]
+    void TargetSetPartyState(NetworkConnection target, string partyLeaderId, string partyCode, string startedTutorialId, bool isEditorMode, bool isPrivateLobby)
+    {
+        partyPresenter.SetPartyState(
+            partyLeaderId,
+            partyCode,
+            startedTutorialId,
+            isEditorMode,
+            isPrivateLobby
+        );
+    }
+
+    [TargetRpc]
+    void TargetAddPlayer(NetworkConnection target, PartyMemberDto player)
     {
         partyPresenter.AddPlayer(player);
     }
-    
+
+    [ClientRpc(includeOwner = false)]
+    void RpcAddPlayer(PartyMemberDto player)
+    {
+        // Host esetén már a szerveroldali AddPlayer frissítette az állapotot.
+        if (isServer)
+            return;
+
+        partyPresenter.AddPlayer(player);
+    }
+        
 
     public override void OnStopClient()
     {
@@ -399,6 +566,19 @@ public class TestPlayer : NetworkBehaviour
         }
         counter++;
         count = counter;
+
+        //TEST
+        if (isLocalPlayer && localRig != null)
+        {
+            leftRayInteractor = localRig
+                .GetComponentsInChildren<CustomXRRayInteractor>(true)
+                .FirstOrDefault(hand => hand.tag == "LeftController");
+
+            if (leftRayInteractor == null)
+            {
+                Debug.LogError("Left CustomXRRayInteractor not found!");
+            }
+        }
     }
 
     void LateUpdate()
@@ -430,5 +610,76 @@ public class TestPlayer : NetworkBehaviour
     {
         syncedHeadPos = pos;
         syncedHeadRot = rot;
+    }
+
+    [Header("Ping System")]
+    [SerializeField] private GameObject pingPrefab;
+    [SerializeField] private float pingSurfaceOffset = 0.01f;
+    private static readonly PingType[] pingTypes = (PingType[])System.Enum.GetValues(typeof(PingType));
+    private CustomXRRayInteractor leftRayInteractor;
+
+    [Command]
+    private void CmdPlacePing(
+        PingType type,
+        Vector3 position,
+        Vector3 surfaceNormal)
+    {
+        if (pingPrefab == null)
+        {
+            Debug.LogError("Ping prefab is not assigned!");
+            return;
+        }
+
+        Vector3 normal = surfaceNormal.normalized;
+
+        GameObject pingObject = Instantiate(
+            pingPrefab,
+            position,
+            Quaternion.identity
+        );
+
+        PingPrefab ping = pingObject.GetComponent<PingPrefab>();
+
+        if (ping == null)
+        {
+            Debug.LogError("Ping prefab is missing PingPrefab component!");
+            Destroy(pingObject);
+            return;
+        }
+
+        ping.Initialize(type, normal);
+
+        NetworkServer.Spawn(pingObject);
+    }
+
+    private void Update()
+    {
+        if (!isLocalPlayer)
+            return;
+
+        if (leftController == null || leftRayInteractor == null)
+            return;
+
+        // Check left controller trigger
+        var triggerAction = leftController.activateAction.action;
+
+        if (triggerAction == null || !triggerAction.WasPressedThisFrame())
+            return;
+
+        // Get raycast hit
+        if (!leftRayInteractor.TryGetCurrent3DRaycastHit(out RaycastHit hit))
+            return;
+
+        // Select a random ping type
+        PingType randomType = pingTypes[
+            UnityEngine.Random.Range(0, pingTypes.Length)
+        ];
+
+        // Place ping
+        CmdPlacePing(
+            randomType,
+            hit.point,
+            hit.normal
+        );
     }
 }

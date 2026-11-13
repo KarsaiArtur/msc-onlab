@@ -7,6 +7,7 @@ using System.Linq;
 public class VoiceChatMicDebug : MonoBehaviour
 {
     [SerializeField] private VcMicAudioInput micInput;
+    [SerializeField] private AudioSource audioSource;
 
     private IEnumerator Start()
     {
@@ -23,6 +24,7 @@ public class VoiceChatMicDebug : MonoBehaviour
                 selectedDevice = device;
         }
         micInput.SetSelectedDevice(selectedDevice);
+        audioSource.volume = 4f;
 
         Debug.Log($"ACTIVE MICROPHONE: {micInput.ActiveDevice}");
     }

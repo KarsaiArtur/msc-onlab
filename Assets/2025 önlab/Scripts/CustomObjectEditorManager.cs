@@ -33,14 +33,6 @@ public class CustomObjectEditorManager : MonoBehaviour
         }
     }
 
-    public TutorialPresenter tutorialPresenter
-    {
-        get
-        {
-            return AppInit.Instance.TutorialPresenter;
-        }
-    }
-
     private IHCustomObject currentCustomObject;
     private GameObject spawnedCustomObject;
     private SelectTransformGizmo gizmo;

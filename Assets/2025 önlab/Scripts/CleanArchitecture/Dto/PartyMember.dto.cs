@@ -1,21 +1,18 @@
 [System.Serializable]
 public class PartyMemberDto : IData
 {
-    public string _id;
-    public string name;
+    public CachedUserData cachedUserData;
     public PartyRole role;
     public CoopTaskPlayerType coopTaskPlayerType = CoopTaskPlayerType.PLAYER_ONE;
 
-    public string id => _id;
+    public string id => cachedUserData._id;
 
     public PartyMemberDto(
-        string id,
-        string name,
+        CachedUserData cachedUserData,
         PartyRole role
     )
     {
-        _id = id;
-        this.name = name;
+        this.cachedUserData = cachedUserData;
         this.role = role;
     }
 
@@ -23,6 +20,6 @@ public class PartyMemberDto : IData
 
     static public PartyMemberDto CreateFromPlayerDto(PlayerDto playerData, PartyRole role)
     {
-        return new PartyMemberDto(playerData.id, playerData.name, role);
+        return new PartyMemberDto(playerData.ToData(), role);
     }
 }

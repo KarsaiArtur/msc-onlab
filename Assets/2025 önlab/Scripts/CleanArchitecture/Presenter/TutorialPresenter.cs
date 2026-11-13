@@ -108,6 +108,11 @@ public class TutorialPresenter : MonoBehaviour
         _setTutorialUsecase.SetTutorial(tutorial);
     }
 
+    public void SetPreviewImage(byte[] imageBytes)
+    {
+        _setTutorialUsecase.SetPreviewImage(imageBytes);
+    }
+
     public void SetTutorialAndNotify(TutorialDto tutorial)
     {
         _setTutorialUsecase.SetTutorialAndNotify(tutorial);
@@ -330,6 +335,11 @@ public class TutorialPresenter : MonoBehaviour
         _setTutorialUsecase.OnChange(listener);
     }
 
+    public void AddListenerOnTutorialPreviewImageSet(Action<TutorialPreviewImageSetEventArgs> listener)
+    {
+        _setTutorialUsecase.OnPreviewImageSet(listener);
+    }
+
     public void AddListenerOnTutorialSaved(Action<TutorialSavedEventArgs> listener)
     {
         _saveTutorialUsecase.OnSaved(listener);
@@ -419,6 +429,11 @@ public class TutorialPresenter : MonoBehaviour
     public void RemoveListenerOnTutorialSet(Action<TutorialSetEventArgs> listener)
     {
         _setTutorialUsecase.RemoveListener(listener);
+    }
+
+    public void RemoveListenerOnTutorialPreviewImageSet(Action<TutorialPreviewImageSetEventArgs> listener)
+    {
+        _setTutorialUsecase.RemovePreviewImageSetListener(listener);
     }
 
     public void RemoveListenerOnTutorialSaved(Action<TutorialSavedEventArgs> listener)

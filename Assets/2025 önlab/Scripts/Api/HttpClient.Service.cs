@@ -420,4 +420,33 @@ public class HttpClientService : IHttpClientService
     {
         return _apiService.Get<List<CustomObjectListItemDto>>("/model/list/my-custom-objects-for-editor");
     }
+
+    public async Task<PartyInviteData> SendPartyInvite(SendPartyInviteRequest request)
+    {
+        return await _apiService.Post<PartyInviteData>("/party-invite/send-invite", request);
+    }
+
+    public async Task AcceptPartyInvite(string partyInviteId)
+    {
+        await _apiService.Post<object>($"/party-invite/accept-invite/{partyInviteId}", null);
+    }
+
+    public async Task RejectPartyInvite(string partyInviteId)
+    {
+        await _apiService.Post<object>($"/party-invite/reject-invite/{partyInviteId}", null);
+    }
+
+    public async Task<List<PartyInviteDto>> GetPartyInvites()
+    {
+        return await _apiService.Get<List<PartyInviteDto>>("/party-invite/get-invites");
+    }
+    public async Task<List<FriendForInviteDto>> GetFriendsForInvite(string partyCode, string tutorialId, string searchText)
+    {
+        return await _apiService.Get<List<FriendForInviteDto>>(
+            $"/party-invite/get-friends-for-invite" +
+            $"?partyCode={Uri.EscapeDataString(partyCode ?? "")}" +
+            $"&tutorialId={Uri.EscapeDataString(tutorialId ?? "")}" +
+            $"&searchText={Uri.EscapeDataString(searchText ?? "")}"
+        );
+    }
 }

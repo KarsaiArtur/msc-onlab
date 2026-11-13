@@ -11,44 +11,128 @@ public class IHTabsView : InfoHubView
     InfoHubView currentView;
     List<IHTabButton> tabButtons;
     InfoHub infoHub;
+    InfoHubView currentViewPrefab;
 
-    public async override void BuildView(List<IHViewElement> elements)
+    public override void BuildView(List<IHViewElement> elements)
     {
-        tabButtons = new List<IHTabButton>();
-        foreach (var tabView in tabViews)
+        if (tabButtons == null)
         {
-            var tabButton = Instantiate(tabButtonPrefab, tabsPanel);
-            Utilities.ResetTransform(tabButton.transform, tabsPanel);
+            tabButtons = new List<IHTabButton>();
 
-            tabButton.Initialize(tabView.buttonName, tabView.buttonIcon, () => BuildEmbededView(tabView, tabButton));
-            tabButtons.Add(tabButton);
+            foreach (var tabView in tabViews)
+            {
+                var tabButton = Instantiate(tabButtonPrefab, tabsPanel);
+                Utilities.ResetTransform(tabButton.transform, tabsPanel);
+
+                tabButton.Initialize(
+                    tabView.buttonName,
+                    tabView.buttonIcon,
+                    () => BuildEmbededView(tabView, tabButton)
+                );
+
+                tabButtons.Add(tabButton);
+            }
         }
 
+        if (currentView == null && tabViews.Count > 0)
+        {
+            _ = BuildEmbededView(tabViews[0], tabButtons[0]);
+        }
+    }
 
-        await BuildEmbededView(tabViews[0], tabButtons[0]);
+    public bool SetViews(List<InfoHubView> views)
+    {
+        bool hasChanged = tabViews == null || tabViews.Count != views.Count;
+
+        if (!hasChanged)
+        {
+            for (int i = 0; i < views.Count; i++)
+            {
+                if (tabViews[i] != views[i])
+                {
+                    hasChanged = true;
+                    break;
+                }
+            }
+        }
+
+        if (!hasChanged)
+            return false;
+
+        tabViews = views;
+
+        if (tabButtons != null)
+        {
+            foreach (var button in tabButtons)
+            {
+                if (button != null)
+                    Destroy(button.gameObject);
+            }
+
+            tabButtons = null;
+
+            currentView?.DestroyView();
+            currentView = null;
+            currentViewPrefab = null;
+
+            BuildView(new List<IHViewElement>());
+        }
+
+        return true;
     }
 
     async Task BuildEmbededView(InfoHubView view, IHTabButton tabButton)
     {
+        currentViewPrefab = view;
+
         SelectTabButton(tabButton);
         EnableTabButtons(false);
+
         if (currentView != null)
         {
             currentView.DestroyView();
         }
+
         currentView = Instantiate(view, contentPanel);
         Utilities.ResetTransform(currentView.transform, contentPanel);
-        currentView.transform.localScale *= 1.0f;//0.88f;
+        currentView.transform.localScale *= 1.0f;
 
         var elements = await view.GetElements();
+
         currentView.BuildView(elements);
         currentView.InitListeners(infoHub);
+
         EnableTabButtons(true);
     }
 
     public override void ReBuildView(List<IHViewElement> elements)
     {
-        BuildView(elements);
+        if (currentView == null || currentViewPrefab == null)
+            return;
+
+        _ = ReBuildEmbeddedView();
+    }
+
+    private async Task ReBuildEmbeddedView()
+    {
+        var targetView = currentView;
+        var sourceView = currentViewPrefab;
+
+        EnableTabButtons(false);
+
+        try
+        {
+            var elements = await sourceView.GetElements();
+
+            if (targetView != currentView)
+                return;
+
+            targetView.ReBuildView(elements);
+        }
+        finally
+        {
+            EnableTabButtons(true);
+        }
     }
 
     private void EnableTabButtons(bool enable)

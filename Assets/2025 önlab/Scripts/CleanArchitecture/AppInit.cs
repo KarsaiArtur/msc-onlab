@@ -59,7 +59,7 @@ public class AppInit : MonoBehaviour
         var newTargetAreaService = new TargetAreaService(targetAreaRepository, deletedTargetAreaRepository);
         var newTutorialService = new TutorialService(newLocalStorageService, newHttpClientService, newPlayerService);
         var newTutorialListService = new TutorialListService(newLocalStorageService, newHttpClientService, newPlayerService);
-        var newPartyService = new PartyService(partyRepository);
+        var newPartyService = new PartyService(partyRepository, newHttpClientService);
         var newFriendsService = new FriendsService(newHttpClientService);
         var newCustomObjectService = new CustomObjectService(newHttpClientService);
         var newCustomObjectListService = new CustomObjectListService(newHttpClientService);
@@ -117,7 +117,7 @@ public class AppInit : MonoBehaviour
         var newGetCurrentPlayerUsecase = new GetCurrentPlayerUsecase(newPlayerService);
         var newSetRoleUsecase = new SetRoleUsecase(newPartyService);
         var newIsAuthenticatedUsecase = new IsAuthenticatedUsecase(newPlayerService);
-        var newLogoutUsecase = new LogoutUsecase(newPlayerService);
+        var newLogoutUsecase = new LogoutUsecase(newPlayerService, newPartyService);
         var newRefreshCurrentPlayerUsecase = new RefreshCurrentPlayerUsecase(newPlayerService);
         var newDownloadTutorialUsecase = new DownloadTutorialUsecase(newTutorialService);
         var newDeleteTutorialLocallyUsecase = new DeleteTutorialLocallyUsecase(newTutorialService);
@@ -177,6 +177,14 @@ public class AppInit : MonoBehaviour
         var newToggleCustomObjectAccessLevelUsecase = new ToggleCustomObjectAccessLevelUsecase(newCustomObjectShareService, newCustomObjectService);
         var newListSharedUsersForCustomObjectUsecase = new ListSharedUsersForCustomObjectUsecase(newCustomObjectShareService);
         var newRemoveCustomObjectShareUsecase = new RemoveCustomObjectShareUsecase(newCustomObjectShareService, newCustomObjectService);
+        var newAcceptPartyInviteUsecase = new AcceptPartyInviteUsecase(newPartyService);
+        var newRejectPartyInviteUsecase = new RejectPartyInviteUsecase(newPartyService);
+        var newSendPartyInviteUsecase = new SendPartyInviteUsecase(newPartyService);
+        var newGetPartyInviteDataUsecase = new GetPartyInviteDataUsecase(newPartyService);
+        var newSetPartyInviteSearchTextUsecase = new SetPartyInviteSearchTextUsecase(newPartyService);
+        var newToggleTutorialModeUsecase = new ToggleTutorialModeUsecase(newPartyService);
+        var newTogglePrivateLobbyUsecase = new TogglePrivateLobbyUsecase(newPartyService);
+        var newSetPartyStateUsecase = new SetPartyStateUsecase(newPartyService);
 
         //Presenters
         GameObject tutorialObjectPresenterObj = new GameObject("TutorialObjectPresenter");
@@ -266,7 +274,15 @@ public class AppInit : MonoBehaviour
             newAddPlayerUsecase,
             newGetPartyDataUsecase,
             newSetRoleUsecase,
-            newSetPlayerTypeUsecase
+            newSetPlayerTypeUsecase,
+            newGetPartyInviteDataUsecase,
+            newSetPartyInviteSearchTextUsecase,
+            newSendPartyInviteUsecase,
+            newAcceptPartyInviteUsecase,
+            newRejectPartyInviteUsecase,
+            newToggleTutorialModeUsecase,
+            newTogglePrivateLobbyUsecase,
+            newSetPartyStateUsecase
         );
         GameObject playerPresenterObj = new GameObject("PlayerPresenter");
         PlayerPresenter = playerPresenterObj.AddComponent<PlayerPresenter>();

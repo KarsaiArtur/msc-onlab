@@ -393,7 +393,7 @@ public class IHTutorialDetailView : InfoHubView
         var isTutorialUploaded = selectedTutorial?.isUploaded ?? false;
         var isTutorialAdded = selectedTutorial?.isAdded ?? false;
         var canUpload = !isTutorialUploaded || isEditing && hasEditAccess && isTutorialInstalled && selectedTutorial.localLastModifiedAt != selectedTutorial.serverLastModifiedAt;
-        var canUpdateLocal = isEditing && hasEditAccess && isTutorialInstalled && selectedTutorial.localLastModifiedAt != selectedTutorial.serverLastModifiedAt;
+        var canUpdateLocal = isEditing && isTutorialInstalled && selectedTutorial.localLastModifiedAt != selectedTutorial.serverLastModifiedAt;
 
         var dateFormat = "yyyy. MM. dd. HH:mm";
 
@@ -589,16 +589,10 @@ public class IHTutorialDetailView : InfoHubView
                 notInstalledInfoPanel.SetActive(false);
                 installedInfoPanel.SetActive(true);
 
-                var hasLocalUpdate =
-                    selectedTutorial.serverLastModifiedAt != null &&
-                    selectedTutorial.localLastModifiedAt != null &&
-                    selectedTutorial.serverLastModifiedAt >
-                    selectedTutorial.localLastModifiedAt;
+                localVersionWidget.SetActive(canUpdateLocal);
+                updateLocalButton.gameObject.SetActive(canUpdateLocal);
 
-                localVersionWidget.SetActive(hasLocalUpdate);
-                updateLocalButton.gameObject.SetActive(hasLocalUpdate);
-
-                if (hasLocalUpdate)
+                if (canUpdateLocal)
                 {
                     tutorialLocalLastUpdatedAtText.text =
                         selectedTutorial.localLastModifiedAt?.ToLocalTime().ToString(dateFormat);

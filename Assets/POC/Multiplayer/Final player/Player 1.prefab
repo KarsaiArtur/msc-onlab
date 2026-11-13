@@ -418,6 +418,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VoiceChatMicDebug
   micInput: {fileID: 7213155773040388509}
+  audioSource: {fileID: 5237093212347319514}
 --- !u!1 &633407157859028778
 GameObject:
   m_ObjectHideFlags: 0
@@ -1096,7 +1097,7 @@ AudioSource:
   Priority: 128
   DopplerLevel: 0
   MinDistance: 1
-  MaxDistance: 50
+  MaxDistance: 20
   Pan2D: 0
   rolloffMode: 0
   BypassEffects: 0
@@ -4705,6 +4706,9 @@ MonoBehaviour:
   rightController: {fileID: 8553119163241236931}
   playerId: 
   isHost: 0
+  pingPrefab: {fileID: 773015511119485113, guid: 320cfe9ecf740344ea1445c43a5d84ab,
+    type: 3}
+  pingSurfaceOffset: 0.01
 --- !u!1 &4624861899001213760
 GameObject:
   m_ObjectHideFlags: 0

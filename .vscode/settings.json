@@ -52,5 +52,6 @@
         "Temp/": true
     },
     "dotnet.server.trace": "Trace",
-    "dotnet.preferCSharpExtension": false
+    "dotnet.preferCSharpExtension": false,
+    "dotnet.defaultSolution": "msc-onlab.slnx"
 }

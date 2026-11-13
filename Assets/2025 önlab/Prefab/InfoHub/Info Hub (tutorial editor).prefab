@@ -645,6 +645,7 @@ MonoBehaviour:
   - {fileID: 2532557307938836271, guid: cbe8f5a59fc70f8489e3ebaf27322b68, type: 3}
   - {fileID: 2532557307938836271, guid: c52203384dc970e45964d2fbd9c7f579, type: 3}
   - {fileID: 1919259983661206753, guid: c386ebe9c8a2fd1498ca429477de9dd9, type: 3}
+  - {fileID: 4898292879120458696, guid: 499b1cdf831e9a34daf9d96474110b48, type: 3}
   infoHub: {fileID: 0}
   menuButtonPrefab: {fileID: 6385546258066934485, guid: 864fa3e91c4b59f408c516b0ed935a5d,
     type: 3}

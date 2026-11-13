@@ -26,6 +26,13 @@ public class InfoHubMenu : MonoBehaviour
             return AppInit.Instance.PlayerPresenter;
         }
     }
+    public PartyPresenter partyPresenter 
+    {
+        get
+        {
+            return AppInit.Instance.PartyPresenter;
+        }
+    }
 
 
     void Start()
@@ -113,15 +120,39 @@ public class InfoHubMenu : MonoBehaviour
         }
     }
 
+    public void OnPartyChanged(EventArgs args)
+    {
+        var isPartyActive = partyPresenter.IsPartyActive();
+
+        if (isPartyActive)
+        {
+            this.gameObject.SetActive(false);
+
+            if (menubuttons.Count > 0)
+            {
+                SelectButton(0, false);
+            }
+        } else if (menubuttons.Count > 0)
+        {
+            this.gameObject.SetActive(true);
+        }
+    }
+
     void InitListeners()
     {
         playerPresenter.AddListenerOnUserLoggedin(OnUserLoggedin);
         playerPresenter.AddListenerOnUserLoggedout(OnUserLoggedout);
+        partyPresenter.AddListenerOnPartyCreated(OnPartyChanged);
+        partyPresenter.AddListenerOnPartyMemberRemoved(OnPartyChanged);
+        partyPresenter.AddListenerOnPartyStateChanged(OnPartyChanged);
     }
 
     void OnDestroy()
     {
         playerPresenter.RemoveListenerOnUserLoggedin(OnUserLoggedin);
         playerPresenter.RemoveListenerOnUserLoggedout(OnUserLoggedout);
+        partyPresenter.RemoveListenerOnPartyCreated(OnPartyChanged);
+        partyPresenter.RemoveListenerOnPartyMemberRemoved(OnPartyChanged);
+        partyPresenter.RemoveListenerOnPartyStateChanged(OnPartyChanged);
     }
 }

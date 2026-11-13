@@ -68,4 +68,10 @@ public interface IHttpClientService
     Task RemoveCustomObjectShare(string customObjectId, string userId);
 
     Task<List<CustomObjectListItemDto>> ListCustomObjectsForEditor();
+
+    Task<PartyInviteData> SendPartyInvite(SendPartyInviteRequest request);
+    Task AcceptPartyInvite(string partyInviteId);
+    Task RejectPartyInvite(string partyInviteId);
+    Task<List<PartyInviteDto>> GetPartyInvites();
+    Task<List<FriendForInviteDto>> GetFriendsForInvite(string partyCode, string tutorialId, string searchText);
 }

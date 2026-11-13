@@ -364,6 +364,8 @@ MonoBehaviour:
   rightController: {fileID: 4571905697630414226}
   playerId: 
   isHost: 0
+  pingPrefab: {fileID: 0}
+  pingSurfaceOffset: 0.01
 --- !u!114 &7683285690017736939
 MonoBehaviour:
   m_ObjectHideFlags: 0

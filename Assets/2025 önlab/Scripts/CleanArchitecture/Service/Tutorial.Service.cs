@@ -20,6 +20,8 @@ public class TutorialService : ITutorialService
     private TutorialMode _currentMode;
     private int _loadedClientCount = 0;
     private byte[] pendingPreviewImage;
+    private PingType _pingType = PingType.Marker;
+    private bool _isPingModeActive = false;
     
     public TutorialService
     (
@@ -447,5 +449,26 @@ public class TutorialService : ITutorialService
             return tutorial.isFinalized;
         }
         return false;
+    }
+
+    public void SetPingType(PingType pingType)
+    {
+        _pingType = pingType;
+    }
+
+    public PingType GetPingType()
+    {
+        return _pingType;
+    }
+
+    public bool TogglePingModeActive()
+    {
+        _isPingModeActive = !_isPingModeActive;
+        return _isPingModeActive;
+    }
+
+    public bool IsPingModeActive()
+    {
+        return _isPingModeActive;
     }
 }

@@ -1,13 +1,6 @@
 ﻿<Solution>
   <Project Path="Mirror.Transports.csproj" />
-  <Project Path="Unity.PlasticSCM.Editor.csproj" />
-  <Project Path="Meta.WitAi.Lib.csproj" />
-  <Project Path="Meta.WitAi.csproj" />
-  <Project Path="Unity.Mathematics.csproj" />
-  <Project Path="Unity.Timeline.Editor.csproj" />
-  <Project Path="Meta.Voice.VSDKHub.Editor.csproj" />
   <Project Path="Assembly-CSharp.csproj" />
-  <Project Path="Unity.Collections.csproj" />
   <Project Path="Unity.Mirror.CodeGen.csproj" />
   <Project Path="Edgegap.csproj" />
   <Project Path="Mirror.Components.csproj" />
@@ -27,14 +20,7 @@
   <Project Path="Unity.XR.Interaction.Toolkit.Samples.StarterAssets.csproj" />
   <Project Path="undream.llmunity.Runtime.csproj" />
   <Project Path="Telepathy.csproj" />
-  <Project Path="Unity.Mathematics.Editor.csproj" />
-  <Project Path="Meta.Wit.Dictation.csproj" />
-  <Project Path="Unity.XR.Hands.Editor.csproj" />
-  <Project Path="Meta.VoiceSDK.Mic.WebGL.csproj" />
   <Project Path="Assembly-CSharp-Editor.csproj" />
-  <Project Path="Unity.VSCode.Editor.csproj" />
-  <Project Path="Meta.Voice.Hub.Editor.csproj" />
-  <Project Path="Meta.VoiceSDK.Mic.Common.csproj" />
   <Project Path="ParrelSync.csproj" />
   <Project Path="undream.llmunity.Editor.csproj" />
   <Project Path="Unity.XR.Interaction.Toolkit.Samples.Hands.csproj" />

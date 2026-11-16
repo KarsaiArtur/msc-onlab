@@ -70,6 +70,7 @@ public class PartyMemberRow : IHListViewRow
 
         PartyPresenter.AddListenerOnPartyMemberRoleChanged(OnPartyMemberRoleChanged);
         PartyPresenter.AddListenerOnPartyMemberPlayerTypeChanged(OnPartyMemberPlayerTypeChanged);
+        PartyPresenter.AddListenerOnTutorialModeToggled(OnTutorialModeToggled);
     }
 
     public override void DisposeListeners()
@@ -78,6 +79,7 @@ public class PartyMemberRow : IHListViewRow
 
         PartyPresenter.RemoveListenerOnPartyMemberRoleChanged(OnPartyMemberRoleChanged);
         PartyPresenter.RemoveListenerOnPartyMemberPlayerTypeChanged(OnPartyMemberPlayerTypeChanged);
+        PartyPresenter.RemoveListenerOnTutorialModeToggled(OnTutorialModeToggled);
     }
 
     private void OnPartyMemberRoleChanged(EventArgs args)
@@ -87,6 +89,12 @@ public class PartyMemberRow : IHListViewRow
 
     private void OnPartyMemberPlayerTypeChanged(EventArgs args)
     {
+        RefreshRow();
+    }
+
+    private void OnTutorialModeToggled(TutorialModeToggledEventArgs args)
+    {
+        Debug.Log($"Tutorial mode toggled");
         RefreshRow();
     }
 
@@ -103,6 +111,7 @@ public class PartyMemberRow : IHListViewRow
 
         var element = IHPartyMember.CreateFromPartyMemberDto(memberDto) as IHViewElement;
 
+        Debug.Log($"Refreshing row for member: {partyMember.cachedUserData.name}, new role: {memberDto.role}, new player type: {memberDto.coopTaskPlayerType}");
         if (element != null)
             BuildRow(element);
     }
@@ -172,6 +181,15 @@ public class PartyMemberRow : IHListViewRow
 
         InitializeBackground();
         UpdateButtonColors();
+        
+        if (PartyPresenter.IsEditorMode())
+        {
+            teacherButton.button.gameObject.SetActive(false);
+            teacherIcon.gameObject.SetActive(false);
+            playerButton.button.gameObject.SetActive(false);
+            p1Button.button.gameObject.SetActive(false);
+            p2Button.button.gameObject.SetActive(false);
+        }
     }
 
     // --------------------------------------------------
@@ -180,6 +198,13 @@ public class PartyMemberRow : IHListViewRow
 
     private void InitializeBackground()
     {
+        if (PartyPresenter.IsEditorMode())
+        {
+            backgroundImage.sprite = playerBackgroundSprite;
+            backgroundImage.color = playerBackgroundColor;
+            return;
+        }
+        
         bool isTeacher = partyMember.role == PartyRole.Teacher;
         bool isP1 = partyMember.role == PartyRole.Student &&
                     partyMember.coopTaskPlayerType == CoopTaskPlayerType.PLAYER_ONE;

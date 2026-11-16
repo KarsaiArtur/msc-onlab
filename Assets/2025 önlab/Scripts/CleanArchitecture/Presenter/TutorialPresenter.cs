@@ -33,6 +33,8 @@ public class TutorialPresenter : MonoBehaviour
     private SetSpawnPointUsecase _setSpawnPointUsecase;
     private ToggleTutorialIsCoopUsecase _toggleTutorialIsCoopUsecase;
     private ToggleTutorialIsFinalizedUsecase _toggleTutorialIsFinalizedUsecase;
+    private PingTypeUsecase _pingTypeUsecase;
+    private TogglePingModeUsecase _togglePingModeUsecase;
 
     public void SetUsecases
     (
@@ -53,7 +55,9 @@ public class TutorialPresenter : MonoBehaviour
         DeleteTutorialScreenshotUsecase deleteTutorialScreenshotUsecase,
         SetSpawnPointUsecase setSpawnPointUsecase,
         ToggleTutorialIsCoopUsecase toggleTutorialIsCoopUsecase,
-        ToggleTutorialIsFinalizedUsecase toggleTutorialIsFinalizedUsecase
+        ToggleTutorialIsFinalizedUsecase toggleTutorialIsFinalizedUsecase,
+        PingTypeUsecase pingTypeUsecase,
+        TogglePingModeUsecase togglePingModeUsecase
     )
     {
         _saveTutorialUsecase = saveUsecase;
@@ -74,6 +78,8 @@ public class TutorialPresenter : MonoBehaviour
         _setSpawnPointUsecase = setSpawnPointUsecase;
         _toggleTutorialIsCoopUsecase = toggleTutorialIsCoopUsecase;
         _toggleTutorialIsFinalizedUsecase = toggleTutorialIsFinalizedUsecase;
+        _pingTypeUsecase = pingTypeUsecase;
+        _togglePingModeUsecase = togglePingModeUsecase;
     }
 
     public void StartTutorialEditor()
@@ -317,6 +323,26 @@ public class TutorialPresenter : MonoBehaviour
         rayInteractor.interactionLayers = (rayInteractor.interactionLayers & ~removeMask) | addMask;
     }
 
+    public void SetPingType(PingType pingType)
+    {
+        _pingTypeUsecase.SetPingType(pingType);
+    }
+
+    public PingType GetPingType()
+    {
+        return _pingTypeUsecase.GetPingType();
+    }
+
+    public void TogglePingMode()
+    {
+        _togglePingModeUsecase.TogglePingMode();
+    }
+
+    public bool IsPingModeActive()
+    {
+        return _togglePingModeUsecase.IsPingModeActive();
+    }
+
     //Add Listeners
     public void AddListenerOnTutorialLoaded(Action<TutorialLoadedEventArgs> listener)
     {
@@ -411,6 +437,11 @@ public class TutorialPresenter : MonoBehaviour
     public void AddListenerOnIsCoopChanged(Action<bool> listener)
     {
         _toggleTutorialIsCoopUsecase.OnChange(listener);
+    }
+
+    public void AddListenerOnPingModeChanged(Action<bool> listener)
+    {
+        _togglePingModeUsecase.OnChange(listener);
     }
     
     public void AddListenerOnIsFinalizedChanged(Action<bool> listener)
@@ -517,5 +548,10 @@ public class TutorialPresenter : MonoBehaviour
     public void RemoveListenerOnIsFinalizedChanged(Action<bool> listener)
     {
         _toggleTutorialIsFinalizedUsecase.RemoveListener(listener);
+    }
+
+    public void RemoveListenerOnPingModeChanged(Action<bool> listener)
+    {
+        _togglePingModeUsecase.RemoveListener(listener);
     }
 }

@@ -857,6 +857,7 @@ MonoBehaviour:
   - {fileID: 7962733871361365488, guid: 63e134dee1671e84fb93dc907ed658a4, type: 3}
   - {fileID: 7765186677152222579, guid: 027767dd7934ced4a90c3a1a3a15ce19, type: 3}
   - {fileID: 7764379666251281140, guid: 2e32bd262a86a7843a7d41199fd8891a, type: 3}
+  - {fileID: 773015511119485113, guid: 320cfe9ecf740344ea1445c43a5d84ab, type: 3}
   - {fileID: 2467213427915679865, guid: d49a1abe628a6a94a96c0427f0a95eae, type: 3}
   - {fileID: 8401919612046125868, guid: 25453eb9b668c704ab23e656f7637c83, type: 3}
   - {fileID: 3212386650817107805, guid: aacd0d06db17c0746b759fc7979a14d4, type: 3}
@@ -868,6 +869,7 @@ MonoBehaviour:
   - {fileID: 8349590088378256757, guid: 51820e43383f1394aa3a4dfb2f00f412, type: 3}
   - {fileID: 8349590088378256757, guid: 7a5353dd7b3ff9242aa11ae37bfb9c43, type: 3}
   - {fileID: 8623865397407397626, guid: 8a0475453e9f99041adb716f6960a483, type: 3}
+  - {fileID: 773015511119485113, guid: 320cfe9ecf740344ea1445c43a5d84ab, type: 3}
   exceptionsDisconnect: 1
   snapshotSettings:
     bufferTimeMultiplier: 2
@@ -1060,6 +1062,55 @@ PrefabInstance:
       addedObject: {fileID: 1391642918}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 24059ac741805e844a334555559f8f53, type: 3}
+--- !u!1 &661026700
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 661026702}
+  - component: {fileID: 661026701}
+  m_Layer: 0
+  m_Name: Global Volume
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &661026701
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 661026700}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 172515602e62fb746b5d573b38a5fe58, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Core.Runtime::UnityEngine.Rendering.Volume
+  m_IsGlobal: 1
+  priority: 0
+  blendDistance: 0
+  weight: 1
+  sharedProfile: {fileID: 11400000, guid: 5450f822578215d429d28c11da0b6bc4, type: 2}
+--- !u!4 &661026702
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 661026700}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.25286663, y: 0.4094249, z: 1.2929784}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &773190229
 GameObject:
   m_ObjectHideFlags: 0
@@ -3095,3 +3146,4 @@ SceneRoots:
   - {fileID: 953446300}
   - {fileID: 515750731}
   - {fileID: 1664394067}
+  - {fileID: 661026702}

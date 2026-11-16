@@ -13,12 +13,27 @@ public class PingVisual : MonoBehaviour
     [Header("Ping Type")]
     [SerializeField] private PingType type;
 
+    [Header("Selector")]
+    [SerializeField] private Sprite selectorSprite;
+    public Sprite SelectorSprite => selectorSprite;
+
     public PingType Type => type;
+
+    [Header("Ring")]
+    [ColorUsage(true, true)]
+    [SerializeField] private Color ringColor = Color.white;
+
+    public Color RingColor => ringColor;
 
     [Header("Movement")]
     [SerializeField] private float amplitude = 0.015f;
     [SerializeField] private float moveDuration = 1.2f;
     [SerializeField] private float pauseDuration = 0.25f;
+
+    [Header("Ring Animation")]
+    [SerializeField] private float minRingScale = 0.9f;
+    [SerializeField] private float maxRingScale = 1.1f;
+    public float RingScale { get; private set; } = 1f;
 
     private Vector3 startLocalPosition;
     private float elapsedTime;
@@ -37,50 +52,56 @@ public class PingVisual : MonoBehaviour
     {
         elapsedTime += Time.deltaTime;
 
-        float cycleDuration = moveDuration * 2f + pauseDuration * 2f;
+        float safeMoveDuration = Mathf.Max(0.0001f, moveDuration);
+        float cycleDuration = safeMoveDuration * 2f + pauseDuration * 2f;
         float cycleTime = elapsedTime % cycleDuration;
 
-        float offset;
+        float animationProgress;
 
-        // 1. Pause at the bottom
+        // Pause at the bottom
         if (cycleTime < pauseDuration)
         {
-            offset = -amplitude;
+            animationProgress = 0f;
         }
-        // 2. Move upwards
-        else if (cycleTime < pauseDuration + moveDuration)
+        // Move upwards
+        else if (cycleTime < pauseDuration + safeMoveDuration)
         {
-            float t = (cycleTime - pauseDuration) / moveDuration;
+            float t = (cycleTime - pauseDuration) / safeMoveDuration;
 
-            offset = Mathf.Lerp(
-                -amplitude,
-                amplitude,
-                Mathf.SmoothStep(0f, 1f, t)
-            );
+            animationProgress = Mathf.SmoothStep(0f, 1f, t);
         }
-        // 3. Pause at the top
-        else if (cycleTime < pauseDuration * 2f + moveDuration)
+        // Pause at the top
+        else if (cycleTime < pauseDuration * 2f + safeMoveDuration)
         {
-            offset = amplitude;
+            animationProgress = 1f;
         }
-        // 4. Move downwards
+        // Move downwards
         else
         {
             float t =
-                (cycleTime - pauseDuration * 2f - moveDuration)
-                / moveDuration;
+                (cycleTime - pauseDuration * 2f - safeMoveDuration)
+                / safeMoveDuration;
 
-            offset = Mathf.Lerp(
-                amplitude,
-                -amplitude,
-                Mathf.SmoothStep(0f, 1f, t)
-            );
+            animationProgress = 1f - Mathf.SmoothStep(0f, 1f, t);
         }
+
+        float offset = Mathf.Lerp(
+            -amplitude,
+            amplitude,
+            animationProgress
+        );
 
         transform.localPosition = new Vector3(
             startLocalPosition.x,
             startLocalPosition.y + offset,
             startLocalPosition.z
+        );
+
+        // A ring mérete az ikon mozgását követi.
+        RingScale = Mathf.Lerp(
+            minRingScale,
+            maxRingScale,
+            animationProgress
         );
     }
 }

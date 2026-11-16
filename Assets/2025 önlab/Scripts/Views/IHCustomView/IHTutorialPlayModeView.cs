@@ -1,3 +1,4 @@
+using DG.Tweening;
 using Mirror;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,8 +11,9 @@ public class IHTutorialPlayModeView : InfoHubView
     [SerializeField] TextMeshProUGUI titleText;
     [SerializeField] TextMeshProUGUI descriptionText;
     [SerializeField] TextMeshProUGUI timerText;
-    [SerializeField] TextMeshProUGUI lastModifiedText;
     [SerializeField] Button exitButton;
+    [SerializeField] GameObject pingModeSwitch;
+    [SerializeField] Button pingModeSwitchButton;
     public TutorialPresenter tutorialPresenter 
     {
         get
@@ -38,16 +40,15 @@ public class IHTutorialPlayModeView : InfoHubView
     void Awake()
     {
         exitButton.onClick.AddListener(Exit);
+        pingModeSwitchButton.onClick.AddListener(TogglePingMode);
     }
 
     public override void BuildView(List<IHViewElement> elements)
     {
         var selectedTutorial = tutorialPresenter.GetTutorial();
-        var tutorialTasks = tutorialTaskPresenter.GetAllTutorialTasks();
 
         titleText.text = selectedTutorial.title;
         descriptionText.text = selectedTutorial.description;
-        lastModifiedText.text = selectedTutorial.localLastModifiedAt?.ToString("yyyy.MM.dd. HH:mm");
 
         if (tutorialTaskPresenter.GetActiveTaskIds().Count > 0)
         {
@@ -57,6 +58,27 @@ public class IHTutorialPlayModeView : InfoHubView
         {
             StopTimer();
         }
+
+        var isPingModeOn = tutorialPresenter.IsPingModeActive();
+        ChangePingModeSwitch(isPingModeOn, false);
+    }
+
+    private void TogglePingMode()
+    {
+        tutorialPresenter.TogglePingMode();
+    }
+
+    public void OnPingModeToggled(bool isOn)
+    {
+        ChangePingModeSwitch(isOn);
+    }
+
+    void ChangePingModeSwitch(bool isOn, bool useAnimation = true)
+    {
+        var pos = isOn ? 13.3f : -13.3f;
+        pingModeSwitch.transform.DOLocalMoveX(pos, useAnimation ? 0.2f : 0f);
+        
+        pingModeSwitch.GetComponentInChildren<Image>().color = isOn ? Color.white : new Color(0.4f, 0.49f, 0.64f);
     }
 
     private void Exit()
@@ -104,6 +126,7 @@ public class IHTutorialPlayModeView : InfoHubView
     {
         base.InitListeners(infoHub);
 
+        tutorialPresenter.AddListenerOnPingModeChanged(OnPingModeToggled);
         tutorialTaskPresenter.AddListenerOnActiveTaskChanged(OnActiveTaskChanged);
     }
 
@@ -111,6 +134,7 @@ public class IHTutorialPlayModeView : InfoHubView
     {
         base.DisposeListeners();
 
+        tutorialPresenter.RemoveListenerOnPingModeChanged(OnPingModeToggled);
         tutorialTaskPresenter.RemoveListenerOnActiveTaskChanged(OnActiveTaskChanged);
     }
 }

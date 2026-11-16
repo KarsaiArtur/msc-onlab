@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 73055a769b5c16941b851772f7bb1ebe, type: 3}
+  m_Name: PingVisualCollection
+  m_EditorClassIdentifier: Assembly-CSharp::PingVisualCollection
+  visuals:
+  - {fileID: 6310168359264537935, guid: 82d7defe7108d364a8c9ec3e79d720bc, type: 3}
+  - {fileID: 1549875737783040673, guid: b99ab83d44688f04d82e5f650dfdb0fb, type: 3}
+  - {fileID: 2129750138133983202, guid: 9211b2cce5c308a4380c3eac41e52561, type: 3}
+  - {fileID: 1460737989197609119, guid: 9d02d29d19312aa4a9014d621881cafb, type: 3}

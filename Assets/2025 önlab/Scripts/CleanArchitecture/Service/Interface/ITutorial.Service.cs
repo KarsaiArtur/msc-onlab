@@ -29,4 +29,8 @@ public interface ITutorialService
     bool SetIsCoop(bool isCoop);
     Task<bool> ToggleIsFinalized();
     bool SetIsFinalized(bool isFinalized);
+    void SetPingType(PingType pingType);
+    PingType GetPingType();
+    bool TogglePingModeActive();
+    bool IsPingModeActive();
 }

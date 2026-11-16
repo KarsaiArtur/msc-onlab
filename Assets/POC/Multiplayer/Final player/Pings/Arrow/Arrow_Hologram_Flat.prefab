@@ -122,6 +122,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PingVisual
   type: 0
+  selectorSprite: {fileID: 21300000, guid: 494ddd82fe674e64b9b03ffa072d47e5, type: 3}
+  selectorName: Marker
+  ringColor: {r: 0.20650923, g: 0.4543203, b: 2.629551, a: 1}
   amplitude: 0.1
   moveDuration: 1
   pauseDuration: 0.1
+  minRingScale: 0.5
+  maxRingScale: 0.8

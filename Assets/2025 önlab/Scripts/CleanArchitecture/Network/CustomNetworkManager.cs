@@ -148,6 +148,7 @@ public class MyNetworkManager : NetworkManager
 
             var selectedTutorial = tutorialPresenter.GetTutorial();
             TutorialNetworkSync.Instance.ChangeTutorialMode(mode);
+            TutorialNetworkSync.Instance.RpcRefreshRemoteRigVisibility();
             TutorialNetworkSync.Instance.LoadTutorial(selectedTutorial.id);
 
             if (mode == TutorialMode.Play)

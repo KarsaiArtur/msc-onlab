@@ -137,6 +137,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PingVisual
   type: 2
+  selectorSprite: {fileID: 21300000, guid: 76e0c8f9ef5e84a45a6ffefda70e43e3, type: 3}
+  selectorName: Done
+  ringColor: {r: 0, g: 0.78113204, b: 0.018050963, a: 1}
   amplitude: 0.1
   moveDuration: 1
   pauseDuration: 0.1
+  minRingScale: 0.4
+  maxRingScale: 0.6

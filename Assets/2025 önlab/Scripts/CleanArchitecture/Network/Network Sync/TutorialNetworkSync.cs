@@ -206,6 +206,12 @@ public class TutorialNetworkSync : NetworkBehaviour
         suppressNetworkEvents = false;
     }
 
+    [ClientRpc]
+    public void RpcRefreshRemoteRigVisibility()
+    {
+        TestPlayer.RefreshAllRemoteRigVisibility();
+    }
+
     //Event handlers
     void OnTutorialLoaded(TutorialLoadedEventArgs args)
     {

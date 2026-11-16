@@ -1,11 +1,9 @@
 using Mirror;
 using UnityEngine;
-using UnityEngine.UIElements;
 using UnityEngine.XR.Interaction.Toolkit.Interactors;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
 using System.Linq;
 using System.Threading.Tasks;
-using UnityEngine.SceneManagement;
 using UnityEngine.XR.Interaction.Toolkit.Interactors.Visuals;
 using UnityEngine.XR.Interaction.Toolkit;
 using System.Collections;
@@ -27,10 +25,22 @@ public class TestPlayer : NetworkBehaviour
     [Header("Collider")]
     public Collider playerCollider;
 
+    [Header("Avatar Colors")]
+    [SerializeField] private Renderer[] primaryRenderers;
+    [SerializeField] private Renderer[] secondaryRenderers;
+    [SerializeField] private Renderer[] dualMaterialRenderers;
+    [SerializeField] private Renderer[] tripleMaterialRenderers;
+    [SerializeField] private Renderer[] tripleSecondaryMaterialRenderers;
+    private MaterialPropertyBlock propertyBlock;
+
+    [SyncVar(hook = nameof(OnPrimaryColorChanged))]
+    private AvatarColorType syncedPrimaryColor = AvatarColorType.BLACK;
+
+    [SyncVar(hook = nameof(OnSecondaryColorChanged))]
+    private AvatarColorType syncedSecondaryColor = AvatarColorType.DARK_GRAY;
+    private static readonly int BaseColorId = Shader.PropertyToID("baseColorFactor");
     [SyncVar] private Vector3 syncedHeadPos;
     [SyncVar] private Quaternion syncedHeadRot;
-    private static int counter = 0;
-    private int count;
     public PlayerPresenter playerPresenter 
     {
         get
@@ -72,6 +82,7 @@ public class TestPlayer : NetworkBehaviour
 
     void Awake()
     {
+        propertyBlock = new MaterialPropertyBlock();
         if (lobbyRig == null)
         {
             lobbyRig = GameObject.FindWithTag("LobbyRig");
@@ -156,6 +167,89 @@ public class TestPlayer : NetworkBehaviour
         tutorialPresenter.AddListenerOnTutorialScreenshotTaken(OnTutorialScreenshotTaken);
     }
 
+    public static void RefreshAllRemoteRigVisibility()
+    {
+        foreach (var player in FindObjectsOfType<TestPlayer>())
+        {
+            player.UpdateRemoteRigVisibility();
+        }
+    }
+
+    public override void OnStartClient()
+    {
+        base.OnStartClient();
+        ApplyPlayerColors();
+    }
+
+    private void OnPrimaryColorChanged(
+        AvatarColorType oldColor,
+        AvatarColorType newColor)
+    {
+        ApplyPlayerColors();
+    }
+
+    private void OnSecondaryColorChanged(
+        AvatarColorType oldColor,
+        AvatarColorType newColor)
+    {
+        ApplyPlayerColors();
+    }
+
+    private void ApplyPlayerColors()
+    {
+        if (AvatarHelper.Instance == null)
+            return;
+
+
+        Color primaryColor = AvatarHelper.Instance.GetColor(syncedPrimaryColor);
+        Color secondaryColor = AvatarHelper.Instance.GetColor(syncedSecondaryColor);
+
+        SetRenderersColor(primaryRenderers, 0, primaryColor);
+        SetRenderersColor(secondaryRenderers, 0, secondaryColor);
+
+        SetRenderersColor(dualMaterialRenderers, 1, primaryColor);
+        SetRenderersColor(dualMaterialRenderers, 0, secondaryColor);
+
+        SetRenderersColor(tripleMaterialRenderers, 0, secondaryColor);
+        SetRenderersColor(tripleMaterialRenderers, 1, primaryColor);
+        SetRenderersColor(tripleMaterialRenderers, 2, primaryColor);
+        
+        SetRenderersColor(tripleSecondaryMaterialRenderers, 0, secondaryColor);
+        SetRenderersColor(tripleSecondaryMaterialRenderers, 1, secondaryColor);
+        SetRenderersColor(tripleSecondaryMaterialRenderers, 2, secondaryColor);
+    }
+
+    private void SetRenderersColor(
+        Renderer[] renderers,
+        int materialIndex,
+        Color color)
+    {
+        if (renderers == null)
+            return;
+
+        foreach (var renderer in renderers)
+        {
+            if (renderer == null)
+                continue;
+
+            var materials = renderer.sharedMaterials;
+
+            if (materialIndex < 0 || materialIndex >= materials.Length)
+                continue;
+
+            var material = materials[materialIndex];
+
+            if (material == null || !material.HasProperty(BaseColorId))
+                continue;
+
+            renderer.GetPropertyBlock(propertyBlock, materialIndex);
+
+            propertyBlock.SetColor(BaseColorId, color);
+
+            renderer.SetPropertyBlock(propertyBlock, materialIndex);
+        }
+    }
+
     void OnDestroy()
     {
         tutorialPresenter.RemoveListenerOnTutorialTakeScreenshotRequested(OnTutorialTakeScreenshotRequested);
@@ -210,6 +304,39 @@ public class TestPlayer : NetworkBehaviour
         selectedGrabInteractableLeft = newLeftHand.firstInteractableSelected as XRGrabInteractable;
     }
 
+    private void UpdateRemoteRigVisibility()
+    {
+        if (remoteRig == null)
+            return;
+
+        if (isLocalPlayer)
+        {
+            remoteRig.SetActive(false);
+            return;
+        }
+
+        if (string.IsNullOrEmpty(playerId))
+        {
+            remoteRig.SetActive(false);
+            return;
+        }
+
+        var partyMember = partyPresenter.GetPartyMembers()
+            .FirstOrDefault(x => x.id == playerId);
+
+        if (partyMember == null)
+        {
+            remoteRig.SetActive(false);
+            return;
+        }
+
+        bool isTeacherInPlayMode =
+            tutorialPresenter.GetTutorialMode() == TutorialMode.Play &&
+            partyMember.role == PartyRole.Teacher;
+
+        remoteRig.SetActive(!isTeacherInPlayMode);
+    }
+
     public override void OnStartLocalPlayer()
     {
         var player = playerPresenter.GetCurrentPlayer();
@@ -224,6 +351,7 @@ public class TestPlayer : NetworkBehaviour
             }
 
             playerId = player.id;
+            SetPlayerColors(player.primaryColor, player.secondaryColor);
         }
 
         LocalPlayer = this;
@@ -234,9 +362,17 @@ public class TestPlayer : NetworkBehaviour
     private readonly Dictionary<int, byte[][]> _previewChunks = new();
     private readonly Dictionary<int, int> _receivedChunks = new();
 
+    [Server]
+    private void SetPlayerColors(AvatarColorType primaryColor, AvatarColorType secondaryColor)
+    {
+        syncedPrimaryColor = primaryColor;
+        syncedSecondaryColor = secondaryColor;
+    }
+
     [Command]
     void CmdRegisterPlayer(PlayerDto player)
     {
+        SetPlayerColors(player.primaryColor, player.secondaryColor);
         var dto = PartyMemberDto.CreateFromPlayerDto(player, PartyRole.Student);
         playerId = player.id;
 
@@ -420,7 +556,6 @@ public class TestPlayer : NetworkBehaviour
     [ClientRpc(includeOwner = false)]
     void RpcAddPlayer(PartyMemberDto player)
     {
-        // Host esetén már a szerveroldali AddPlayer frissítette az állapotot.
         if (isServer)
             return;
 
@@ -564,8 +699,6 @@ public class TestPlayer : NetworkBehaviour
             localRig.SetActive(false);
             remoteRig.SetActive(true);
         }
-        counter++;
-        count = counter;
 
         //TEST
         if (isLocalPlayer && localRig != null)
@@ -579,6 +712,20 @@ public class TestPlayer : NetworkBehaviour
                 Debug.LogError("Left CustomXRRayInteractor not found!");
             }
         }
+    }
+
+    private bool CanPlacePing()
+    {
+        if (tutorialPresenter.GetTutorialMode() != TutorialMode.Play)
+            return false;
+
+        if (tutorialPresenter.IsPingModeActive() == false)
+            return false;
+
+        var partyMember = partyPresenter.GetPartyMembers()
+            .FirstOrDefault(x => x.id == playerId);
+
+        return partyMember != null && partyMember.role == PartyRole.Teacher;
     }
 
     void LateUpdate()
@@ -615,7 +762,6 @@ public class TestPlayer : NetworkBehaviour
     [Header("Ping System")]
     [SerializeField] private GameObject pingPrefab;
     [SerializeField] private float pingSurfaceOffset = 0.01f;
-    private static readonly PingType[] pingTypes = (PingType[])System.Enum.GetValues(typeof(PingType));
     private CustomXRRayInteractor leftRayInteractor;
 
     [Command]
@@ -624,6 +770,9 @@ public class TestPlayer : NetworkBehaviour
         Vector3 position,
         Vector3 surfaceNormal)
     {
+        if (!CanPlacePing())
+            return;
+
         if (pingPrefab == null)
         {
             Debug.LogError("Ping prefab is not assigned!");
@@ -647,7 +796,9 @@ public class TestPlayer : NetworkBehaviour
             return;
         }
 
-        ping.Initialize(type, normal);
+        ping.Initialize(type, normal, netId);
+
+        PingPrefab.ReplaceCurrent(netId, ping);
 
         NetworkServer.Spawn(pingObject);
     }
@@ -657,27 +808,24 @@ public class TestPlayer : NetworkBehaviour
         if (!isLocalPlayer)
             return;
 
+        if (!CanPlacePing())
+            return;
+
         if (leftController == null || leftRayInteractor == null)
             return;
 
-        // Check left controller trigger
         var triggerAction = leftController.activateAction.action;
 
         if (triggerAction == null || !triggerAction.WasPressedThisFrame())
             return;
 
-        // Get raycast hit
         if (!leftRayInteractor.TryGetCurrent3DRaycastHit(out RaycastHit hit))
             return;
 
-        // Select a random ping type
-        PingType randomType = pingTypes[
-            UnityEngine.Random.Range(0, pingTypes.Length)
-        ];
+    PingType selectedPingType = tutorialPresenter.GetPingType();    
 
-        // Place ping
         CmdPlacePing(
-            randomType,
+            selectedPingType,
             hit.point,
             hit.normal
         );

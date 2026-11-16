@@ -1232,8 +1232,8 @@ MonoBehaviour:
   outButtonBorderImage: {fileID: 5495899157480307418}
   title: {fileID: 8569965634460973242}
   description: {fileID: 9051024227084929437}
-  borderOneColour: {r: 0.21176471, g: 0.6901961, b: 0.8666667, a: 0.92156863}
-  borderTwoColour: {r: 0.21176471, g: 0.36078432, b: 0.8666667, a: 0.92156863}
+  borderOneColour: {r: 0.105882354, g: 0.5294118, b: 0.9019608, a: 0.92156863}
+  borderTwoColour: {r: 0.9019608, g: 0.16078432, b: 0.105882354, a: 0.92156863}
 --- !u!1 &6805203307831018349
 GameObject:
   m_ObjectHideFlags: 0

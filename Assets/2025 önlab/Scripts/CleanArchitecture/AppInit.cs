@@ -188,6 +188,7 @@ public class AppInit : MonoBehaviour
         var newToggleTutorialIsFinalizedUsecase = new ToggleTutorialIsFinalizedUsecase(newTutorialService);
         var newPingTypeUsecase = new PingTypeUsecase(newTutorialService);
         var newTogglePingModeUsecase = new TogglePingModeUsecase(newTutorialService);
+        var newPrepareTutorialGuideUsecase = new PrepareTutorialGuideUsecase(newTutorialService);
 
         //Presenters
         GameObject tutorialObjectPresenterObj = new GameObject("TutorialObjectPresenter");
@@ -269,7 +270,8 @@ public class AppInit : MonoBehaviour
             newToggleTutorialIsCoopUsecase,
             newToggleTutorialIsFinalizedUsecase,
             newPingTypeUsecase,
-            newTogglePingModeUsecase
+            newTogglePingModeUsecase,
+            newPrepareTutorialGuideUsecase
         );
         GameObject partyPresenterObj = new GameObject("PartyPresenter");
         PartyPresenter = partyPresenterObj.AddComponent<PartyPresenter>();

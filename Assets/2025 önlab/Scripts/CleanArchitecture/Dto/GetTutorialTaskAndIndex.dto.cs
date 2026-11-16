@@ -10,8 +10,9 @@ public class GetTutorialTaskAndIndexDto
     public string title;
     public string description;
     public bool isTutorialCompleted;
+    public CoopTaskPlayerType taskPlayerType;
 
-    public GetTutorialTaskAndIndexDto(int index, int count, bool isActive, bool isReady, bool isCompleted, string title, string description, bool isTutorialCompleted)
+    public GetTutorialTaskAndIndexDto(int index, int count, bool isActive, bool isReady, bool isCompleted, string title, string description, bool isTutorialCompleted, CoopTaskPlayerType taskPlayerType)
     {
         this.index = index;
         this.count = count;
@@ -21,5 +22,6 @@ public class GetTutorialTaskAndIndexDto
         this.title = title;
         this.description = description;
         this.isTutorialCompleted = isTutorialCompleted;
+        this.taskPlayerType = taskPlayerType;
     }
 }

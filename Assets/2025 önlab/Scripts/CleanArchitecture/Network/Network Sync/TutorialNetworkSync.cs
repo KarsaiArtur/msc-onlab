@@ -38,6 +38,8 @@ public class TutorialNetworkSync : NetworkBehaviour
         tutorialPresenter.AddListenerOnTutorialModeChanged(OnTutorialModeChanged);
         tutorialPresenter.AddListenerOnSpawnPointChanged(OnSpawnPointChanged);
         tutorialPresenter.AddListenerOnIsCoopChanged(OnIsCoopChanged);
+        tutorialPresenter.AddListenerOnIsFinalizedChanged(OnIsFinalizedChanged);
+        tutorialPresenter.AddListenerOnTutorialGuidePrepared(OnTutorialGuidePrepared);
         tutorialTaskPresenter.AddListenerOnTaskCompletionChanged(OnTaskCompletionChanged);
         tutorialTaskPresenter.AddListenerOnActiveTaskChanged(OnActiveTaskChanged);
         targetAreaPresenter.AddListenerOnActiveTargetAreasChanged(OnActiveTargetAreasChanged);
@@ -97,6 +99,12 @@ public class TutorialNetworkSync : NetworkBehaviour
     public void CmdToggleIsFinalized()
     {
         tutorialPresenter.ToggleIsFinalized();
+    }
+    
+    [Command(requiresAuthority = false)]
+    public void CmdPrepareTutorialGuide()
+    {
+        tutorialPresenter.PrepareTutorialGuide();
     }
 
     //ClientRpcs
@@ -211,6 +219,19 @@ public class TutorialNetworkSync : NetworkBehaviour
     {
         TestPlayer.RefreshAllRemoteRigVisibility();
     }
+    
+    [ClientRpc]
+    public void RpcSetTutorialGuide(string guide)
+    {
+        if (isServer)
+            return;
+
+        suppressNetworkEvents = true;
+
+        tutorialPresenter.SetTutorialGuide(guide);
+
+        suppressNetworkEvents = false;
+    }
 
     //Event handlers
     void OnTutorialLoaded(TutorialLoadedEventArgs args)
@@ -291,6 +312,14 @@ public class TutorialNetworkSync : NetworkBehaviour
         RpcSetIsFinalized(isFinalized);
     }
 
+    public void OnTutorialGuidePrepared(string guide)
+    {
+        if (suppressNetworkEvents)
+            return;
+
+        RpcSetTutorialGuide(guide);
+    }
+
     public override void OnStopClient()
     {
         base.OnStopClient();
@@ -319,6 +348,8 @@ public class TutorialNetworkSync : NetworkBehaviour
         tutorialPresenter.RemoveListenerOnTutorialModeChanged(OnTutorialModeChanged);
         tutorialPresenter.RemoveListenerOnSpawnPointChanged(OnSpawnPointChanged);
         tutorialPresenter.RemoveListenerOnIsCoopChanged(OnIsCoopChanged);
+        tutorialPresenter.RemoveListenerOnIsFinalizedChanged(OnIsFinalizedChanged);
+        tutorialPresenter.RemoveListenerOnTutorialGuidePrepared(OnTutorialGuidePrepared);
         tutorialTaskPresenter.RemoveListenerOnTaskCompletionChanged(OnTaskCompletionChanged);
         tutorialTaskPresenter.RemoveListenerOnActiveTaskChanged(OnActiveTaskChanged);
         targetAreaPresenter.RemoveListenerOnActiveTargetAreasChanged(OnActiveTargetAreasChanged);

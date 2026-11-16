@@ -53,14 +53,14 @@ public class IHTutorialTasksView : IHStepView
 
     string currentTaskId;
     double startTime = -1;
-    CoopTaskPlayerType currentPlayerType;
+    PartyRole currentPlayerRole;
 
     void Awake()
     {
         doneButton.onClick.AddListener(() => TaskDone());
         backwardButton.onClick.AddListener(() => Step(-1));
         forwardButton.onClick.AddListener(() => Step(1));
-        currentPlayerType = PartyPresenter.GetPartyMembers().FirstOrDefault(p => p.id == PlayerPresenter.GetCurrentPlayer().id).coopTaskPlayerType;
+        currentPlayerRole = PartyPresenter.GetPartyMembers().FirstOrDefault(p => p.id == PlayerPresenter.GetCurrentPlayer().id).role;
     }
 
     public override void BuildView(List<IHViewElement> elements)
@@ -170,14 +170,14 @@ public class IHTutorialTasksView : IHStepView
 
         backwardButton.gameObject.SetActive(currentTask.count > 1);
         forwardButton.gameObject.SetActive(currentTask.count > 1);
-        doneButton.gameObject.SetActive(currentTask.isActive);
+        doneButton.gameObject.SetActive(currentTask.isActive && currentPlayerRole != PartyRole.Teacher);
         completedIcon.gameObject.SetActive(currentTask.isCompleted && !currentTask.isActive);
         tutorialCompletedIcon.gameObject.SetActive(currentTask.isTutorialCompleted);
         DisableButton(doneButton, (currentTask.isReady && !currentTask.isCompleted));
 
         if (currentTask.isActive)
         {
-            startTime = TutorialTimePresenter.GetLatestTaskStartTime(currentPlayerType);
+            startTime = TutorialTimePresenter.GetLatestTaskStartTime(currentTask.taskPlayerType);
         }
         else
         {

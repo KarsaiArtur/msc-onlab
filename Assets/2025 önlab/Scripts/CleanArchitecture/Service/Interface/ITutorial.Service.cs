@@ -33,4 +33,7 @@ public interface ITutorialService
     PingType GetPingType();
     bool TogglePingModeActive();
     bool IsPingModeActive();
+    Task<string> PrepareTutorialGuide();
+    void SetTutorialGuideAvailable(bool isAvailable);
+    bool IsGuideAvailable();
 }

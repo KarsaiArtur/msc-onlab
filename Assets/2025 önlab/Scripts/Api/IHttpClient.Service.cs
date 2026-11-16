@@ -51,6 +51,8 @@ public interface IHttpClientService
 
     Task<bool> SetTutorialFinalized(string tutorialId, bool isFinalized);
 
+    Task<byte[]> GetTutorialGuide(string tutorialId);
+
     Task<List<CustomObjectListItemDto>> ListCustomObjects();
     Task<List<CustomObjectListItemDto>> ListCustomObjectsForUser();
     Task<CustomObjectListItemDto> GetCustomObjectById(string customObjectId);

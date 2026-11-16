@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using UglyToad.PdfPig;
 using UnityEngine;
 using static ZipBuilderHelper;
 
@@ -22,7 +23,8 @@ public class TutorialService : ITutorialService
     private byte[] pendingPreviewImage;
     private PingType _pingType = PingType.Marker;
     private bool _isPingModeActive = false;
-    
+    public bool isGuideAvailable = false;
+
     public TutorialService
     (
         ILocalStorageService localStorageService,
@@ -470,5 +472,39 @@ public class TutorialService : ITutorialService
     public bool IsPingModeActive()
     {
         return _isPingModeActive;
+    }
+    
+    public async Task<string> PrepareTutorialGuide()
+    {
+        isGuideAvailable = false;
+
+        var guide = await _httpClientService.GetTutorialGuide(tutorial.id);
+
+        if (guide == null)
+        {
+            return null;
+        }
+
+        string text = "";
+
+        using (var document = PdfDocument.Open(guide))
+        {
+            foreach (var page in document.GetPages())
+            {
+                text += page.Text;
+            }
+        }
+
+        return text;
+    }
+
+    public void SetTutorialGuideAvailable(bool isGuideAvailable)
+    {
+        this.isGuideAvailable = isGuideAvailable;
+    }
+
+    public bool IsGuideAvailable()
+    {
+        return isGuideAvailable;
     }
 }

@@ -71,12 +71,14 @@ public class IHGraphController : MonoBehaviour
     TutorialMode tutorialMode;
     bool isCoop;
     CoopTaskPlayerType currentPlayerType;
+    PartyRole currentPlayerRole;
 
     private void Awake()
     {
         Instance = this;
         tutorialMode = TutorialPresenter.GetTutorialMode();
         currentPlayerType = PartyPresenter.GetPartyMembers().FirstOrDefault(p => p.id == PlayerPresenter.GetCurrentPlayer().id).coopTaskPlayerType;
+        currentPlayerRole = PartyPresenter.GetPartyMembers().FirstOrDefault(p => p.id == PlayerPresenter.GetCurrentPlayer().id).role;
     }
 
     public void SelectIn(IHTaskNode node)
@@ -185,7 +187,7 @@ public class IHGraphController : MonoBehaviour
 
         List<IHTutorialTaskGraphList> taskList = new();
 
-        if (tutorialMode == TutorialMode.Editor || !isCoop)
+        if (tutorialMode == TutorialMode.Editor || !isCoop || currentPlayerRole == PartyRole.Teacher)
         {
             taskList = tasks.ToList();
         }
@@ -204,15 +206,15 @@ public class IHGraphController : MonoBehaviour
 
             IHTaskNode node = nodeObject.GetComponent<IHTaskNode>();
 
-            node.Initialize(task);
+            node.Initialize(task, currentPlayerRole == PartyRole.Teacher);
 
             nodes.Add(node);
 
-            if (task.IsFirst && (task.TaskPlayerType == CoopTaskPlayerType.PLAYER_ONE || !isCoop) && !(tutorialMode == TutorialMode.Play && currentPlayerType == CoopTaskPlayerType.PLAYER_TWO))
+            if (task.IsFirst && (task.TaskPlayerType == CoopTaskPlayerType.PLAYER_ONE || !isCoop) && (currentPlayerRole == PartyRole.Teacher || !(tutorialMode == TutorialMode.Play && currentPlayerType == CoopTaskPlayerType.PLAYER_TWO)))
             {
                 startNodeOne.GetComponent<IHTaskNode>().Task.NextTaskIds.Add(task.TaskId);
             }
-            else if (task.IsFirst && task.TaskPlayerType == CoopTaskPlayerType.PLAYER_TWO && !(tutorialMode == TutorialMode.Play && currentPlayerType != CoopTaskPlayerType.PLAYER_TWO))
+            else if (task.IsFirst && task.TaskPlayerType == CoopTaskPlayerType.PLAYER_TWO && (currentPlayerRole == PartyRole.Teacher || !(tutorialMode == TutorialMode.Play && currentPlayerType != CoopTaskPlayerType.PLAYER_TWO)))
             {
                 startNodeTwo.GetComponent<IHTaskNode>().Task.NextTaskIds.Add(task.TaskId);
             }
@@ -234,7 +236,7 @@ public class IHGraphController : MonoBehaviour
 
     void InitStartNodes(IEnumerable<IHTutorialTaskGraphList> tasks)
     {
-        if (tutorialMode == TutorialMode.Editor)
+        if (tutorialMode == TutorialMode.Editor || currentPlayerRole == PartyRole.Teacher)
         {
             InitStartNode(tasks, startNodeOne, "start", CoopTaskPlayerType.PLAYER_ONE);
 
@@ -284,7 +286,7 @@ public class IHGraphController : MonoBehaviour
             NextTaskIds = tasks.Where(t => t.IsFirst && t.TaskPlayerType == coopTaskPlayerType).Select(t => t.TaskId).ToHashSet(),
             IsFirst = false,
             TaskPlayerType = coopTaskPlayerType
-        });
+        }, false);
         nodes.Add(startNode.GetComponent<IHTaskNode>());
     }
 
@@ -569,7 +571,7 @@ public class IHGraphController : MonoBehaviour
 
         GameObject nodeObject = Instantiate(taskNodePrefab, contentParent);
         IHTaskNode node = nodeObject.GetComponent<IHTaskNode>();
-        node.Initialize(IHTutorialTaskGraphList.fromDto(args.newTaskData));
+        node.Initialize(IHTutorialTaskGraphList.fromDto(args.newTaskData), false);
         nodes.Add(node);
 
         SetNodePosition(node, startNodeOne.GetComponent<RectTransform>().anchoredPosition, +horizontalIndex * horizontalSpacing, -verticalIndex * verticalSpacing);

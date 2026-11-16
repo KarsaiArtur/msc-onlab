@@ -329,6 +329,21 @@ public class HttpClientService : IHttpClientService
 
     public Task<bool> SetTutorialFinalized(string tutorialId, bool isFinalized) => _apiService.Post<bool>($"/tutorial/set-finalized/{tutorialId}", new { isFinalized });
 
+    public async Task<byte[]> GetTutorialGuide(string tutorialId)
+    {
+        try
+        {
+            return await _apiService.GetBytes($"/tutorial-guide/{tutorialId}");
+        }
+        catch (Exception e)
+        {
+            if (e.Message.Contains("404"))
+                return null;
+
+            throw;
+        }
+    }
+
     public Task<List<CustomObjectListItemDto>> ListCustomObjects()
     {
         return _apiService.Get<List<CustomObjectListItemDto>>("/model/list/custom-objects");

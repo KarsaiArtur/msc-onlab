@@ -153,7 +153,10 @@ public class MyNetworkManager : NetworkManager
 
             if (mode == TutorialMode.Play)
             {
+                TutorialNetworkSync.CmdPrepareTutorialGuide();
+
                 TutorialNetworkSync.CmdChangeActiveTask(null);
+
                 List<string> playerIds = new List<string>();
                 foreach (var member in partyMembers)
                 {

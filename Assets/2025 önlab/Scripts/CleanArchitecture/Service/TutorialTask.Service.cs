@@ -134,7 +134,7 @@ public class TutorialTaskService : ITutorialTaskService
     {
         if (string.IsNullOrEmpty(id))
         {
-            return new GetTutorialTaskAndIndexDto(0, 0, false, false, true, "", "", true);
+            return new GetTutorialTaskAndIndexDto(0, 0, false, false, true, "", "", true, CoopTaskPlayerType.NONE);
         }
 
         var activeTasks = GetActiveTasksForPlayerType();
@@ -157,7 +157,8 @@ public class TutorialTaskService : ITutorialTaskService
             activeTask.isCompleted,
             activeTask.title,
             activeTask.description,
-            isTutorialCompleted
+            isTutorialCompleted,
+            activeTask.taskPlayerType
         );
     }
 

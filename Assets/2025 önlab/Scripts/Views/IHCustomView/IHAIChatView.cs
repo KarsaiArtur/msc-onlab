@@ -1,11 +1,7 @@
-using DG.Tweening;
 using LLMUnity;
 using Meta.WitAi.Dictation;
 using Meta.WitAi.TTS.Utilities;
-using System;
-using System.Collections;
 using System.Collections.Generic;
-using System.Linq;
 using System.Threading.Tasks;
 using TMPro;
 using UglyToad.PdfPig;
@@ -14,6 +10,14 @@ using UnityEngine.UI;
 
 public class IHAIChatView : InfoHubView
 {
+    public TutorialPresenter tutorialPresenter
+    {
+        get
+        {
+            return AppInit.Instance.TutorialPresenter;
+        }
+    }
+
     [SerializeField] TMP_InputField questionField;
     [SerializeField] TMP_InputField answerField;
     [SerializeField] Button enterButton;
@@ -29,7 +33,6 @@ public class IHAIChatView : InfoHubView
     private LLMAgent llmAgent;
     public RAG rag;
     private bool micOn = false;
-    private bool isReady = false;
 
     void Awake()
     {
@@ -45,26 +48,12 @@ public class IHAIChatView : InfoHubView
         llmAgent = GameObject.FindGameObjectWithTag("LLMAgent").GetComponent<LLMAgent>();
         rag = GameObject.FindGameObjectWithTag("RAG").GetComponent<RAG>();
 
-        rag.ReturnChunks(true);
-        await LoadDocument(Application.streamingAssetsPath + "/manual.pdf");
-
-        isReady = true;
         enterButton.interactable = true;
     }
 
     public override void BuildView(List<IHViewElement> elements)
     {
-        //if (elements.All(e => e is IHTask))
-        //{
-        //    if (elements.Count != 0)
-        //    {
-        //        selectedTask = elements[0] as IHTask;
-        //    }
-        //}
-        //else
-        //{
-        //    Debug.LogError($"IHAIChatView csak ? elemekkel haszn?lhat?! ${elements[0].GetType()}");
-        //}
+
     }
 
     void Update()
@@ -97,9 +86,9 @@ public class IHAIChatView : InfoHubView
 
     private async void EnterButtonpressedAsync()
     {
-        if (!isReady)
+        if (!tutorialPresenter.IsGuideAvailable())
         {
-            Debug.LogWarning("Az AI még nem áll készen.");
+            answerField.text = "No guide available or the system is not ready yet.";
             return;
         }
 
@@ -142,7 +131,6 @@ Question:
 
     public async Task LoadDocument(string path)
     {
-        //string text = System.IO.File.ReadAllText(path);
         string text = "";
 
         using (var document = PdfDocument.Open(path))
@@ -155,8 +143,6 @@ Question:
 
         rag.Clear();
         await rag.Add(text);
-
-        //Debug.Log("document loaded");
     }
 
     public override void ReBuildView(List<IHViewElement> elements)

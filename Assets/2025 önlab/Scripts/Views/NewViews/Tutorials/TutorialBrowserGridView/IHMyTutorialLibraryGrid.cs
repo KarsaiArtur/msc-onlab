@@ -15,6 +15,7 @@ public class IHMyTutorialLibraryGrid : IHListViewRow
     [SerializeField] Image notInstalledIcon;
     [SerializeField] Image tutorialAddedIcon;
     [SerializeField] Image myTutorialIcon;
+    [SerializeField] Image coopIcon;
     IHTutorial tutorial;
 
     public TutorialPresenter tutorialPresenter
@@ -60,6 +61,7 @@ public class IHMyTutorialLibraryGrid : IHListViewRow
         notInstalledIcon?.gameObject.SetActive(tutorial.isUploaded && !tutorial.isInstalled);
         tutorialAddedIcon?.gameObject.SetActive(tutorial.isAdded);
         myTutorialIcon?.gameObject.SetActive(tutorial.isOwned);
+        coopIcon?.gameObject.SetActive(tutorial.isCoop);
 
         openTutorialDetailsButton.SetparamElements(new List<IHViewElement>(){ tutorial });
     }

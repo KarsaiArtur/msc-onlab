@@ -57,6 +57,8 @@ public class IHTaskNode : MonoBehaviour, IDragHandler
     [SerializeField] private Color borderOneColour;
     [SerializeField] private Color borderTwoColour;
 
+    bool isTeacher = false;
+
     private void Awake()
     {
         if (TutorialPresenter.GetTutorialMode() == TutorialMode.Editor)
@@ -82,9 +84,10 @@ public class IHTaskNode : MonoBehaviour, IDragHandler
         }
     }
 
-    public void Initialize(IHTutorialTaskGraphList task)
+    public void Initialize(IHTutorialTaskGraphList task, bool isTeacher)
     {
         Task = task;
+        this.isTeacher = isTeacher;
 
         ColorUtility.TryParseHtmlString("#FFFF00", out highlightedColour);
 
@@ -115,10 +118,13 @@ public class IHTaskNode : MonoBehaviour, IDragHandler
         }
         else
         {
-            doneButton.onClick.AddListener(TaskDone);
+            if (!isTeacher)
+            {
+                doneButton.onClick.AddListener(TaskDone);
+            }
 
             doneImage.gameObject.SetActive(Task.IsCompleted);
-            doneButton.gameObject.SetActive(Task.IsReady && Task.IsActive);
+            doneButton.gameObject.SetActive(Task.IsReady && Task.IsActive && !isTeacher);
             borderImage.color = Task.IsActive ? highlightedColour : baseBorderColour;
             stepViewSwitchButton.gameObject.SetActive(Task.IsActive);
             stepViewButton.onClick.AddListener(() =>
@@ -218,7 +224,7 @@ public class IHTaskNode : MonoBehaviour, IDragHandler
 
     void OnTaskCompletionChanged(TaskCompletionChangedEventArgs args)
     {
-        if (args.taskId == Task.TaskId && args.isChanged)
+        if (args.taskId == Task.TaskId && args.isChanged && !isTeacher)
         {
             doneButton.gameObject.SetActive(args.isReady && Task.IsActive);
         }

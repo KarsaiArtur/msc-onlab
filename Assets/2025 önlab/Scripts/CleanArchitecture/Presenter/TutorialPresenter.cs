@@ -1,3 +1,4 @@
+using LLMUnity;
 using Mirror;
 using System;
 using System.Collections;
@@ -35,6 +36,7 @@ public class TutorialPresenter : MonoBehaviour
     private ToggleTutorialIsFinalizedUsecase _toggleTutorialIsFinalizedUsecase;
     private PingTypeUsecase _pingTypeUsecase;
     private TogglePingModeUsecase _togglePingModeUsecase;
+    private PrepareTutorialGuideUsecase _prepareTutorialGuideUsecase;
 
     public void SetUsecases
     (
@@ -57,7 +59,8 @@ public class TutorialPresenter : MonoBehaviour
         ToggleTutorialIsCoopUsecase toggleTutorialIsCoopUsecase,
         ToggleTutorialIsFinalizedUsecase toggleTutorialIsFinalizedUsecase,
         PingTypeUsecase pingTypeUsecase,
-        TogglePingModeUsecase togglePingModeUsecase
+        TogglePingModeUsecase togglePingModeUsecase,
+        PrepareTutorialGuideUsecase prepareTutorialGuideUsecase
     )
     {
         _saveTutorialUsecase = saveUsecase;
@@ -80,6 +83,7 @@ public class TutorialPresenter : MonoBehaviour
         _toggleTutorialIsFinalizedUsecase = toggleTutorialIsFinalizedUsecase;
         _pingTypeUsecase = pingTypeUsecase;
         _togglePingModeUsecase = togglePingModeUsecase;
+        _prepareTutorialGuideUsecase = prepareTutorialGuideUsecase;
     }
 
     public void StartTutorialEditor()
@@ -292,8 +296,16 @@ public class TutorialPresenter : MonoBehaviour
             leftControllerParent.GetComponentInChildren<XRDirectInteractor>().gameObject.SetActive(true);
             rightControllerParent.GetComponentInChildren<XRDirectInteractor>().gameObject.SetActive(true);
             var playerType = AppInit.Instance.PartyPresenter.GetPartyMembers().FirstOrDefault(p => p.id == AppInit.Instance.PlayerPresenter.GetCurrentPlayer().id).coopTaskPlayerType;
+            var playerRole = AppInit.Instance.PartyPresenter.GetPartyMembers().FirstOrDefault(p => p.id == AppInit.Instance.PlayerPresenter.GetCurrentPlayer().id).role;
 
-            if (playerType == CoopTaskPlayerType.PLAYER_ONE)
+            if (playerRole == PartyRole.Teacher)
+            {
+                SetIteractionLayers(leftControllerParent, null, "HoldableByPlayerOne");
+                SetIteractionLayers(rightControllerParent, null, "HoldableByPlayerOne");
+                SetIteractionLayers(leftControllerParent, null, "HoldableByPlayerTwo");
+                SetIteractionLayers(rightControllerParent, null, "HoldableByPlayerTwo");
+            }
+            else if (playerType == CoopTaskPlayerType.PLAYER_ONE)
             {
                 SetIteractionLayers(leftControllerParent, "HoldableByPlayerOne", "HoldableByPlayerTwo");
                 SetIteractionLayers(rightControllerParent, "HoldableByPlayerOne", "HoldableByPlayerTwo");
@@ -313,8 +325,8 @@ public class TutorialPresenter : MonoBehaviour
 
     void SetIteractionLayers(Transform controllerParent, string maskToAdd, string maskToRemove)
     {
-        var addMask = InteractionLayerMask.GetMask(maskToAdd);
-        var removeMask = InteractionLayerMask.GetMask(maskToRemove);
+        var addMask = string.IsNullOrEmpty(maskToAdd) ? (InteractionLayerMask)0 : (InteractionLayerMask)InteractionLayerMask.GetMask(maskToAdd);
+        var removeMask = string.IsNullOrEmpty(maskToRemove) ? (InteractionLayerMask)0 : (InteractionLayerMask)InteractionLayerMask.GetMask(maskToRemove);
 
         var directInteractor = controllerParent.GetComponentInChildren<XRDirectInteractor>();
         var rayInteractor = controllerParent.GetComponentInChildren<CustomXRRayInteractor>();
@@ -341,6 +353,23 @@ public class TutorialPresenter : MonoBehaviour
     public bool IsPingModeActive()
     {
         return _togglePingModeUsecase.IsPingModeActive();
+    }
+    
+    public void PrepareTutorialGuide()
+    {
+        RAG rag = GameObject.FindGameObjectWithTag("RAG").GetComponent<RAG>();
+        _prepareTutorialGuideUsecase.PrepareTutorialGuide(rag);
+    }
+
+    public void SetTutorialGuide(string guide)
+    {
+        RAG rag = GameObject.FindGameObjectWithTag("RAG").GetComponent<RAG>();
+        _prepareTutorialGuideUsecase.SetTutorialGuide(rag, guide);
+    }
+
+    public bool IsGuideAvailable()
+    {
+        return _prepareTutorialGuideUsecase.IsGuideAvailable();
     }
 
     //Add Listeners
@@ -449,6 +478,11 @@ public class TutorialPresenter : MonoBehaviour
         _toggleTutorialIsFinalizedUsecase.OnChange(listener);
     }
     
+    public void AddListenerOnTutorialGuidePrepared(Action<string> listener)
+    {
+        _prepareTutorialGuideUsecase.OnChange(listener);
+    }
+    
     //Remove Listeners
     public void RemoveListenerOnTutorialLoaded(Action<TutorialLoadedEventArgs> listener)
     {
@@ -553,5 +587,10 @@ public class TutorialPresenter : MonoBehaviour
     public void RemoveListenerOnPingModeChanged(Action<bool> listener)
     {
         _togglePingModeUsecase.RemoveListener(listener);
+    }
+    
+    public void RemoveListenerOnTutorialGuidePrepared(Action<string> listener)
+    {
+        _prepareTutorialGuideUsecase.RemoveListener(listener);
     }
 }

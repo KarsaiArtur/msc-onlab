@@ -38,9 +38,10 @@ public class LoadTutorialUsecase
         var targetAreas = loadTutorialDto.targetAreas.ConvertAll(area => TargetAreaDto.FromData(area));
         var tutorialTasks = loadTutorialDto.tutorialTasks.ConvertAll(task => TutorialTaskDto.FromData(task));
         var currentPlayerType = _partyService.GetPartyMembers().FirstOrDefault(p => p.id == _playerService.GetCurrentPlayer().id).coopTaskPlayerType;
+        var currentPlayerRole = _partyService.GetPartyMembers().FirstOrDefault(p => p.id == _playerService.GetCurrentPlayer().id).role;
 
         _tutorialTaskService.SetTutorialTasks(tutorialTasks);
-        _tutorialTaskService.SetCoopSettings(tutorial.isCoop, currentPlayerType);
+        _tutorialTaskService.SetCoopSettings(tutorial.isCoop, currentPlayerType, currentPlayerRole);
         _tutorialObjectService.SetTutorialObjects(tutorialObjects);
         _targetAreaService.SetTargetAreas(targetAreas);
         OnTutorialLoaded?.Invoke(new TutorialLoadedEventArgs(tutorial, tutorialObjects, targetAreas, tutorialTasks));

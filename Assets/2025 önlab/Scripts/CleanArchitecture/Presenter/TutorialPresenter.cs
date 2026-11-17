@@ -304,6 +304,8 @@ public class TutorialPresenter : MonoBehaviour
                 SetIteractionLayers(rightControllerParent, null, "HoldableByPlayerOne");
                 SetIteractionLayers(leftControllerParent, null, "HoldableByPlayerTwo");
                 SetIteractionLayers(rightControllerParent, null, "HoldableByPlayerTwo");
+                SetIteractionLayers(leftControllerParent, null, "InteractiveObject");
+                SetIteractionLayers(rightControllerParent, null, "InteractiveObject");
             }
             else if (playerType == CoopTaskPlayerType.PLAYER_ONE)
             {

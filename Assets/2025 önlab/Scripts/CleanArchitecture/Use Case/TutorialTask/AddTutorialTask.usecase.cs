@@ -30,7 +30,8 @@ public class AddTutorialTaskUsecase
     public void AddTutorialTasks(List<TutorialTaskDto> data, bool isCoop)
     {
         var currentPlayerType = _partyService.GetPartyMembers().FirstOrDefault(p => p.id == _playerService.GetCurrentPlayer().id).coopTaskPlayerType;
-        _service.SetCoopSettings(isCoop, currentPlayerType);
+        var currentPlayerRole = _partyService.GetPartyMembers().FirstOrDefault(p => p.id == _playerService.GetCurrentPlayer().id).role;
+        _service.SetCoopSettings(isCoop, currentPlayerType, currentPlayerRole);
         var newValues = _service.AddTutorialTasks(data);
         foreach (var newValue in newValues)
         {

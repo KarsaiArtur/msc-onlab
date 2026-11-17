@@ -38,5 +38,5 @@ public interface ITutorialTaskService
     List<TutorialTaskDto> GetEditedTutorialTasks();
     void SetTutorialTasks(List<TutorialTaskDto> tutorialTasks);
     List<TutorialTaskDto> GetDeletedTutorialTasks();
-    void SetCoopSettings(bool isCoop, CoopTaskPlayerType taskPlayerType);
+    void SetCoopSettings(bool isCoop, CoopTaskPlayerType taskPlayerType, PartyRole playerRole);
 }

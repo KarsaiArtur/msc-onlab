@@ -9,7 +9,8 @@ public class TutorialTaskService : ITutorialTaskService
 
     private TutorialTaskDto currentTaskDto;
     bool isCoop;
-    CoopTaskPlayerType taskPlayerType;
+    CoopTaskPlayerType currentPlayerType;
+    PartyRole currentPlayerRole;
 
     public TutorialTaskService(Repository<TutorialTaskDto> repository, Repository<TutorialTaskDto> repositoryDeleted)
     {
@@ -17,10 +18,11 @@ public class TutorialTaskService : ITutorialTaskService
         _repositoryDeleted = repositoryDeleted;
     }
 
-    public void SetCoopSettings(bool isCoop, CoopTaskPlayerType taskPlayerType)
+    public void SetCoopSettings(bool isCoop, CoopTaskPlayerType taskPlayerType, PartyRole playerRole)
     {
         this.isCoop = isCoop;
-        this.taskPlayerType = taskPlayerType;
+        currentPlayerType = taskPlayerType;
+        currentPlayerRole = playerRole;
     }
 
     public void ClearTutorialTasks()
@@ -198,13 +200,13 @@ public class TutorialTaskService : ITutorialTaskService
     List<TutorialTaskDto> GetActiveTasksForPlayerType()
     {
         List<TutorialTaskDto> activeTasks;
-        if (isCoop)
+        if (!isCoop || currentPlayerRole == PartyRole.Teacher)
         {
-            activeTasks = _repository.GetItems().Where(item => item.isActive && item.taskPlayerType == taskPlayerType).ToList();
+            activeTasks = _repository.GetItems().Where(item => item.isActive).ToList();
         }
         else
         {
-            activeTasks = _repository.GetItems().Where(item => item.isActive).ToList();
+            activeTasks = _repository.GetItems().Where(item => item.isActive && item.taskPlayerType == currentPlayerType).ToList();
         }
         return activeTasks;
     }
@@ -325,7 +327,7 @@ public class TutorialTaskService : ITutorialTaskService
             task.isReady = newReadyStatus;
             _repository.UpdateItem(task);
 
-            if (!isCoop || task.taskPlayerType == taskPlayerType)
+            if (!isCoop || task.taskPlayerType == currentPlayerType)
             {
                 currentTaskDto = task;
             }
@@ -348,7 +350,7 @@ public class TutorialTaskService : ITutorialTaskService
             task.isReady = isReady;
             _repository.UpdateItem(task);
 
-            if (!isCoop || task.taskPlayerType == taskPlayerType)
+            if (!isCoop || task.taskPlayerType == currentPlayerType)
             {
                 currentTaskDto = task;
             }

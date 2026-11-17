@@ -330,7 +330,7 @@ public class IHGraphController : MonoBehaviour
         {
             if (node.Task != null && node.Task.IsFirst && node.Task.TaskPlayerType == CoopTaskPlayerType.PLAYER_TWO && isCoop)
             {
-                if (tutorialMode == TutorialMode.Editor)
+                if (tutorialMode == TutorialMode.Editor || currentPlayerRole == PartyRole.Teacher)
                 {
                     PositionNodes(node, startNodeTwoTransform, positionedNodes, positionNextNodes, -1, false);
                 }

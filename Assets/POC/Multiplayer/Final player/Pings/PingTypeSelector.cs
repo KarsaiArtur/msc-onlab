@@ -18,13 +18,26 @@ public class PingTypeSelector : MonoBehaviour
     [SerializeField] private PingTypeSelectorItem itemPrefab;
     [SerializeField] private RectTransform imageContainer;
 
-  [SerializeField] private float startOffsetX = 8f;
+    [SerializeField] private float startOffsetX = 8f;
     [SerializeField] private float spacing = 21f;
     [SerializeField] private float verticalOffset = -20f;
 
     [SerializeField] private float smallSize = 10f;
     [SerializeField] private float bigSize = 40f;
-    [SerializeField] private float animationDuration = 0.15f;
+    [SerializeField] private float animationDuration = 0.15f;[Header("Visibility")]
+    [SerializeField] private GameObject selectorRoot;
+    private bool isVisible;
+
+    private void SetVisible(bool visible)
+    {
+        if (isVisible == visible)
+            return;
+
+        isVisible = visible;
+
+        if (selectorRoot != null)
+            selectorRoot.SetActive(visible);
+    }
 
     private readonly List<PingTypeSelectorItem> items = new();
 
@@ -40,6 +53,11 @@ public class PingTypeSelector : MonoBehaviour
     private void Awake()
     {
         leftThumbstickAction.action?.Enable();
+
+        isVisible = false;
+
+        if (selectorRoot != null)
+            selectorRoot.SetActive(false);
     }
 
     private void Start()
@@ -49,13 +67,15 @@ public class PingTypeSelector : MonoBehaviour
 
     private void Update()
     {
-        Debug.Log("lefut");
-        if (!CanSelectPingType())
+        bool canSelect = CanSelectPingType();
+
+        SetVisible(canSelect);
+
+        if (!canSelect)
             return;
 
         float thumbstickX = GetThumbstickX();
 
-        Debug.Log($"Thumbstick X: {thumbstickX} Deadzone: {deadzone}");
         if (Mathf.Abs(thumbstickX) < deadzone)
             return;
 
@@ -69,7 +89,12 @@ public class PingTypeSelector : MonoBehaviour
 
     private bool CanSelectPingType()
     {
-        return tutorialPresenter.GetTutorialMode() == TutorialMode.Play && tutorialPresenter.IsPingModeActive();
+        TestPlayer localPlayer = TestPlayer.LocalPlayer;
+
+        if (localPlayer == null || AppInit.Instance == null)
+            return false;
+
+        return localPlayer.CanPlacePing() && tutorialPresenter.IsPingModeActive();
     }
 
     private float GetThumbstickX()

@@ -714,7 +714,7 @@ public class TestPlayer : NetworkBehaviour
         }
     }
 
-    private bool CanPlacePing()
+    public bool CanPlacePing()
     {
         if (tutorialPresenter.GetTutorialMode() != TutorialMode.Play)
             return false;

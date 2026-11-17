@@ -686,8 +686,6 @@ public class IHTutorialDetailView : InfoHubView
 
     private void StartLobby()
     {
-        Save();
-
         var manager = NetworkManager.singleton;
         manager.StartHost();
     }

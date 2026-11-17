@@ -1106,6 +1106,7 @@ MonoBehaviour:
   descriptionText: {fileID: 869657540172121670}
   timerText: {fileID: 3774908804963164350}
   exitButton: {fileID: 6193048878901429841}
+  teacherRoleContainer: {fileID: 7324626348029300211}
   pingModeSwitch: {fileID: 533732602532684153}
   pingModeSwitchButton: {fileID: 40439013232727884}
 --- !u!1 &5013807839388188113
@@ -1566,7 +1567,7 @@ GameObject:
   - component: {fileID: 2219412379930994589}
   - component: {fileID: 234758716102008588}
   m_Layer: 0
-  m_Name: Last modified at
+  m_Name: Teacher Role
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

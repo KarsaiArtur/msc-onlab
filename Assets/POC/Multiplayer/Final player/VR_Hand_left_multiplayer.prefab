@@ -167,6 +167,7 @@ MonoBehaviour:
   smallSize: 10
   bigSize: 30
   animationDuration: 0.15
+  selectorRoot: {fileID: 3508545066053488322}
 --- !u!1 &1384800043663812195
 GameObject:
   m_ObjectHideFlags: 0

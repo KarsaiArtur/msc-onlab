@@ -12,6 +12,7 @@ public class IHTutorialPlayModeView : InfoHubView
     [SerializeField] TextMeshProUGUI descriptionText;
     [SerializeField] TextMeshProUGUI timerText;
     [SerializeField] Button exitButton;
+    [SerializeField] GameObject teacherRoleContainer;
     [SerializeField] GameObject pingModeSwitch;
     [SerializeField] Button pingModeSwitchButton;
     public TutorialPresenter tutorialPresenter 
@@ -35,6 +36,21 @@ public class IHTutorialPlayModeView : InfoHubView
             return AppInit.Instance.TutorialTimePresenter;
         }
     }
+    public PartyPresenter partyPresenter
+    {
+        get
+        {
+            return AppInit.Instance.PartyPresenter;
+        }
+    }
+    public PlayerPresenter playerPresenter
+    {
+        get
+        {
+            return AppInit.Instance.PlayerPresenter;
+        }
+    }
+
     double startTime = -1;
 
     void Awake()
@@ -61,6 +77,11 @@ public class IHTutorialPlayModeView : InfoHubView
 
         var isPingModeOn = tutorialPresenter.IsPingModeActive();
         ChangePingModeSwitch(isPingModeOn, false);
+
+        var currentPlayer = playerPresenter.GetCurrentPlayer();
+        var partyMember = partyPresenter.GetPartyMembers().FirstOrDefault(x => x.id == currentPlayer.id);
+
+        teacherRoleContainer.SetActive(partyMember != null && partyMember.role == PartyRole.Teacher);
     }
 
     private void TogglePingMode()

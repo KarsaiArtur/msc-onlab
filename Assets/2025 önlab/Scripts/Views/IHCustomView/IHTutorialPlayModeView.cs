@@ -15,6 +15,7 @@ public class IHTutorialPlayModeView : InfoHubView
     [SerializeField] GameObject teacherRoleContainer;
     [SerializeField] GameObject pingModeSwitch;
     [SerializeField] Button pingModeSwitchButton;
+
     public TutorialPresenter tutorialPresenter 
     {
         get

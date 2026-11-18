@@ -241,14 +241,14 @@ public class TutorialObject : InteractiveObject
 
     public void OnDeleted(TutorialObjectDeletedEventArgs args)
     {
-        if (args.objectId != id && args.objectId != null)
+        if ((args.objectId != id && args.objectId != null))
             return;
         
         TutorialTaskPresenter.RemoveTutorialTaskByObjectId(id);  
 
         RemoveListeners();
 
-        if (isServer)
+        if (isServer && this != null)
         {
             NetworkServer.Destroy(gameObject);
         }

@@ -33,6 +33,13 @@ public class InfoHubMenu : MonoBehaviour
             return AppInit.Instance.PartyPresenter;
         }
     }
+    public TutorialPresenter tutorialPresenter 
+    {
+        get
+        {
+            return AppInit.Instance.TutorialPresenter;
+        }
+    }
 
 
     void Start()
@@ -124,8 +131,9 @@ public class InfoHubMenu : MonoBehaviour
     public void OnPartyChanged(EventArgs args)
     {
         var isPartyActive = partyPresenter.IsPartyActive();
+        var isInHub = tutorialPresenter.GetTutorialMode() == TutorialMode.Hub;
 
-        if (isPartyActive)
+        if (isPartyActive && isInHub)
         {
             this.gameObject.SetActive(false);
 

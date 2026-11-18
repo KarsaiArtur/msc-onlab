@@ -94,7 +94,6 @@ public class PartyMemberRow : IHListViewRow
 
     private void OnTutorialModeToggled(TutorialModeToggledEventArgs args)
     {
-        Debug.Log($"Tutorial mode toggled");
         RefreshRow();
     }
 
@@ -103,15 +102,13 @@ public class PartyMemberRow : IHListViewRow
         if (string.IsNullOrEmpty(partyMember?.cachedUserData._id))
             return;
 
-        var memberDto = PartyPresenter.GetPartyMembers()
-            .FirstOrDefault(x => x.id == partyMember.cachedUserData._id);
+        var memberDto = PartyPresenter.GetPartyMembers().FirstOrDefault(x => x.id == partyMember.cachedUserData._id);
 
         if (memberDto == null)
             return;
 
         var element = IHPartyMember.CreateFromPartyMemberDto(memberDto) as IHViewElement;
 
-        Debug.Log($"Refreshing row for member: {partyMember.cachedUserData.name}, new role: {memberDto.role}, new player type: {memberDto.coopTaskPlayerType}");
         if (element != null)
             BuildRow(element);
     }
@@ -141,17 +138,11 @@ public class PartyMemberRow : IHListViewRow
         bool isCurrentPlayerLeader = PartyPresenter.IsPartyLeader();
         bool isMemberLeader = PartyPresenter.GetPartyLeader() == member.cachedUserData._id;
 
-        // A PlayerType a PartyMemberDto-ból érkezik.
         var memberDto = PartyPresenter.GetPartyMembers()
             .FirstOrDefault(x => x.id == member.cachedUserData._id);
 
-        // Avatar
-        // Az avatar inicializálását a CachedUser adatok elérhetőségéhez kötjük.
-
-        // Party leader indicator
         partyLeaderIndicator.SetActive(isMemberLeader);
 
-        // Teacher indicator
         teacherIcon.SetActive(partyMember.role == PartyRole.Teacher && !isCurrentPlayerLeader);
 
         
@@ -162,7 +153,6 @@ public class PartyMemberRow : IHListViewRow
             isCurrentPlayerLeader && !isCurrentPlayer
         );
 
-        // Role buttons
         bool canChangeRole = isCurrentPlayerLeader;
         bool isTutorialCoop = TutorialPresenter.GetTutorial()?.isCoop ?? false;
 
@@ -184,17 +174,13 @@ public class PartyMemberRow : IHListViewRow
         
         if (PartyPresenter.IsEditorMode())
         {
-            teacherButton.button.gameObject.SetActive(false);
+            teacherButton.buttonContainer.gameObject.SetActive(false);
             teacherIcon.gameObject.SetActive(false);
-            playerButton.button.gameObject.SetActive(false);
-            p1Button.button.gameObject.SetActive(false);
-            p2Button.button.gameObject.SetActive(false);
+            playerButton.buttonContainer.gameObject.SetActive(false);
+            p1Button.buttonContainer.gameObject.SetActive(false);
+            p2Button.buttonContainer.gameObject.SetActive(false);
         }
     }
-
-    // --------------------------------------------------
-    // Button appearance
-    // --------------------------------------------------
 
     private void InitializeBackground()
     {
@@ -247,10 +233,6 @@ public class PartyMemberRow : IHListViewRow
         Color color = isActive ? button.activeColor : inactiveColor;
         button.background.color = color;
     }
-
-    // --------------------------------------------------
-    // Button actions
-    // --------------------------------------------------
 
     private void KickMember()
     {
@@ -328,10 +310,6 @@ public class PartyMemberRow : IHListViewRow
 
         return true;
     }
-
-    // --------------------------------------------------
-    // ListView
-    // --------------------------------------------------
 
     public override Task<List<IHViewElement>> GetElements()
     {

@@ -11,6 +11,7 @@ public class InfoHubViewHandler : MonoBehaviour
     InfoHubView currentViewPrefab;
     [SerializeField] RectTransform background;
     [SerializeField] InfoHubView defaultView;
+    [SerializeField] InfoHubView partyView;
     private InfoHub infoHub;
     private GameObject currentKeyboard;
     [SerializeField] InfoHubView authenticationView;
@@ -21,6 +22,13 @@ public class InfoHubViewHandler : MonoBehaviour
             return AppInit.Instance.PlayerPresenter;
         }
     }
+    public PartyPresenter partyPresenter 
+    {
+        get
+        {
+            return AppInit.Instance.PartyPresenter;
+        }
+    }
     
     private void Start()
     {
@@ -28,12 +36,20 @@ public class InfoHubViewHandler : MonoBehaviour
         InitListeners();
 
         var isAuthenticated = playerPresenter.IsAuthenticated();
-        if (defaultView != null && isAuthenticated)
+        bool isPartyActive = partyPresenter.IsPartyActive();
+
+        if (!isAuthenticated)
+        {
+            if (authenticationView != null)
+                SetView(authenticationView, null);
+        }
+        else if (isPartyActive && partyView != null)
+        {
+            SetView(partyView, null);
+        }
+        else if (defaultView != null)
         {
             SetView(defaultView, null);
-        } else if (authenticationView != null && !isAuthenticated)
-        {
-            SetView(authenticationView, null);
         }
     }
     

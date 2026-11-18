@@ -1262,6 +1262,8 @@ MonoBehaviour:
   background: {fileID: 8892610922392810643}
   defaultView: {fileID: 7959530682546571343, guid: 61561e36faf7c2a4ebd32717be116dac,
     type: 3}
+  partyView: {fileID: 4554191610142495894, guid: c56b645549e05eb44ab5a8d5903957e1,
+    type: 3}
   authenticationView: {fileID: 5834037364630029000, guid: 5416821dbc3568443b35dcc09dbb2b20,
     type: 3}
 --- !u!1 &9205464738211315599

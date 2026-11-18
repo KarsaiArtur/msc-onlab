@@ -585,6 +585,9 @@ public class IHPartyView : InfoHubView
 
         ClearCurrentPreviewImage();
 
+        partyTabsView.DestroyView();
+        partyInvitesListView.DestroyView();
+
         base.DestroyView();
     }
 

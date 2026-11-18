@@ -96,6 +96,13 @@ public class IHTutorialDetailView : InfoHubView
             return AppInit.Instance.PlayerPresenter;
         }
     }
+    public PartyPresenter partyPresenter 
+    {
+        get
+        {
+            return AppInit.Instance.PartyPresenter;
+        }
+    }
     private Sprite currentPreviewSprite;
 
     void Awake()
@@ -123,6 +130,7 @@ public class IHTutorialDetailView : InfoHubView
         removeUnaddTutorialButton.onClick.AddListener(UnAddTutorial);
         installTutorialButton.onClick.AddListener(InstallTutorial);
         uninstallTutorialButton.onClick.AddListener(UnInstallTutorial);
+        removeInstallTutorialButton.onClick.AddListener(InstallTutorial);
         removeUninstallTutorialButton.onClick.AddListener(UnInstallTutorial);
         tutorialPublishSwitchButton.onClick.AddListener(ToggleTutorialPublished);
     }
@@ -315,6 +323,7 @@ public class IHTutorialDetailView : InfoHubView
     private void BuildEditorView()
     {
         var tutorial = tutorialPresenter.GetTutorial();
+        var isPartyLeader = partyPresenter.IsPartyLeader();
 
         if (tutorial == null)
         {
@@ -361,8 +370,8 @@ public class IHTutorialDetailView : InfoHubView
         editLocalVersionWidget.SetActive(false);
         publishWidget.SetActive(false);
 
-        startPlaymodeButton.gameObject.SetActive(true);
-        editorSaveButtons.SetActive(tutorial.isOwned);
+        startPlaymodeButton.gameObject.SetActive(isPartyLeader);
+        editorSaveButtons.SetActive((tutorial.isOwned || tutorial.hasEditAccess) && isPartyLeader);
         saveTutorialButton.gameObject.SetActive(false);
         exitButton.gameObject.SetActive(true);
         createButton.gameObject.SetActive(false);

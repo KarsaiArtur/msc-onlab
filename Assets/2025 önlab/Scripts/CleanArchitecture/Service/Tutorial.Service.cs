@@ -265,7 +265,8 @@ public class TutorialService : ITutorialService
             createdBy = tutorial.createdBy,
             isOwned = tutorial.isOwned,
             isPublic = downloadedTutorial.isPublic,
-            isCoop = downloadedTutorial.isCoop
+            isCoop = downloadedTutorial.isCoop,
+            hasEditAccess = tutorial.hasEditAccess,
         };
     }
 
@@ -303,6 +304,7 @@ public class TutorialService : ITutorialService
     public async Task UnaddTutorialFromLibrary(string tutorialId)
     {
         await _httpClientService.UnaddTutorialFromLibrary(tutorialId);
+        tutorial.hasEditAccess = false;
         tutorial.isAdded = false;
 
         if (tutorial.isInstalled)

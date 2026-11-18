@@ -1207,6 +1207,8 @@ MonoBehaviour:
   background: {fileID: 8892610922392810643}
   defaultView: {fileID: 774779175076106420, guid: 19496fdea3b57e34fa05ce61c023a64d,
     type: 3}
+  partyView: {fileID: 4554191610142495894, guid: c56b645549e05eb44ab5a8d5903957e1,
+    type: 3}
   authenticationView: {fileID: 0}
 --- !u!1 &9205464738211315599
 GameObject:

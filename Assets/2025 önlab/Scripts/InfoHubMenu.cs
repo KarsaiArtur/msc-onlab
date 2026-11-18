@@ -60,6 +60,7 @@ public class InfoHubMenu : MonoBehaviour
             this.gameObject.SetActive(false);
         }
         
+        OnPartyChanged(EventArgs.Empty);
 
         var isAuthenticated = playerPresenter.IsAuthenticated();
         if (!isAuthenticated)

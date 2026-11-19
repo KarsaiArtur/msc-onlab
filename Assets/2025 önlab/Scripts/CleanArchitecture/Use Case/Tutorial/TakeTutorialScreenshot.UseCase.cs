@@ -27,6 +27,16 @@ public class TakeTutorialScreenshotUseCase
 
         OnTutorialScreenshotTaken?.Invoke(new TutorialScreenshotTakenEventArgs(screenshot));
     }
+    
+    public void ApplySynchronizedScreenshot(byte[] screenshot)
+    {
+        if (screenshot == null || screenshot.Length == 0)
+            return;
+
+        _tutorialService.SetPreviewImage(screenshot);
+
+        OnTutorialScreenshotTaken?.Invoke(new TutorialScreenshotTakenEventArgs(screenshot));
+    }
 
     public void OnChange(Action<TutorialScreenshotTakenEventArgs> listener)
     {

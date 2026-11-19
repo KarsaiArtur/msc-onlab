@@ -1,9 +1,31 @@
 using Mirror;
+using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
+public class PreviewBatchBuffer
+{
+    public byte[][] Chunks;
+    public int ReceivedCount;
+    public int TotalBytes;
+    public float LastUpdatedAt;
+    public bool ApplyAsScreenshot;
+
+    public PreviewBatchBuffer(int chunkCount, bool applyAsScreenshot)
+    {
+        Chunks = new byte[chunkCount][];
+        ApplyAsScreenshot = applyAsScreenshot;
+        LastUpdatedAt = Time.time;
+    }
+}
+
 public class TutorialNetworkSync : NetworkBehaviour
 {
+    private const int PreviewChunkSize = 8 * 1024;
+    private const int MaxPreviewSize = 8 * 1024 * 1024;
+    private const int MaxPreviewChunkCount = MaxPreviewSize / PreviewChunkSize;
+    private readonly Dictionary<string, PreviewBatchBuffer> previewBatchBuffers = new();
     public static TutorialNetworkSync Instance;
     TutorialPresenter tutorialPresenter;
     TutorialObjectPresenter tutorialObjectPresenter;
@@ -40,6 +62,8 @@ public class TutorialNetworkSync : NetworkBehaviour
         tutorialPresenter.AddListenerOnIsCoopChanged(OnIsCoopChanged);
         tutorialPresenter.AddListenerOnIsFinalizedChanged(OnIsFinalizedChanged);
         tutorialPresenter.AddListenerOnTutorialGuidePrepared(OnTutorialGuidePrepared);
+        tutorialPresenter.AddListenerOnTutorialScreenshotTaken(OnTutorialScreenshotTaken);
+        tutorialPresenter.AddListenerOnTutorialScreenshotDeleted(OnTutorialScreenshotDeleted);
         tutorialTaskPresenter.AddListenerOnTaskCompletionChanged(OnTaskCompletionChanged);
         tutorialTaskPresenter.AddListenerOnActiveTaskChanged(OnActiveTaskChanged);
         targetAreaPresenter.AddListenerOnActiveTargetAreasChanged(OnActiveTargetAreasChanged);
@@ -106,6 +130,13 @@ public class TutorialNetworkSync : NetworkBehaviour
     {
         tutorialPresenter.PrepareTutorialGuide();
     }
+    
+    [Command(requiresAuthority = false)]
+    public void CmdDeleteScreenshot()
+    {
+        tutorialPresenter.DeleteTutorialScreenshot();
+    }
+
 
     //ClientRpcs
     [ClientRpc]
@@ -233,6 +264,19 @@ public class TutorialNetworkSync : NetworkBehaviour
         suppressNetworkEvents = false;
     }
 
+    [ClientRpc]
+    public void RpcDeleteScreenshot()
+    {
+        if (isServer)
+            return;
+
+        suppressNetworkEvents = true;
+
+        tutorialPresenter.DeleteTutorialScreenshot();
+
+        suppressNetworkEvents = false;
+    }
+
     //Event handlers
     void OnTutorialLoaded(TutorialLoadedEventArgs args)
     {
@@ -320,6 +364,326 @@ public class TutorialNetworkSync : NetworkBehaviour
         RpcSetTutorialGuide(guide);
     }
 
+    private void OnTutorialScreenshotTaken(TutorialScreenshotTakenEventArgs args)
+    {
+        if (suppressNetworkEvents || !isClient || args?.previewImage == null)
+            return;
+
+        byte[] imageBytes = args.previewImage;
+
+        if (imageBytes.Length == 0 || imageBytes.Length > MaxPreviewSize)
+        {
+            Debug.LogWarning("Invalid tutorial screenshot size.");
+            return;
+        }
+
+        string transferId = Guid.NewGuid().ToString("N");
+
+        StartCoroutine(SendScreenshotBatches(transferId, imageBytes));
+    }
+
+    private void OnTutorialScreenshotDeleted(EventArgs args)
+    {
+        if (suppressNetworkEvents || !isClient)
+            return;
+
+        RpcDeleteScreenshot();
+    }
+
+    private IEnumerator SendScreenshotBatches(
+        string transferId,
+        byte[] imageBytes)
+    {
+        int chunkCount = Mathf.CeilToInt(
+            (float)imageBytes.Length / PreviewChunkSize
+        );
+
+        for (int i = 0; i < chunkCount; i++)
+        {
+            byte[] chunk = CreatePreviewChunk(imageBytes, i);
+
+            if (isServer)
+            {
+                // Host készítette a screenshotot.
+                RpcSetTutorialScreenshotBatch(
+                    transferId,
+                    i,
+                    chunkCount,
+                    chunk
+                );
+            }
+            else
+            {
+                // Kliens készítette a screenshotot.
+                CmdUploadTutorialScreenshotBatch(
+                    transferId,
+                    i,
+                    chunkCount,
+                    chunk
+                );
+            }
+
+            yield return null;
+        }
+    }
+
+    [Command(requiresAuthority = false)]
+    private void CmdUploadTutorialScreenshotBatch(
+        string transferId,
+        int chunkIndex,
+        int chunkCount,
+        byte[] chunk)
+    {
+        if (!IsValidPreviewBatch(transferId, chunkIndex, chunkCount, chunk))
+            return;
+
+        ReceivePreviewBatch(
+            transferId,
+            chunkIndex,
+            chunkCount,
+            chunk,
+            true
+        );
+
+        RpcSetTutorialScreenshotBatch(
+            transferId,
+            chunkIndex,
+            chunkCount,
+            chunk
+        );
+    }
+
+    [Server]
+    public void SendTutorialPreviewToClient(NetworkConnectionToClient target, byte[] imageBytes)
+    {
+        if (target == null || imageBytes == null || imageBytes.Length == 0)
+            return;
+
+        if (imageBytes.Length > MaxPreviewSize)
+        {
+            Debug.LogWarning("Tutorial preview is too large to send.");
+            return;
+        }
+
+        string transferId = Guid.NewGuid().ToString("N");
+
+        StartCoroutine(SendPreviewToClient(
+            target,
+            transferId,
+            imageBytes
+        ));
+    }
+
+    private IEnumerator SendPreviewToClient(NetworkConnectionToClient target, string transferId, byte[] imageBytes)
+    {
+        int chunkCount = Mathf.CeilToInt(
+            (float)imageBytes.Length / PreviewChunkSize
+        );
+
+        for (int i = 0; i < chunkCount; i++)
+        {
+            if (target == null)
+                yield break;
+
+            byte[] chunk = CreatePreviewChunk(imageBytes, i);
+
+            TargetReceiveTutorialPreview(
+                target,
+                transferId,
+                i,
+                chunkCount,
+                chunk
+            );
+
+            yield return null;
+        }
+    }
+
+    [TargetRpc]
+    private void TargetReceiveTutorialPreview(
+        NetworkConnection target,
+        string transferId,
+        int chunkIndex,
+        int chunkCount,
+        byte[] chunk)
+    {
+        ReceivePreviewBatch(
+            transferId,
+            chunkIndex,
+            chunkCount,
+            chunk,
+            false
+        );
+    }
+
+    [ClientRpc]
+    private void RpcSetTutorialScreenshotBatch(
+        string transferId,
+        int chunkIndex,
+        int chunkCount,
+        byte[] chunk)
+    {
+        if (isServer)
+            return;
+
+        if (!IsValidPreviewBatch(transferId, chunkIndex, chunkCount, chunk))
+            return;
+
+        ReceivePreviewBatch(
+            transferId,
+            chunkIndex,
+            chunkCount,
+            chunk,
+            true
+        );
+    }
+
+    private byte[] CreatePreviewChunk(byte[] imageBytes, int chunkIndex)
+    {
+        int offset = chunkIndex * PreviewChunkSize;
+
+        int length = Mathf.Min(
+            PreviewChunkSize,
+            imageBytes.Length - offset
+        );
+
+        byte[] chunk = new byte[length];
+
+        Buffer.BlockCopy(
+            imageBytes,
+            offset,
+            chunk,
+            0,
+            length
+        );
+
+        return chunk;
+    }
+
+    private bool IsValidPreviewBatch(
+        string transferId,
+        int chunkIndex,
+        int chunkCount,
+        byte[] chunk)
+    {
+        return !string.IsNullOrEmpty(transferId)
+            && chunk != null
+            && chunk.Length > 0
+            && chunk.Length <= PreviewChunkSize
+            && chunkCount > 0
+            && chunkCount <= MaxPreviewChunkCount
+            && chunkIndex >= 0
+            && chunkIndex < chunkCount;
+    }
+
+    private void ReceivePreviewBatch(
+        string transferId,
+        int chunkIndex,
+        int chunkCount,
+        byte[] chunk,
+        bool applyAsScreenshot)
+    {
+        CleanupExpiredPreviewTransfers();
+
+        if (!previewBatchBuffers.TryGetValue(transferId, out var buffer))
+        {
+            buffer = new PreviewBatchBuffer(chunkCount, applyAsScreenshot);
+            previewBatchBuffers.Add(transferId, buffer);
+        }
+
+        if (buffer.Chunks.Length != chunkCount ||
+            buffer.ApplyAsScreenshot != applyAsScreenshot)
+        {
+            previewBatchBuffers.Remove(transferId);
+            return;
+        }
+
+        if (buffer.Chunks[chunkIndex] != null)
+            return;
+
+        buffer.Chunks[chunkIndex] = chunk;
+        buffer.ReceivedCount++;
+        buffer.TotalBytes += chunk.Length;
+        buffer.LastUpdatedAt = Time.time;
+
+        if (buffer.TotalBytes > MaxPreviewSize)
+        {
+            previewBatchBuffers.Remove(transferId);
+            return;
+        }
+
+        if (buffer.ReceivedCount != chunkCount)
+            return;
+
+        byte[] imageBytes = new byte[buffer.TotalBytes];
+        int offset = 0;
+
+        for (int i = 0; i < buffer.Chunks.Length; i++)
+        {
+            byte[] currentChunk = buffer.Chunks[i];
+
+            if (currentChunk == null)
+            {
+                previewBatchBuffers.Remove(transferId);
+                return;
+            }
+
+            Buffer.BlockCopy(
+                currentChunk,
+                0,
+                imageBytes,
+                offset,
+                currentChunk.Length
+            );
+
+            offset += currentChunk.Length;
+        }
+
+        bool applyScreenshot = buffer.ApplyAsScreenshot;
+
+        previewBatchBuffers.Remove(transferId);
+
+        if (applyScreenshot)
+        {
+            ApplyReceivedScreenshot(imageBytes);
+        }
+        else
+        {
+            tutorialPresenter.SetPreviewImage(imageBytes);
+        }
+    }
+
+    private void ApplyReceivedScreenshot(byte[] imageBytes)
+    {
+        bool previousSuppressState = suppressNetworkEvents;
+
+        try
+        {
+            suppressNetworkEvents = true;
+            tutorialPresenter.ApplySynchronizedScreenshot(imageBytes);
+        }
+        finally
+        {
+            suppressNetworkEvents = previousSuppressState;
+        }
+    }
+
+    private void CleanupExpiredPreviewTransfers()
+    {
+        var expiredTransfers = new List<string>();
+
+        foreach (var entry in previewBatchBuffers)
+        {
+            if (Time.time - entry.Value.LastUpdatedAt > 30f)
+                expiredTransfers.Add(entry.Key);
+        }
+
+        foreach (string transferId in expiredTransfers)
+        {
+            previewBatchBuffers.Remove(transferId);
+        }
+    }
+
     public override void OnStopClient()
     {
         base.OnStopClient();
@@ -350,6 +714,8 @@ public class TutorialNetworkSync : NetworkBehaviour
         tutorialPresenter.RemoveListenerOnIsCoopChanged(OnIsCoopChanged);
         tutorialPresenter.RemoveListenerOnIsFinalizedChanged(OnIsFinalizedChanged);
         tutorialPresenter.RemoveListenerOnTutorialGuidePrepared(OnTutorialGuidePrepared);
+        tutorialPresenter.RemoveListenerOnTutorialScreenshotTaken(OnTutorialScreenshotTaken);
+        tutorialPresenter.RemoveListenerOnTutorialScreenshotDeleted(OnTutorialScreenshotDeleted);
         tutorialTaskPresenter.RemoveListenerOnTaskCompletionChanged(OnTaskCompletionChanged);
         tutorialTaskPresenter.RemoveListenerOnActiveTaskChanged(OnActiveTaskChanged);
         targetAreaPresenter.RemoveListenerOnActiveTargetAreasChanged(OnActiveTargetAreasChanged);

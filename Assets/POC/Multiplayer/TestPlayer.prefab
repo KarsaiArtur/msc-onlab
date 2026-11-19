@@ -276,6 +276,11 @@ MonoBehaviour:
   xrHead: {fileID: 8015192534990448038}
   head: {fileID: 5682582237934415269}
   playerCollider: {fileID: 0}
+  primaryRenderers: []
+  secondaryRenderers: []
+  dualMaterialRenderers: []
+  tripleMaterialRenderers: []
+  tripleSecondaryMaterialRenderers: []
   leftController: {fileID: 4477948382301318348}
   rightController: {fileID: 790294640106842337}
   playerId: 

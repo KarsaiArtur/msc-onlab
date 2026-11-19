@@ -103,6 +103,13 @@ public class IHTutorialDetailView : InfoHubView
             return AppInit.Instance.PartyPresenter;
         }
     }
+    public TutorialNetworkSync tutorialNetworkSync 
+    {
+        get
+        {
+            return TutorialNetworkSync.Instance;
+        }
+    }
     private Sprite currentPreviewSprite;
 
     void Awake()
@@ -359,6 +366,7 @@ public class IHTutorialDetailView : InfoHubView
         uninstallTutorialButton.gameObject.SetActive(false);
         unaddTutorialButton.gameObject.SetActive(false);
         removeButtons.SetActive(false);
+        shareManagerViewButton.gameObject.SetActive(false);
 
         notAddedInfoPanel.SetActive(false);
         notInstalledInfoPanel.SetActive(false);
@@ -712,7 +720,7 @@ public class IHTutorialDetailView : InfoHubView
 
     private void DeleteScreenshot()
     {
-        tutorialPresenter.DeleteTutorialScreenshot();
+        tutorialNetworkSync.CmdDeleteScreenshot();
     }
 
     private void AddTutorial()

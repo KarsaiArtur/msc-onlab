@@ -74,8 +74,7 @@ public class TestPlayer : NetworkBehaviour
     }
 
     static Vector3 defaultSpawnPoint = Vector3.zero;
-    static GameObject lobbyRig;
-    [SyncVar]
+    static GameObject lobbyRig;[SyncVar(hook = nameof(OnPlayerIdChanged))]
     public string playerId;
 
     public bool isHost;
@@ -167,8 +166,19 @@ public class TestPlayer : NetworkBehaviour
         tutorialPresenter.AddListenerOnTutorialScreenshotTaken(OnTutorialScreenshotTaken);
     }
 
+    private void OnPlayerIdChanged(string oldValue, string newValue)
+    {
+        if (string.IsNullOrEmpty(newValue))
+            return;
+
+        RefreshAllRemoteRigVisibility();
+    }
+
     public static void RefreshAllRemoteRigVisibility()
     {
+        if (AppInit.Instance == null)
+            return;
+            
         foreach (var player in FindObjectsOfType<TestPlayer>())
         {
             player.UpdateRemoteRigVisibility();
@@ -306,6 +316,7 @@ public class TestPlayer : NetworkBehaviour
 
     private void UpdateRemoteRigVisibility()
     {
+        Debug.Log($"Updating remote rig visibility for player {playerId}, isLocalPlayer: {isLocalPlayer}");
         if (remoteRig == null)
             return;
 
@@ -324,11 +335,14 @@ public class TestPlayer : NetworkBehaviour
         var partyMember = partyPresenter.GetPartyMembers()
             .FirstOrDefault(x => x.id == playerId);
 
+        Debug.Log($"Player {playerId} party member found: {partyMember != null}");
         if (partyMember == null)
         {
             remoteRig.SetActive(false);
             return;
         }
+
+        Debug.Log($"Player {playerId} role: {partyMember.role}, tutorial mode: {tutorialPresenter.GetTutorialMode()}");
 
         bool isTeacherInPlayMode =
             tutorialPresenter.GetTutorialMode() == TutorialMode.Play &&
@@ -356,11 +370,6 @@ public class TestPlayer : NetworkBehaviour
 
         LocalPlayer = this;
     }
-
-    private const int TutorialPreviewChunkSize = 8 * 1024;
-    private int _nextPreviewTransferId;
-    private readonly Dictionary<int, byte[][]> _previewChunks = new();
-    private readonly Dictionary<int, int> _receivedChunks = new();
 
     [Server]
     private void SetPlayerColors(AvatarColorType primaryColor, AvatarColorType secondaryColor)
@@ -396,13 +405,17 @@ public class TestPlayer : NetworkBehaviour
 
         if (previewImage != null && previewImage.Length > 0)
         {
-            int transferId = ++_nextPreviewTransferId;
-
-            StartCoroutine(SendTutorialPreview(
-                connectionToClient,
-                transferId,
-                previewImage
-            ));
+            if (TutorialNetworkSync.Instance != null)
+            {
+                TutorialNetworkSync.Instance.SendTutorialPreviewToClient(
+                    connectionToClient,
+                    previewImage
+                );
+            }
+            else
+            {
+                Debug.LogError("TutorialNetworkSync instance not found!");
+            }
         }
 
         TargetSetPartyState(
@@ -428,111 +441,14 @@ public class TestPlayer : NetworkBehaviour
             // A többi kliens is megkapja az új játékost.
             RpcAddPlayer(dto);
         }
+
+        RefreshAllRemoteRigVisibility();
     }
 
     [TargetRpc]
     void TargetSetTutorial(NetworkConnection target, TutorialDto tutorial)
     {
         tutorialPresenter.SetTutorial(tutorial);
-    }
-
-    private IEnumerator SendTutorialPreview(
-        NetworkConnectionToClient target,
-        int transferId,
-        byte[] imageBytes)
-    {
-        int totalChunks = Mathf.CeilToInt(
-            (float)imageBytes.Length / TutorialPreviewChunkSize
-        );
-
-        for (int i = 0; i < totalChunks; i++)
-        {
-            if (target == null)
-                yield break;
-
-            int offset = i * TutorialPreviewChunkSize;
-            int length = Math.Min(
-                TutorialPreviewChunkSize,
-                imageBytes.Length - offset
-            );
-
-            byte[] chunk = new byte[length];
-
-            Buffer.BlockCopy(
-                imageBytes,
-                offset,
-                chunk,
-                0,
-                length
-            );
-
-            TargetReceiveTutorialPreview(
-                target,
-                transferId,
-                i,
-                totalChunks,
-                chunk
-            );
-            yield return null;
-        }
-    }
-
-    [TargetRpc]
-    void TargetReceiveTutorialPreview(
-        NetworkConnection target,
-        int transferId,
-        int chunkIndex,
-        int totalChunks,
-        byte[] chunk)
-    {
-        if (chunk == null || totalChunks <= 0 ||
-            chunkIndex < 0 || chunkIndex >= totalChunks)
-            return;
-
-        if (!_previewChunks.ContainsKey(transferId))
-        {
-            _previewChunks[transferId] = new byte[totalChunks][];
-            _receivedChunks[transferId] = 0;
-        }
-
-        var chunks = _previewChunks[transferId];
-
-        if (chunks.Length != totalChunks || chunks[chunkIndex] != null)
-            return;
-
-        chunks[chunkIndex] = chunk;
-        _receivedChunks[transferId]++;
-
-        if (_receivedChunks[transferId] != totalChunks)
-            return;
-
-        int totalLength = 0;
-
-        foreach (var currentChunk in chunks)
-        {
-            totalLength += currentChunk.Length;
-        }
-
-        byte[] imageBytes = new byte[totalLength];
-        int offset = 0;
-
-        foreach (var currentChunk in chunks)
-        {
-            Buffer.BlockCopy(
-                currentChunk,
-                0,
-                imageBytes,
-                offset,
-                currentChunk.Length
-            );
-
-            offset += currentChunk.Length;
-        }
-
-        _previewChunks.Remove(transferId);
-        _receivedChunks.Remove(transferId);
-
-        tutorialPresenter.SetPreviewImage(imageBytes);
     }
 
     [TargetRpc]
@@ -551,6 +467,8 @@ public class TestPlayer : NetworkBehaviour
     void TargetAddPlayer(NetworkConnection target, PartyMemberDto player)
     {
         partyPresenter.AddPlayer(player);
+
+        RefreshAllRemoteRigVisibility();
     }
 
     [ClientRpc(includeOwner = false)]
@@ -560,6 +478,8 @@ public class TestPlayer : NetworkBehaviour
             return;
 
         partyPresenter.AddPlayer(player);
+
+        RefreshAllRemoteRigVisibility();
     }
         
 

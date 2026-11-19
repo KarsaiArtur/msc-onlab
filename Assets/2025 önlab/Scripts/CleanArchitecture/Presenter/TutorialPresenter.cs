@@ -211,6 +211,11 @@ public class TutorialPresenter : MonoBehaviour
         await _takeTutorialScreenshotUseCase.TakeTutorialScreenshot(camera);
     }
 
+    public void ApplySynchronizedScreenshot(byte[] screenshot)
+    {
+        _takeTutorialScreenshotUseCase.ApplySynchronizedScreenshot(screenshot);
+    }
+    
     public async Task LoadTutorialPreviewPhotos(List<TutorialDto> tutorialDtos)
     {
         await _loadTutorialPreviewPhotoUsecase.LoadTutorialPreviews(tutorialDtos);

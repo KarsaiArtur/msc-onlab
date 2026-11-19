@@ -1,12 +1,10 @@
+using DG.Tweening;
+using Mirror;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using DG.Tweening;
-using Mirror;
 using TMPro;
-using UnityEditor;
 using UnityEngine;
-using UnityEngine.Events;
 using UnityEngine.UI;
 
 public class IHTutorialDetailView : InfoHubView
@@ -110,14 +108,18 @@ public class IHTutorialDetailView : InfoHubView
             return TutorialNetworkSync.Instance;
         }
     }
+    
     private Sprite currentPreviewSprite;
 
     void Awake()
     {
         tutorialTitleField.onValueChanged.AddListener((value) =>
         {
-            DisableButton(createButton, tutorialTitleField.text.Length > 0);
-            DisableButton(saveTutorialButton, tutorialTitleField.text.Length > 0);
+            ChangeTutorialTitle(value);
+        });
+        tutorialDescriptionField.onValueChanged.AddListener((value) =>
+        {
+            ChangeTutorialDescription(value);
         });
 
         createButton.onClick.AddListener(Create);
@@ -168,6 +170,8 @@ public class IHTutorialDetailView : InfoHubView
         tutorialPresenter.AddListenerOnTutorialScreenshotTaken(OnTutorialScreenshotTaken);
         tutorialPresenter.AddListenerOnSelectedTutorialPreviewPhotoLoaded(OnSelectedTutorialPreviewPhotoLoaded);
         tutorialPresenter.AddListenerOnTutorialScreenshotDeleted(OnTutorialScreenshotDeleted);
+        tutorialPresenter.AddListenerOnTutorialTitleChanged(OnTutorialTitleChanged);
+        tutorialPresenter.AddListenerOnTutorialDescriptionChanged(OnTutorialDescriptionChanged);
     }
 
     public override void DisposeListeners()
@@ -186,6 +190,8 @@ public class IHTutorialDetailView : InfoHubView
         tutorialPresenter.RemoveListenerOnTutorialScreenshotTaken(OnTutorialScreenshotTaken);
         tutorialPresenter.RemoveListenerOnSelectedTutorialPreviewPhotoLoaded(OnSelectedTutorialPreviewPhotoLoaded);
         tutorialPresenter.RemoveListenerOnTutorialScreenshotDeleted(OnTutorialScreenshotDeleted);
+        tutorialPresenter.RemoveListenerOnTutorialTitleChanged(OnTutorialTitleChanged);
+        tutorialPresenter.RemoveListenerOnTutorialDescriptionChanged(OnTutorialDescriptionChanged);
     }
     public void OnTutorialScreenshotTaken(TutorialScreenshotTakenEventArgs args)
     {
@@ -745,6 +751,44 @@ public class IHTutorialDetailView : InfoHubView
     {
         var selectedTutorial = tutorialPresenter.GetTutorial();
         tutorialPresenter.DeleteTutorialLocally(selectedTutorial.id);
+    }
+
+    private void ChangeTutorialTitle(string value)
+    {
+        DisableButton(createButton, value.Length > 0);
+        DisableButton(saveTutorialButton, value.Length > 0);
+        DisableButton(editorSaveButton, value.Length > 0);
+        DisableButton(saveAndExitButton, value.Length > 0);
+        DisableButton(startPlaymodeButton, value.Length > 0);
+        
+        if (tutorialNetworkSync != null)
+        {
+            tutorialNetworkSync.CmdSetTutorialTitle(value);
+        }
+    }
+
+    private void ChangeTutorialDescription(string value)
+    {
+        if (tutorialNetworkSync != null)
+        {
+            tutorialNetworkSync.CmdSetTutorialDescription(value);
+        }
+    }
+
+    void OnTutorialTitleChanged(string args)
+    {
+        DisableButton(createButton, args.Length > 0);
+        DisableButton(saveTutorialButton, args.Length > 0);
+        DisableButton(editorSaveButton, args.Length > 0);
+        DisableButton(saveAndExitButton, args.Length > 0);
+        DisableButton(startPlaymodeButton, args.Length > 0);
+
+        tutorialTitleField.text = args;
+    }
+
+    void OnTutorialDescriptionChanged(string args)
+    {
+        tutorialDescriptionField.text = args;
     }
 
     public bool IsInTutorialEditor()

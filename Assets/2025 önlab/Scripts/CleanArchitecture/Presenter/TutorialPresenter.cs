@@ -37,6 +37,8 @@ public class TutorialPresenter : MonoBehaviour
     private PingTypeUsecase _pingTypeUsecase;
     private TogglePingModeUsecase _togglePingModeUsecase;
     private PrepareTutorialGuideUsecase _prepareTutorialGuideUsecase;
+    private SetTutorialTitleUsecase _setTutorialTitleUsecase;
+    private SetTutorialDescriptionUsecase _setTutorialDescriptionUsecase;
 
     public void SetUsecases
     (
@@ -60,7 +62,9 @@ public class TutorialPresenter : MonoBehaviour
         ToggleTutorialIsFinalizedUsecase toggleTutorialIsFinalizedUsecase,
         PingTypeUsecase pingTypeUsecase,
         TogglePingModeUsecase togglePingModeUsecase,
-        PrepareTutorialGuideUsecase prepareTutorialGuideUsecase
+        PrepareTutorialGuideUsecase prepareTutorialGuideUsecase,
+        SetTutorialTitleUsecase setTutorialTitleUsecase,
+        SetTutorialDescriptionUsecase setTutorialDescriptionUsecase
     )
     {
         _saveTutorialUsecase = saveUsecase;
@@ -84,6 +88,8 @@ public class TutorialPresenter : MonoBehaviour
         _pingTypeUsecase = pingTypeUsecase;
         _togglePingModeUsecase = togglePingModeUsecase;
         _prepareTutorialGuideUsecase = prepareTutorialGuideUsecase;
+        _setTutorialTitleUsecase = setTutorialTitleUsecase;
+        _setTutorialDescriptionUsecase = setTutorialDescriptionUsecase;
     }
 
     public void StartTutorialEditor()
@@ -379,6 +385,16 @@ public class TutorialPresenter : MonoBehaviour
         return _prepareTutorialGuideUsecase.IsGuideAvailable();
     }
 
+    public void SetTutorialTitle(string title)
+    {
+        _setTutorialTitleUsecase.SetTutorialTitle(title);
+    }
+
+    public void SetTutorialDescription(string description)
+    {
+        _setTutorialDescriptionUsecase.SetTutorialDescription(description);
+    }
+
     //Add Listeners
     public void AddListenerOnTutorialLoaded(Action<TutorialLoadedEventArgs> listener)
     {
@@ -489,7 +505,17 @@ public class TutorialPresenter : MonoBehaviour
     {
         _prepareTutorialGuideUsecase.OnChange(listener);
     }
-    
+
+    public void AddListenerOnTutorialTitleChanged(Action<string> listener)
+    {
+        _setTutorialTitleUsecase.OnChange(listener);
+    }
+
+    public void AddListenerOnTutorialDescriptionChanged(Action<string> listener)
+    {
+        _setTutorialDescriptionUsecase.OnChange(listener);
+    }
+
     //Remove Listeners
     public void RemoveListenerOnTutorialLoaded(Action<TutorialLoadedEventArgs> listener)
     {
@@ -599,5 +625,15 @@ public class TutorialPresenter : MonoBehaviour
     public void RemoveListenerOnTutorialGuidePrepared(Action<string> listener)
     {
         _prepareTutorialGuideUsecase.RemoveListener(listener);
+    }
+
+    public void RemoveListenerOnTutorialTitleChanged(Action<string> listener)
+    {
+        _setTutorialTitleUsecase.RemoveListener(listener);
+    }
+
+    public void RemoveListenerOnTutorialDescriptionChanged(Action<string> listener)
+    {
+        _setTutorialDescriptionUsecase.RemoveListener(listener);
     }
 }

@@ -2121,13 +2121,12 @@ MonoBehaviour:
   syncInterval: 0
   id: 
   ui: {fileID: 2711521180814959889}
-  proportionalScale: 0
   toggleProportionalScaleImage: {fileID: 2254328898712285954}
-  uiYPosition: 0.35
-  grabInteractable: {fileID: 0}
   toggleTransformGizmoButton: {fileID: 5614027096050163856}
   toggleLockImage: {fileID: 6129672864989991446}
   childGameObject: {fileID: 4845419839928131366}
+  uiYPosition: 0.35
+  grabInteractable: {fileID: 0}
   toggleVisibleImage: {fileID: 5809876289782099212}
   checkInterval: 0.5
   minVertexSamples: 30

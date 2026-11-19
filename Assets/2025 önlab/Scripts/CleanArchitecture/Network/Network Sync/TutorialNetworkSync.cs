@@ -64,6 +64,8 @@ public class TutorialNetworkSync : NetworkBehaviour
         tutorialPresenter.AddListenerOnTutorialGuidePrepared(OnTutorialGuidePrepared);
         tutorialPresenter.AddListenerOnTutorialScreenshotTaken(OnTutorialScreenshotTaken);
         tutorialPresenter.AddListenerOnTutorialScreenshotDeleted(OnTutorialScreenshotDeleted);
+        tutorialPresenter.AddListenerOnTutorialTitleChanged(OnTutorialTitleChanged);
+        tutorialPresenter.AddListenerOnTutorialDescriptionChanged(OnTutorialDescriptionChanged);
         tutorialTaskPresenter.AddListenerOnTaskCompletionChanged(OnTaskCompletionChanged);
         tutorialTaskPresenter.AddListenerOnActiveTaskChanged(OnActiveTaskChanged);
         targetAreaPresenter.AddListenerOnActiveTargetAreasChanged(OnActiveTargetAreasChanged);
@@ -137,6 +139,18 @@ public class TutorialNetworkSync : NetworkBehaviour
         tutorialPresenter.DeleteTutorialScreenshot();
     }
 
+
+    [Command(requiresAuthority = false)]
+    public void CmdSetTutorialTitle(string value)
+    {
+        tutorialPresenter.SetTutorialTitle(value);
+    }
+
+    [Command(requiresAuthority = false)]
+    public void CmdSetTutorialDescription(string value)
+    {
+        tutorialPresenter.SetTutorialDescription(value);
+    }
 
     //ClientRpcs
     [ClientRpc]
@@ -273,6 +287,31 @@ public class TutorialNetworkSync : NetworkBehaviour
         suppressNetworkEvents = true;
 
         tutorialPresenter.DeleteTutorialScreenshot();
+
+        suppressNetworkEvents = false;
+    }
+
+    public void RpcSetTutorialTitle(string title)
+    {
+        if (isServer)
+            return;
+
+        suppressNetworkEvents = true;
+
+        tutorialPresenter.SetTutorialTitle(title);
+
+        suppressNetworkEvents = false;
+    }
+
+    [ClientRpc]
+    public void RpcSetTutorialDescription(string description)
+    {
+        if (isServer)
+            return;
+
+        suppressNetworkEvents = true;
+
+        tutorialPresenter.SetTutorialDescription(description);
 
         suppressNetworkEvents = false;
     }
@@ -683,6 +722,22 @@ public class TutorialNetworkSync : NetworkBehaviour
             previewBatchBuffers.Remove(transferId);
         }
     }
+    
+    public void OnTutorialTitleChanged(string title)
+    {
+        if (suppressNetworkEvents)
+            return;
+
+        RpcSetTutorialTitle(title);
+    }
+
+    public void OnTutorialDescriptionChanged(string description)
+    {
+        if (suppressNetworkEvents)
+            return;
+
+        RpcSetTutorialDescription(description);
+    }
 
     public override void OnStopClient()
     {
@@ -716,6 +771,8 @@ public class TutorialNetworkSync : NetworkBehaviour
         tutorialPresenter.RemoveListenerOnTutorialGuidePrepared(OnTutorialGuidePrepared);
         tutorialPresenter.RemoveListenerOnTutorialScreenshotTaken(OnTutorialScreenshotTaken);
         tutorialPresenter.RemoveListenerOnTutorialScreenshotDeleted(OnTutorialScreenshotDeleted);
+        tutorialPresenter.RemoveListenerOnTutorialTitleChanged(OnTutorialTitleChanged);
+        tutorialPresenter.RemoveListenerOnTutorialDescriptionChanged(OnTutorialDescriptionChanged);
         tutorialTaskPresenter.RemoveListenerOnTaskCompletionChanged(OnTaskCompletionChanged);
         tutorialTaskPresenter.RemoveListenerOnActiveTaskChanged(OnActiveTaskChanged);
         targetAreaPresenter.RemoveListenerOnActiveTargetAreasChanged(OnActiveTargetAreasChanged);

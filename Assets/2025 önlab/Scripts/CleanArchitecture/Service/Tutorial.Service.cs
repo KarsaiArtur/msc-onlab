@@ -509,4 +509,24 @@ public class TutorialService : ITutorialService
     {
         return isGuideAvailable;
     }
+
+    public string SetTutorialTitle(string title)
+    {
+        if (tutorial != null)
+        {
+            tutorial.title = title;
+            return tutorial.title;
+        }
+        return null;
+    }
+
+    public string SetTutorialDescription(string description)
+    {
+        if (tutorial != null)
+        {
+            tutorial.description = description;
+            return tutorial.description;
+        }
+        return null;
+    }
 }

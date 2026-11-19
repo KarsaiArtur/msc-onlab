@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit;
 
@@ -13,6 +11,7 @@ public class InfoHubGrabHandler : MonoBehaviour
     {
         grabInteractable = GetComponent<UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable>();
         grabInteractable.selectEntered.AddListener(OnGrab);
+        grabInteractable.selectExited.AddListener(OnRelease);
         grabInteractable.selectEntered.AddListener(infoHub.OnGrab);
     }
 
@@ -24,7 +23,12 @@ public class InfoHubGrabHandler : MonoBehaviour
         }
         else
         {
-            UI.GetComponent<InfoHub>().OnGrab(args);
+            UI.SetActive(true);
         }
+    }
+
+    private void OnRelease(SelectExitEventArgs args)
+    {
+        UI.SetActive(false);
     }
 }

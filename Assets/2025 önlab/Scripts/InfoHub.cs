@@ -24,7 +24,7 @@ public class InfoHub : MonoBehaviour
         }
     }
 
-        public void OnGrab(SelectEnterEventArgs args)
+    public void OnGrab(SelectEnterEventArgs args)
     {
         if (xRGrabInteractable.interactorsSelecting.Count == 1)
         {

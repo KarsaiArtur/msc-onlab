@@ -38,6 +38,7 @@ public class IHTaskDetailView : InfoHubView
     [SerializeField] TextMeshProUGUI collideModeText;
     [SerializeField] Button detectModeSwitchButton;
     [SerializeField] Button collisionDetectModeSwitchButton;
+
     private string selectedTaskId;
 
     void Awake()
@@ -45,42 +46,34 @@ public class IHTaskDetailView : InfoHubView
         decrementTargetButton.onClick.AddListener(() =>
         {
             TutorialTaskNetworkSync.CmdChangeTargetNumber(selectedTaskId, false);
-            //Presenter.ChangeTargetNumber(selectedTaskId, false);
         });
         incrementTargetButton.onClick.AddListener(() =>
         {
             TutorialTaskNetworkSync.CmdChangeTargetNumber(selectedTaskId, true);
-            //Presenter.ChangeTargetNumber(selectedTaskId, true);
         });
         removeButton.AddListener(() =>
         {
             TutorialTaskNetworkSync.CmdRemoveTutorialTask(selectedTaskId);
-            //Presenter.RemoveTutorialTask(selectedTaskId);
         });
         detectModeSwitchButton.onClick.AddListener(() =>
         {
             TutorialTaskNetworkSync.CmdToggleDetectMode(selectedTaskId);
-            //Presenter.ToggleDetectMode(selectedTaskId);
         });
         collisionDetectModeSwitchButton.onClick.AddListener(() =>
         {
             TutorialTaskNetworkSync.CmdToggleCollisionDetectMode(selectedTaskId);
-            //Presenter.ToggleCollisionDetectMode(selectedTaskId);
         });
         taskNameField.onValueChanged.AddListener((value) =>
         {
             TutorialTaskNetworkSync.CmdSetTutorialTaskName(selectedTaskId, value);
-            //Presenter.SetTutorialTaskName(selectedTaskId, value);
         });
         taskTagField.onValueChanged.AddListener((value) =>
         {
             TutorialTaskNetworkSync.CmdSetTutorialTaskTag(selectedTaskId, value);
-            //Presenter.SetTutorialTaskTag(selectedTaskId, value);
         });
         taskDescriptionField.onValueChanged.AddListener((value) =>
         {
             TutorialTaskNetworkSync.CmdSetTutorialTaskDescription(selectedTaskId, value);
-            //Presenter.SetTutorialTaskDescription(selectedTaskId, value);
         });
     }
 

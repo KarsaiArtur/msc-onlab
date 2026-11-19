@@ -36,4 +36,6 @@ public interface ITutorialService
     Task<string> PrepareTutorialGuide();
     void SetTutorialGuideAvailable(bool isAvailable);
     bool IsGuideAvailable();
+    string SetTutorialTitle(string title);
+    string SetTutorialDescription(string description);
 }

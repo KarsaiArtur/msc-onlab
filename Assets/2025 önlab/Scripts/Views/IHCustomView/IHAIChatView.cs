@@ -41,7 +41,60 @@ public class IHAIChatView : InfoHubView
         buttonSTT.onClick.AddListener(ToggleSTT);
     }
 
+    private bool isReady = false;
+
     async void Start()
+    {
+        Debug.Log("[AI] Start started");
+
+        enterButton.interactable = false;
+
+        try
+        {
+            GameObject agentObject = GameObject.FindGameObjectWithTag("LLMAgent");
+            GameObject ragObject = GameObject.FindGameObjectWithTag("RAG");
+
+            if (agentObject == null)
+                throw new System.Exception("LLMAgent GameObject not found!");
+
+            if (ragObject == null)
+                throw new System.Exception("RAG GameObject not found!");
+
+            llmAgent = agentObject.GetComponent<LLMAgent>();
+            rag = ragObject.GetComponent<RAG>();
+
+            if (llmAgent == null)
+                throw new System.Exception("LLMAgent component not found!");
+
+            if (rag == null)
+                throw new System.Exception("RAG component not found!");
+
+            Debug.Log("[AI] References assigned");
+
+            bool modelReady = await LLM.WaitUntilModelSetup();
+
+            Debug.Log($"[AI] Model setup completed: {modelReady}");
+
+            if (!modelReady)
+                throw new System.Exception("LLM model setup failed!");
+
+            await llmAgent.llm.WaitUntilReady();
+
+            Debug.Log("[AI] LLM service is ready");
+
+            isReady = true;
+            enterButton.interactable = true;
+
+            Debug.Log("[AI] Initialization completed successfully");
+        }
+        catch (System.Exception e)
+        {
+            Debug.LogError($"[AI] Initialization failed: {e}");
+            answerField.text = "AI initialization failed. Check logs.";
+        }
+    }
+
+    /*void Start()
     {
         enterButton.interactable = false;
 
@@ -49,7 +102,7 @@ public class IHAIChatView : InfoHubView
         rag = GameObject.FindGameObjectWithTag("RAG").GetComponent<RAG>();
 
         enterButton.interactable = true;
-    }
+    }*/
 
     public override void BuildView(List<IHViewElement> elements)
     {
@@ -129,7 +182,7 @@ Question:
             speaker.Speak(answer);
     }
 
-    public async Task LoadDocument(string path)
+    /*public async Task LoadDocument(string path)
     {
         string text = "";
 
@@ -143,7 +196,7 @@ Question:
 
         rag.Clear();
         await rag.Add(text);
-    }
+    }*/
 
     public override void ReBuildView(List<IHViewElement> elements)
     {

@@ -963,34 +963,10 @@ MonoBehaviour:
       m_Calls: []
   m_SelectEntered:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 8639723919168940565}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 1
-        m_CallState: 2
+      m_Calls: []
   m_SelectExited:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 8639723919168940565}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
   m_FirstFocusEntered:
     m_PersistentCalls:
       m_Calls: []
@@ -1158,8 +1134,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.65, y: 0.001, z: 0.55}
-  m_Center: {x: 0.325, y: -0.975, z: 0.4425}
+  m_Size: {x: 0.94, y: 0.01, z: 0.55}
+  m_Center: {x: 0.47, y: -0.975, z: 0.4425}
 --- !u!1 &9056048037765345561
 GameObject:
   m_ObjectHideFlags: 0
@@ -1208,6 +1184,7 @@ MonoBehaviour:
   background: {fileID: 8892610922392810643}
   defaultView: {fileID: 774779175076106420, guid: 19496fdea3b57e34fa05ce61c023a64d,
     type: 3}
+  partyView: {fileID: 0}
   authenticationView: {fileID: 0}
 --- !u!1 &9205464738211315599
 GameObject:

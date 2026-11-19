@@ -218,7 +218,7 @@ public class TargetArea : InteractiveObject
     {
         if (_materials == null || _renderers == null || _collider == null)
         {
-            if (!SetComponentValues())
+            if (this == null || !SetComponentValues())
                 return;
         }
 

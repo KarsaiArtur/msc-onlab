@@ -48,7 +48,7 @@ public class IHTutorialSettings : InfoHubView
         var tutorial = Presenter.GetTutorial();
         ChangeIsCoopSwitch(tutorial.isCoop, false);
         InitIsFinalizedButton(tutorial.isFinalized);
-        //finalizeButton.interactable = tutorial.localLastModifiedAt == tutorial.serverLastModifiedAt;
+        finalizeButton.interactable = tutorial.localLastModifiedAt == tutorial.serverLastModifiedAt;
         warningText.gameObject.SetActive(tutorial.localLastModifiedAt != tutorial.serverLastModifiedAt);
     }
 

@@ -29,6 +29,13 @@ public class InfoHubViewHandler : MonoBehaviour
             return AppInit.Instance.PartyPresenter;
         }
     }
+    public TutorialPresenter tutorialPresenter 
+    {
+        get
+        {
+            return AppInit.Instance.TutorialPresenter;
+        }
+    }
     
     private void Start()
     {
@@ -37,13 +44,14 @@ public class InfoHubViewHandler : MonoBehaviour
 
         var isAuthenticated = playerPresenter.IsAuthenticated();
         bool isPartyActive = partyPresenter.IsPartyActive();
+        var isInHub = tutorialPresenter.GetTutorialMode() == TutorialMode.Hub;
 
         if (!isAuthenticated)
         {
             if (authenticationView != null)
                 SetView(authenticationView, null);
         }
-        else if (isPartyActive && partyView != null)
+        else if (isPartyActive && partyView != null && isInHub)
         {
             SetView(partyView, null);
         }

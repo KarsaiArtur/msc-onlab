@@ -13,11 +13,11 @@ public class TutorialTaskData
     public int targetNumber { get; set; } = 0;
     public DetectMode detectMode { get; set; } = DetectMode.DETECT_OBJECTS;
     public CollisionDetectMode collisionDetectMode { get; set; } = CollisionDetectMode.COLLIDE;
-    public HashSet<string> nextTaskIds { get; set; } = new HashSet<string>();
+    public List<string> nextTaskIds { get; set; } = new List<string>();
     public bool isFirst { get; set; } = false;
     public CoopTaskPlayerType taskPlayerType { get; set; } = CoopTaskPlayerType.NONE;
 
-    public TutorialTaskData(string id, string tutorialId, string objectId, string title, string description, string tagName, int targetNumber, DetectMode detectMode, CollisionDetectMode collisionDetectMode, HashSet<string> nextTaskIds, bool isFirst, CoopTaskPlayerType taskPlayerType, bool isEdited, bool isNew)
+    public TutorialTaskData(string id, string tutorialId, string objectId, string title, string description, string tagName, int targetNumber, DetectMode detectMode, CollisionDetectMode collisionDetectMode, List<string> nextTaskIds, bool isFirst, CoopTaskPlayerType taskPlayerType, bool isEdited, bool isNew)
     {
         this._id = id;
         this.tutorialId = tutorialId;

@@ -118,6 +118,22 @@ public class CustomObjectEditorManager : MonoBehaviour
         StartCoroutine(InitializeEditor());
     }
 
+
+    private void Update()
+    {
+        /*var objectManagerObject = GameObject.FindGameObjectWithTag("ObjectManager");
+        var objectManagerComponent = objectManagerObject?.GetComponent<ObjectManager>();
+
+        Debug.Log(
+            $"Loading CustomObjectEditor | " +
+            $"ObjectManager.Instance: {ObjectManager.Instance} | " +
+            $"Scene: {SceneManager.GetActiveScene().name} | " +
+            $"Found by tag: {objectManagerObject} | " +
+            $"Component: {objectManagerComponent} | " +
+            $"Tag: {(objectManagerObject != null ? objectManagerObject.tag : "NOT FOUND")}"
+        );*/
+    }
+
     private IEnumerator InitializeEditor()
     {
         yield return null;

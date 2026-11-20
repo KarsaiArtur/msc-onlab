@@ -359,6 +359,8 @@ namespace LLMUnity
             }
             else
             {
+                Directory.CreateDirectory(Path.GetDirectoryName(target));
+                
                 byte[] buffer = new byte[chunkSize];
                 using (Stream responseStream = new MemoryStream(www.downloadHandler.data))
                 using (FileStream fileStream = new FileStream(target, FileMode.Create, FileAccess.Write))

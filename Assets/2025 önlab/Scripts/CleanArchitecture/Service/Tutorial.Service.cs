@@ -480,21 +480,11 @@ public class TutorialService : ITutorialService
     {
         isGuideAvailable = false;
 
-        var guide = await _httpClientService.GetTutorialGuide(tutorial.id);
+        string text = await _httpClientService.GetTutorialGuide(tutorial.id);
 
-        if (guide == null)
+        if (string.IsNullOrEmpty(text))
         {
             return null;
-        }
-
-        string text = "";
-
-        using (var document = PdfDocument.Open(guide))
-        {
-            foreach (var page in document.GetPages())
-            {
-                text += page.Text;
-            }
         }
 
         return text;

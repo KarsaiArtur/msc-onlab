@@ -299,8 +299,8 @@ public class TutorialPresenter : MonoBehaviour
         var newPos = Vector3.zero - mainCameraPos + desiredPosition;
         xRRig.transform.position = new Vector3(newPos.x, 0, newPos.z);
 
-        var leftControllerParent = GameObject.FindGameObjectWithTag("LeftControllerRoot").transform.parent;
-        var rightControllerParent = GameObject.FindGameObjectWithTag("RightControllerRoot").transform.parent;
+        var leftControllerParent = GameObject.FindGameObjectWithTag("LeftControllerRoot").transform;
+        var rightControllerParent = GameObject.FindGameObjectWithTag("RightControllerRoot").transform;
 
         if (GetTutorialMode() == TutorialMode.Play)
         {
@@ -308,25 +308,20 @@ public class TutorialPresenter : MonoBehaviour
             rightControllerParent.GetComponentInChildren<XRDirectInteractor>().gameObject.SetActive(true);
             var playerType = AppInit.Instance.PartyPresenter.GetPartyMembers().FirstOrDefault(p => p.id == AppInit.Instance.PlayerPresenter.GetCurrentPlayer().id).coopTaskPlayerType;
             var playerRole = AppInit.Instance.PartyPresenter.GetPartyMembers().FirstOrDefault(p => p.id == AppInit.Instance.PlayerPresenter.GetCurrentPlayer().id).role;
-
+            
             if (playerRole == PartyRole.Teacher)
             {
-                SetIteractionLayers(leftControllerParent, null, "HoldableByPlayerOne");
-                SetIteractionLayers(rightControllerParent, null, "HoldableByPlayerOne");
-                SetIteractionLayers(leftControllerParent, null, "HoldableByPlayerTwo");
-                SetIteractionLayers(rightControllerParent, null, "HoldableByPlayerTwo");
-                SetIteractionLayers(leftControllerParent, null, "InteractiveObject");
-                SetIteractionLayers(rightControllerParent, null, "InteractiveObject");
+                SetIteractionLayers(leftControllerParent, rightControllerParent, null, "HoldableByPlayerOne");
+                SetIteractionLayers(leftControllerParent, rightControllerParent, null, "HoldableByPlayerTwo");
+                SetIteractionLayers(leftControllerParent, rightControllerParent, null, "InteractiveObject");
             }
             else if (playerType == CoopTaskPlayerType.PLAYER_ONE)
             {
-                SetIteractionLayers(leftControllerParent, "HoldableByPlayerOne", "HoldableByPlayerTwo");
-                SetIteractionLayers(rightControllerParent, "HoldableByPlayerOne", "HoldableByPlayerTwo");
+                SetIteractionLayers(leftControllerParent, rightControllerParent, "HoldableByPlayerOne", "HoldableByPlayerTwo");
             }
             else if (playerType == CoopTaskPlayerType.PLAYER_TWO)
             {
-                SetIteractionLayers(leftControllerParent, "HoldableByPlayerTwo", "HoldableByPlayerOne");
-                SetIteractionLayers(rightControllerParent, "HoldableByPlayerTwo", "HoldableByPlayerOne");
+                SetIteractionLayers(leftControllerParent, rightControllerParent, "HoldableByPlayerTwo", "HoldableByPlayerOne");
             }
         }
         else
@@ -336,16 +331,20 @@ public class TutorialPresenter : MonoBehaviour
         }
     }
 
-    void SetIteractionLayers(Transform controllerParent, string maskToAdd, string maskToRemove)
+    void SetIteractionLayers(Transform leftControllerParent, Transform rightControllerParent, string maskToAdd, string maskToRemove)
     {
         var addMask = string.IsNullOrEmpty(maskToAdd) ? (InteractionLayerMask)0 : (InteractionLayerMask)InteractionLayerMask.GetMask(maskToAdd);
         var removeMask = string.IsNullOrEmpty(maskToRemove) ? (InteractionLayerMask)0 : (InteractionLayerMask)InteractionLayerMask.GetMask(maskToRemove);
 
-        var directInteractor = controllerParent.GetComponentInChildren<XRDirectInteractor>();
-        var rayInteractor = controllerParent.GetComponentInChildren<CustomXRRayInteractor>();
+        var leftDirectInteractor = leftControllerParent.GetComponentInChildren<XRDirectInteractor>();
+        var leftRayInteractor = leftControllerParent.GetComponentInChildren<CustomXRRayInteractor>();
+        var rightDirectInteractor = rightControllerParent.GetComponentInChildren<XRDirectInteractor>();
+        var rightRayInteractor = rightControllerParent.GetComponentInChildren<CustomXRRayInteractor>();
 
-        directInteractor.interactionLayers = (directInteractor.interactionLayers & ~removeMask) | addMask;
-        rayInteractor.interactionLayers = (rayInteractor.interactionLayers & ~removeMask) | addMask;
+        leftDirectInteractor.interactionLayers = (leftDirectInteractor.interactionLayers & ~removeMask) | addMask;
+        leftRayInteractor.interactionLayers = (leftRayInteractor.interactionLayers & ~removeMask) | addMask;
+        rightDirectInteractor.interactionLayers = (rightDirectInteractor.interactionLayers & ~removeMask) | addMask;
+        rightRayInteractor.interactionLayers = (rightRayInteractor.interactionLayers & ~removeMask) | addMask;
     }
 
     public void SetPingType(PingType pingType)

@@ -2,9 +2,7 @@ using LLMUnity;
 using Meta.WitAi.Dictation;
 using Meta.WitAi.TTS.Utilities;
 using System.Collections.Generic;
-using System.Threading.Tasks;
 using TMPro;
-using UglyToad.PdfPig;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -33,6 +31,7 @@ public class IHAIChatView : InfoHubView
     private LLMAgent llmAgent;
     public RAG rag;
     private bool micOn = false;
+    private bool isActive;
 
     void Awake()
     {
@@ -43,7 +42,7 @@ public class IHAIChatView : InfoHubView
 
     private bool isReady = false;
 
-    async void Start()
+    /*async void Start()
     {
         Debug.Log("[AI] Start started");
 
@@ -92,9 +91,9 @@ public class IHAIChatView : InfoHubView
             Debug.LogError($"[AI] Initialization failed: {e}");
             answerField.text = "AI initialization failed. Check logs.";
         }
-    }
+    }*/
 
-    /*void Start()
+    void Start()
     {
         enterButton.interactable = false;
 
@@ -102,7 +101,7 @@ public class IHAIChatView : InfoHubView
         rag = GameObject.FindGameObjectWithTag("RAG").GetComponent<RAG>();
 
         enterButton.interactable = true;
-    }*/
+    }
 
     public override void BuildView(List<IHViewElement> elements)
     {
@@ -172,31 +171,34 @@ Question:
 
     private void SetAnswer(string response)
     {
+        if (!isActive)
+            return;
+
         answer = response;
         answerField.text = answer;
     }
 
     private void AnswerCompleted()
     {
-        if (toggleTTS.isOn)
+        if (!isActive)
+            return;
+
+        if (toggleTTS != null && toggleTTS.isOn)
             speaker.Speak(answer);
     }
 
-    /*public async Task LoadDocument(string path)
+    private void OnEnable()
     {
-        string text = "";
+        isActive = true;
+    }
 
-        using (var document = PdfDocument.Open(path))
-        {
-            foreach (var page in document.GetPages())
-            {
-                text += page.Text;
-            }
-        }
+    private void OnDisable()
+    {
+        isActive = false;
 
-        rag.Clear();
-        await rag.Add(text);
-    }*/
+        if (speaker != null)
+            speaker.Stop();
+    }
 
     public override void ReBuildView(List<IHViewElement> elements)
     {

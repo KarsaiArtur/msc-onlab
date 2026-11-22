@@ -216,9 +216,14 @@ public class IHTaskNode : MonoBehaviour, IDragHandler
         }
         else
         {
-            stepViewSwitchButton.gameObject.SetActive(false);
-            borderImage.color = baseBorderColour;
+            doneButton.gameObject.SetActive(false);
             Task.IsActive = false;
+            if (Task.TaskPlayerType == CoopTaskPlayerType.PLAYER_ONE)
+                borderImage.color = borderOneColour;
+            else if (Task.TaskPlayerType == CoopTaskPlayerType.PLAYER_TWO)
+                borderImage.color = borderTwoColour;
+            else
+                borderImage.color = baseBorderColour;
         }
     }
 

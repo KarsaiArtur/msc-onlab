@@ -329,11 +329,12 @@ public class HttpClientService : IHttpClientService
 
     public Task<bool> SetTutorialFinalized(string tutorialId, bool isFinalized) => _apiService.Post<bool>($"/tutorial/set-finalized/{tutorialId}", new { isFinalized });
 
-    public async Task<byte[]> GetTutorialGuide(string tutorialId)
+    public async Task<string> GetTutorialGuide(string tutorialId)
     {
         try
         {
-            return await _apiService.GetBytes($"/tutorial-guide/{tutorialId}");
+            var response = await _apiService.Get<TutorialGuideDto>($"/tutorial-guide/{tutorialId}");
+            return response.guideText;
         }
         catch (Exception e)
         {

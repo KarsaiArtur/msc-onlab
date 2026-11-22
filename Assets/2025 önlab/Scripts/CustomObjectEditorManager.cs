@@ -36,6 +36,7 @@ public class CustomObjectEditorManager : MonoBehaviour
     private IHCustomObject currentCustomObject;
     private GameObject spawnedCustomObject;
     private SelectTransformGizmo gizmo;
+    private CustomObjectLoader customObjectLoader;
 
     private bool isLoading;
     private bool isSaving;
@@ -148,8 +149,12 @@ public class CustomObjectEditorManager : MonoBehaviour
             if (ObjectManager.Instance == null)
                 throw new Exception("ObjectManager not found in CustomObjectEditor scene.");
 
-            var loadedObject = await ObjectManager.Instance.LoadCustomObject(
-                currentCustomObject
+            customObjectLoader ??= new CustomObjectLoader(customObjectPresenter);
+
+            var loadedObject = await customObjectLoader.CreateCustomObjectGameObject(
+                currentCustomObject._id,
+                currentCustomObject.scale,
+                false
             );
 
             if (this == null || !IsInEditor)

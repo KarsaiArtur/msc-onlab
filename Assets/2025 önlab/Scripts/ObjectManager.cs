@@ -26,6 +26,7 @@ public class ObjectManager : NetworkBehaviour
     TargetAreaPresenter targetAreaPresenter;
     TutorialPresenter tutorialPresenter;
     CustomObjectPresenter customObjectPresenter;
+    private CustomObjectLoader customObjectLoader;
 
     private void Start()
     {
@@ -39,6 +40,10 @@ public class ObjectManager : NetworkBehaviour
         targetAreaPresenter = AppInit.Instance.TargetAreaPresenter;
         tutorialPresenter = AppInit.Instance.TutorialPresenter;
         customObjectPresenter = AppInit.Instance.CustomObjectPresenter;
+        customObjectLoader = new CustomObjectLoader(
+            customObjectPresenter,
+            targetAreaMaterial
+        );
 
         tutorialPresenter.RemoveListenerOnTutorialLoaded(OnTutorialLoaded);
         tutorialPresenter.AddListenerOnTutorialLoaded(OnTutorialLoaded);
@@ -495,7 +500,7 @@ public class ObjectManager : NetworkBehaviour
 
     public async Task<GameObject> LoadCustomObject(IHCustomObject customObject)
     {
-        return await CreateCustomObjectGameObject(
+        return await customObjectLoader.CreateCustomObjectGameObject(
             customObject._id,
             customObject.scale,
             false
@@ -523,7 +528,11 @@ public class ObjectManager : NetworkBehaviour
         bool isTargetArea
     )
     {
-        GameObject obj = await CreateCustomObjectGameObject(customObjectId, customObjectScale, isTargetArea);
+        GameObject obj = await customObjectLoader.CreateCustomObjectGameObject(
+            customObjectId,
+            customObjectScale,
+            isTargetArea
+        );
 
         obj.transform.SetParent(tutorialObject.transform);
         obj.transform.localPosition = Vector3.zero;
@@ -535,84 +544,6 @@ public class ObjectManager : NetworkBehaviour
             interactable.ReAddColliders();
             interactable.enabled = false;
             interactable.enabled = true;
-        }
-    }
-
-    private async Task<GameObject> CreateCustomObjectGameObject(string customObjectId, Vector3Data customObjectScale, bool isTargetArea)
-    {
-        byte[] glbData = await customObjectPresenter.LoadCustomObjectGlb(customObjectId);
-        GameObject obj = await GlbLoaderHelper.LoadCustomObject(glbData);
-
-        if (!isTargetArea)
-        {
-            obj.tag = "InteractiveObject";
-        }
-        else
-        {
-            obj.name = "TargetArea";
-        }
-
-        foreach (var renderer in obj.GetComponentsInChildren<MeshRenderer>())
-        {
-            var meshFilter = renderer.GetComponent<MeshFilter>();
-
-            if (meshFilter == null || meshFilter.sharedMesh == null)
-                continue;
-
-            Mesh originalMesh = meshFilter.sharedMesh;
-
-            var simplifier = new MeshSimplifier();
-
-            simplifier.Initialize(originalMesh);
-            simplifier.SimplifyMesh(0.07f);
-
-            Mesh simplifiedMesh = simplifier.ToMesh();
-
-            var collider = renderer.gameObject.AddComponent<MeshCollider>();
-
-            collider.sharedMesh = simplifiedMesh;
-
-            if (isTargetArea)
-            {
-                var materials = new Material[renderer.sharedMaterials.Length];
-                
-                for (int i = 0; i < materials.Length; i++)
-                {
-                    materials[i] = targetAreaMaterial;
-                } 
-                renderer.materials = materials;
-            }
-            collider.convex = true;
-        }
-        //if convex = false
-        /*foreach (var meshFilter in obj.GetComponentsInChildren<MeshFilter>())
-            {
-                var renderer = meshFilter.GetComponent<MeshRenderer>();
-
-                if (renderer != null && isTargetArea)
-                {
-                    renderer.material = targetAreaMaterial;
-                }
-
-                if (meshFilter.sharedMesh == null)
-                    continue;
-
-                var collider = meshFilter.gameObject.AddComponent<MeshCollider>();
-
-                collider.sharedMesh = meshFilter.sharedMesh;
-                collider.convex = false;
-            }*/
-
-        SetScale(obj, customObjectScale);
-
-        return obj;
-    }
-
-    private void SetScale(GameObject spawnedCustomObject, Vector3Data newScale)
-    {
-        if (!isScaleEmpty(newScale))
-        {
-            spawnedCustomObject.transform.localScale = new Vector3(newScale.x, newScale.y, newScale.z);
         }
     }
 }

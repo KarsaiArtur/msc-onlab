@@ -14,18 +14,18 @@ public class VoiceChatMicDebug : MonoBehaviour
         while (micInput == null || !micInput.IsInitialized)
             yield return null;
 
-        Debug.Log("=== AVAILABLE MICROPHONES ===");
+        //Debug.Log("=== AVAILABLE MICROPHONES ===");
 
         var selectedDevice = micInput.Mic.Devices.FirstOrDefault();
         foreach (var device in micInput.Mic.Devices)
         {
-            Debug.Log($"Microphone: {device}");
+            //Debug.Log($"Microphone: {device}");
             if (device.ToLower().Contains("broadcast"))
                 selectedDevice = device;
         }
         micInput.SetSelectedDevice(selectedDevice);
         audioSource.volume = 4f;
 
-        Debug.Log($"ACTIVE MICROPHONE: {micInput.ActiveDevice}");
+        //Debug.Log($"ACTIVE MICROPHONE: {micInput.ActiveDevice}");
     }
 }

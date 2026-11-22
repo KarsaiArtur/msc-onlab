@@ -1,7 +1,9 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using DG.Tweening;
+using MetaVoiceChat.Input.Mic;
 using Mirror;
 using TMPro;
 using UnityEngine;
@@ -56,6 +58,15 @@ public class IHPartyView : InfoHubView
     [SerializeField] private IHListView partyInvitesListView;
     [SerializeField] private TextMeshProUGUI partyInvitesCountText;
 
+    [Header("Voice Chat")]
+    [SerializeField] private TMP_Dropdown microphoneDropdown;
+
+    private VcMicAudioInput micInput;
+    private AudioSource audioSource;
+    private List<string> microphoneDevices = new();
+
+    private Coroutine microphoneInitializationCoroutine;
+    private bool microphoneDropdownInitialized;
     private Sprite currentPreviewSprite;
     private bool partyTabsInitialized;
     private int partyInvitesRefreshVersion;
@@ -76,6 +87,10 @@ public class IHPartyView : InfoHubView
         modeSwitchButton.onClick.AddListener(ToggleTutorialMode);
         privateLobbySwitchButton.onClick.AddListener(TogglePrivateLobby);
         startLobbyButton.onClick.AddListener(StartLobby);
+
+        microphoneDropdown.onValueChanged.AddListener(
+            OnMicrophoneDropdownChanged
+        );
     }
 
     public override void BuildView(List<IHViewElement> elements)
@@ -102,6 +117,9 @@ public class IHPartyView : InfoHubView
         UpdatePartyCodeVisibility();
         activePartyPanel.SetActive(true);
         noPartyPanel.SetActive(false);
+        microphoneDropdown.gameObject.SetActive(true);
+
+        StartMicrophoneInitialization();
 
         BuildPartyTabs();
         BuildPartyInformation();
@@ -113,6 +131,21 @@ public class IHPartyView : InfoHubView
     {
         partyCodeLabelText.gameObject.SetActive(false);
         partyCode.gameObject.SetActive(false);
+        microphoneDropdown.gameObject.SetActive(false);
+        if (microphoneInitializationCoroutine != null)
+        {
+            StopCoroutine(microphoneInitializationCoroutine);
+            microphoneInitializationCoroutine = null;
+        }
+
+        microphoneDropdownInitialized = false;
+
+        micInput = null;
+        audioSource = null;
+
+        microphoneDevices.Clear();
+        microphoneDropdown.ClearOptions();
+        microphoneDropdown.interactable = false;
         activePartyPanel.SetActive(false);
         noPartyPanel.SetActive(true);
     }
@@ -597,6 +630,148 @@ public class IHPartyView : InfoHubView
         disbandPartyButton.onClick.RemoveListener(DisbandParty);
         joinPartyButton.onClick.RemoveListener(JoinParty);
 
+        microphoneDropdown.onValueChanged.RemoveListener(
+            OnMicrophoneDropdownChanged
+        );
+
         ClearCurrentPreviewImage();
+    }
+
+    private void StartMicrophoneInitialization()
+    {
+        if (microphoneDropdownInitialized ||
+            microphoneInitializationCoroutine != null)
+            return;
+
+        microphoneInitializationCoroutine =
+            StartCoroutine(InitializeMicrophoneDropdown());
+    }
+
+    private IEnumerator InitializeMicrophoneDropdown()
+    {
+        microphoneDropdown.interactable = false;
+
+        Debug.Log("Microphone initialization started.");
+
+        // Megvárjuk, amíg a lokális Mirror játékos létrejön.
+        while (partyPresenter.IsPartyActive() &&
+            (TestPlayer.LocalPlayer == null ||
+                !TestPlayer.LocalPlayer.isLocalPlayer))
+        {
+            yield return null;
+        }
+
+        if (!partyPresenter.IsPartyActive())
+        {
+            microphoneInitializationCoroutine = null;
+            yield break;
+        }
+
+        var localPlayer = TestPlayer.LocalPlayer;
+
+        if (localPlayer == null)
+        {
+            microphoneInitializationCoroutine = null;
+            yield break;
+        }
+
+        Debug.Log($"Local TestPlayer found: {localPlayer.name}");
+
+        // Komponensek lekérése a lokális játékostól.
+        micInput = localPlayer.GetComponentInChildren<VcMicAudioInput>();
+        audioSource = localPlayer.GetComponentInChildren<AudioSource>();
+
+        if (micInput == null)
+        {
+            Debug.LogError("VcMicAudioInput not found on local TestPlayer!");
+            microphoneInitializationCoroutine = null;
+            yield break;
+        }
+
+        // Megvárjuk a mikrofon inicializálását.
+        while (partyPresenter.IsPartyActive() &&
+            micInput != null &&
+            !micInput.IsInitialized)
+        {
+            yield return null;
+        }
+
+        if (!partyPresenter.IsPartyActive() ||
+            micInput == null ||
+            micInput.Mic == null)
+        {
+            microphoneInitializationCoroutine = null;
+            yield break;
+        }
+
+        Debug.Log("Microphone input initialized.");
+
+        microphoneDevices = micInput.Mic.Devices
+            .Where(device => !string.IsNullOrWhiteSpace(device))
+            .Distinct()
+            .ToList();
+
+        Debug.Log($"Found microphones: {microphoneDevices.Count}");
+
+        foreach (var device in microphoneDevices)
+        {
+            Debug.Log($"Available microphone: {device}");
+        }
+
+        microphoneDropdown.ClearOptions();
+
+        if (microphoneDevices.Count == 0)
+        {
+            Debug.LogWarning("No microphones available!");
+            microphoneInitializationCoroutine = null;
+            yield break;
+        }
+
+        microphoneDropdown.AddOptions(microphoneDevices);
+
+        int selectedIndex = microphoneDevices.IndexOf(
+            micInput.ActiveDevice
+        );
+
+        if (selectedIndex < 0)
+        {
+            selectedIndex = microphoneDevices.FindIndex(
+                device => device.IndexOf(
+                    "broadcast",
+                    StringComparison.OrdinalIgnoreCase
+                ) >= 0
+            );
+
+            if (selectedIndex < 0)
+                selectedIndex = 0;
+
+            micInput.SetSelectedDevice(
+                microphoneDevices[selectedIndex]
+            );
+        }
+
+        microphoneDropdown.SetValueWithoutNotify(selectedIndex);
+        microphoneDropdown.RefreshShownValue();
+        microphoneDropdown.interactable = true;
+
+        microphoneDropdownInitialized = true;
+        microphoneInitializationCoroutine = null;
+
+        Debug.Log($"ACTIVE MICROPHONE: {micInput.ActiveDevice}");
+    }
+
+    private void OnMicrophoneDropdownChanged(int index)
+    {
+        if (micInput == null)
+            return;
+
+        if (index < 0 || index >= microphoneDevices.Count)
+            return;
+
+        string selectedDevice = microphoneDevices[index];
+
+        micInput.SetSelectedDevice(selectedDevice);
+
+        Debug.Log($"Microphone changed to: {selectedDevice}");
     }
 }

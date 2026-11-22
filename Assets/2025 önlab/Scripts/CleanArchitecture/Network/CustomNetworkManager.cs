@@ -147,9 +147,6 @@ public class MyNetworkManager : NetworkManager
             TutorialNetworkSync.RpcResetXROrigin();
 
             var selectedTutorial = tutorialPresenter.GetTutorial();
-            TutorialNetworkSync.Instance.ChangeTutorialMode(mode);
-            TutorialNetworkSync.Instance.RpcRefreshRemoteRigVisibility();
-            TutorialNetworkSync.Instance.LoadTutorial(selectedTutorial.id);
             TutorialNetworkSync.ChangeTutorialMode(mode);
             TutorialNetworkSync.RpcRefreshRemoteRigVisibility();
             TutorialNetworkSync.LoadTutorial(selectedTutorial.id);

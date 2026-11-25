@@ -319,6 +319,7 @@ GameObject:
   - component: {fileID: 7213155773040388509}
   - component: {fileID: 1439770207481369420}
   - component: {fileID: 7570377844636224545}
+  - component: {fileID: 929425749711812296}
   m_Layer: 0
   m_Name: Voice Chat
   m_TagString: Untagged
@@ -355,7 +356,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MetaVoiceChat.MetaVc
   audioInput: {fileID: 7213155773040388509}
-  audioOutput: {fileID: 6935619888988488844}
+  audioOutput: {fileID: 929425749711812296}
   config:
     application: 2048
     complexity: 6
@@ -419,6 +420,25 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::VoiceChatMicDebug
   micInput: {fileID: 7213155773040388509}
   audioSource: {fileID: 5237093212347319514}
+--- !u!114 &929425749711812296
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 563065978206582384}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b5c71e1860482b4a84309c4d7a199e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MetaVoiceChat.Output.AudioSource.VcAudioSourceOutput
+  metaVc: {fileID: 622107656242532556}
+  optionalFirstOutputFilter: {fileID: 0}
+  audioSource: {fileID: 5237093212347319514}
+  frameLifetime: 0.5
+  maxNegativeLatency: 0.25
+  pitchProportionalGain: 1
+  pitchMaxCorrection: 0.2
 --- !u!1 &633407157859028778
 GameObject:
   m_ObjectHideFlags: 0
@@ -1052,7 +1072,6 @@ GameObject:
   m_Component:
   - component: {fileID: 2629901669155736995}
   - component: {fileID: 5237093212347319514}
-  - component: {fileID: 6935619888988488844}
   m_Layer: 0
   m_Name: Voice Chat Output
   m_TagString: Untagged
@@ -1172,22 +1191,6 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!114 &6935619888988488844
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1323703761749687068}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ec44221400eaae040b94f347a3cc0396, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MetaVoiceChat.Output.OnAudioFilterReadVcOutput.OnAudioFilterReadVcOutput
-  metaVc: {fileID: 622107656242532556}
-  optionalFirstOutputFilter: {fileID: 0}
-  audioFilterReadConfig: {fileID: 11400000, guid: 8e0de2c39f0da214c99aaf8f03b0f03b,
-    type: 2}
 --- !u!1 &1344443428490067509
 GameObject:
   m_ObjectHideFlags: 0

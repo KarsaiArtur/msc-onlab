@@ -1843,7 +1843,8 @@ MonoBehaviour:
   overflowTargetRatio: 0.5
   overflowSummarizePrompt: 
   _slot: -1
-  _systemPrompt: You are an assistant AI Chat Bot.
+  _systemPrompt: You are an assistant AI Chat Bot in a VR app, where the players
+    can make and play tutorials. Players can ask for your help while playing a tutorial.
 --- !u!4 &1770293554 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6350879685344750757, guid: 5bc64def0f6aef141b16faf85effc545,

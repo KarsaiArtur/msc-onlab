@@ -2,6 +2,7 @@ using LLMUnity;
 using Meta.WitAi.Dictation;
 using Meta.WitAi.TTS.Utilities;
 using System.Collections.Generic;
+using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -13,6 +14,13 @@ public class IHAIChatView : InfoHubView
         get
         {
             return AppInit.Instance.TutorialPresenter;
+        }
+    }
+    public TutorialTaskPresenter tutorialTaskPresenter
+    {
+        get
+        {
+            return AppInit.Instance.TutorialTaskPresenter;
         }
     }
 
@@ -33,72 +41,26 @@ public class IHAIChatView : InfoHubView
     private bool micOn = false;
     private bool isActive;
 
+    CoopTaskPlayerType currentPlayerType;
+
     void Awake()
     {
         enterButton.onClick.AddListener(EnterButtonpressedAsync);
         stopButton.onClick.AddListener(StopTTS);
         buttonSTT.onClick.AddListener(ToggleSTT);
+
+        currentPlayerType = AppInit.Instance.PartyPresenter.GetPartyMembers().FirstOrDefault(p => p.id == AppInit.Instance.PlayerPresenter.GetCurrentPlayer().id).coopTaskPlayerType;
     }
 
-    private bool isReady = false;
-
-    /*async void Start()
-    {
-        Debug.Log("[AI] Start started");
-
-        enterButton.interactable = false;
-
-        try
-        {
-            GameObject agentObject = GameObject.FindGameObjectWithTag("LLMAgent");
-            GameObject ragObject = GameObject.FindGameObjectWithTag("RAG");
-
-            if (agentObject == null)
-                throw new System.Exception("LLMAgent GameObject not found!");
-
-            if (ragObject == null)
-                throw new System.Exception("RAG GameObject not found!");
-
-            llmAgent = agentObject.GetComponent<LLMAgent>();
-            rag = ragObject.GetComponent<RAG>();
-
-            if (llmAgent == null)
-                throw new System.Exception("LLMAgent component not found!");
-
-            if (rag == null)
-                throw new System.Exception("RAG component not found!");
-
-            Debug.Log("[AI] References assigned");
-
-            bool modelReady = await LLM.WaitUntilModelSetup();
-
-            Debug.Log($"[AI] Model setup completed: {modelReady}");
-
-            if (!modelReady)
-                throw new System.Exception("LLM model setup failed!");
-
-            await llmAgent.llm.WaitUntilReady();
-
-            Debug.Log("[AI] LLM service is ready");
-
-            isReady = true;
-            enterButton.interactable = true;
-
-            Debug.Log("[AI] Initialization completed successfully");
-        }
-        catch (System.Exception e)
-        {
-            Debug.LogError($"[AI] Initialization failed: {e}");
-            answerField.text = "AI initialization failed. Check logs.";
-        }
-    }*/
-
-    void Start()
+    async void Start()
     {
         enterButton.interactable = false;
 
         llmAgent = GameObject.FindGameObjectWithTag("LLMAgent").GetComponent<LLMAgent>();
         rag = GameObject.FindGameObjectWithTag("RAG").GetComponent<RAG>();
+
+        await LLM.WaitUntilModelSetup();
+        await llmAgent.llm.WaitUntilReady();
 
         enterButton.interactable = true;
     }
@@ -145,28 +107,75 @@ public class IHAIChatView : InfoHubView
         }
 
         question = questionField.text;
-        (string[] results, float[] distances) = await rag.Search(question, 3);
-        /*for(int i = 0; i < results.Length; i++)
+        if (string.IsNullOrEmpty(question))
         {
-            Debug.Log($"Result {i}: {results[i]} (distance: {distances[i]})");
-        }*/
+            answerField.text = "Please enter a question.";
+            return;
+        }
+        
+        var tutorial = tutorialPresenter.GetTutorial();
+        var tasks = tutorialTaskPresenter.GetAllTutorialTasks();
 
-        string context = string.Join("\n\n", results);
+        string coopInfo = "";
+        if (tutorial.isCoop)
+        {
+            string playerTypeString = currentPlayerType == CoopTaskPlayerType.PLAYER_ONE ? "Player One" : "Player Two";
+            coopInfo = $"The tutorial is cooperative. The question is by {playerTypeString}.\n";
+        }
+
+        string completedTasks = TaskInfosToString(tasks.Where(t => t.isCompleted).ToList(), tutorial.isCoop);
+        string currentTasks = TaskInfosToString(tasks.Where(t => t.isActive).ToList(), tutorial.isCoop);
+        string futureTasks = TaskInfosToString(tasks.Where(t => !t.isCompleted && !t.isActive).ToList(), tutorial.isCoop);
+
+        string context = $@"tutorial title: {tutorial.title}
+description: {tutorial.description}
+
+{coopInfo}
+completed tasks:
+{completedTasks}
+current tasks:
+{currentTasks}
+future tasks:
+{futureTasks}";
+
+        (string[] results, float[] distances) = await rag.Search(question, 3);
+
+        string ragResult = string.Join("\n\n", results);
 
         string prompt =
-    $@"Answer the question using the following document.
-
-Document:
-{context}
+    $@"Answer the question using the results from the RAG system and the context. Your reply should only contain the answer to the question. Do not include any other information.
 
 Question:
-{question}";
+{question}
 
-        //Debug.Log(context);
-        //Debug.Log(question);
-        //Debug.Log(prompt);
+RAG Results:
+{ragResult}
+
+Context:
+{context}";
 
         await llmAgent.Chat(prompt, SetAnswer, AnswerCompleted);
+    }
+
+    string TaskInfosToString(List<TutorialTaskDto> tasks, bool isCoop)
+    {
+        string result = "";
+
+        foreach (var task in tasks)
+        {
+            string playerString = "";
+            if (isCoop)
+            {
+                string playerTypeString = task.taskPlayerType == CoopTaskPlayerType.PLAYER_ONE ? "Player One" : "Player Two";
+                playerString = $"this task is for {playerTypeString}\n";
+            }
+            result += $@"{task.title}:
+description: {task.description}
+{playerString}
+";
+        }
+
+        return result;
     }
 
     private void SetAnswer(string response)

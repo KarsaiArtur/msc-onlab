@@ -193,7 +193,7 @@ public class IHGraphController : MonoBehaviour
         }
         else if (currentPlayerType != CoopTaskPlayerType.PLAYER_TWO)
         {
-            taskList = tasks.Where(t => t.TaskPlayerType == CoopTaskPlayerType.PLAYER_ONE || t.TaskPlayerType == CoopTaskPlayerType.NONE).ToList();
+            taskList = tasks.Where(t => t.TaskPlayerType == CoopTaskPlayerType.PLAYER_ONE).ToList();
         }
         else
         {

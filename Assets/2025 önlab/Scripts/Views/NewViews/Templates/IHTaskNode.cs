@@ -183,7 +183,7 @@ public class IHTaskNode : MonoBehaviour, IDragHandler
             inButtonBorderImage.color = borderOneColour;
             outButtonBorderImage.color = borderOneColour;
         }
-        else if (taskPlayerType == CoopTaskPlayerType.PLAYER_TWO)
+        else if (TutorialPresenter.GetTutorial().isCoop && taskPlayerType == CoopTaskPlayerType.PLAYER_TWO)
         {
             borderImage.color = borderImage.color == highlightedColour ? highlightedColour : borderTwoColour;
             inButtonBorderImage.color = borderTwoColour;

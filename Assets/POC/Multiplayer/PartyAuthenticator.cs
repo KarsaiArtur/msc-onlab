@@ -32,17 +32,19 @@ public class PartyAuthenticator : NetworkAuthenticator
 
     public override void OnClientAuthenticate()
     {
+        var playerId = PlayerPresenter.GetCurrentPlayer().id;
+        var partyCode = PartyPresenter.GetEnteredPartyCode();
         NetworkClient.Send(new AuthRequestMessage
         {
-            playerId = PlayerPresenter.GetCurrentPlayer().id,
-            partyCode = PartyPresenter.GetEnteredPartyCode()
+            playerId = playerId,
+            partyCode = partyCode
         });
     }
 
     void OnAuthRequest(NetworkConnectionToClient conn, AuthRequestMessage msg)
     {
         bool alreadyJoined = PartyPresenter.GetPartyMembers().Any(p => p.id == msg.playerId);
-        bool partyCodeMatches = true;//PartyPresenter.GetPartyCode() == msg.partyCode;
+        bool partyCodeMatches = PartyPresenter.GetPartyCode() == msg.partyCode;
         bool hasPartyStarted = TutorialPresenter.GetTutorialMode() != TutorialMode.Hub;
 
         if (alreadyJoined)

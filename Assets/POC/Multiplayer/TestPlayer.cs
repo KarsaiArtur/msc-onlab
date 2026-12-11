@@ -385,12 +385,10 @@ public class TestPlayer : NetworkBehaviour
         var dto = PartyMemberDto.CreateFromPlayerDto(player, PartyRole.Student);
         playerId = player.id;
 
-        // A meglévő játékosokat még az új hozzáadása előtt lekérjük.
         var players = partyPresenter.GetPartyMembers().ToList();
 
         bool isNewMember = !players.Any(x => x.id == dto.id);
 
-        // A szerver saját állapotát is frissítjük.
         if (isNewMember)
         {
             partyPresenter.AddPlayer(dto);
@@ -427,7 +425,6 @@ public class TestPlayer : NetworkBehaviour
             partyPresenter.IsPrivateLobby()
         );
 
-        // A csatlakozó megkapja a korábban bent lévő játékosokat.
         foreach (var p in players)
         {
             TargetAddPlayer(connectionToClient, p);
@@ -435,10 +432,8 @@ public class TestPlayer : NetworkBehaviour
 
         if (isNewMember)
         {
-            // A saját DTO-ját külön TargetRpc-ben kapja meg.
             TargetAddPlayer(connectionToClient, dto);
 
-            // A többi kliens is megkapja az új játékost.
             RpcAddPlayer(dto);
         }
 
@@ -486,61 +481,6 @@ public class TestPlayer : NetworkBehaviour
     public override void OnStopClient()
     {
         base.OnStopClient();
-        /*Debug.Log("OnStopClient called for player: " + playerId);
-
-        if (!isLocalPlayer)
-            return;
-
-
-        partyPresenter.DisbandParty();
-
-        AppInit.Instance.TutorialPresenter.SetTutorialMode(TutorialMode.Hub);
-
-        tutorialTaskPresenter.ClearTutorialTasks();
-        ObjectManager.Instance.ClearAllObjects();
-
-        SceneManager.sceneLoaded += OnReturnedToHub;
-        SceneManager.LoadScene("TutorialMakerHub");*/
-        /*if (lobbyRig != null)
-        {
-            lobbyRig.SetActive(true);
-
-            var lobbyRigHead = lobbyRig.transform.GetComponentInChildren<Camera>().transform;
-
-            syncedHeadPos = lobbyRigHead.position;
-            syncedHeadRot = lobbyRigHead.rotation;
-
-            var oldHands = transform.GetComponentsInChildren<CustomXRRayInteractor>();
-            
-            var rightHand = oldHands.FirstOrDefault(hand => hand.tag == "RightController");
-            var leftHand = oldHands.FirstOrDefault(hand => hand.tag == "LeftController");
-
-            XRGrabInteractable rightGrabbed =
-                rightHand.firstInteractableSelected as XRGrabInteractable;
-            XRGrabInteractable leftGrabbed =
-                leftHand.firstInteractableSelected as XRGrabInteractable;
-
-            var newHands = lobbyRig.GetComponentsInChildren<CustomXRRayInteractor>();
-            
-            var newRightHand = newHands.FirstOrDefault(hand => hand.tag == "RightController");
-            var newLeftHand = newHands.FirstOrDefault(hand => hand.tag == "LeftController");
-
-            if (rightGrabbed != null)
-            {
-                newRightHand.interactionManager.SelectEnter(
-                    (IXRSelectInteractor)newRightHand,
-                    (IXRSelectInteractable)rightGrabbed
-                );
-            }
-
-            if (leftGrabbed != null)
-            {
-                newLeftHand.interactionManager.SelectEnter(
-                    (IXRSelectInteractor)newLeftHand,
-                    (IXRSelectInteractable)leftGrabbed
-                );
-            }
-        }*/
     }
 
     [Command]
@@ -620,7 +560,6 @@ public class TestPlayer : NetworkBehaviour
             remoteRig.SetActive(true);
         }
 
-        //TEST
         if (isLocalPlayer && localRig != null)
         {
             leftRayInteractor = localRig

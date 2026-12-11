@@ -139,7 +139,6 @@ public class TutorialNetworkSync : NetworkBehaviour
         tutorialPresenter.DeleteTutorialScreenshot();
     }
 
-
     [Command(requiresAuthority = false)]
     public void CmdSetTutorialTitle(string value)
     {
@@ -443,7 +442,6 @@ public class TutorialNetworkSync : NetworkBehaviour
 
             if (isServer)
             {
-                // Host készítette a screenshotot.
                 RpcSetTutorialScreenshotBatch(
                     transferId,
                     i,
@@ -453,7 +451,6 @@ public class TutorialNetworkSync : NetworkBehaviour
             }
             else
             {
-                // Kliens készítette a screenshotot.
                 CmdUploadTutorialScreenshotBatch(
                     transferId,
                     i,

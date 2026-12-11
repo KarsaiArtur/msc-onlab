@@ -65,12 +65,10 @@ public class PartyInviteRow : IHListViewRow
 
         try
         {
-            // 1. Meghívó elfogadása a backend felé
             await partyPresenter.AcceptPartyInvite(
                 partyInvite.partyInviteId
             );
 
-            // 2. Csatlakozás a partyhoz
             JoinParty(partyInvite.partyCode);
         }
         catch (Exception exception)

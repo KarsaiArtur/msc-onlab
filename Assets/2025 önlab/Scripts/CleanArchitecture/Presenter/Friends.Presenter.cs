@@ -118,7 +118,6 @@ public class FriendsPresenter : MonoBehaviour
     }
 
     // Add Listeners
-
     public void AddListenerOnFriendInviteSent(Action<FriendInviteSentEventArgs> listener)
     {
         _sendFriendInviteUsecase.OnChange(listener);
@@ -160,7 +159,6 @@ public class FriendsPresenter : MonoBehaviour
     }
 
     // Remove Listeners
-
     public void RemoveListenerOnFriendInviteSent(Action<FriendInviteSentEventArgs> listener)
     {
         _sendFriendInviteUsecase.RemoveListener(listener);

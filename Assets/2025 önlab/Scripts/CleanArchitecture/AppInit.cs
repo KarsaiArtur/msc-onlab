@@ -162,7 +162,6 @@ public class AppInit : MonoBehaviour
         var newSaveProfileUsecase = new SaveProfileUsecase(newProfileService);
         var newGetUserTutorialsStatisticsUsecase = new GetUserTutorialsStatisticsUsecase(newProfileService);
         var newGetCustomObjectUsecase = new GetCustomObjectUsecase(newCustomObjectService, newCustomObjectListService);
-        var newLoadGlbUseCase = new LoadCustomObjectGlbUsecase(newCustomObjectService);
         var newEditCustomObjectScaleUsecase = new EditCustomObjectScaleUsecase(newCustomObjectService);
         var newGetCustomObjectByIdUsecase = new GetCustomObjectByIdUsecase(newCustomObjectService);
         var newSetCustomObjectUsecase = new SetCustomObjectUsecase(newCustomObjectService);

@@ -32,7 +32,6 @@ public class TutorialSharePresenter : MonoBehaviour
     }
 
     // Actions
-
     public Task ShareWith(string userId)
     {
         return _shareTutorialUsecase.ShareWith(userId);
@@ -69,7 +68,6 @@ public class TutorialSharePresenter : MonoBehaviour
     }
 
     // Add Listeners
-
     public void AddListenerOnTutorialShared(Action<TutorialSharedEventArgs> listener)
     {
         _shareTutorialUsecase.OnChange(listener);
@@ -86,7 +84,6 @@ public class TutorialSharePresenter : MonoBehaviour
     }
 
     // Remove Listeners
-
     public void RemoveListenerOnTutorialShared(Action<TutorialSharedEventArgs> listener)
     {
         _shareTutorialUsecase.RemoveListener(listener);

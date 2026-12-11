@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit;
-using System.Linq;
 using System.Threading.Tasks;
 
 public class InfoHub : MonoBehaviour

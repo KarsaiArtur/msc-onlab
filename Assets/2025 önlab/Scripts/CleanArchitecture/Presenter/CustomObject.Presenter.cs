@@ -190,7 +190,6 @@ public class CustomObjectPresenter : MonoBehaviour
     }
 
     // Add Listeners
-
     public void AddListenerOnCustomObjectSet(Action<CustomObjectSetEventArgs> listener)
     {
         _setCustomObjectUsecase.OnChange(listener);
@@ -232,7 +231,6 @@ public class CustomObjectPresenter : MonoBehaviour
     }
 
     // Remove Listeners
-
     public void RemoveListenerOnCustomObjectSet(Action<CustomObjectSetEventArgs> listener)
     {
         _setCustomObjectUsecase.RemoveListener(listener);

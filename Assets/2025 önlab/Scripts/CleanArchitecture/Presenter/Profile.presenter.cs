@@ -36,7 +36,6 @@ public class ProfilePresenter : MonoBehaviour
         _getUserStatisticsUsecase = getUserStatisticsUsecase;
     }
 
-
     public void SetUser()
     {
         _setUserUsecase.SetUser();

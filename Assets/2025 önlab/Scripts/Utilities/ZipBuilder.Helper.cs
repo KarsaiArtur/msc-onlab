@@ -6,7 +6,6 @@ using Newtonsoft.Json;
 
 public static class ZipBuilderHelper
 {
-
     public class BuildZipRequest
     {
         public object tutorial;

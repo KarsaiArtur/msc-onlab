@@ -1187,7 +1187,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 600, y: 500}
+  m_SizeDelta: {x: 670, y: 500}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3285620606054369385
 CanvasRenderer:
@@ -1862,7 +1862,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 600, y: 180}
+  m_SizeDelta: {x: 670, y: 180}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1636046281772324724
 CanvasRenderer:
@@ -2264,7 +2264,7 @@ MonoBehaviour:
   PrependedText: 
   AppendedText: 
   _ttsService: {fileID: 0}
-  presetVoiceID: EN_US.44
+  presetVoiceID: 
   customWitVoiceSettings:
     SettingsId: 
     PrependedText: 
@@ -2678,8 +2678,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 300, y: -90.00002}
-  m_SizeDelta: {x: 600, y: 0}
+  m_AnchoredPosition: {x: 336, y: -90.00002}
+  m_SizeDelta: {x: 670, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3590625597420381812
 CanvasRenderer:
@@ -4316,7 +4316,7 @@ PrefabInstance:
     - target: {fileID: 5747289591030824711, guid: 2b21132842c15bb41a52b0a0a95b19ec,
         type: 3}
       propertyPath: m_SizeDelta.x
-      value: 600
+      value: 670
       objectReference: {fileID: 0}
     - target: {fileID: 5747289591030824711, guid: 2b21132842c15bb41a52b0a0a95b19ec,
         type: 3}
@@ -4326,7 +4326,7 @@ PrefabInstance:
     - target: {fileID: 5747289591030824711, guid: 2b21132842c15bb41a52b0a0a95b19ec,
         type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 300
+      value: 336
       objectReference: {fileID: 0}
     - target: {fileID: 5747289591030824711, guid: 2b21132842c15bb41a52b0a0a95b19ec,
         type: 3}
@@ -4756,7 +4756,7 @@ PrefabInstance:
     - target: {fileID: 7517050262702081021, guid: 2b21132842c15bb41a52b0a0a95b19ec,
         type: 3}
       propertyPath: m_SizeDelta.x
-      value: 600
+      value: 670
       objectReference: {fileID: 0}
     - target: {fileID: 7517050262702081021, guid: 2b21132842c15bb41a52b0a0a95b19ec,
         type: 3}

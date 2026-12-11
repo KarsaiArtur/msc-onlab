@@ -1,5 +1,4 @@
 using System.Threading.Tasks;
-using Mirror;
 using UnityEngine;
 
 public class PlayerService : IPlayerService
@@ -41,7 +40,6 @@ public class PlayerService : IPlayerService
 
         currentPlayer = new PlayerDto(loggedInUser._id, loggedInUser.userName, loggedInUser.primaryColor, loggedInUser.secondaryColor, loggedInUser.avatarIcon);
     }
-
 
     public async Task<bool> AutoLogin()
     {

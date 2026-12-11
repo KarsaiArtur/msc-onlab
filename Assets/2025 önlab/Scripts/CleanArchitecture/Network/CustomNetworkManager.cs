@@ -1,10 +1,8 @@
 using Mirror;
-using System.Collections;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using UnityEngine.XR.Interaction.Toolkit.Interactors;
 
 public class MyNetworkManager : NetworkManager
 {

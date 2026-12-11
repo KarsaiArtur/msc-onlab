@@ -4,6 +4,17 @@ using UnityEngine.UI;
 
 public abstract class InteractiveObject : NetworkBehaviour
 {
+    [SyncVar] public string id;
+    [SerializeField] protected GameObject ui;
+    [SerializeField] protected Image toggleProportionalScaleImage;
+    [SerializeField] protected Button toggleTransformGizmoButton;
+    [SerializeField] protected Image toggleLockImage;
+    [SerializeField] public GameObject childGameObject;
+    public float uiYPosition = 0.35f;
+    public ObjectGrabInteractable grabInteractable;
+    Vector3 startScale;
+    protected bool isGizmoEnabled = false;
+
     public void OnSelectedChanged(SelectedChangedEventArgs args)
     {
         if (isGizmoEnabled)
@@ -32,18 +43,6 @@ public abstract class InteractiveObject : NetworkBehaviour
         }
     }
 
-    //********************************************************************************
-    [SyncVar] public string id;
-    [SerializeField] protected GameObject ui;
-    [SerializeField] protected Image toggleProportionalScaleImage;
-    [SerializeField] protected Button toggleTransformGizmoButton;
-    [SerializeField] protected Image toggleLockImage;
-    [SerializeField] public GameObject childGameObject;
-    public float uiYPosition = 0.35f;
-    public ObjectGrabInteractable grabInteractable;
-    Vector3 startScale;
-    protected bool isGizmoEnabled = false;
-
     protected void Start()
     {
         Init();
@@ -65,8 +64,6 @@ public abstract class InteractiveObject : NetworkBehaviour
             ui.transform.localScale = new Vector3(tempV3.x * 0.5f / transform.localScale.x, tempV3.y * 0.5f / transform.localScale.y, 0.1f);
 
             ui.transform.localPosition = new Vector3(0, uiYPosition / transform.localScale.y, 0);
-
-            //ui.transform.localRotation = Quaternion.Euler(transform.rotation.eulerAngles.x, -transform.rotation.eulerAngles.y, -transform.rotation.eulerAngles.z);
 
             ui.transform.rotation = Quaternion.LookRotation(ui.transform.position - camera.transform.position);
         }

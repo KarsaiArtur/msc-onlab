@@ -88,21 +88,31 @@ public class IHTabsView : InfoHubView
         SelectTabButton(tabButton);
         EnableTabButtons(false);
 
-        if (currentView != null)
+        try
         {
-            currentView.DestroyView();
+            if (currentView != null)
+            {
+                currentView.DestroyView();
+            }
+
+            currentView = Instantiate(view, contentPanel);
+            Utilities.ResetTransform(currentView.transform, contentPanel);
+            currentView.transform.localScale *= 1.0f;
+
+            var elements = await view.GetElements();
+
+            currentView.BuildView(elements);
+            currentView.InitListeners(infoHub);
+        }
+        catch (System.Exception exception)
+        {
+            Debug.LogWarning(exception);
+        }
+        finally
+        {
+            EnableTabButtons(true);
         }
 
-        currentView = Instantiate(view, contentPanel);
-        Utilities.ResetTransform(currentView.transform, contentPanel);
-        currentView.transform.localScale *= 1.0f;
-
-        var elements = await view.GetElements();
-
-        currentView.BuildView(elements);
-        currentView.InitListeners(infoHub);
-
-        EnableTabButtons(true);
     }
 
     public override void ReBuildView(List<IHViewElement> elements)
@@ -137,7 +147,14 @@ public class IHTabsView : InfoHubView
 
     private void EnableTabButtons(bool enable)
     {
-        tabButtons.ForEach(b => b.SetInteractable(enable));
+        if (tabButtons == null)
+            return;
+
+        tabButtons.ForEach(button =>
+        {
+            if (button != null)
+                button.SetInteractable(enable);
+        });
     }
 
     private void SelectTabButton(IHTabButton selectedButton)

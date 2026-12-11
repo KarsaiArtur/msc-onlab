@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -14,6 +13,7 @@ public class IHTutorialTaskRow : IHListViewRow
     [SerializeField] Button moveDownOrderButton;
     private IHTutorialTaskList tutorialTask;
     private IHListView listView;
+
     public TutorialTaskPresenter Presenter
     {
         get
@@ -21,6 +21,7 @@ public class IHTutorialTaskRow : IHListViewRow
             return AppInit.Instance.TutorialTaskPresenter;
         }
     }
+
     void Awake()
     {
         moveUpOrderButton.onClick.AddListener(MoveUpTutorialTask);
@@ -59,7 +60,6 @@ public class IHTutorialTaskRow : IHListViewRow
     {
         button.interactable = !disabled;
         var colors = button.colors;
-        //colors.normalColor = enabled ? Color.white : new Color(0.7f, 0.7f, 0.7f);
         button.colors = colors;
     }
 

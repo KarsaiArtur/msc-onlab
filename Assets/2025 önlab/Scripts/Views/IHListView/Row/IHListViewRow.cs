@@ -9,7 +9,8 @@ public abstract class IHListViewRow : MonoBehaviour
     public virtual void InitListenerRowListeners(IHListView listView) {}
     public virtual void InitListeners() {}
     public virtual void DisposeListenerRowListeners() {}
-    public virtual void DestroyRow() {
+    public virtual void DestroyRow()
+    {
         DisposeListeners();
         Destroy(gameObject); 
     }

@@ -326,17 +326,20 @@ public class IHGraphController : MonoBehaviour
         horizontalIndex = 0;
         verticalIndex = 1;
 
-        foreach (var node in nodes)
+        if (isCoop)
         {
-            if (node.Task != null && node.Task.IsFirst && node.Task.TaskPlayerType == CoopTaskPlayerType.PLAYER_TWO && isCoop)
+            foreach (var node in nodes)
             {
-                if (tutorialMode == TutorialMode.Editor || currentPlayerRole == PartyRole.Teacher)
+                if (node.Task != null && node.Task.IsFirst && node.Task.TaskPlayerType == CoopTaskPlayerType.PLAYER_TWO)
                 {
-                    PositionNodes(node, startNodeTwoTransform, positionedNodes, positionNextNodes, -1, false);
-                }
-                else
-                {
-                    PositionNodes(node, startNodeTwoTransform, positionedNodes, positionNextNodes, +1, false);
+                    if (tutorialMode == TutorialMode.Editor || currentPlayerRole == PartyRole.Teacher)
+                    {
+                        PositionNodes(node, startNodeTwoTransform, positionedNodes, positionNextNodes, -1, false);
+                    }
+                    else
+                    {
+                        PositionNodes(node, startNodeTwoTransform, positionedNodes, positionNextNodes, +1, false);
+                    }
                 }
             }
         }
@@ -453,7 +456,6 @@ public class IHGraphController : MonoBehaviour
             Vector3 viewportCenterWorldPosition = viewport.TransformPoint(viewport.rect.center);
             Vector3 offset = viewportCenterWorldPosition - startWorldPosition;
             contentParent.position += offset;
-            Debug.Log(offset);
         }
         else
         {

@@ -1,12 +1,9 @@
-
-
 using System.Threading.Tasks;
 using GLTFast;
 using UnityEngine;
 
 public class GlbLoaderHelper
 {
-
     async static public Task<GameObject> LoadCustomObject(byte[] glbData)
     {
         GltfImport gltf = new();

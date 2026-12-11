@@ -66,11 +66,9 @@ public class SelectTransformGizmo : MonoBehaviour
     private Transform highlightRight;
     private Transform selection;
     private RaycastHit raycastHit;
-    private RaycastHit raycastHitHandle;
     private GameObject runtimeTransformGameObj;
     private RuntimeTransformHandle runtimeTransformHandle;
     private int runtimeTransformLayer = 7;
-    private int runtimeTransformLayerMask;
 
     private bool isUsingLeft = false;
     private List<HandleType> handleTypes = new() { HandleType.POSITION, HandleType.ROTATION, HandleType.SCALE };
@@ -94,7 +92,6 @@ public class SelectTransformGizmo : MonoBehaviour
         runtimeTransformGameObj = new GameObject();
         runtimeTransformHandle = runtimeTransformGameObj.AddComponent<RuntimeTransformHandle>();
         runtimeTransformGameObj.layer = runtimeTransformLayer;
-        runtimeTransformLayerMask = 1 << runtimeTransformLayer;
         runtimeTransformHandle.type = HandleType.POSITION;
         runtimeTransformHandle.autoScale = true;
         runtimeTransformHandle.autoScaleFactor = 1.0f;
@@ -124,57 +121,46 @@ public class SelectTransformGizmo : MonoBehaviour
 
     void Update()
     {
-        //if (runtimeTransformGameObj.activeSelf)
+        if (XrRayInteractorLeft == null || XrRayInteractorRight == null)
+            return;
+
+        Ray rayLeft = XrRayInteractorLeft.GetRay();
+        Ray rayRight = XrRayInteractorRight.GetRay();
+
+        highlightLeft = null;
+        highlightRight = null;
+        if (Physics.Raycast(rayLeft, out raycastHit))
         {
-            if (XrRayInteractorLeft == null || XrRayInteractorRight == null)
-                return;
-
-            Ray rayLeft = XrRayInteractorLeft.GetRay();
-            Ray rayRight = XrRayInteractorRight.GetRay();
-
-            highlightLeft = null;
-            highlightRight = null;
-            if (Physics.Raycast(rayLeft, out raycastHit))
-            {
-                highlightLeft = raycastHit.transform;
-                /*if (!(highlightLeft.CompareTag("InteractiveObject") && highlightLeft != selection))
-                {
-                    highlightLeft = null;
-                }*/
-            }
-            if (Physics.Raycast(rayRight, out raycastHit))
-            {
-                highlightRight = raycastHit.transform;
-                /*if (!(highlightRight.CompareTag("InteractiveObject") && highlightRight != selection))
-                {
-                    highlightRight = null;
-                }*/
-            }
-
-            if (useActionLeft.action.WasPressedThisFrame())
-            {
-                var actualTarget = highlightLeft;
-                if (actualTarget != null &&!actualTarget.CompareTag("InteractiveObject"))
-                {
-                    var parent = actualTarget.transform.GetComponentsInParent<Transform>().FirstOrDefault(t => t.CompareTag("InteractiveObject"));
-                    actualTarget = parent;
-                }
-                ActionPressed(rayLeft, ref actualTarget, ActionLeft, XrRayInteractorLeft, true);
-            }
-
-            if (useActionRight.action.WasPressedThisFrame())
-            {
-                var actualTarget = highlightRight;
-                if (actualTarget != null && !actualTarget.CompareTag("InteractiveObject"))
-                {
-                    var parent = actualTarget.transform.GetComponentsInParent<Transform>().FirstOrDefault(t => t.CompareTag("InteractiveObject"));
-                    actualTarget = parent;
-                }
-                ActionPressed(rayRight, ref actualTarget, ActionRight, XrRayInteractorRight, false);
-            }
-
-            ChangeHandleType();
+            highlightLeft = raycastHit.transform;
         }
+        if (Physics.Raycast(rayRight, out raycastHit))
+        {
+            highlightRight = raycastHit.transform;
+        }
+
+        if (useActionLeft.action.WasPressedThisFrame())
+        {
+            var actualTarget = highlightLeft;
+            if (actualTarget != null &&!actualTarget.CompareTag("InteractiveObject"))
+            {
+                var parent = actualTarget.transform.GetComponentsInParent<Transform>().FirstOrDefault(t => t.CompareTag("InteractiveObject"));
+                actualTarget = parent;
+            }
+            ActionPressed(rayLeft, ref actualTarget, ActionLeft, XrRayInteractorLeft, true);
+        }
+
+        if (useActionRight.action.WasPressedThisFrame())
+        {
+            var actualTarget = highlightRight;
+            if (actualTarget != null && !actualTarget.CompareTag("InteractiveObject"))
+            {
+                var parent = actualTarget.transform.GetComponentsInParent<Transform>().FirstOrDefault(t => t.CompareTag("InteractiveObject"));
+                actualTarget = parent;
+            }
+            ActionPressed(rayRight, ref actualTarget, ActionRight, XrRayInteractorRight, false);
+        }
+
+        ChangeHandleType();
     }
 
     private void ChangeHandleType()
@@ -204,36 +190,6 @@ public class SelectTransformGizmo : MonoBehaviour
             runtimeTransformHandle.space = runtimeTransformHandle.space == HandleSpace.LOCAL ? HandleSpace.WORLD : HandleSpace.LOCAL;
             lastChangeTime = Time.time;
         }
-
-        //if (runtimeTransformGameObj.activeSelf)
-        //{
-        //    if (Keyboard.current != null)
-        //    {
-        //        if (Keyboard.current.wKey.wasPressedThisFrame)
-        //        {
-        //            runtimeTransformHandle.type = HandleType.POSITION;
-        //        }
-        //        if (Keyboard.current.eKey.wasPressedThisFrame)
-        //        {
-        //            runtimeTransformHandle.type = HandleType.ROTATION;
-        //        }
-        //        if (Keyboard.current.rKey.wasPressedThisFrame)
-        //        {
-        //            runtimeTransformHandle.type = HandleType.SCALE;
-        //        }
-        //        if (Keyboard.current.leftShiftKey.isPressed || Keyboard.current.rightShiftKey.isPressed)
-        //        {
-        //            if (Keyboard.current.gKey.wasPressedThisFrame)
-        //            {
-        //                runtimeTransformHandle.space = HandleSpace.WORLD;
-        //            }
-        //            if (Keyboard.current.lKey.wasPressedThisFrame)
-        //            {
-        //                runtimeTransformHandle.space = HandleSpace.LOCAL;
-        //            }
-        //        }
-        //    }
-        //}
     }
 
     private void ActionPressed(Ray ray, ref Transform highlight, Action action, CustomXRRayInteractor xrRayInteractor, bool isLeft)
@@ -249,49 +205,6 @@ public class SelectTransformGizmo : MonoBehaviour
             runtimeTransformGameObj.GetComponent<RuntimeTransformHandle>().rayOrigin = xrRayInteractor.transform;
             isUsingLeft = isLeft;
         }
-        /*ApplyLayerToChildren(runtimeTransformGameObj);
-        if (Physics.Raycast(ray, out raycastHit))
-        {
-            if (runtimeTransformGameObj.activeSelf && runtimeTransformHandle.target == raycastHit.transform)
-            {
-                runtimeTransformGameObj.GetComponent<RuntimeTransformHandle>().action += () => action();
-                runtimeTransformGameObj.GetComponent<RuntimeTransformHandle>().rayOrigin = xrRayInteractor.transform;
-                isUsingLeft = isLeft;
-            }
-
-            //if (Physics.Raycast(ray, out raycastHitHandle, Mathf.Infinity, runtimeTransformLayerMask))
-            //{
-            //    // Handle interaction with gizmo
-            //}
-            //else if (highlight)
-            //{
-                //ObjectGrabInteractable objectGrabInteractable = raycastHit.transform.gameObject.GetComponent<ObjectGrabInteractable>();
-                //if (objectGrabInteractable != null && !objectGrabInteractable.isSelected)
-                //{
-                //    runtimeTransformGameObj.GetComponent<RuntimeTransformHandle>().action += () => action();
-                //    runtimeTransformGameObj.GetComponent<RuntimeTransformHandle>().rayOrigin = xrRayInteractor.transform;
-                //    isUsingLeft = isLeft;
-                //    //selection = raycastHit.transform;
-                //    //runtimeTransformHandle.target = selection;
-                //    //runtimeTransformGameObj.SetActive(true);
-                //    //highlight = null;
-                //}
-            //}
-            //else
-            //{
-            //    if (selection)
-            //    {
-            //        //DisableRuntimeTransformGameObj();
-            //    }
-            //}
-        }
-        //else
-        //{
-        //    if (selection)
-        //    {
-        //        //DisableRuntimeTransformGameObj();
-        //    }
-        //}*/
     }
 
     public void DisableRuntimeTransformGameObj()

@@ -58,7 +58,6 @@ public class IHAddedFriendRow : IHListViewRow
         friendsPresenter.RemoveFriendInvite(friend.friendInviteId);
     }
 
-
     private async void RebuildList(EventArgs args)
     {
         var version = ++searchVersion;
@@ -82,7 +81,6 @@ public class IHAddedFriendRow : IHListViewRow
     {
         base.InitListenerRowListeners(listView);
         this.listView = listView;
-        Debug.Log("IHAddedFriendRow: InitListenerRowListeners called, listView set.");
 
         friendsPresenter.AddListenerOnSearchTextChanged(RebuildList);
         friendsPresenter.AddListenerOnFriendInviteRemoved(OnFriendInviteRemoved);

@@ -10,17 +10,14 @@ public static class MongoIdGenerator
     {
         byte[] bytes = new byte[12];
 
-        // 4 byte timestamp (seconds since Unix epoch)
         int timestamp = (int)DateTimeOffset.UtcNow.ToUnixTimeSeconds();
         bytes[0] = (byte)(timestamp >> 24);
         bytes[1] = (byte)(timestamp >> 16);
         bytes[2] = (byte)(timestamp >> 8);
         bytes[3] = (byte)(timestamp);
 
-        // 5 byte machine + process
         Buffer.BlockCopy(MachineAndProcess, 0, bytes, 4, 5);
 
-        // 3 byte increment
         int inc = System.Threading.Interlocked.Increment(ref _increment) & 0xFFFFFF;
         bytes[9]  = (byte)(inc >> 16);
         bytes[10] = (byte)(inc >> 8);

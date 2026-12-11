@@ -51,7 +51,6 @@ public class TargetArea : InteractiveObject
     void Start()
     {
         base.Start();
-        //FOR GRABABLE TO WORK (BECAUSE OF COLLIDER ISTRIGGER)
         gameObject.SetActive(false);
         gameObject.SetActive(true);
 
@@ -507,21 +506,6 @@ public class TargetArea : InteractiveObject
         if (tutorialPresenter.GetTutorialMode() == TutorialMode.Play)
         {
             _collisionDetectMode = targetAreaData.collisionDetectMode;
-            /*
-            if (_renderer != null)
-            {
-                _renderer.enabled = false;
-            }
-
-            if (_colour != null)
-            {
-                _colour.a = 0f;
-            }
-
-            if (_material != null)
-            {
-                _material.color = _colour;
-            }*/
             gameObject.layer = LayerMask.NameToLayer("Ignore Raycast");
             var targetAreaChild = gameObject.transform.Find("TargetArea");
 

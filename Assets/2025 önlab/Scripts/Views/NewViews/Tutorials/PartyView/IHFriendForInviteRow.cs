@@ -19,8 +19,7 @@ public class IHFriendForInviteRow : IHListViewRow
     private IHListView listView;
     private int searchVersion;
 
-    public PartyPresenter partyPresenter =>
-        AppInit.Instance.PartyPresenter;
+    public PartyPresenter partyPresenter => AppInit.Instance.PartyPresenter;
 
     private void Awake()
     {
@@ -35,9 +34,7 @@ public class IHFriendForInviteRow : IHListViewRow
         }
         else
         {
-            Debug.LogError(
-                "FriendsForInviteRow csak IHFriendForInvite elemekkel használható!"
-            );
+            Debug.LogError("FriendsForInviteRow csak IHFriendForInvite elemekkel használható!");
         }
     }
 

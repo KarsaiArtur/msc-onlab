@@ -1,6 +1,5 @@
 using UnityEngine;
 
-
 public class SocketRespawner : MonoBehaviour
 {
     public GameObject objectPrefab;

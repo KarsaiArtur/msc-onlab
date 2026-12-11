@@ -64,9 +64,7 @@ public class LoadTutorialPreviewPhotoUsecase
         }
         catch (Exception ex)
         {
-            Debug.LogWarning(
-                $"Failed to load preview {tutorialDto.id}: {ex}"
-            );
+            Debug.LogWarning($"Failed to load preview {tutorialDto.id}: {ex}");
         }
     }
     

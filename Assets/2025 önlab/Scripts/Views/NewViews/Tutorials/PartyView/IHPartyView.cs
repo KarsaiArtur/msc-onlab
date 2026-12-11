@@ -286,7 +286,6 @@ public class IHPartyView : InfoHubView
         ChangePrivateLobbySwitch(isPrivateLobby, false);
         SetCanSaveTutorialTime();
     }
-    
 
     private void SetCanSaveTutorialTime()
     {
@@ -636,12 +635,31 @@ public class IHPartyView : InfoHubView
 
         ClearCurrentPreviewImage();
     }
+    private void OnEnable()
+    {
+        if (partyPresenter != null && partyPresenter.IsPartyActive())
+        {
+            StartMicrophoneInitialization();
+        }
+    }
+
+    private void OnDisable()
+    {
+        if (microphoneInitializationCoroutine != null)
+        {
+            StopCoroutine(microphoneInitializationCoroutine);
+            microphoneInitializationCoroutine = null;
+        }
+    }
 
     private void StartMicrophoneInitialization()
     {
-        if (microphoneDropdownInitialized ||
+        if (!isActiveAndEnabled ||
+            microphoneDropdownInitialized ||
             microphoneInitializationCoroutine != null)
+        {
             return;
+        }
 
         microphoneInitializationCoroutine =
             StartCoroutine(InitializeMicrophoneDropdown());
@@ -651,9 +669,6 @@ public class IHPartyView : InfoHubView
     {
         microphoneDropdown.interactable = false;
 
-        Debug.Log("Microphone initialization started.");
-
-        // Megvárjuk, amíg a lokális Mirror játékos létrejön.
         while (partyPresenter.IsPartyActive() &&
             (TestPlayer.LocalPlayer == null ||
                 !TestPlayer.LocalPlayer.isLocalPlayer))
@@ -675,9 +690,6 @@ public class IHPartyView : InfoHubView
             yield break;
         }
 
-        Debug.Log($"Local TestPlayer found: {localPlayer.name}");
-
-        // Komponensek lekérése a lokális játékostól.
         micInput = localPlayer.GetComponentInChildren<VcMicAudioInput>();
         audioSource = localPlayer.GetComponentInChildren<AudioSource>();
 
@@ -688,7 +700,6 @@ public class IHPartyView : InfoHubView
             yield break;
         }
 
-        // Megvárjuk a mikrofon inicializálását.
         while (partyPresenter.IsPartyActive() &&
             micInput != null &&
             !micInput.IsInitialized)
@@ -704,19 +715,10 @@ public class IHPartyView : InfoHubView
             yield break;
         }
 
-        Debug.Log("Microphone input initialized.");
-
         microphoneDevices = micInput.Mic.Devices
             .Where(device => !string.IsNullOrWhiteSpace(device))
             .Distinct()
             .ToList();
-
-        Debug.Log($"Found microphones: {microphoneDevices.Count}");
-
-        foreach (var device in microphoneDevices)
-        {
-            Debug.Log($"Available microphone: {device}");
-        }
 
         microphoneDropdown.ClearOptions();
 
@@ -756,8 +758,6 @@ public class IHPartyView : InfoHubView
 
         microphoneDropdownInitialized = true;
         microphoneInitializationCoroutine = null;
-
-        Debug.Log($"ACTIVE MICROPHONE: {micInput.ActiveDevice}");
     }
 
     private void OnMicrophoneDropdownChanged(int index)
@@ -771,7 +771,5 @@ public class IHPartyView : InfoHubView
         string selectedDevice = microphoneDevices[index];
 
         micInput.SetSelectedDevice(selectedDevice);
-
-        Debug.Log($"Microphone changed to: {selectedDevice}");
     }
 }

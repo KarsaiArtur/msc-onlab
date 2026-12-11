@@ -1692,7 +1692,6 @@ GameObject:
   - component: {fileID: 8435311167903316424}
   - component: {fileID: 1273864653646183335}
   - component: {fileID: 2481375393874127800}
-  - component: {fileID: 461173882203709056}
   m_Layer: 5
   m_Name: Item UI
   m_TagString: ui
@@ -1823,19 +1822,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 7, y: 2.25, z: 0.01}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &461173882203709056
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2711521180814959889}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 06e3bc03bacfc0949bcc76bf19b9624a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ItemUiView
-  gravityButton: {fileID: 1421411040895248316}
 --- !u!1 &3025328324719118022
 GameObject:
   m_ObjectHideFlags: 0

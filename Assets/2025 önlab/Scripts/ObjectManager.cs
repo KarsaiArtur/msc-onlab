@@ -3,7 +3,6 @@ using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using UnityEngine;
-using UnityMeshSimplifier;
 
 public class ObjectManager : NetworkBehaviour
 {
@@ -48,25 +47,6 @@ public class ObjectManager : NetworkBehaviour
         tutorialPresenter.RemoveListenerOnTutorialLoaded(OnTutorialLoaded);
         tutorialPresenter.AddListenerOnTutorialLoaded(OnTutorialLoaded);
         tutorialPresenter.AddListenerOnSpawnPointChanged(OnSpawnPointChanged);
-        
-        //tutorialObjectPresenter.AddListenerOnTargetAreaCreated(CreateNewTargetArea);
-
-        /*IHTutorial currentTutorial = IHTutorial.FromData(tutorialPresenter.GetTutorial());
-        var tutorialTasks = tutorialTaskPresenter.GetAllTutorialTasks();
-        var iHTasks = tutorialTasks.ConvertAll(t => IHTask.FromData(t));
-
-        if (TutorialEditorManager.Instance.isInTutorialEditor)
-        {
-            //SpawnObjects(TutorialEditorManager.Instance.currentTutorial, TutorialEditorManager.Instance.GetAllTutorialTasks());
-            SpawnObjects(currentTutorial, iHTasks);
-            var spawnPosition = currentTutorial.spawnPosition;
-            SetSpawnPointCube(new Vector3(spawnPosition.x, spawnPointCube.transform.position.y, spawnPosition.z));
-        }
-        else if (TutorialPlayModeManager.Instance.isInPlayMode)
-        {
-            SpawnObjects(currentTutorial, iHTasks);
-            //TutorialPlayModeManager.Instance.SubscribeToTargetAreaEvents();
-        }*/
     }
     
     public void DisposeListeners()
@@ -173,12 +153,6 @@ public class ObjectManager : NetworkBehaviour
             tutorialObject.RpcInitPrefab(objData);
         }
 
-        /*if (objData.childScale.ToVector3() != Vector3.zero)
-        {
-            tutorialObjectPresenter.SetTutorialObjectTransform(objData.id, objData.position.ToVector3(), objData.rotation.ToVector3(), objData.scale.ToVector3(), objData.childScale.ToVector3());
-        }*/
-        //tutorialObject.SetPresenter();
-
         RpcTutorialObjectCreated
         (
             objData.id,
@@ -244,19 +218,6 @@ public class ObjectManager : NetworkBehaviour
             targetAreaDto.detectMode = tutorialTasks.Find(t => t.id == targetAreaDto.taskId)?.detectMode ?? DetectMode.DETECT_OBJECTS;
             targetAreaDto.collisionDetectMode = tutorialTasks.Find(t => t.id == targetAreaDto.taskId)?.collisionDetectMode ?? CollisionDetectMode.COLLIDE;
         }
-
-        /*if (targetAreaDto.childScale.ToVector3() != Vector3.zero)
-        {
-            targetAreaPresenter.SetTargetAreaTransform(
-                targetAreaDto.id,
-                targetAreaDto.position.ToVector3(),
-                targetAreaDto.rotation.ToVector3(),
-                targetAreaDto.scale.ToVector3(),
-                targetAreaDto.childScale.ToVector3()
-            );
-        }*/
-
-        //targetArea.SetPresenter();
 
         RpcTargetAreaCreated(
             targetAreaDto.id,
@@ -328,8 +289,6 @@ public class ObjectManager : NetworkBehaviour
         );
 
         tutorialObjectPresenter.AddObject(dto);
-        //if (childScale != Vector3.zero)
-        //    tutorialObjectPresenter.SetTutorialObjectTransform(id, position, rotation, scale, childScale);
     }
 
     [ClientRpc]
@@ -381,14 +340,11 @@ public class ObjectManager : NetworkBehaviour
         );
 
         targetAreaPresenter.AddTargetArea(dto);
-        /*if (childScale != Vector3.zero)
-            targetAreaPresenter.SetTargetAreaTransform(id, position, rotation, scale, childScale);*/
     }
 
     public void ClearAllObjects()
     {
         tutorialObjectPresenter.ClearTutorialObjects();
-        //targetAreaPresenter.ClearTargetAreas();
     }
 
     public List<TutorialObjectPrefab> GetAllTutorialObjects()
@@ -408,10 +364,6 @@ public class ObjectManager : NetworkBehaviour
     [Server]
     public async Task CreateCustomObject(string customObjectName, Vector3Data customObjectScale, string customObjectId, Vector3 pos)
     {
-        //Vector3 camPos = Camera.main.transform.position;
-        //Vector3 camDir = Camera.main.transform.forward;
-        //Vector3 pos = camPos + camDir;
-
         var tutorialObject = Instantiate(
             tutorialObjectPrefab,
             new Vector3(pos.x, pos.y, pos.z),
@@ -449,8 +401,6 @@ public class ObjectManager : NetworkBehaviour
         NetworkServer.Spawn(tutorialObject.gameObject);
 
         tutorialObjectPresenter.AddObject(objData);
-
-        //tutorialObject.SetPresenter();
 
         RpcCreateCustomObject(
             tutorialObject.netId,

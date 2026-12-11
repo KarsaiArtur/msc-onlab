@@ -53,9 +53,8 @@ public class IHTabsViewOld : InfoHubView
         }
         currentView = Instantiate(view, transform);
         Utilities.ResetTransform(currentView.transform, transform);
-        currentView.transform.localScale *= 1.0f;//0.88f;
+        currentView.transform.localScale *= 1.0f;
 
-        //currentView.InitListeners(infoHub);
         var elements = await view.GetElements();
         currentView.BuildView(elements);
         EnableTabButtons(true);

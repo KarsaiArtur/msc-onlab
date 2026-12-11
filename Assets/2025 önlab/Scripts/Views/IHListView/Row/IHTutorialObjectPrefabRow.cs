@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using TMPro;
@@ -24,7 +23,6 @@ public class IHTutorialObjectPrefabRowOld : IHListViewRow
 
     public async override Task<List<IHViewElement>> GetElements()
     {
-        //return ObjectManager.Instance.GetAllTutorialObjects().ConvertAll(obj => obj as IHViewElement);
         return new List<IHViewElement>();
     }
 
@@ -38,9 +36,4 @@ public class IHTutorialObjectPrefabRowOld : IHListViewRow
     {
         TestPlayer.LocalPlayer.CreateObject(tutorialObject.tutorialObject.name);
     }
-
-    /*private void PlaceObject(IHTutorialObject tutorialObject)
-    {
-        ObjectManager.Instance.CreateNewObject(tutorialObject.tutorialObject);
-    }*/
 }

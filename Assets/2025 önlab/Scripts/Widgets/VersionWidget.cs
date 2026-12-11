@@ -1,5 +1,3 @@
-
-
 using System;
 using TMPro;
 using UnityEngine;
@@ -8,7 +6,6 @@ using UnityEngine.UI;
 
 public class VersionWidget : MonoBehaviour
 {
-  
     [SerializeField] TextMeshProUGUI versionText;
     [SerializeField] Button uploadButton;
     [SerializeField] Button updateButton;
@@ -37,7 +34,6 @@ public class VersionWidget : MonoBehaviour
         }
         
         gameObject.SetActive(false);
-        //gameObject.SetActive(true);
 
         if (serverLastModifiedAt == null || serverLastModifiedAt < localLastModifiedAt)
         {
@@ -55,6 +51,5 @@ public class VersionWidget : MonoBehaviour
             uploadButton.gameObject.SetActive(false);
             updateButton.gameObject.SetActive(false);
         }
-      
     }
 }

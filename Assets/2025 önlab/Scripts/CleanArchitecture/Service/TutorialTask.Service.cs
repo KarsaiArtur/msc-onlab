@@ -96,7 +96,6 @@ public class TutorialTaskService : ITutorialTaskService
 
     public TutorialTaskMovedEventArgs MoveTutorialTask(string id, bool isUp)
     {
-        ///TODO with order attribute
         var tutorialTasks = _repository.GetItems();
 
         TutorialTaskDto task1 = null;

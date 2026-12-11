@@ -1,5 +1,3 @@
-
-using Edgegap;
 using Mirror;
 using System;
 using System.Collections;
@@ -122,17 +120,6 @@ public class CustomObjectEditorManager : MonoBehaviour
 
     private void Update()
     {
-        /*var objectManagerObject = GameObject.FindGameObjectWithTag("ObjectManager");
-        var objectManagerComponent = objectManagerObject?.GetComponent<ObjectManager>();
-
-        Debug.Log(
-            $"Loading CustomObjectEditor | " +
-            $"ObjectManager.Instance: {ObjectManager.Instance} | " +
-            $"Scene: {SceneManager.GetActiveScene().name} | " +
-            $"Found by tag: {objectManagerObject} | " +
-            $"Component: {objectManagerComponent} | " +
-            $"Tag: {(objectManagerObject != null ? objectManagerObject.tag : "NOT FOUND")}"
-        );*/
     }
 
     private IEnumerator InitializeEditor()
